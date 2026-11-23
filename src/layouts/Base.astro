@@ -1,0 +1,104 @@
+---
+import { defaultLocale, languageNames, locales, routes, ui, type Locale, type PageId } from "../i18n";
+
+interface Props {
+  lang: Locale;
+  // Omit for pages without per-language URLs (the 404 page).
+  page?: PageId;
+  title: string;
+}
+
+// Markdown pages pass their frontmatter; .astro pages pass props directly.
+const { lang, page, title } = (Astro.props.frontmatter ?? Astro.props) as Props;
+const t = ui[lang];
+const urls = page ? routes[page] : routes.home;
+const fullTitle = page === "home" ? "crimacasa" : `${title} · crimacasa`;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={t.tagline} />
+    {
+      page ? (
+        <>
+          <link rel="canonical" href={new URL(urls[lang], Astro.site)} />
+          {locales.map((l) => <link rel="alternate" hreflang={l} href={new URL(urls[l], Astro.site)} />)}
+          <link rel="alternate" hreflang="x-default" href={new URL(urls[defaultLocale], Astro.site)} />
+        </>
+      ) : (
+        <meta name="robots" content="noindex" />
+      )
+    }
+  </head>
+  <body>
+    <header>
+      <a class="brand" href={routes.home[lang]}>crimacasa</a>
+      <nav aria-label={t.language}>
+        {
+          locales.map((l) =>
+            l === lang ? (
+              <span aria-current="true">{languageNames[l]}</span>
+            ) : (
+              <a href={urls[l]} hreflang={l} lang={l}>
+                {languageNames[l]}
+              </a>
+            ),
+          )
+        }
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <a href={routes.privacy[lang]}>{t.privacy}</a>
+    </footer>
+    <!-- Cloudflare Web Analytics: cookieless; explained on the privacy page. -->
+    <script
+      is:inline
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "2b403ee41bb94e13aedc4ac782ae855b"}'></script>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: light dark;
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+  }
+  body {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+  header,
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 0;
+  }
+  header nav {
+    display: flex;
+    gap: 0.75rem;
+  }
+  footer {
+    border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+    margin-top: 3rem;
+    font-size: 0.9rem;
+  }
+  .brand {
+    font-weight: 700;
+    text-decoration: none;
+  }
+  [aria-current] {
+    font-weight: 600;
+  }
+</style>

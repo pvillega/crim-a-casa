@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "crimacasa",
+  "compatibility_date": "2026-11-23",
+  // Assets only: no "main" script, so every request is a free static asset request.
+  // Do not add "main", "run_worker_first" or Workers Caching without checking billing.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "crimacasa.com", "custom_domain": true }]
+}
