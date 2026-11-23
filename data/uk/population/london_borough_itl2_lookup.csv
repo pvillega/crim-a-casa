@@ -1,0 +1,34 @@
+borough,lad_code,itl2_name,itl2_code,inner_outer
+City of London,E09000001,Inner London - West,TLI3,Inner
+Camden,E09000007,Inner London - West,TLI3,Inner
+Hammersmith and Fulham,E09000013,Inner London - West,TLI3,Inner
+Kensington and Chelsea,E09000020,Inner London - West,TLI3,Inner
+Wandsworth,E09000032,Inner London - West,TLI3,Inner
+Westminster,E09000033,Inner London - West,TLI3,Inner
+Hackney,E09000012,Inner London - East,TLI4,Inner
+Haringey,E09000014,Inner London - East,TLI4,Inner
+Islington,E09000019,Inner London - East,TLI4,Inner
+Lambeth,E09000022,Inner London - East,TLI4,Inner
+Lewisham,E09000023,Inner London - East,TLI4,Inner
+Newham,E09000025,Inner London - East,TLI4,Inner
+Southwark,E09000028,Inner London - East,TLI4,Inner
+Tower Hamlets,E09000030,Inner London - East,TLI4,Inner
+Barking and Dagenham,E09000002,Outer London - East and North East,TLI5,Outer
+Bexley,E09000004,Outer London - East and North East,TLI5,Outer
+Enfield,E09000010,Outer London - East and North East,TLI5,Outer
+Greenwich,E09000011,Outer London - East and North East,TLI5,Outer
+Havering,E09000016,Outer London - East and North East,TLI5,Outer
+Redbridge,E09000026,Outer London - East and North East,TLI5,Outer
+Waltham Forest,E09000031,Outer London - East and North East,TLI5,Outer
+Bromley,E09000006,Outer London - South,TLI6,Outer
+Croydon,E09000008,Outer London - South,TLI6,Outer
+Kingston upon Thames,E09000021,Outer London - South,TLI6,Outer
+Merton,E09000024,Outer London - South,TLI6,Outer
+Sutton,E09000029,Outer London - South,TLI6,Outer
+Barnet,E09000003,Outer London - West and North West,TLI7,Outer
+Brent,E09000005,Outer London - West and North West,TLI7,Outer
+Ealing,E09000009,Outer London - West and North West,TLI7,Outer
+Harrow,E09000015,Outer London - West and North West,TLI7,Outer
+Hillingdon,E09000017,Outer London - West and North West,TLI7,Outer
+Hounslow,E09000018,Outer London - West and North West,TLI7,Outer
+Richmond upon Thames,E09000027,Outer London - West and North West,TLI7,Outer

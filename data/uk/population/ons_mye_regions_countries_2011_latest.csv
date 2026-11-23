@@ -1,0 +1,286 @@
+"DATE_NAME","GEOGRAPHY_NAME","GEOGRAPHY_CODE","GEOGRAPHY_TYPE","OBS_VALUE"
+"2011","North East","E12000001","regions",2596441
+"2011","North West","E12000002","regions",7055961
+"2011","Yorkshire and The Humber","E12000003","regions",5288212
+"2011","East Midlands","E12000004","regions",4537448
+"2011","West Midlands","E12000005","regions",5608667
+"2011","East","E12000006","regions",5862418
+"2011","London","E12000007","regions",8204407
+"2011","South East","E12000008","regions",8652784
+"2011","South West","E12000009","regions",5300831
+"2011","Wales","W92000004","regions",3063758
+"2011","Scotland","S92000003","regions",5299900
+"2011","Northern Ireland","N92000002","regions",1814318
+"2011","United Kingdom","K02000001","countries",63285145
+"2011","Great Britain","K03000001","countries",61470827
+"2011","England","E92000001","countries",53107169
+"2011","Wales","W92000004","countries",3063758
+"2011","Scotland","S92000003","countries",5299900
+"2011","Northern Ireland","N92000002","countries",1814318
+"2011","England and Wales","K04000001","countries",56170927
+"2012","North East","E12000001","regions",2598972
+"2012","North West","E12000002","regions",7079344
+"2012","Yorkshire and The Humber","E12000003","regions",5313486
+"2012","East Midlands","E12000004","regions",4570702
+"2012","West Midlands","E12000005","regions",5640325
+"2012","East","E12000006","regions",5915033
+"2012","London","E12000007","regions",8320767
+"2012","South East","E12000008","regions",8731840
+"2012","South West","E12000009","regions",5336343
+"2012","Wales","W92000004","regions",3070928
+"2012","Scotland","S92000003","regions",5308200
+"2012","Northern Ireland","N92000002","regions",1824603
+"2012","United Kingdom","K02000001","countries",63710543
+"2012","Great Britain","K03000001","countries",61885940
+"2012","England","E92000001","countries",53506812
+"2012","Wales","W92000004","countries",3070928
+"2012","Scotland","S92000003","countries",5308200
+"2012","Northern Ireland","N92000002","countries",1824603
+"2012","England and Wales","K04000001","countries",56577740
+"2013","North East","E12000001","regions",2603299
+"2013","North West","E12000002","regions",7105146
+"2013","Yorkshire and The Humber","E12000003","regions",5335092
+"2013","East Midlands","E12000004","regions",4604568
+"2013","West Midlands","E12000005","regions",5676945
+"2013","East","E12000006","regions",5970484
+"2013","London","E12000007","regions",8438987
+"2013","South East","E12000008","regions",8809382
+"2013","South West","E12000009","regions",5374783
+"2013","Wales","W92000004","regions",3071058
+"2013","Scotland","S92000003","regions",5316800
+"2013","Northern Ireland","N92000002","regions",1831677
+"2013","United Kingdom","K02000001","countries",64138221
+"2013","Great Britain","K03000001","countries",62306544
+"2013","England","E92000001","countries",53918686
+"2013","Wales","W92000004","countries",3071058
+"2013","Scotland","S92000003","countries",5316800
+"2013","Northern Ireland","N92000002","countries",1831677
+"2013","England and Wales","K04000001","countries",56989744
+"2014","North East","E12000001","regions",2610482
+"2014","North West","E12000002","regions",7141096
+"2014","Yorkshire and The Humber","E12000003","regions",5356428
+"2014","East Midlands","E12000004","regions",4642629
+"2014","West Midlands","E12000005","regions",5716882
+"2014","East","E12000006","regions",6039521
+"2014","London","E12000007","regions",8547192
+"2014","South East","E12000008","regions",8893930
+"2014","South West","E12000009","regions",5422159
+"2014","Wales","W92000004","regions",3073788
+"2014","Scotland","S92000003","regions",5331400
+"2014","Northern Ireland","N92000002","regions",1843186
+"2014","United Kingdom","K02000001","countries",64618693
+"2014","Great Britain","K03000001","countries",62775507
+"2014","England","E92000001","countries",54370319
+"2014","Wales","W92000004","countries",3073788
+"2014","Scotland","S92000003","countries",5331400
+"2014","Northern Ireland","N92000002","countries",1843186
+"2014","England and Wales","K04000001","countries",57444107
+"2015","North East","E12000001","regions",2611804
+"2015","North West","E12000002","regions",7182651
+"2015","Yorkshire and The Humber","E12000003","regions",5377362
+"2015","East Midlands","E12000004","regions",4681640
+"2015","West Midlands","E12000005","regions",5756287
+"2015","East","E12000006","regions",6098262
+"2015","London","E12000007","regions",8659545
+"2015","South East","E12000008","regions",8969638
+"2015","South West","E12000009","regions",5471487
+"2015","Wales","W92000004","regions",3072739
+"2015","Scotland","S92000003","regions",5350600
+"2015","Northern Ireland","N92000002","regions",1854943
+"2015","United Kingdom","K02000001","countries",65086958
+"2015","Great Britain","K03000001","countries",63232015
+"2015","England","E92000001","countries",54808676
+"2015","Wales","W92000004","countries",3072739
+"2015","Scotland","S92000003","countries",5350600
+"2015","Northern Ireland","N92000002","countries",1854943
+"2015","England and Wales","K04000001","countries",57881415
+"2016","North East","E12000001","regions",2618253
+"2016","North West","E12000002","regions",7234141
+"2016","Yorkshire and The Humber","E12000003","regions",5408058
+"2016","East Midlands","E12000004","regions",4731615
+"2016","West Midlands","E12000005","regions",5812248
+"2016","East","E12000006","regions",6161075
+"2016","London","E12000007","regions",8743651
+"2016","South East","E12000008","regions",9053011
+"2016","South West","E12000009","regions",5526982
+"2016","Wales","W92000004","regions",3077165
+"2016","Scotland","S92000003","regions",5373600
+"2016","Northern Ireland","N92000002","regions",1866042
+"2016","United Kingdom","K02000001","countries",65605841
+"2016","Great Britain","K03000001","countries",63739799
+"2016","England","E92000001","countries",55289034
+"2016","Wales","W92000004","countries",3077165
+"2016","Scotland","S92000003","countries",5373600
+"2016","Northern Ireland","N92000002","countries",1866042
+"2016","England and Wales","K04000001","countries",58366199
+"2017","North East","E12000001","regions",2623787
+"2017","North West","E12000002","regions",7275765
+"2017","Yorkshire and The Humber","E12000003","regions",5427784
+"2017","East Midlands","E12000004","regions",4778346
+"2017","West Midlands","E12000005","regions",5855052
+"2017","East","E12000006","regions",6202843
+"2017","London","E12000007","regions",8776229
+"2017","South East","E12000008","regions",9105076
+"2017","South West","E12000009","regions",5574666
+"2017","Wales","W92000004","regions",3081366
+"2017","Scotland","S92000003","regions",5388200
+"2017","Northern Ireland","N92000002","regions",1875178
+"2017","United Kingdom","K02000001","countries",65964292
+"2017","Great Britain","K03000001","countries",64089114
+"2017","England","E92000001","countries",55619548
+"2017","Wales","W92000004","countries",3081366
+"2017","Scotland","S92000003","countries",5388200
+"2017","Northern Ireland","N92000002","countries",1875178
+"2017","England and Wales","K04000001","countries",58700914
+"2018","North East","E12000001","regions",2629393
+"2018","North West","E12000002","regions",7316116
+"2018","Yorkshire and The Humber","E12000003","regions",5443883
+"2018","East Midlands","E12000004","regions",4815151
+"2018","West Midlands","E12000005","regions",5889328
+"2018","East","E12000006","regions",6237376
+"2018","London","E12000007","regions",8833335
+"2018","South East","E12000008","regions",9150245
+"2018","South West","E12000009","regions",5609701
+"2018","Wales","W92000004","regions",3083840
+"2018","Scotland","S92000003","regions",5392100
+"2018","Northern Ireland","N92000002","regions",1886259
+"2018","United Kingdom","K02000001","countries",66286727
+"2018","Great Britain","K03000001","countries",64400468
+"2018","England","E92000001","countries",55924528
+"2018","Wales","W92000004","countries",3083840
+"2018","Scotland","S92000003","countries",5392100
+"2018","Northern Ireland","N92000002","countries",1886259
+"2018","England and Wales","K04000001","countries",59008368
+"2019","North East","E12000001","regions",2636676
+"2019","North West","E12000002","regions",7363267
+"2019","Yorkshire and The Humber","E12000003","regions",5464651
+"2019","East Midlands","E12000004","regions",4844001
+"2019","West Midlands","E12000005","regions",5920977
+"2019","East","E12000006","regions",6274179
+"2019","London","E12000007","regions",8889743
+"2019","South East","E12000008","regions",9193770
+"2019","South West","E12000009","regions",5642792
+"2019","Wales","W92000004","regions",3087732
+"2019","Scotland","S92000003","regions",5411200
+"2019","Northern Ireland","N92000002","regions",1898519
+"2019","United Kingdom","K02000001","countries",66627507
+"2019","Great Britain","K03000001","countries",64728988
+"2019","England","E92000001","countries",56230056
+"2019","Wales","W92000004","countries",3087732
+"2019","Scotland","S92000003","countries",5411200
+"2019","Northern Ireland","N92000002","countries",1898519
+"2019","England and Wales","K04000001","countries",59317788
+"2020","North East","E12000001","regions",2637426
+"2020","North West","E12000002","regions",7380605
+"2020","Yorkshire and The Humber","E12000003","regions",5468487
+"2020","East Midlands","E12000004","regions",4855469
+"2020","West Midlands","E12000005","regions",5931924
+"2020","East","E12000006","regions",6297779
+"2020","London","E12000007","regions",8867008
+"2020","South East","E12000008","regions",9225273
+"2020","South West","E12000009","regions",5661990
+"2020","Wales","W92000004","regions",3104483
+"2020","Scotland","S92000003","regions",5408900
+"2020","Northern Ireland","N92000002","regions",1900523
+"2020","United Kingdom","K02000001","countries",66739867
+"2020","Great Britain","K03000001","countries",64839344
+"2020","England","E92000001","countries",56325961
+"2020","Wales","W92000004","countries",3104483
+"2020","Scotland","S92000003","countries",5408900
+"2020","Northern Ireland","N92000002","countries",1900523
+"2020","England and Wales","K04000001","countries",59430444
+"2021","North East","E12000001","regions",2647493
+"2021","North West","E12000002","regions",7424092
+"2021","Yorkshire and The Humber","E12000003","regions",5482455
+"2021","East Midlands","E12000004","regions",4881559
+"2021","West Midlands","E12000005","regions",5956226
+"2021","East","E12000006","regions",6349646
+"2021","London","E12000007","regions",8804769
+"2021","South East","E12000008","regions",9295829
+"2021","South West","E12000009","regions",5712822
+"2021","Wales","W92000004","regions",3105633
+"2021","Scotland","S92000003","regions",5412900
+"2021","Northern Ireland","N92000002","regions",1904564
+"2021","United Kingdom","K02000001","countries",66977988
+"2021","Great Britain","K03000001","countries",65073424
+"2021","England","E92000001","countries",56554891
+"2021","Wales","W92000004","countries",3105633
+"2021","Scotland","S92000003","countries",5412900
+"2021","Northern Ireland","N92000002","countries",1904564
+"2021","England and Wales","K04000001","countries",59660524
+"2022","North East","E12000001","regions",2681888
+"2022","North West","E12000002","regions",7520961
+"2022","Yorkshire and The Humber","E12000003","regions",5538496
+"2022","East Midlands","E12000004","regions",4938201
+"2022","West Midlands","E12000005","regions",6020620
+"2022","East","E12000006","regions",6406661
+"2022","London","E12000007","regions",8917360
+"2022","South East","E12000008","regions",9397316
+"2022","South West","E12000009","regions",5768198
+"2022","Wales","W92000004","regions",3132730
+"2022","Scotland","S92000003","regions",5447000
+"2022","Northern Ireland","N92000002","regions",1910543
+"2022","United Kingdom","K02000001","countries",67679974
+"2022","Great Britain","K03000001","countries",65769431
+"2022","England","E92000001","countries",57189701
+"2022","Wales","W92000004","countries",3132730
+"2022","Scotland","S92000003","countries",5447000
+"2022","Northern Ireland","N92000002","countries",1910543
+"2022","England and Wales","K04000001","countries",60322431
+"2023","North East","E12000001","regions",2719289
+"2023","North West","E12000002","regions",7623930
+"2023","Yorkshire and The Humber","E12000003","regions",5603909
+"2023","East Midlands","E12000004","regions",5006942
+"2023","West Midlands","E12000005","regions",6105177
+"2023","East","E12000006","regions",6496086
+"2023","London","E12000007","regions",9066906
+"2023","South East","E12000008","regions",9537252
+"2023","South West","E12000009","regions",5831300
+"2023","Wales","W92000004","regions",3165075
+"2023","Scotland","S92000003","regions",5511800
+"2023","Northern Ireland","N92000002","regions",1920382
+"2023","United Kingdom","K02000001","countries",68588048
+"2023","Great Britain","K03000001","countries",66667666
+"2023","England","E92000001","countries",57990791
+"2023","Wales","W92000004","countries",3165075
+"2023","Scotland","S92000003","countries",5511800
+"2023","Northern Ireland","N92000002","countries",1920382
+"2023","England and Wales","K04000001","countries",61155866
+"2024","North East","E12000001","regions",2748748
+"2024","North West","E12000002","regions",7716106
+"2024","Yorkshire and The Humber","E12000003","regions",5656571
+"2024","East Midlands","E12000004","regions",5060240
+"2024","West Midlands","E12000005","regions",6181633
+"2024","East","E12000006","regions",6571030
+"2024","London","E12000007","regions",9149646
+"2024","South East","E12000008","regions",9638645
+"2024","South West","E12000009","regions",5884551
+"2024","Wales","W92000004","regions",3177949
+"2024","Scotland","S92000003","regions",5543300
+"2024","Northern Ireland","N92000002","regions",1927855
+"2024","United Kingdom","K02000001","countries",69256274
+"2024","Great Britain","K03000001","countries",67328419
+"2024","England","E92000001","countries",58607170
+"2024","Wales","W92000004","countries",3177949
+"2024","Scotland","S92000003","countries",5543300
+"2024","Northern Ireland","N92000002","countries",1927855
+"2024","England and Wales","K04000001","countries",61785119
+"2025","North East","E12000001","regions",2762746
+"2025","North West","E12000002","regions",7772854
+"2025","Yorkshire and The Humber","E12000003","regions",5672166
+"2025","East Midlands","E12000004","regions",5085641
+"2025","West Midlands","E12000005","regions",6205854
+"2025","East","E12000006","regions",6613801
+"2025","London","E12000007","regions",9122909
+"2025","South East","E12000008","regions",9691844
+"2025","South West","E12000009","regions",5906997
+"2025","Wales","W92000004","regions",3175181
+"2025","Scotland","S92000003","regions",5545500
+"2025","Northern Ireland","N92000002","regions",1928446
+"2025","United Kingdom","K02000001","countries",69483939
+"2025","Great Britain","K03000001","countries",67555493
+"2025","England","E92000001","countries",58834812
+"2025","Wales","W92000004","countries",3175181
+"2025","Scotland","S92000003","countries",5545500
+"2025","Northern Ireland","N92000002","countries",1928446
+"2025","England and Wales","K04000001","countries",62009993
