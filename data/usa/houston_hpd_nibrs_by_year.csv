@@ -1,0 +1,496 @@
+file_year,occurrence_year,nibrs_class,nibrs_description,offenses
+2019,,,,1
+2019,2019,09A,"Murder, non-negligent",282
+2019,2019,09B,Negligent manslaughter,9
+2019,2019,100,"Kidnapping, Abduction",9
+2019,2019,100,"Kidnapping, abduction",226
+2019,2019,11A,Forcible rape,880
+2019,2019,11B,Forcible sodomy,539
+2019,2019,11C,Sexual assault with an object,20
+2019,2019,11D,Forcible fondling,681
+2019,2019,120,Robbery,9216
+2019,2019,13A,Aggravated Assault,14888
+2019,2019,13B,Simple assault,31257
+2019,2019,13C,Intimidation,16019
+2019,2019,200,Arson,499
+2019,2019,210,"Extortion, Blackmail",198
+2019,2019,220,"Burglary, Breaking and Entering",16937
+2019,2019,23A,Pocket-picking,281
+2019,2019,23B,Purse-snatching,517
+2019,2019,23C,Shoplifting,10794
+2019,2019,23D,Theft from building,3574
+2019,2019,23E,From coin-operated machine or device,180
+2019,2019,23F,Theft from motor vehicle,33095
+2019,2019,23G,Theft of motor vehicle parts or accessory,5882
+2019,2019,23H,All other larceny,18680
+2019,2019,240,Motor vehicle theft,13685
+2019,2019,250,"Counterfeiting, forgery",2917
+2019,2019,26A,"False pretenses, swindle",3129
+2019,2019,26B,"Credit card, ATM fraud",3966
+2019,2019,26C,Impersonation,490
+2019,2019,26D,Welfare fraud,6
+2019,2019,26E,Wire fraud,55
+2019,2019,26F,Identify theft,2865
+2019,2019,26G,Hacking/Computer Invasion,98
+2019,2019,270,Embezzlement,574
+2019,2019,280,Stolen property offenses,376
+2019,2019,290,"Destruction, damage, vandalism",21665
+2019,2019,35A,"Drug, narcotic violations",9043
+2019,2019,35B,Drug equipment violations,1194
+2019,2019,36B,Statutory rape,128
+2019,2019,370,"Pornographs, obscene material",325
+2019,2019,39A,Betting/wagering,11
+2019,2019,39B,Promoting gambling,10
+2019,2019,39C,Gambling equipment violations,18
+2019,2019,40A,Prostitution,684
+2019,2019,40B,Assisting or promoting prostitution,73
+2019,2019,40C,Purchasing prostitution,309
+2019,2019,510,Bribery,9
+2019,2019,520,Weapon law violations,2155
+2019,2019,64A,Human Trafficking/Commercial Sex Act,104
+2019,2019,64B,Human Trafficking/Involuntary Servitude,2
+2019,2019,720,Animal Cruelty,333
+2019,2019,90A,Bad checks,141
+2019,2019,90B,"Curfew, loitering, vagrancy violations",95
+2019,2019,90C,Disorderly conduct,1215
+2019,2019,90D,Driving under the influence,8785
+2019,2019,90E,Drunkenness,1020
+2019,2019,90F,"Family offenses, no violence",402
+2019,2019,90G,Liquor law violations,92
+2019,2019,90H,Peeping tom,44
+2019,2019,90I,Runaway,22
+2019,2019,90J,Trespass of real property,6051
+2019,2019,90Z,All other offenses,21946
+2020,,,,1
+2020,2020,09A,"Murder, non-negligent",414
+2020,2020,09B,Negligent manslaughter,13
+2020,2020,09C,Justifiable homicide,1
+2020,2020,100,"Kidnapping, Abduction",21
+2020,2020,100,"Kidnapping, abduction",251
+2020,2020,11A,Forcible rape,806
+2020,2020,11B,Forcible sodomy,527
+2020,2020,11C,Sexual assault with an object,78
+2020,2020,11D,Forcible fondling,659
+2020,2020,120,Robbery,8822
+2020,2020,13A,Aggravated Assault,19575
+2020,2020,13B,Simple assault,29423
+2020,2020,13C,Intimidation,20628
+2020,2020,200,Arson,531
+2020,2020,210,"Extortion, Blackmail",203
+2020,2020,220,"Burglary, Breaking and Entering",15485
+2020,2020,23A,Pocket-picking,233
+2020,2020,23B,Purse-snatching,347
+2020,2020,23C,Shoplifting,11890
+2020,2020,23D,Theft from building,2894
+2020,2020,23E,From coin-operated machine or device,227
+2020,2020,23F,Theft from motor vehicle,27797
+2020,2020,23G,Theft of motor vehicle parts or accessory,7420
+2020,2020,23H,All other larceny,18169
+2020,2020,240,Motor vehicle theft,15331
+2020,2020,250,"Counterfeiting, forgery",2258
+2020,2020,26A,"False pretenses, swindle",2344
+2020,2020,26B,"Credit card, ATM fraud",2424
+2020,2020,26C,Impersonation,95
+2020,2020,26D,Welfare fraud,21
+2020,2020,26E,Wire fraud,37
+2020,2020,26F,Identify theft,2875
+2020,2020,26G,Hacking/Computer Invasion,107
+2020,2020,270,Embezzlement,361
+2020,2020,280,Stolen property offenses,335
+2020,2020,290,"Destruction, damage, vandalism",23418
+2020,2020,35A,"Drug, narcotic violations",7788
+2020,2020,35B,Drug equipment violations,1223
+2020,2020,36A,Incest,3
+2020,2020,36B,Statutory rape,105
+2020,2020,370,"Pornographs, obscene material",494
+2020,2020,39A,Betting/wagering,5
+2020,2020,39B,Promoting gambling,5
+2020,2020,39C,Gambling equipment violations,16
+2020,2020,40A,Prostitution,367
+2020,2020,40B,Assisting or promoting prostitution,55
+2020,2020,40C,Purchasing prostitution,252
+2020,2020,510,Bribery,16
+2020,2020,520,Weapon law violations,2956
+2020,2020,64A,Human Trafficking/Commercial Sex Act,106
+2020,2020,64B,Human Trafficking/Involuntary Servitude,4
+2020,2020,720,Animal Cruelty,318
+2020,2020,90A,Bad checks,107
+2020,2020,90B,"Curfew, loitering, vagrancy violations",48
+2020,2020,90C,Disorderly conduct,2070
+2020,2020,90D,Driving under the influence,7514
+2020,2020,90E,Drunkenness,879
+2020,2020,90F,"Family offenses, no violence",568
+2020,2020,90G,Liquor law violations,66
+2020,2020,90H,Peeping tom,29
+2020,2020,90I,Runaway,14
+2020,2020,90J,Trespass of real property,5452
+2020,2020,90Z,All other offenses,13965
+2021,,,,1
+2021,2021,09A,"Murder, non-negligent",473
+2021,2021,09B,Negligent manslaughter,3
+2021,2021,09C,Justifiable homicide,1
+2021,2021,100,"Kidnapping, Abduction",11
+2021,2021,100,"Kidnapping, abduction",218
+2021,2021,11A,Forcible rape,782
+2021,2021,11B,Forcible sodomy,588
+2021,2021,11C,Sexual assault with an object,22
+2021,2021,11D,Forcible fondling,694
+2021,2021,120,Robbery,7832
+2021,2021,13A,Aggravated Assault,19437
+2021,2021,13B,Simple assault,27146
+2021,2021,13C,Intimidation,21741
+2021,2021,200,Arson,466
+2021,2021,210,"Extortion, Blackmail",226
+2021,2021,220,"Burglary, Breaking and Entering",14027
+2021,2021,23A,Pocket-picking,190
+2021,2021,23B,Purse-snatching,314
+2021,2021,23C,Shoplifting,10011
+2021,2021,23D,Theft from building,2399
+2021,2021,23E,From coin-operated machine or device,109
+2021,2021,23F,Theft from motor vehicle,23668
+2021,2021,23G,Theft of motor vehicle parts or accessory,13485
+2021,2021,23H,All other larceny,17251
+2021,2021,240,Motor vehicle theft,16144
+2021,2021,250,"Counterfeiting, forgery",2707
+2021,2021,26A,"False pretenses, swindle",2425
+2021,2021,26B,"Credit card, ATM fraud",2005
+2021,2021,26C,Impersonation,105
+2021,2021,26D,Welfare fraud,31
+2021,2021,26E,Wire fraud,58
+2021,2021,26F,Identify theft,3844
+2021,2021,26G,Hacking/Computer Invasion,115
+2021,2021,270,Embezzlement,280
+2021,2021,280,Stolen property offenses,367
+2021,2021,290,"Destruction, damage, vandalism",22682
+2021,2021,35A,"Drug, narcotic violations",8075
+2021,2021,35B,Drug equipment violations,1314
+2021,2021,36A,Incest,2
+2021,2021,36B,Statutory rape,92
+2021,2021,370,"Pornographs, obscene material",417
+2021,2021,39A,Betting/wagering,2
+2021,2021,39B,Promoting gambling,6
+2021,2021,39C,Gambling equipment violations,29
+2021,2021,40A,Prostitution,417
+2021,2021,40B,Assisting or promoting prostitution,37
+2021,2021,40C,Purchasing prostitution,390
+2021,2021,510,Bribery,8
+2021,2021,520,Weapon law violations,3806
+2021,2021,64A,Human Trafficking/Commercial Sex Act,90
+2021,2021,64B,Human Trafficking/Involuntary Servitude,2
+2021,2021,720,Animal Cruelty,550
+2021,2021,90A,Bad checks,22
+2021,2021,90B,"Curfew, loitering, vagrancy violations",49
+2021,2021,90C,Disorderly conduct,2558
+2021,2021,90D,Driving under the influence,7504
+2021,2021,90E,Drunkenness,392
+2021,2021,90F,"Family offenses, no violence",546
+2021,2021,90G,Liquor law violations,94
+2021,2021,90H,Peeping tom,14
+2021,2021,90I,Runaway,7
+2021,2021,90J,Trespass of real property,6149
+2021,2021,90Z,All other offenses,15057
+2022,,,,1
+2022,2022,09A,"Murder, non-negligent",435
+2022,2022,09B,Negligent manslaughter,5
+2022,2022,09C,Justifiable homicide,7
+2022,2022,100,"Kidnapping, Abduction",362
+2022,2022,100,"Kidnapping, abduction",36
+2022,2022,11A,Forcible rape,780
+2022,2022,11B,Forcible sodomy,551
+2022,2022,11C,Sexual assault with an object,10
+2022,2022,11D,Forcible fondling,654
+2022,2022,120,Robbery,7150
+2022,2022,13A,Aggravated Assault,18017
+2022,2022,13B,Simple assault,26565
+2022,2022,13C,Intimidation,21129
+2022,2022,200,Arson,455
+2022,2022,210,"Extortion, Blackmail",325
+2022,2022,220,"Burglary, Breaking and Entering",14302
+2022,2022,23A,Pocket-picking,213
+2022,2022,23B,Purse-snatching,320
+2022,2022,23C,Shoplifting,10485
+2022,2022,23D,Theft from building,1769
+2022,2022,23E,From coin-operated machine or device,95
+2022,2022,23F,Theft from motor vehicle,26473
+2022,2022,23G,Theft of motor vehicle parts or accessory,15955
+2022,2022,23H,All other larceny,18753
+2022,2022,240,Motor vehicle theft,17990
+2022,2022,250,"Counterfeiting, forgery",3270
+2022,2022,26A,"False pretenses, swindle",2699
+2022,2022,26B,"Credit card, ATM fraud",2272
+2022,2022,26C,Impersonation,108
+2022,2022,26D,Welfare fraud,28
+2022,2022,26E,Wire fraud,91
+2022,2022,26F,Identify theft,3532
+2022,2022,26G,Hacking/Computer Invasion,172
+2022,2022,270,Embezzlement,306
+2022,2022,280,Stolen property offenses,414
+2022,2022,290,"Destruction, damage, vandalism",21196
+2022,2022,35A,"Drug, narcotic violations",8043
+2022,2022,35B,Drug equipment violations,1475
+2022,2022,36A,Incest,1
+2022,2022,36B,Statutory rape,7
+2022,2022,370,"Pornographs, obscene material",468
+2022,2022,39A,Betting/wagering,1
+2022,2022,39B,Promoting gambling,3
+2022,2022,39C,Gambling equipment violations,28
+2022,2022,40A,Prostitution,550
+2022,2022,40B,Assisting or promoting prostitution,24
+2022,2022,40C,Purchasing prostitution,390
+2022,2022,510,Bribery,7
+2022,2022,520,Weapon law violations,4208
+2022,2022,64A,Human Trafficking/Commercial Sex Act,72
+2022,2022,64B,Human Trafficking/Involuntary Servitude,8
+2022,2022,720,Animal Cruelty,511
+2022,2022,90A,Bad checks,17
+2022,2022,90B,"Curfew, loitering, vagrancy violations",48
+2022,2022,90C,Disorderly conduct,2565
+2022,2022,90D,Driving under the influence,5945
+2022,2022,90E,Drunkenness,189
+2022,2022,90F,"Family offenses, no violence",577
+2022,2022,90G,Liquor law violations,172
+2022,2022,90H,Peeping tom,5
+2022,2022,90J,Trespass of real property,7733
+2022,2022,90Z,All other offenses,15581
+2023,,,,1
+2023,2023,09A,"Murder, non-negligent",351
+2023,2023,09B,Negligent manslaughter,3
+2023,2023,09C,Justifiable homicide,19
+2023,2023,100,"Kidnapping, Abduction",393
+2023,2023,11A,Forcible rape,787
+2023,2023,11B,Forcible sodomy,670
+2023,2023,11C,Sexual assault with an object,9
+2023,2023,11D,Forcible fondling,677
+2023,2023,120,Robbery,6873
+2023,2023,13A,Aggravated Assault,16948
+2023,2023,13B,Simple assault,26583
+2023,2023,13C,Intimidation,21200
+2023,2023,200,Arson,375
+2023,2023,210,"Extortion, Blackmail",301
+2023,2023,220,"Burglary, Breaking and Entering",13474
+2023,2023,23A,Pocket-picking,244
+2023,2023,23B,Purse-snatching,360
+2023,2023,23C,Shoplifting,12546
+2023,2023,23D,Theft from building,1339
+2023,2023,23E,From coin-operated machine or device,68
+2023,2023,23F,Theft from motor vehicle,28748
+2023,2023,23G,Theft of motor vehicle parts or accessory,9710
+2023,2023,23H,All other larceny,18921
+2023,2023,240,Motor vehicle theft,20611
+2023,2023,250,"Counterfeiting, forgery",3382
+2023,2023,26A,"False pretenses, swindle",2439
+2023,2023,26B,"Credit card, ATM fraud",2142
+2023,2023,26C,Impersonation,85
+2023,2023,26D,Welfare fraud,6
+2023,2023,26E,Wire fraud,21
+2023,2023,26F,Identify theft,3477
+2023,2023,26G,Hacking/Computer Invasion,152
+2023,2023,270,Embezzlement,309
+2023,2023,280,Stolen property offenses,644
+2023,2023,290,"Destruction, damage, vandalism",21460
+2023,2023,35A,"Drug, narcotic violations",7278
+2023,2023,35B,Drug equipment violations,1072
+2023,2023,36A,Incest,7
+2023,2023,36B,Statutory rape,41
+2023,2023,370,"Pornographs, obscene material",491
+2023,2023,39A,Betting/wagering,9
+2023,2023,39B,Promoting gambling,1
+2023,2023,39C,Gambling equipment violations,11
+2023,2023,40A,Prostitution,734
+2023,2023,40B,Assisting or promoting prostitution,28
+2023,2023,40C,Purchasing prostitution,664
+2023,2023,510,Bribery,10
+2023,2023,520,Weapon law violations,3343
+2023,2023,64A,Human Trafficking/Commercial Sex Act,69
+2023,2023,64B,Human Trafficking/Involuntary Servitude,2
+2023,2023,720,Animal Cruelty,510
+2023,2023,90A,Bad checks,11
+2023,2023,90B,"Curfew, loitering, vagrancy violations",32
+2023,2023,90C,Disorderly conduct,2919
+2023,2023,90D,Driving under the influence,5724
+2023,2023,90E,Drunkenness,63
+2023,2023,90F,"Family offenses, no violence",542
+2023,2023,90G,Liquor law violations,133
+2023,2023,90H,Peeping tom,1
+2023,2023,90I,Runaway,2
+2023,2023,90J,Trespass of real property,8965
+2023,2023,90Z,All other offenses,16741
+2024,,,,1
+2024,2024,09A,"Murder, non-negligent",320
+2024,2024,09B,Negligent manslaughter,2
+2024,2024,09C,Justifiable homicide,8
+2024,2024,100,"Kidnapping, Abduction",401
+2024,2024,11A,Forcible rape,862
+2024,2024,11B,Forcible sodomy,738
+2024,2024,11C,Sexual assault with an object,5
+2024,2024,11D,Forcible fondling,650
+2024,2024,120,Robbery,6422
+2024,2024,13A,Aggravated Assault,18472
+2024,2024,13B,Simple assault,27945
+2024,2024,13C,Intimidation,21293
+2024,2024,200,Arson,225
+2024,2024,210,"Extortion, Blackmail",288
+2024,2024,220,"Burglary, Breaking and Entering",13354
+2024,2024,23A,Pocket-picking,244
+2024,2024,23B,Purse-snatching,321
+2024,2024,23C,Shoplifting,13937
+2024,2024,23D,Theft from building,1292
+2024,2024,23E,From coin-operated machine or device,58
+2024,2024,23F,Theft from motor vehicle,26657
+2024,2024,23G,Theft of motor vehicle parts or accessory,8094
+2024,2024,23H,All other larceny,18539
+2024,2024,240,Motor vehicle theft,16629
+2024,2024,250,"Counterfeiting, forgery",2788
+2024,2024,26A,"False pretenses, swindle",2362
+2024,2024,26B,"Credit card, ATM fraud",2000
+2024,2024,26C,Impersonation,101
+2024,2024,26D,Welfare fraud,4
+2024,2024,26E,Wire fraud,9
+2024,2024,26F,Identify theft,2695
+2024,2024,26G,Hacking/Computer Invasion,92
+2024,2024,270,Embezzlement,206
+2024,2024,280,Stolen property offenses,374
+2024,2024,290,"Destruction, damage, vandalism",21699
+2024,2024,35A,"Drug, narcotic violations",7686
+2024,2024,35B,Drug equipment violations,1989
+2024,2024,36A,Incest,7
+2024,2024,36B,Statutory rape,19
+2024,2024,370,"Pornographs, obscene material",473
+2024,2024,39A,Betting/wagering,2
+2024,2024,39B,Promoting gambling,9
+2024,2024,39C,Gambling equipment violations,11
+2024,2024,40A,Prostitution,515
+2024,2024,40B,Assisting or promoting prostitution,35
+2024,2024,40C,Purchasing prostitution,236
+2024,2024,510,Bribery,9
+2024,2024,520,Weapon law violations,3124
+2024,2024,64A,Human Trafficking/Commercial Sex Act,89
+2024,2024,64B,Human Trafficking/Involuntary Servitude,3
+2024,2024,720,Animal Cruelty,474
+2024,2024,90A,Bad checks,23
+2024,2024,90B,"Curfew, loitering, vagrancy violations",27
+2024,2024,90C,Disorderly conduct,2703
+2024,2024,90D,Driving under the influence,5652
+2024,2024,90E,Drunkenness,58
+2024,2024,90F,"Family offenses, no violence",640
+2024,2024,90G,Liquor law violations,122
+2024,2024,90J,Trespass of real property,10081
+2024,2024,90Z,All other offenses,15723
+2025,2025,09A,"Murder, non-negligent",272
+2025,2025,09B,Negligent manslaughter,21
+2025,2025,09C,Justifiable homicide,12
+2025,2025,100,"Kidnapping, Abduction",375
+2025,2025,11A,Forcible rape,795
+2025,2025,11B,Forcible sodomy,571
+2025,2025,11C,Sexual assault with an object,4
+2025,2025,11D,Forcible fondling,617
+2025,2025,120,Robbery,4991
+2025,2025,13A,Aggravated Assault,15431
+2025,2025,13B,Simple assault,27197
+2025,2025,13C,Intimidation,20606
+2025,2025,200,Arson,208
+2025,2025,210,"Extortion, Blackmail",254
+2025,2025,220,"Burglary, Breaking and Entering",11343
+2025,2025,23A,Pocket-picking,201
+2025,2025,23B,Purse-snatching,209
+2025,2025,23C,Shoplifting,17129
+2025,2025,23D,Theft from building,1061
+2025,2025,23E,From coin-operated machine or device,28
+2025,2025,23F,Theft from motor vehicle,24011
+2025,2025,23G,Theft of motor vehicle parts or accessory,8122
+2025,2025,23H,All other larceny,18948
+2025,2025,240,Motor vehicle theft,12902
+2025,2025,250,"Counterfeiting, forgery",2350
+2025,2025,26A,"False pretenses, swindle",2450
+2025,2025,26B,"Credit card, ATM fraud",2220
+2025,2025,26C,Impersonation,82
+2025,2025,26D,Welfare fraud,76
+2025,2025,26E,Wire fraud,54
+2025,2025,26F,Identify theft,2860
+2025,2025,26G,Hacking/Computer Invasion,73
+2025,2025,270,Embezzlement,135
+2025,2025,280,Stolen property offenses,358
+2025,2025,290,"Destruction, damage, vandalism",20838
+2025,2025,35A,"Drug, narcotic violations",8117
+2025,2025,35B,Drug equipment violations,2281
+2025,2025,36B,Statutory rape,4
+2025,2025,370,"Pornographs, obscene material",551
+2025,2025,39A,Betting/wagering,6
+2025,2025,39B,Promoting gambling,12
+2025,2025,39C,Gambling equipment violations,2
+2025,2025,40A,Prostitution,492
+2025,2025,40B,Assisting or promoting prostitution,58
+2025,2025,40C,Purchasing prostitution,299
+2025,2025,510,Bribery,9
+2025,2025,520,Weapon law violations,2941
+2025,2025,64A,Human Trafficking/Commercial Sex Act,59
+2025,2025,64B,Human Trafficking/Involuntary Servitude,8
+2025,2025,720,Animal Cruelty,430
+2025,2025,90A,Bad checks,10
+2025,2025,90B,"Curfew, loitering, vagrancy violations",38
+2025,2025,90C,Disorderly conduct,2306
+2025,2025,90D,Driving under the influence,5087
+2025,2025,90E,Drunkenness,19
+2025,2025,90F,"Family offenses, no violence",721
+2025,2025,90G,Liquor law violations,166
+2025,2025,90H,Peeping tom,2
+2025,2025,90J,Trespass of real property,11012
+2025,2025,90Z,All other offenses,16839
+2026,2026,09A,"Murder, non-negligent",95
+2026,2026,09B,Negligent manslaughter,13
+2026,2026,09C,Justifiable homicide,7
+2026,2026,100,"Kidnapping, Abduction",129
+2026,2026,11A,Forcible rape,397
+2026,2026,11B,Forcible sodomy,215
+2026,2026,11C,Sexual assault with an object,1
+2026,2026,11D,Forcible fondling,316
+2026,2026,120,Robbery,1949
+2026,2026,13A,Aggravated Assault,6577
+2026,2026,13B,Simple assault,11979
+2026,2026,13C,Intimidation,9156
+2026,2026,200,Arson,41
+2026,2026,210,"Extortion, Blackmail",30
+2026,2026,220,"Burglary, Breaking and Entering",4655
+2026,2026,23A,Pocket-picking,95
+2026,2026,23B,Purse-snatching,76
+2026,2026,23C,Shoplifting,7600
+2026,2026,23D,Theft from building,406
+2026,2026,23E,From coin-operated machine or device,5
+2026,2026,23F,Theft from motor vehicle,9489
+2026,2026,23G,Theft of motor vehicle parts or accessory,3910
+2026,2026,23H,All other larceny,8324
+2026,2026,240,Motor vehicle theft,5693
+2026,2026,250,"Counterfeiting, forgery",373
+2026,2026,26A,"False pretenses, swindle",328
+2026,2026,26B,"Credit card, ATM fraud",622
+2026,2026,26C,Impersonation,24
+2026,2026,26D,Welfare fraud,7
+2026,2026,26E,Wire fraud,7
+2026,2026,26F,Identify theft,768
+2026,2026,26G,Hacking/Computer Invasion,13
+2026,2026,270,Embezzlement,21
+2026,2026,280,Stolen property offenses,145
+2026,2026,290,"Destruction, damage, vandalism",6985
+2026,2026,35A,"Drug, narcotic violations",3173
+2026,2026,35B,Drug equipment violations,867
+2026,2026,36B,Statutory rape,4
+2026,2026,370,"Pornographs, obscene material",198
+2026,2026,39B,Promoting gambling,8
+2026,2026,39C,Gambling equipment violations,4
+2026,2026,40A,Prostitution,281
+2026,2026,40B,Assisting or promoting prostitution,25
+2026,2026,40C,Purchasing prostitution,137
+2026,2026,510,Bribery,1
+2026,2026,520,Weapon law violations,1120
+2026,2026,64A,Human Trafficking/Commercial Sex Act,31
+2026,2026,64B,Human Trafficking/Involuntary Servitude,1
+2026,2026,720,Animal Cruelty,123
+2026,2026,90B,"Curfew, loitering, vagrancy violations",10
+2026,2026,90C,Disorderly conduct,1081
+2026,2026,90D,Driving under the influence,2116
+2026,2026,90E,Drunkenness,16
+2026,2026,90F,"Family offenses, no violence",181
+2026,2026,90G,Liquor law violations,41
+2026,2026,90H,Peeping tom,5
+2026,2026,90J,Trespass of real property,5279
+2026,2026,90Z,All other offenses,7497
