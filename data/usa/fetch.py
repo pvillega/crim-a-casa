@@ -17,9 +17,16 @@ from collections import Counter
 OUT = os.path.dirname(os.path.abspath(__file__))
 
 
+class StripDefaultPort(urllib.request.HTTPRedirectHandler):
+    # Phoenix redirects to a signed S3 URL with an explicit ":443"; Python would send it in the Host
+    # header, which breaks the signature (403). curl drops the default port, so do the same.
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return super().redirect_request(req, fp, code, msg, headers, newurl.replace(":443/", "/", 1))
+
+
 def get(url, timeout=600):
     req = urllib.request.Request(url, headers={"User-Agent": "unsafe-or-not research"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+    with urllib.request.build_opener(StripDefaultPort).open(req, timeout=timeout) as r:
         return r.read()
 
 
@@ -102,6 +109,33 @@ for y in range(2019, 2027):
                 counts[(y, year, r["nibrsclass"], r["nibrsdescription"])] += int(r["offensecount"] or 1)
 write("houston_hpd_nibrs_by_year.csv", ["file_year", "occurrence_year", "nibrs_class", "nibrs_description", "offenses"],
       [list(k) + [v] for k, v in counts.items()])
+
+
+def csv_counts(url, key):
+    """Download a big CSV to a temp dir and count rows by key(row)."""
+    c = Counter()
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, "f.csv")
+        with open(path, "wb") as f:
+            f.write(get(url))
+        with open(path, newline="", encoding="utf-8-sig", errors="replace") as f:
+            for r in csv.DictReader(f):
+                c[key(r)] += 1
+    return [list(k) + [v] for k, v in c.items()]
+
+
+# --- Phoenix: PPD crime data (UCR category, Nov 2015 on, about 75 MB) -----------------
+# Dates are "mm/dd/yyyy  hh:mm" or "m/d/yyyy  h:mm:ssPM"; use OCCURRED TO when OCCURRED ON is blank.
+write("phoenix_ppd_crimes_by_year_ucr.csv", ["year", "ucr_crime_category", "crimes"], csv_counts(
+    "https://www.phoenixopendata.com/dataset/cc08aace-9ca9-467f-b6c1-f0879ab1a358/resource/"
+    "0ce3411a-2fc6-4302-a33f-167f68608a20/download/crime-data_crime-data_crimestat.csv",
+    lambda r: ((r["OCCURRED ON"] or r["OCCURRED TO"] or "//").split("/")[2][:4], r["UCR CRIME CATEGORY"])))
+
+# --- San Antonio: SAPD NIBRS offenses (rolling window, 2023 on, about 11 MB) ----------
+write("san_antonio_sapd_offenses_by_year_nibrs.csv", ["year", "nibrs_crime_against", "nibrs_group", "nibrs_code_name", "offenses"],
+      csv_counts("https://data.sanantonio.gov/dataset/04991fd6-25aa-47ed-946c-4ea204ab3558/resource/"
+                 "f36bb931-8fb4-481c-83d9-a3589108bb20/download/pubsafedash_offenses.csv",
+                 lambda r: (r["Report_Date"][:4], r["NIBRS_Crime_Against"], r["NIBRS_Group"], r["NIBRS_Code_Name"])))
 
 # --- Real-Time Crime Index: standardized monthly FBI Part I counts -----------------
 keep = {"New York City,NY", "Chicago,IL", "Los Angeles,CA", "Houston,TX", "Philadelphia,PA", "San Francisco,CA",

@@ -1,0 +1,188 @@
+year,nibrs_crime_against,nibrs_group,nibrs_code_name,offenses
+2023,PERSON,Assault Offenses,Aggravated Assault,5523
+2023,PERSON,Assault Offenses,Intimidation,3682
+2023,PERSON,Assault Offenses,Simple Assault,19824
+2023,PERSON,Homicide Offenses,Murder & Nonnegligent Manslaughter,155
+2023,PERSON,Homicide Offenses,Negligent Manslaughter,12
+2023,PERSON,Human Trafficking,"Human Trafficking, Commercial Sex Acts",27
+2023,PERSON,Human Trafficking,"Human Trafficking, Involuntary Servitude",3
+2023,PERSON,Kidnapping/Abduction,Kidnapping/Abduction,98
+2023,PERSON,"Sex Offenses, Forcible",Fondling,924
+2023,PERSON,"Sex Offenses, Forcible",Rape,1037
+2023,PERSON,"Sex Offenses, Forcible",Sexual Assault With An Object,374
+2023,PERSON,"Sex Offenses, Forcible",Sodomy,258
+2023,PERSON,"Sex Offenses, Nonforcible",Incest,1
+2023,PROPERTY,Arson,Arson,230
+2023,PROPERTY,Breaking & Entering,Burglary/Breaking & Entering,7857
+2023,PROPERTY,Bribery,Bribery,7
+2023,PROPERTY,Counterfeiting/Forgery,Counterfeiting/Forgery,1900
+2023,PROPERTY,Destruction/Damage/Vandalism of Property,Destruction/Damage/Vandalism of Property,18574
+2023,PROPERTY,Embezzlement,Embezzlement,303
+2023,PROPERTY,Extortion/Blackmail,Extortion/Blackmail,112
+2023,PROPERTY,Fraud Offenses,Credit Card/Automated Teller Machine Fraud,3056
+2023,PROPERTY,Fraud Offenses,False Pretenses/Swindle/Confidence Game,2217
+2023,PROPERTY,Fraud Offenses,Hacking/Computer Invasion,53
+2023,PROPERTY,Fraud Offenses,Identity Theft,3199
+2023,PROPERTY,Fraud Offenses,Impersonation,133
+2023,PROPERTY,Fraud Offenses,Welfare Fraud,55
+2023,PROPERTY,Fraud Offenses,Wire Fraud,679
+2023,PROPERTY,Larceny/Theft Offenses,All Other Larceny,12681
+2023,PROPERTY,Larceny/Theft Offenses,Pocket-picking,96
+2023,PROPERTY,Larceny/Theft Offenses,Purse-snatching,68
+2023,PROPERTY,Larceny/Theft Offenses,Shoplifting,12308
+2023,PROPERTY,Larceny/Theft Offenses,Theft From Building,3945
+2023,PROPERTY,Larceny/Theft Offenses,Theft From Coin-Operated Machine or Device,70
+2023,PROPERTY,Larceny/Theft Offenses,Theft From Motor Vehicle,21433
+2023,PROPERTY,Larceny/Theft Offenses,Theft of Motor Vehicle Parts or Accessories,4766
+2023,PROPERTY,Motor Vehicle Theft,Motor Vehicle Theft,19456
+2023,PROPERTY,Robbery,Robbery,1841
+2023,PROPERTY,Stolen Property Offenses,Stolen Property Offenses,365
+2023,SOCIETY,Animal Cruelty,Animal Cruelty,114
+2023,SOCIETY,Drug/Narcotics Offenses,Drug Equipment Violations,1800
+2023,SOCIETY,Drug/Narcotics Offenses,Drug/Narcotic Violations,7364
+2023,SOCIETY,Gambling Offenses,Gambling Equipment Violation,1
+2023,SOCIETY,Gambling Offenses,Operating/Promoting/Assisting Gambling,6
+2023,SOCIETY,Pornography/Obscene Material,Pornography/Obscene Material,437
+2023,SOCIETY,Prostitution Offenses,Assisting or Promoting Prostitution,5
+2023,SOCIETY,Prostitution Offenses,Prostitution,133
+2023,SOCIETY,Prostitution Offenses,Purchasing Prostitution,14
+2023,SOCIETY,Weapon Law Violations,Weapon Law Violations,2359
+2024,PERSON,Assault Offenses,Aggravated Assault,4859
+2024,PERSON,Assault Offenses,Intimidation,4278
+2024,PERSON,Assault Offenses,Simple Assault,20397
+2024,PERSON,Homicide Offenses,Murder & Nonnegligent Manslaughter,121
+2024,PERSON,Homicide Offenses,Negligent Manslaughter,17
+2024,PERSON,Human Trafficking,"Human Trafficking, Commercial Sex Acts",13
+2024,PERSON,Human Trafficking,"Human Trafficking, Involuntary Servitude",4
+2024,PERSON,Kidnapping/Abduction,Kidnapping/Abduction,118
+2024,PERSON,"Sex Offenses, Forcible",Fondling,493
+2024,PERSON,"Sex Offenses, Forcible",Rape,1365
+2024,PERSON,"Sex Offenses, Forcible",Sexual Assault With An Object,127
+2024,PERSON,"Sex Offenses, Forcible",Sodomy,185
+2024,PERSON,"Sex Offenses, Nonforcible",Incest,2
+2024,PROPERTY,Arson,Arson,182
+2024,PROPERTY,Breaking & Entering,Burglary/Breaking & Entering,7175
+2024,PROPERTY,Bribery,Bribery,7
+2024,PROPERTY,Counterfeiting/Forgery,Counterfeiting/Forgery,1572
+2024,PROPERTY,Destruction/Damage/Vandalism of Property,Destruction/Damage/Vandalism of Property,23619
+2024,PROPERTY,Embezzlement,Embezzlement,246
+2024,PROPERTY,Extortion/Blackmail,Extortion/Blackmail,116
+2024,PROPERTY,Fraud Offenses,Credit Card/Automated Teller Machine Fraud,3320
+2024,PROPERTY,Fraud Offenses,False Pretenses/Swindle/Confidence Game,2516
+2024,PROPERTY,Fraud Offenses,Hacking/Computer Invasion,42
+2024,PROPERTY,Fraud Offenses,Identity Theft,2989
+2024,PROPERTY,Fraud Offenses,Impersonation,120
+2024,PROPERTY,Fraud Offenses,Welfare Fraud,83
+2024,PROPERTY,Fraud Offenses,Wire Fraud,773
+2024,PROPERTY,Larceny/Theft Offenses,All Other Larceny,11262
+2024,PROPERTY,Larceny/Theft Offenses,Pocket-picking,104
+2024,PROPERTY,Larceny/Theft Offenses,Purse-snatching,45
+2024,PROPERTY,Larceny/Theft Offenses,Shoplifting,13170
+2024,PROPERTY,Larceny/Theft Offenses,Theft From Building,3424
+2024,PROPERTY,Larceny/Theft Offenses,Theft From Coin-Operated Machine or Device,188
+2024,PROPERTY,Larceny/Theft Offenses,Theft From Motor Vehicle,18637
+2024,PROPERTY,Larceny/Theft Offenses,Theft of Motor Vehicle Parts or Accessories,4411
+2024,PROPERTY,Motor Vehicle Theft,Motor Vehicle Theft,13058
+2024,PROPERTY,Robbery,Robbery,1693
+2024,PROPERTY,Stolen Property Offenses,Stolen Property Offenses,442
+2024,SOCIETY,Animal Cruelty,Animal Cruelty,128
+2024,SOCIETY,Drug/Narcotics Offenses,Drug Equipment Violations,1829
+2024,SOCIETY,Drug/Narcotics Offenses,Drug/Narcotic Violations,8078
+2024,SOCIETY,Gambling Offenses,Operating/Promoting/Assisting Gambling,2
+2024,SOCIETY,Pornography/Obscene Material,Pornography/Obscene Material,644
+2024,SOCIETY,Prostitution Offenses,Assisting or Promoting Prostitution,22
+2024,SOCIETY,Prostitution Offenses,Prostitution,191
+2024,SOCIETY,Prostitution Offenses,Purchasing Prostitution,9
+2024,SOCIETY,Weapon Law Violations,Weapon Law Violations,1795
+2025,PERSON,Assault Offenses,Aggravated Assault,4593
+2025,PERSON,Assault Offenses,Intimidation,4019
+2025,PERSON,Assault Offenses,Simple Assault,19245
+2025,PERSON,Homicide Offenses,Murder & Nonnegligent Manslaughter,97
+2025,PERSON,Homicide Offenses,Negligent Manslaughter,27
+2025,PERSON,Human Trafficking,"Human Trafficking, Commercial Sex Acts",19
+2025,PERSON,Human Trafficking,"Human Trafficking, Involuntary Servitude",3
+2025,PERSON,Kidnapping/Abduction,Kidnapping/Abduction,83
+2025,PERSON,"Sex Offenses, Forcible",Fondling,618
+2025,PERSON,"Sex Offenses, Forcible",Rape,1452
+2025,PERSON,"Sex Offenses, Nonforcible",Incest,4
+2025,PERSON,"Sex Offenses, Nonforcible",Statutory Rape,1
+2025,PROPERTY,Arson,Arson,142
+2025,PROPERTY,Breaking & Entering,Burglary/Breaking & Entering,6983
+2025,PROPERTY,Bribery,Bribery,5
+2025,PROPERTY,Counterfeiting/Forgery,Counterfeiting/Forgery,1439
+2025,PROPERTY,Destruction/Damage/Vandalism of Property,Destruction/Damage/Vandalism of Property,17045
+2025,PROPERTY,Embezzlement,Embezzlement,232
+2025,PROPERTY,Extortion/Blackmail,Extortion/Blackmail,67
+2025,PROPERTY,Fraud Offenses,Credit Card/Automated Teller Machine Fraud,3179
+2025,PROPERTY,Fraud Offenses,False Pretenses/Swindle/Confidence Game,2378
+2025,PROPERTY,Fraud Offenses,Hacking/Computer Invasion,35
+2025,PROPERTY,Fraud Offenses,Identity Theft,2972
+2025,PROPERTY,Fraud Offenses,Impersonation,88
+2025,PROPERTY,Fraud Offenses,Welfare Fraud,140
+2025,PROPERTY,Fraud Offenses,Wire Fraud,710
+2025,PROPERTY,Larceny/Theft Offenses,All Other Larceny,11191
+2025,PROPERTY,Larceny/Theft Offenses,Pocket-picking,59
+2025,PROPERTY,Larceny/Theft Offenses,Purse-snatching,27
+2025,PROPERTY,Larceny/Theft Offenses,Shoplifting,13384
+2025,PROPERTY,Larceny/Theft Offenses,Theft From Building,3061
+2025,PROPERTY,Larceny/Theft Offenses,Theft From Coin-Operated Machine or Device,112
+2025,PROPERTY,Larceny/Theft Offenses,Theft From Motor Vehicle,13379
+2025,PROPERTY,Larceny/Theft Offenses,Theft of Motor Vehicle Parts or Accessories,3523
+2025,PROPERTY,Motor Vehicle Theft,Motor Vehicle Theft,9843
+2025,PROPERTY,Robbery,Robbery,1405
+2025,PROPERTY,Stolen Property Offenses,Stolen Property Offenses,384
+2025,SOCIETY,Animal Cruelty,Animal Cruelty,130
+2025,SOCIETY,Drug/Narcotics Offenses,Drug Equipment Violations,2568
+2025,SOCIETY,Drug/Narcotics Offenses,Drug/Narcotic Violations,9388
+2025,SOCIETY,Gambling Offenses,Gambling Equipment Violation,2
+2025,SOCIETY,Gambling Offenses,Operating/Promoting/Assisting Gambling,3
+2025,SOCIETY,Pornography/Obscene Material,Pornography/Obscene Material,752
+2025,SOCIETY,Prostitution Offenses,Assisting or Promoting Prostitution,10
+2025,SOCIETY,Prostitution Offenses,Prostitution,152
+2025,SOCIETY,Prostitution Offenses,Purchasing Prostitution,5
+2025,SOCIETY,Weapon Law Violations,Weapon Law Violations,1736
+2026,PERSON,Assault Offenses,Aggravated Assault,4117
+2026,PERSON,Assault Offenses,Intimidation,3437
+2026,PERSON,Assault Offenses,Simple Assault,16715
+2026,PERSON,Homicide Offenses,Murder & Nonnegligent Manslaughter,64
+2026,PERSON,Homicide Offenses,Negligent Manslaughter,15
+2026,PERSON,Human Trafficking,"Human Trafficking, Commercial Sex Acts",27
+2026,PERSON,Human Trafficking,"Human Trafficking, Involuntary Servitude",3
+2026,PERSON,Kidnapping/Abduction,Kidnapping/Abduction,84
+2026,PERSON,"Sex Offenses, Forcible",Fondling,486
+2026,PERSON,"Sex Offenses, Forcible",Rape,1206
+2026,PROPERTY,Arson,Arson,103
+2026,PROPERTY,Breaking & Entering,Burglary/Breaking & Entering,5480
+2026,PROPERTY,Bribery,Bribery,7
+2026,PROPERTY,Counterfeiting/Forgery,Counterfeiting/Forgery,947
+2026,PROPERTY,Destruction/Damage/Vandalism of Property,Destruction/Damage/Vandalism of Property,12645
+2026,PROPERTY,Embezzlement,Embezzlement,160
+2026,PROPERTY,Extortion/Blackmail,Extortion/Blackmail,102
+2026,PROPERTY,Fraud Offenses,Credit Card/Automated Teller Machine Fraud,2435
+2026,PROPERTY,Fraud Offenses,False Pretenses/Swindle/Confidence Game,2116
+2026,PROPERTY,Fraud Offenses,Hacking/Computer Invasion,35
+2026,PROPERTY,Fraud Offenses,Identity Theft,2398
+2026,PROPERTY,Fraud Offenses,Impersonation,169
+2026,PROPERTY,Fraud Offenses,Welfare Fraud,41
+2026,PROPERTY,Fraud Offenses,Wire Fraud,611
+2026,PROPERTY,Larceny/Theft Offenses,All Other Larceny,8463
+2026,PROPERTY,Larceny/Theft Offenses,Pocket-picking,50
+2026,PROPERTY,Larceny/Theft Offenses,Purse-snatching,21
+2026,PROPERTY,Larceny/Theft Offenses,Shoplifting,10111
+2026,PROPERTY,Larceny/Theft Offenses,Theft From Building,2484
+2026,PROPERTY,Larceny/Theft Offenses,Theft From Coin-Operated Machine or Device,61
+2026,PROPERTY,Larceny/Theft Offenses,Theft From Motor Vehicle,10924
+2026,PROPERTY,Larceny/Theft Offenses,Theft of Motor Vehicle Parts or Accessories,2930
+2026,PROPERTY,Motor Vehicle Theft,Motor Vehicle Theft,7116
+2026,PROPERTY,Robbery,Robbery,1112
+2026,PROPERTY,Stolen Property Offenses,Stolen Property Offenses,365
+2026,SOCIETY,Animal Cruelty,Animal Cruelty,124
+2026,SOCIETY,Drug/Narcotics Offenses,Drug Equipment Violations,2725
+2026,SOCIETY,Drug/Narcotics Offenses,Drug/Narcotic Violations,7744
+2026,SOCIETY,Gambling Offenses,Gambling Equipment Violation,1
+2026,SOCIETY,Gambling Offenses,Operating/Promoting/Assisting Gambling,7
+2026,SOCIETY,Pornography/Obscene Material,Pornography/Obscene Material,693
+2026,SOCIETY,Prostitution Offenses,Assisting or Promoting Prostitution,4
+2026,SOCIETY,Prostitution Offenses,Prostitution,81
+2026,SOCIETY,Prostitution Offenses,Purchasing Prostitution,16
+2026,SOCIETY,Weapon Law Violations,Weapon Law Violations,1292
