@@ -16,6 +16,20 @@ Raw incident-level files are not stored; the script aggregates them on the fly.
 | `rtci_big_cities_monthly.csv` | Real-Time Crime Index / Crime Index ([crimeindex.org](https://crimeindex.org), [GitHub AH-Datalytics/rtci](https://github.com/AH-Datalytics/rtci) `docs/app_data/final_sample.csv`) | AH Datalytics (Jeff Asher), from agencies, state UCR programs and FBI CDE | Monthly FBI Part I counts (murder, rape, robbery, aggravated assault, burglary, theft, motor vehicle theft) Jan 2018 to Apr 2026 for NYC, Chicago, LA, Houston, Philadelphia, Phoenix, San Antonio, San Diego, Dallas, San Francisco and national samples; includes FBI covered population | Public data, free to use with attribution |
 | `census_population_2020_2025.csv` | US Census Bureau Population Estimates, Vintage 2025 (`sub-est2025.csv`, `co-est2025-alldata.csv`, `cbsa-est2025-alldata.csv` under [www2.census.gov/programs-surveys/popest/datasets/2020-2025/](https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/)) | US Census Bureau | July 1 population 2020 to 2025 for the 10 cities, the 5 NYC boroughs (= counties), 6 states, and 10 metro areas (MSAs) | US government work, public domain |
 
+## Demographic tables (offender and victim factors, nativity)
+
+Rebuilt by `python3 -I data/usa/fetch_demographics.py`. Fetched 2026-11-23.
+
+| File | Source | Contents | License |
+|---|---|---|---|
+| `nyc_nypd_arrests_by_year_boro_demographics.csv` | NYC Open Data, NYPD Arrests Historic [`8h9b-rp9u`](https://data.cityofnewyork.us/Public-Safety/NYPD-Arrests-Data-Historic-/8h9b-rp9u) and YTD [`uip8-fykc`](https://data.cityofnewyork.us/Public-Safety/NYPD-Arrest-Data-Year-to-Date-/uip8-fykc) | Arrests by year, borough, level (F/M/V), perpetrator age group, sex and race, 2015 to Sept 2026 | NYC Open Data terms |
+| `nyc_nypd_major_felony_suspects_victims_demographics.csv` | NYPD complaints (`qgea-i56i`, `5uac-w243`) | Seven major felonies by year and offense, with suspect or victim age group, sex and race, 2015 to Sept 2026. Suspect fields are often unknown (`(null)`, `UNKNOWN`) | NYC Open Data terms |
+| `chicago_homicide_shooting_victims_demographics.csv` | Chicago Data Portal, Violence Reduction - Victims of Homicides and Non-Fatal Shootings [`gumc-mgzr`](https://data.cityofchicago.org/Public-Safety/Violence-Reduction-Victims-of-Homicides-and-Non-Fa/gumc-mgzr) | Victims by year, type, age band, sex, race, 1991 to Nov 2026 | Chicago Data Portal terms |
+| `texas_dps_criminal_illegal_noncitizens_summary.csv` | [Texas DPS, Texas Criminal Illegal Noncitizen Data](https://www.dps.texas.gov/section/crime-records/texas-criminal-illegal-noncitizen-data) | Statewide charges and convictions of people DHS classified as illegally present, by offense group, June 2011 to Sept 2026, for two identification routes and two time windows. The page says "more than"/"over", so totals are lower bounds | Texas public information |
+| `acs2025_1yr_nativity_race_agesex.csv` | Census ACS 2025 1-year, table-based summary file ([www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/](https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/)) | B05001 nativity and citizenship, B03002 race and Hispanic origin, B01001 sex by age, with margins of error, for the 10 cities, 5 NYC boroughs, 6 states and the US | Public domain |
+
+None of the city or FBI crime data records citizenship or immigration status; only the Texas DPS table does, and it has no matching denominator for illegally present people (use DHS OHSS, Pew or MPI estimates of the unauthorized population, which are modeled).
+
 Notes:
 
 - City portal counts are police-recorded incidents or complaints, in each department's own categories. Use the `fbi_code`/`ucr_general`/`nibrs_class` columns or the RTCI file to map to FBI Part I offenses before comparing cities.

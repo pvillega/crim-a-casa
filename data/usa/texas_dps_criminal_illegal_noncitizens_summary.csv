@@ -1,0 +1,97 @@
+data_through,identified_by,window,measure,offense,count
+"September 30, 2026",secure_communities,since_2011,charges,all offenses,603000
+"September 30, 2026",secure_communities,since_2011,convictions,all offenses,230000
+"September 30, 2026",secure_communities,since_2011,charges,homicide,1134
+"September 30, 2026",secure_communities,since_2011,charges,assault,79089
+"September 30, 2026",secure_communities,since_2011,charges,burglary,10669
+"September 30, 2026",secure_communities,since_2011,charges,drug,70672
+"September 30, 2026",secure_communities,since_2011,charges,kidnapping,1547
+"September 30, 2026",secure_communities,since_2011,charges,theft,30692
+"September 30, 2026",secure_communities,since_2011,charges,obstructing police,48105
+"September 30, 2026",secure_communities,since_2011,charges,robbery,3424
+"September 30, 2026",secure_communities,since_2011,charges,sexual assault,7713
+"September 30, 2026",secure_communities,since_2011,charges,sexual offense,8733
+"September 30, 2026",secure_communities,since_2011,charges,weapon,7669
+"September 30, 2026",secure_communities,since_2011,convictions,homicide,636
+"September 30, 2026",secure_communities,since_2011,convictions,assault,29993
+"September 30, 2026",secure_communities,since_2011,convictions,burglary,5564
+"September 30, 2026",secure_communities,since_2011,convictions,drug,29414
+"September 30, 2026",secure_communities,since_2011,convictions,kidnapping,463
+"September 30, 2026",secure_communities,since_2011,convictions,theft,11900
+"September 30, 2026",secure_communities,since_2011,convictions,obstructing police,18758
+"September 30, 2026",secure_communities,since_2011,convictions,robbery,2040
+"September 30, 2026",secure_communities,since_2011,convictions,sexual assault,4025
+"September 30, 2026",secure_communities,since_2011,convictions,sexual offense,4074
+"September 30, 2026",secure_communities,since_2011,convictions,weapon,2543
+"September 30, 2026",tdcj_prison,since_2011,charges,all offenses,12000
+"September 30, 2026",tdcj_prison,since_2011,convictions,all offenses,6000
+"September 30, 2026",tdcj_prison,since_2011,charges,homicide,156
+"September 30, 2026",tdcj_prison,since_2011,charges,assault,1672
+"September 30, 2026",tdcj_prison,since_2011,charges,burglary,636
+"September 30, 2026",tdcj_prison,since_2011,charges,drug,2117
+"September 30, 2026",tdcj_prison,since_2011,charges,kidnapping,77
+"September 30, 2026",tdcj_prison,since_2011,charges,theft,599
+"September 30, 2026",tdcj_prison,since_2011,charges,obstructing police,1195
+"September 30, 2026",tdcj_prison,since_2011,charges,robbery,474
+"September 30, 2026",tdcj_prison,since_2011,charges,sexual assault,1025
+"September 30, 2026",tdcj_prison,since_2011,charges,sexual offense,499
+"September 30, 2026",tdcj_prison,since_2011,charges,weapon,313
+"September 30, 2026",tdcj_prison,since_2011,convictions,homicide,120
+"September 30, 2026",tdcj_prison,since_2011,convictions,assault,964
+"September 30, 2026",tdcj_prison,since_2011,convictions,burglary,404
+"September 30, 2026",tdcj_prison,since_2011,convictions,drug,1149
+"September 30, 2026",tdcj_prison,since_2011,convictions,kidnapping,41
+"September 30, 2026",tdcj_prison,since_2011,convictions,theft,330
+"September 30, 2026",tdcj_prison,since_2011,convictions,obstructing police,518
+"September 30, 2026",tdcj_prison,since_2011,convictions,robbery,351
+"September 30, 2026",tdcj_prison,since_2011,convictions,sexual assault,745
+"September 30, 2026",tdcj_prison,since_2011,convictions,sexual offense,356
+"September 30, 2026",tdcj_prison,since_2011,convictions,weapon,124
+"September 30, 2026",secure_communities,entire_history,charges,all offenses,816000
+"September 30, 2026",secure_communities,entire_history,convictions,all offenses,348000
+"September 30, 2026",secure_communities,entire_history,charges,homicide,1741
+"September 30, 2026",secure_communities,entire_history,charges,assault,103900
+"September 30, 2026",secure_communities,entire_history,charges,burglary,22092
+"September 30, 2026",secure_communities,entire_history,charges,drug,98981
+"September 30, 2026",secure_communities,entire_history,charges,kidnapping,1906
+"September 30, 2026",secure_communities,entire_history,charges,theft,46637
+"September 30, 2026",secure_communities,entire_history,charges,obstructing police,69759
+"September 30, 2026",secure_communities,entire_history,charges,robbery,5721
+"September 30, 2026",secure_communities,entire_history,charges,sexual assault,10234
+"September 30, 2026",secure_communities,entire_history,charges,sexual offense,11434
+"September 30, 2026",secure_communities,entire_history,charges,weapon,12463
+"September 30, 2026",secure_communities,entire_history,convictions,homicide,934
+"September 30, 2026",secure_communities,entire_history,convictions,assault,41569
+"September 30, 2026",secure_communities,entire_history,convictions,burglary,11267
+"September 30, 2026",secure_communities,entire_history,convictions,drug,45814
+"September 30, 2026",secure_communities,entire_history,convictions,kidnapping,599
+"September 30, 2026",secure_communities,entire_history,convictions,theft,20006
+"September 30, 2026",secure_communities,entire_history,convictions,obstructing police,30453
+"September 30, 2026",secure_communities,entire_history,convictions,robbery,3204
+"September 30, 2026",secure_communities,entire_history,convictions,sexual assault,5471
+"September 30, 2026",secure_communities,entire_history,convictions,sexual offense,5729
+"September 30, 2026",secure_communities,entire_history,convictions,weapon,4780
+"September 30, 2026",tdcj_prison,entire_history,charges,all offenses,50000
+"September 30, 2026",tdcj_prison,entire_history,convictions,all offenses,27000
+"September 30, 2026",tdcj_prison,entire_history,charges,homicide,1957
+"September 30, 2026",tdcj_prison,entire_history,charges,assault,6145
+"September 30, 2026",tdcj_prison,entire_history,charges,burglary,3565
+"September 30, 2026",tdcj_prison,entire_history,charges,drug,7300
+"September 30, 2026",tdcj_prison,entire_history,charges,kidnapping,367
+"September 30, 2026",tdcj_prison,entire_history,charges,theft,2869
+"September 30, 2026",tdcj_prison,entire_history,charges,obstructing police,4038
+"September 30, 2026",tdcj_prison,entire_history,charges,robbery,2512
+"September 30, 2026",tdcj_prison,entire_history,charges,sexual assault,3343
+"September 30, 2026",tdcj_prison,entire_history,charges,sexual offense,1361
+"September 30, 2026",tdcj_prison,entire_history,charges,weapon,1635
+"September 30, 2026",tdcj_prison,entire_history,convictions,homicide,1180
+"September 30, 2026",tdcj_prison,entire_history,convictions,assault,3163
+"September 30, 2026",tdcj_prison,entire_history,convictions,burglary,1962
+"September 30, 2026",tdcj_prison,entire_history,convictions,drug,4193
+"September 30, 2026",tdcj_prison,entire_history,convictions,kidnapping,168
+"September 30, 2026",tdcj_prison,entire_history,convictions,theft,1390
+"September 30, 2026",tdcj_prison,entire_history,convictions,obstructing police,1819
+"September 30, 2026",tdcj_prison,entire_history,convictions,robbery,1707
+"September 30, 2026",tdcj_prison,entire_history,convictions,sexual assault,2197
+"September 30, 2026",tdcj_prison,entire_history,convictions,sexual offense,861
+"September 30, 2026",tdcj_prison,entire_history,convictions,weapon,635
