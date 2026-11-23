@@ -1,0 +1,120 @@
+table,dimension,key,title
+83648NED,SoortMisdrijf,T001161,"Misdrijven, totaal"
+83648NED,SoortMisdrijf,CRI1000,1 Vermogensmisdrijven
+83648NED,SoortMisdrijf,CRI1100,11 Diefstal/verduistering en inbraak
+83648NED,SoortMisdrijf,CRI1110,111 Diefstal en inbraak met geweld
+83648NED,SoortMisdrijf,CRI1120,112 Diefstal en inbraak zonder geweld
+83648NED,SoortMisdrijf,CRI1200,12 Bedrog
+83648NED,SoortMisdrijf,CRI1210,121 Oplichting
+83648NED,SoortMisdrijf,CRI1220,122 Flessentrekkerij
+83648NED,SoortMisdrijf,CRI1230,123 Bedrog (overig)
+83648NED,SoortMisdrijf,CRI1300,13 Valsheidsmisdrijven
+83648NED,SoortMisdrijf,CRI1310,131 Muntmisdrijf
+83648NED,SoortMisdrijf,CRI1320,132 Valsheid in zegels en merken
+83648NED,SoortMisdrijf,CRI1330,133 Valsheid in geschriften
+83648NED,SoortMisdrijf,CRI1400,14 Heling
+83648NED,SoortMisdrijf,CRI1500,15 Afpersing en afdreiging
+83648NED,SoortMisdrijf,CRI1600,16 Bankbreuk
+83648NED,SoortMisdrijf,CRI1700,17 Witwassen
+83648NED,SoortMisdrijf,CRI1800,18 Vermogensmisdrijf (overig)
+83648NED,SoortMisdrijf,CRI2000,"2 Vernielingen,misdropenborde/gezag"
+83648NED,SoortMisdrijf,CRI2100,21 Vernieling en beschadiging
+83648NED,SoortMisdrijf,CRI2110,211 Vernieling aan auto
+83648NED,SoortMisdrijf,CRI2120,212 Vernieling aan openbaar gebouw
+83648NED,SoortMisdrijf,CRI2130,213 Vernieling middel openb vervoer
+83648NED,SoortMisdrijf,CRI2150,"215 Vernieling, beschadiging (overig)"
+83648NED,SoortMisdrijf,CRI2200,22 Openbare orde misdrijf
+83648NED,SoortMisdrijf,CRI2210,221 Openlijke geweldpleging
+83648NED,SoortMisdrijf,CRI2211,2211 Openlijk geweld tegen persoon
+83648NED,SoortMisdrijf,CRI2212,2212 Openlijke geweld tegen goed
+83648NED,SoortMisdrijf,CRI2220,222 Huisvredebreuk
+83648NED,SoortMisdrijf,CRI2230,223 Lokaalvredebreuk
+83648NED,SoortMisdrijf,CRI2240,224 Computervredebreuk
+83648NED,SoortMisdrijf,CRI2250,225 Discriminatie
+83648NED,SoortMisdrijf,CRI2260,226 Openbare orde misdrijf (overig)
+83648NED,SoortMisdrijf,CRI2300,23 Brandstichting / ontploffing
+83648NED,SoortMisdrijf,CRI2400,24 Openbaar gezag misdrijf
+83648NED,SoortMisdrijf,CRI2410,241 Niet opvolgen van ambtelijk bevel
+83648NED,SoortMisdrijf,CRI2420,242 Wederspannigheid
+83648NED,SoortMisdrijf,CRI2430,243 Valse aangifte
+83648NED,SoortMisdrijf,CRI2450,245 Verblijf ongewenste vreemdeling
+83648NED,SoortMisdrijf,CRI2460,246 Openbaar gezag misdrijf (overig)
+83648NED,SoortMisdrijf,CRI3000,3 Gewelds- en seksuele misdrijven
+83648NED,SoortMisdrijf,CRI3100,31 Mishandeling
+83648NED,SoortMisdrijf,CRI3200,32 Bedreiging en stalking
+83648NED,SoortMisdrijf,CRI3210,321 Bedreiging
+83648NED,SoortMisdrijf,CRI3220,322 Stalking
+83648NED,SoortMisdrijf,CRI3300,33 Seksueel misdrijf
+83648NED,SoortMisdrijf,CRI3310,331 Aanranding
+83648NED,SoortMisdrijf,CRI3320,332 Verkrachting
+83648NED,SoortMisdrijf,CRI3330,333 Schennis der eerbaarheid
+83648NED,SoortMisdrijf,CRI3340,334 Ontucht met minderjarige
+83648NED,SoortMisdrijf,CRI3350,335 Pornografie
+83648NED,SoortMisdrijf,CRI3360,336 Ontucht met misbruik van gezag
+83648NED,SoortMisdrijf,CRI3370,337 Seksueel misdrijf (overig)
+83648NED,SoortMisdrijf,CRI3400,34 Levensmisdrijf
+83648NED,SoortMisdrijf,CRI3500,35 Vrijheidsbeneming/gijzeling
+83648NED,SoortMisdrijf,CRI3624,36 Mensenhandel en 244 mensensmokkel
+83648NED,SoortMisdrijf,CRI3700,37 Geweldsmisdrijf (overig)
+83648NED,SoortMisdrijf,CRI4000,4 Misdrijven WvSr (overig)
+83648NED,SoortMisdrijf,CRI5000,5 Verkeersmisdrijven
+83648NED,SoortMisdrijf,CRI5100,51 Verlaten plaats ongeval
+83648NED,SoortMisdrijf,CRI5200,52 Rijden onder invloed
+83648NED,SoortMisdrijf,CRI5300,53 Rijden tijdens ontzegging besturen
+83648NED,SoortMisdrijf,CRI5400,54 Rijden tijdens rijverbod
+83648NED,SoortMisdrijf,CRI5500,55 Voeren vals kenteken
+83648NED,SoortMisdrijf,CRI5600,56 Joyriding
+83648NED,SoortMisdrijf,CRI5700,57 Weigeren blaastest/bloedonderzoek ed
+83648NED,SoortMisdrijf,CRI5800,58 Verkeersmisdrijf (overig)
+83648NED,SoortMisdrijf,CRI6000,6 Drugsmisdrijven
+83648NED,SoortMisdrijf,CRI6100,61 Harddrugs
+83648NED,SoortMisdrijf,CRI6200,62 Softdrugs
+83648NED,SoortMisdrijf,CRI6300,6.3 Drugsmisdrijf (overig)
+83648NED,SoortMisdrijf,CRI7000,7 Vuurwapenmisdrijven
+83648NED,SoortMisdrijf,CRI9000,9 Misdrijven overige wetten
+83648NED,SoortMisdrijf,CRI9100,91 Militaire misdrijven
+83648NED,SoortMisdrijf,CRI9200,92 Misdrijven (overig)
+83648NED,RegioS,NL01,Nederland
+83648NED,RegioS,PV27,Noord-Holland (PV)
+83648NED,RegioS,PV28,Zuid-Holland (PV)
+83648NED,RegioS,GM0363,Amsterdam
+83648NED,RegioS,GM0599,Rotterdam
+85658NED,Geslacht,T001038,Totaal mannen en vrouwen
+85658NED,Geslacht,3000,Mannen
+85658NED,Geslacht,4000,Vrouwen
+85658NED,Geslacht,9000,Onbekend
+85658NED,Leeftijd,10000,Totaal
+85658NED,Leeftijd,52020,12 tot 18 jaar
+85658NED,Leeftijd,53103,18 tot 23 jaar
+85658NED,Leeftijd,A052643,23 tot 45 jaar
+85658NED,Leeftijd,53715,45 tot 65 jaar
+85658NED,Leeftijd,80200,65 jaar of ouder
+85658NED,Leeftijd,99999,Overig of onbekend
+85658NED,Geboorteland,T001638,Totaal
+85658NED,Geboorteland,A051760,"Geboren in NL, ouders in NL"
+85658NED,Geboorteland,A051777,"Geboren in NL, één ouder geboren in NL"
+85658NED,Geboorteland,A051778,"Geboren in NL, twee ouders buiten NL"
+85658NED,Geboorteland,A051736,Geboren buiten Nederland
+85658NED,Herkomst,T001040,Totaal
+85658NED,Herkomst,1012600,Nederland
+85658NED,Herkomst,H007933,Europa (exclusief Nederland)
+85658NED,Herkomst,H008766,Turkije
+85658NED,Herkomst,H008673,Marokko
+85658NED,Herkomst,H008751,Suriname
+85658NED,Herkomst,H007119,Nederlandse Cariben
+85658NED,Herkomst,H008632,Indonesië
+85658NED,Herkomst,2820717,Buiten Europa (excl. 5 grote herkomst...
+85658NED,Herkomst,2012659,Onbekend herkomstland
+85658NED,Opleiding,T001143,Totaal opleidingen
+85658NED,Opleiding,A025280,Basisonderwijs
+85658NED,Opleiding,A025286,Vmbo
+85658NED,Opleiding,A042783,Voortgezet speciaal onderwijs
+85658NED,Opleiding,A025289,Praktijkonderwijs
+85658NED,Opleiding,T001336,Mbo
+85658NED,Opleiding,A041750,"Havo, vwo"
+85658NED,Opleiding,A043057,"Hbo, wo"
+85658NED,Opleiding,2018820,Opleiding onbekend
+85658NED,Huishoudensinkomen,T001164,Totaal
+85658NED,Huishoudensinkomen,1050290,Inkomen tot lage-inkomensgrens
+85658NED,Huishoudensinkomen,1050295,Inkomen boven lage-inkomensgrens
+85658NED,Huishoudensinkomen,1050285,Niet ingedeeld
