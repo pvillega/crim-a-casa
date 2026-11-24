@@ -12,15 +12,19 @@ import SourcesLink from "../components/viz/SourcesLink.astro";
 import { path, type Locale } from "../i18n";
 import { client, game } from "../i18n/game";
 import { methodAnchors, methodHref } from "../i18n/method";
+import { ROUNDS } from "../lib/game/pick";
 import { gameData } from "../lib/game/rounds";
 import { homeShare } from "../lib/og/cards";
+import { scoreParams, scoreShare } from "../lib/og/score";
 import { loadOgData } from "../lib/og/load";
 
 interface Props {
   lang: Locale;
+  /** On a shared result's page (/joc/resultat/<score>/): the score its preview shows. */
+  score?: number;
 }
 
-const { lang } = Astro.props;
+const { lang, score } = Astro.props;
 const t = game[lang];
 const data = await loadOgData();
 const g = gameData(data, lang);
@@ -28,13 +32,25 @@ const url = path("game", lang);
 const method = path("method", lang);
 // The game has no image of its own (the score is text); the home card previews the site.
 const image = homeShare(data, lang).image;
+// A score page previews its own card; the page itself is the game, opening on the shared result.
+const scored = score === undefined ? null : scoreShare(lang, score);
+// The share link goes to the score's page, and the fragment carries the whole result (decodeResult).
+const shareUrl = path("gameScore", lang, { score: { ca: "CCGAMEPTS", es: "CCGAMEPTS", en: "CCGAMEPTS" } }) + "#r=CCGAMECODE";
 const intl = { ca: "ca-ES", es: "es-ES", en: "en-GB" }[lang];
-const payload = JSON.stringify({ ...g, t: client[lang], intl }).replace(/</g, "\\u003c");
+const payload = JSON.stringify({ ...g, t: client[lang], intl, gamePath: url }).replace(/</g, "\\u003c");
 // One Sources popup per set of sources a round can have, rendered at build time; the script shows the round's.
 const sourceSets = [...new Set(g.rounds.map((r) => r.s.join(",")))].map((key) => ({ key, ids: key.split(",").map((i) => g.sources[+i].id) }));
 ---
 
-<Base lang={lang} page="game" section="game" title={t.title} description={t.description} image={image}>
+<Base
+  lang={lang}
+  page={scored ? "gameScore" : "game"}
+  params={scored ? scoreParams(score!) : undefined}
+  section="game"
+  title={scored ? t.scoreTitle(score!, ROUNDS) : t.title}
+  description={scored ? t.scoreDescription : t.description}
+  image={scored ? scored.image : image}
+>
   <article class="gm">
     <header class="gm-head">
       <h1>{t.title}</h1>
@@ -46,7 +62,7 @@ const sourceSets = [...new Set(g.rounds.map((r) => r.s.join(",")))].map((key) =>
       <p class="gm-card">{t.noscript} <a href={path("home", lang)}>{t.home}</a></p>
     </noscript>
 
-    <cc-game class="gm-play" hidden>
+    <cc-game class="gm-play" hidden data-score={score}>
       <p class="gm-progress" data-progress><span data-round></span><span data-score></span></p>
       <section class="gm-card" data-play aria-live="polite">
         <div class="gm-meta">
@@ -105,7 +121,7 @@ const sourceSets = [...new Set(g.rounds.map((r) => r.s.join(",")))].map((key) =>
       <template data-tpl-grade="B"><GradeBadge grade="B" lang={lang} /></template>
       {g.stages.map((s) => <template data-tpl-stage={s}><BasisChips stage={s} lang={lang} /></template>)}
       {sourceSets.map((set) => <template data-tpl-src={set.key}><SourcesLink sources={set.ids} lang={lang} /></template>)}
-      <template data-tpl-share><ShareSheet url={`${url}#r=CCGAMECODE`} text="CCGAMESCORE" image={image} lang={lang} /></template>
+      <template data-tpl-share><ShareSheet url={shareUrl} text="CCGAMESCORE" image={image} lang={lang} /></template>
       <script type="application/json" data-game set:html={payload} />
     </cc-game>
 
@@ -119,7 +135,7 @@ const sourceSets = [...new Set(g.rounds.map((r) => r.s.join(",")))].map((key) =>
   import { daySeed, decodeResult, encodeResult, marks, pickRounds, ROUNDS } from "../lib/game/pick";
   import type { GameData } from "../lib/game/rounds";
 
-  type Payload = GameData & { t: Record<string, string>; intl: string };
+  type Payload = GameData & { t: Record<string, string>; intl: string; gamePath: string };
   const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
 
   class CcGame extends HTMLElement {
@@ -212,9 +228,10 @@ const sourceSets = [...new Set(g.rounds.map((r) => r.s.join(",")))].map((key) =>
         sheet.dataset.text = text;
         // The link carries the result, so whoever opens it sees the score (decodeResult below).
         const code = encodeResult({ day, practice, results });
-        sheet.dataset.url = sheet.dataset.url!.replace("CCGAMECODE", code);
+        const pts = String(score);
+        sheet.dataset.url = sheet.dataset.url!.replace("CCGAMEPTS", pts).replace("CCGAMECODE", code);
         for (const a of sheet.querySelectorAll<HTMLAnchorElement>("a[href]")) {
-          a.href = a.href.replace("CCGAMESCORE", encodeURIComponent(text)).replace("CCGAMECODE", code);
+          a.href = a.href.replace("CCGAMESCORE", encodeURIComponent(text)).replace("CCGAMEPTS", pts).replace("CCGAMECODE", code);
         }
         // The score is text: the sheet's image download would offer the home card, so it is left out.
         sheet.querySelector("a[download]")?.remove();
@@ -255,12 +272,19 @@ const sourceSets = [...new Set(g.rounds.map((r) => r.s.join(",")))].map((key) =>
       const showShared = () => {
         const m = /^#r=([0-9a-z]+)$/.exec(location.hash);
         const r = m && decodeResult(m[1]);
-        if (!r) return false;
-        const score = r.results.filter(Boolean).length;
-        const total = r.results.length;
+        // A score page without a readable code still shows the score its address names.
+        const pageScore = this.dataset.score;
+        if (!r && pageScore === undefined) return false;
         set("[data-shared-kicker]", t.shared);
-        set("[data-shared-score]", fill(r.practice ? t.sharedPractice : t.sharedDay, { score, total, date: dateOf(r.day) }));
-        set("[data-shared-marks]", marks(r.results));
+        if (r) {
+          const score = r.results.filter(Boolean).length;
+          const total = r.results.length;
+          set("[data-shared-score]", fill(r.practice ? t.sharedPractice : t.sharedDay, { score, total, date: dateOf(r.day) }));
+          set("[data-shared-marks]", marks(r.results));
+        } else {
+          set("[data-shared-score]", fill(t.sharedScore, { score: pageScore!, total: ROUNDS }));
+          set("[data-shared-marks]", "");
+        }
         set("[data-shared-lead]", t.sharedLead);
         $("[data-play]").hidden = true;
         $("[data-progress]").hidden = true;
@@ -270,6 +294,11 @@ const sourceSets = [...new Set(g.rounds.map((r) => r.s.join(",")))].map((key) =>
       };
       $("[data-play-today]").textContent = t.playToday;
       $("[data-play-today]").addEventListener("click", () => {
+        // From a score page, today's game is the game page itself.
+        if (this.dataset.score !== undefined) {
+          location.href = d.gamePath;
+          return;
+        }
         history.replaceState(history.state, "", location.pathname + location.search);
         start(daySeed(new Date()), true);
         $<HTMLButtonElement>("[data-guess]").focus();

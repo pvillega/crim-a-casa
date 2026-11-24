@@ -50,7 +50,14 @@ const panels = plan.splits.map((sp) => {
   if (!m.recorded) throw new Error(`Who: split ${sp.key} has no numerator`);
   const measureName = sp.measure ? measureById.get(sp.measure)!.name[lang] : null;
   const local = m.local;
-  const summary = local
+  // Where the source gives residents on more than one basis (nationality and country of birth), the caption
+  // names each, so the reader sees how much the choice of population moves the comparison.
+  const foreign = sp.factors.find((f) => f.group === "foreign");
+  const bases = foreign ? [...new Map(foreign.denominators.map((d) => [d.basis, d])).values()] : [];
+  bases.sort((a, b) => Number(b.basis === sp.basis) - Number(a.basis === sp.basis));
+  const summary = local && bases.length > 1
+    ? t.summaryBases(sp.basis, pct(1 - local.share), stageOf[lang][sp.stage], measureName, bases.map((d) => ({ share: pct(d.share), basis: d.basis })))
+    : local
     ? t.summary(sp.basis, pct(1 - local.share), stageOf[lang][sp.stage], measureName, local.resident !== null ? pct(1 - local.resident) : null)
     : `${stageNames[lang][sp.stage]}, ${sp.year}.`;
 
@@ -94,6 +101,7 @@ const panels = plan.splits.map((sp) => {
   return {
     sp,
     m,
+    denominatorSources: bases.map((d) => d.sourceId),
     title: t.figTitle(stageNames[lang][sp.stage], measureName, place, sp.year),
     summary,
     insight,
@@ -184,7 +192,7 @@ const iVariant = `${iBasis}|${iUnit}`;
         <Figure
           title={p.title}
           summary={p.summary}
-          sources={p.m.recorded ? p.m.sourceIds : []}
+          sources={p.m.recorded ? [...p.m.sourceIds, ...p.denominatorSources] : []}
           caveats={p.rest}
           csvHref="/data/factors.csv"
           share={p.share}

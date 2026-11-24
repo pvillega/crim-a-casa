@@ -16,18 +16,14 @@ type WhoStrings = {
   figTitle: (stage: string, measure: string | null, place: string, year: number) => string;
   /** "Foreign nationals are 53.2% of arrests for theft and 18.7% of residents." */
   summary: (basis: Basis, share: string, stageOf: string, measure: string | null, residents: string | null) => string;
+  /** "Foreign nationals are 28.4% of arrests; they are 23.3% of residents by nationality, or 40.6% by country of birth." */
+  summaryBases: (basis: Basis, share: string, stageOf: string, measure: string | null, residents: { share: string; basis: Basis }[]) => string;
   notSeparated: (share: string) => string;
   swiss: (share: string) => string;
   swissLink: string;
   separated: (all: string, residents: string, nonResidents: string, place: string) => string;
   offenceNote: (groups: string) => string;
   splitLimits: string;
-  populationHeading: string;
-  populationIntro: string;
-  compareWith: string;
-  populationTitle: (stage: string, place: string, year: number) => string;
-  populationSummary: (share: string, stageOf: string, residents: string, basis: string) => string;
-  populationLimits: string;
   ageHeading: string;
   ratesIntro: (per: string) => string;
   rateGroup: string;
@@ -55,6 +51,11 @@ export const who: Record<Locale, WhoStrings> = {
     figTitle: (stage, measure, place, year) => `${stage}${measure ? ` per ${lower(measure)}` : ""} · ${place}, ${year}`,
     summary: (basis, share, stageOf, measure, residents) =>
       `${{ nationality: "Els estrangers són", residence: "Els estrangers són", birth: "Les persones nascudes a l'estranger són", background: "Les persones d'origen migratori són" }[basis]} el ${share} ${stageOf}${measure ? ` per ${lower(measure)}` : ""}${residents ? ` i el ${residents} dels residents` : ""}.`,
+    summaryBases: (basis, share, stageOf, measure, residents) => {
+      const by = { nationality: "per nacionalitat", residence: "per residència", birth: "per país de naixement", background: "per origen" };
+      const [first, ...rest] = residents;
+      return `${{ nationality: "Els estrangers són", residence: "Els estrangers són", birth: "Les persones nascudes a l'estranger són", background: "Les persones d'origen migratori són" }[basis]} el ${share} ${stageOf}${measure ? ` per ${lower(measure)}` : ""}; són el ${first.share} dels residents ${by[first.basis]}${rest.map((r) => `, o el ${r.share} ${by[r.basis]}`).join("")}.`;
+    },
     notSeparated: (share) => `La font només registra la nacionalitat, així que aquest ${share} barreja residents, turistes i persones no empadronades.`,
     swiss: (share) => `A Suïssa, on es compten per separat, el ${share} de totes les persones investigades no hi resideixen.`,
     swissLink: "Qui es compta a Suïssa",
@@ -62,12 +63,6 @@ export const who: Record<Locale, WhoStrings> = {
       `Tots els estrangers junts són ${all} la seva proporció de residents. Els estrangers residents sols són ${residents}: el ${nonResidents} de totes les persones comptades no viuen ${afterPreposition("ca", "a", place)}.`,
     offenceNote: (groups) => `Per delicte, la font només publica ${groups}; el desglossament per origen és per al total de delictes.`,
     splitLimits: "Què no pot dir aquesta divisió",
-    populationHeading: "Amb quina població es compara",
-    populationIntro: "La proporció en una etapa queda fixa; tria amb quina població resident es compara. Una etiqueta diu si els dos costats fan servir la mateixa definició.",
-    compareWith: "Compara amb residents per",
-    populationTitle: (stage, place, year) => `${stage} i residents · ${place}, ${year}`,
-    populationSummary: (share, stageOf, residents, basis) => `El ${share} ${stageOf}, davant el ${residents} dels residents (${lower(basis)}).`,
-    populationLimits: "Què no pot dir aquesta xifra",
     ageHeading: "Edat i sexe",
     ratesIntro: (per) => `L'oficina d'estadística publica taxes per cada ${per} habitants de cada grup, que no depenen de la proporció de residents:`,
     rateGroup: "Grup",
@@ -94,6 +89,11 @@ export const who: Record<Locale, WhoStrings> = {
     figTitle: (stage, measure, place, year) => `${stage}${measure ? ` por ${lower(measure)}` : ""} · ${place}, ${year}`,
     summary: (basis, share, stageOf, measure, residents) =>
       `${{ nationality: "Los extranjeros son", residence: "Los extranjeros son", birth: "Las personas nacidas en el extranjero son", background: "Las personas de origen migratorio son" }[basis]} el ${share} ${stageOf}${measure ? ` por ${lower(measure)}` : ""}${residents ? ` y el ${residents} de los residentes` : ""}.`,
+    summaryBases: (basis, share, stageOf, measure, residents) => {
+      const by = { nationality: "por nacionalidad", residence: "por residencia", birth: "por país de nacimiento", background: "por origen" };
+      const [first, ...rest] = residents;
+      return `${{ nationality: "Los extranjeros son", residence: "Los extranjeros son", birth: "Las personas nacidas en el extranjero son", background: "Las personas de origen migratorio son" }[basis]} el ${share} ${stageOf}${measure ? ` por ${lower(measure)}` : ""}; son el ${first.share} de los residentes ${by[first.basis]}${rest.map((r) => `, o el ${r.share} ${by[r.basis]}`).join("")}.`;
+    },
     notSeparated: (share) => `La fuente solo registra la nacionalidad, así que este ${share} mezcla residentes, turistas y personas no empadronadas.`,
     swiss: (share) => `En Suiza, donde se cuentan por separado, el ${share} de todas las personas investigadas no residen allí.`,
     swissLink: "A quién se cuenta en Suiza",
@@ -101,12 +101,6 @@ export const who: Record<Locale, WhoStrings> = {
       `Todos los extranjeros juntos son ${all} su proporción de residentes. Los extranjeros residentes solos son ${residents}: el ${nonResidents} de todas las personas contadas no viven ${afterPreposition("es", "en", place)}.`,
     offenceNote: (groups) => `Por delito, la fuente solo publica ${groups}; el desglose por origen es para el total de delitos.`,
     splitLimits: "Qué no puede decir esta división",
-    populationHeading: "Con qué población se compara",
-    populationIntro: "La proporción en una etapa queda fija; elige con qué población residente se compara. Una etiqueta dice si los dos lados usan la misma definición.",
-    compareWith: "Comparar con residentes por",
-    populationTitle: (stage, place, year) => `${stage} y residentes · ${place}, ${year}`,
-    populationSummary: (share, stageOf, residents, basis) => `El ${share} ${stageOf}, frente al ${residents} de los residentes (${lower(basis)}).`,
-    populationLimits: "Qué no puede decir esta cifra",
     ageHeading: "Edad y sexo",
     ratesIntro: (per) => `La oficina de estadística publica tasas por cada ${per} residentes de cada grupo, que no dependen de la proporción de residentes:`,
     rateGroup: "Grupo",
@@ -133,6 +127,11 @@ export const who: Record<Locale, WhoStrings> = {
     figTitle: (stage, measure, place, year) => `${stage}${measure ? ` for ${lower(measure)}` : ""} · ${place}, ${year}`,
     summary: (basis, share, stageOf, measure, residents) =>
       `${{ nationality: "Foreign nationals are", residence: "Foreign nationals are", birth: "People born abroad are", background: "People with a migration background are" }[basis]} ${share} ${stageOf}${measure ? ` for ${lower(measure)}` : ""}${residents ? ` and ${residents} of residents` : ""}.`,
+    summaryBases: (basis, share, stageOf, measure, residents) => {
+      const by = { nationality: "by nationality", residence: "by residence", birth: "by country of birth", background: "by background" };
+      const [first, ...rest] = residents;
+      return `${{ nationality: "Foreign nationals are", residence: "Foreign nationals are", birth: "People born abroad are", background: "People with a migration background are" }[basis]} ${share} ${stageOf}${measure ? ` for ${lower(measure)}` : ""}; they are ${first.share} of residents ${by[first.basis]}${rest.map((r) => `, or ${r.share} ${by[r.basis]}`).join("")}.`;
+    },
     notSeparated: (share) => `The source records nationality only, so this ${share} mixes residents, tourists and people not registered as residents.`,
     swiss: (share) => `In Switzerland, where they are counted separately, ${share} of all suspects do not live there.`,
     swissLink: "Who is counted in Switzerland",
@@ -140,12 +139,6 @@ export const who: Record<Locale, WhoStrings> = {
       `All foreign nationals together are ${all} their share of residents. Foreign residents alone are ${residents}: ${nonResidents} of everyone counted do not live ${afterPreposition("en", "in", place)}.`,
     offenceNote: (groups) => `By offence, the source publishes only ${groups}; the breakdown by origin is for all offences together.`,
     splitLimits: "What this split cannot tell you",
-    populationHeading: "Which population it is compared with",
-    populationIntro: "The share at one stage stays fixed; choose which resident population it is compared with. A tag says whether both sides use the same definition.",
-    compareWith: "Compare with residents by",
-    populationTitle: (stage, place, year) => `${stage} and residents · ${place}, ${year}`,
-    populationSummary: (share, stageOf, residents, basis) => `${share} ${stageOf}, against ${residents} of residents (${lower(basis)}).`,
-    populationLimits: "What this number cannot tell you",
     ageHeading: "Age and sex",
     ratesIntro: (per) => `The statistics office publishes rates per ${per} residents of each group, which do not depend on the share of residents:`,
     rateGroup: "Group",

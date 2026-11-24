@@ -11,8 +11,7 @@ import NoteLink from "../components/viz/NoteLink.astro";
 import Popup from "../components/viz/Popup.astro";
 import SplitBars from "../components/viz/SplitBars.astro";
 import SplitSection from "../components/who/SplitSection.astro";
-import PopulationSection from "../components/who/PopulationSection.astro";
-import { planSplits, populationFactor, standIn } from "../components/who/logic";
+import { planSplits, standIn } from "../components/who/logic";
 import { splitComparison } from "../components/viz/logic";
 import { path, type Locale } from "../i18n";
 import { common, groupLabel, separation } from "../i18n/common";
@@ -78,11 +77,6 @@ if (plan && ch && id !== "ch-switzerland") {
   }
 }
 
-// Population view: one foreign-group entry per stage that has a resident share on its own basis.
-const popEntries = plan
-  ? plan.stages.map((s) => populationFactor(plan, s.stage)).filter((f): f is Factor => f !== null)
-  : [];
-
 // Age and sex: published rates per group (Dutch CBS), adjusted figures where a source gives them, else the limit line.
 const shown = plan ? plan.splits.filter((s) => s.measure === null).flatMap((s) => s.factors) : [];
 const rated = shown.filter((f) => f.rates);
@@ -132,16 +126,6 @@ const description = t.lede;
         )
       }
     </section>
-
-    {
-      popEntries.length > 0 && (
-        <section aria-labelledby="who-pop">
-          <h2 id="who-pop">{t.populationHeading}</h2>
-          <p class="intro">{t.populationIntro}</p>
-          <PopulationSection entries={popEntries} lang={lang} place={place} caveats={caveats} />
-        </section>
-      )
-    }
 
     {
       plan && (

@@ -26,6 +26,8 @@ export const paramRoutes = {
   },
   who: { ca: "/qui/[region]/", es: "/es/quien/[region]/", en: "/en/who/[region]/" },
   trendsRegion: { ca: "/evolucio/[region]/", es: "/es/evolucion/[region]/", en: "/en/trends/[region]/" },
+  // A shared game result: one page per score, so link previews can show it; the fragment carries the full result.
+  gameScore: { ca: "/joc/resultat/[score]/", es: "/es/juego/resultado/[score]/", en: "/en/game/result/[score]/" },
 } satisfies Record<string, Record<Locale, string>>;
 export type ParamPageId = keyof typeof paramRoutes;
 export type AnyPageId = PageId | ParamPageId;
@@ -37,6 +39,7 @@ export interface PageParams {
   a?: Slugs;
   b?: Slugs;
   measure?: Slugs;
+  score?: Slugs;
 }
 
 /** Path of a page in one language, such as path("duel", "es", { a, b, measure }) → /es/comparar/cataluna-vs-nueva-york/homicidios/. */

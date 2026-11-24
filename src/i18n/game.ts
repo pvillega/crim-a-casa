@@ -6,6 +6,11 @@ type L<T> = Record<Locale, T>;
 
 export const game = {
   ca: {
+    scoreTitle: (score: number, total: number) => `${score} de ${total} a «Més alt o més baix»`,
+    scoreDescription: "Algú ha compartit la seva puntuació al joc de crimacasa. La superes?",
+    scoreCard: (score: number, total: number) => `${score} de ${total}`,
+    scoreBar: "Respostes encertades",
+    scoreLine: "a «Més alt o més baix». La superes?",
     title: "Més alt o més baix",
     lead: "Deu rondes. A cada una, Catalunya o Barcelona contra una regió de mida semblant en un delicte. Endevina si la xifra de l'altra regió és més alta o més baixa.",
     daily: "Les rondes canvien cada dia i són les mateixes per a tothom, així que la puntuació es pot comparar.",
@@ -17,6 +22,11 @@ export const game = {
     description: "Joc: més alt o més baix? Catalunya i Barcelona contra regions de mida semblant, delicte a delicte.",
   },
   es: {
+    scoreTitle: (score: number, total: number) => `${score} de ${total} en «Más alto o más bajo»`,
+    scoreDescription: "Alguien ha compartido su puntuación en el juego de crimacasa. ¿La superas?",
+    scoreCard: (score: number, total: number) => `${score} de ${total}`,
+    scoreBar: "Respuestas acertadas",
+    scoreLine: "en «Más alto o más bajo». ¿La superas?",
     title: "Más alto o más bajo",
     lead: "Diez rondas. En cada una, Cataluña o Barcelona contra una región de tamaño parecido en un delito. Adivina si la cifra de la otra región es más alta o más baja.",
     daily: "Las rondas cambian cada día y son las mismas para todo el mundo, así que la puntuación se puede comparar.",
@@ -28,6 +38,11 @@ export const game = {
     description: "Juego: ¿más alto o más bajo? Cataluña y Barcelona contra regiones de tamaño parecido, delito a delito.",
   },
   en: {
+    scoreTitle: (score: number, total: number) => `${score} out of ${total} at Higher or lower`,
+    scoreDescription: "Someone shared their score in the crimacasa game. Can you beat it?",
+    scoreCard: (score: number, total: number) => `${score} out of ${total}`,
+    scoreBar: "Right answers",
+    scoreLine: "at Higher or lower. Can you beat it?",
     title: "Higher or lower",
     lead: "Ten rounds. Each puts Catalonia or Barcelona against a region of similar size on one crime. Guess whether the other region's figure is higher or lower.",
     daily: "The rounds change every day and are the same for everyone, so you can compare scores.",
@@ -38,10 +53,11 @@ export const game = {
     home: "Go to the home page",
     description: "Game: higher or lower? Catalonia and Barcelona against regions of similar size, one crime at a time.",
   },
-} satisfies L<Record<string, string>>;
+} satisfies L<Record<string, string | ((score: number, total: number) => string)>>;
 
 export const client = {
   ca: {
+    sharedScore: "{score} de {total}",
     shared: "Resultat compartit",
     sharedDay: "{score} de {total} el {date}",
     sharedPractice: "{score} de {total} en rondes lliures",
@@ -63,6 +79,7 @@ export const client = {
     practice: "(rondes lliures)",
   },
   es: {
+    sharedScore: "{score} de {total}",
     shared: "Resultado compartido",
     sharedDay: "{score} de {total} el {date}",
     sharedPractice: "{score} de {total} en rondas libres",
@@ -84,6 +101,7 @@ export const client = {
     practice: "(rondas libres)",
   },
   en: {
+    sharedScore: "{score} out of {total}",
     shared: "Shared result",
     sharedDay: "{score} out of {total} on {date}",
     sharedPractice: "{score} out of {total} in practice rounds",

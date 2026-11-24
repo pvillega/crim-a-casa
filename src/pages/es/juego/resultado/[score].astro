@@ -1,0 +1,10 @@
+---
+// A shared game result: one page per score, so link previews show it (src/lib/og/score.ts).
+import Game from "../../../../views/Game.astro";
+import { SCORES } from "../../../../lib/og/score";
+
+export const getStaticPaths = () => SCORES.map((score) => ({ params: { score: `${score}` }, props: { score } }));
+const { score } = Astro.props as { score: number };
+---
+
+<Game lang="es" score={score} />
