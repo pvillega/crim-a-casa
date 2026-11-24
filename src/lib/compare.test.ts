@@ -166,3 +166,16 @@ test("Spain's violent robbery gets no verdict against European twins, whose robb
   // Against the UK and the US the same Balance figure keeps its verdict.
   assert.notEqual(duel(load("es-catalonia"), load("gb-greater-london"), "rob")!.grade, "C");
 });
+
+test("Swiss vehicle theft gets no verdict, because Eurostat's Swiss figure counts e-bikes and e-scooters", () => {
+  const load = (id: string): DuelInput => ({ id, observations: JSON.parse(readFileSync(new URL(`../data/observations/${id}.json`, import.meta.url), "utf8")) });
+  // Before: Catalonia A against Switzerland (Eurostat both sides, "4.2× higher in Switzerland") and Barcelona B against Zurich.
+  for (const [home, twin] of [["es-catalonia", "ch-switzerland"], ["es-barcelona", "ch-zurich"]]) {
+    const d = duel(load(home), load(twin), "veh")!;
+    assert.equal(d.grade, "C", `${home} vs ${twin}`);
+    assert.deepEqual(d.verdict, { kind: "none", reason: "not-comparable" });
+    assert.ok(d.caveats.includes("ch-vehicle-theft-ebikes"));
+  }
+  // Austria counts motor vehicles and mopeds, as Spain does, and keeps its verdict.
+  assert.equal(duel(load("es-catalonia"), load("at-austria"), "veh")!.verdict.kind, "higher");
+});

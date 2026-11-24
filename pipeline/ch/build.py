@@ -7,6 +7,8 @@ Reads data/eu/eurostat/ and data/switzerland/bfs/; writes src/data/{regions,obse
 - The PKS (family `ch-pks`) adds robbery and all StGB offences for every year up to 2025. Other PKS articles do not
   match the site's measures: Einbruchdiebstahl covers every kind of premises, Fahrzeugdiebstahl includes bicycles,
   and Tötungsdelikte include attempts.
+- Eurostat's vehicle theft is Fahrzeugdiebstahl without bicycles, which still counts e-bikes and e-scooters (84% of it
+  in 2024), so every Swiss vehicle theft row is flagged not-comparable (caveat ch-vehicle-theft-ebikes).
 - Factors: accused persons by PKS residence group (arrests stage), with residents-only shares, plus Eurostat
   convictions by citizenship for Switzerland.
 """
@@ -242,7 +244,22 @@ SOURCES = {
                         "https://www.pxweb.bfs.admin.ch/pxweb/en/px-x-0103010000_101/",
                         BFS_LICENCE, BFS_ATTRIBUTION, "ch-statpop", "population"),
 }
+CAVEAT_VEHICLE = "ch-vehicle-theft-ebikes"
 CAVEATS = {
+    CAVEAT_VEHICLE: caveat(
+        "strong",
+        {
+            "ca": "La xifra suïssa de robatori de vehicles inclou bicicletes i patinets elèctrics; l'espanyola no. No es pot comparar.",
+            "es": "La cifra suiza de sustracción de vehículos incluye bicicletas y patinetes eléctricos; la española no. No se puede comparar.",
+            "en": "Switzerland's vehicle theft figure includes e-bikes and e-scooters; Spain's does not, so they cannot be compared.",
+        },
+        {
+            "ca": "La xifra suïssa d'Eurostat és el total de robatoris de vehicles de l'Oficina Federal d'Estadística menys les bicicletes (354,9 per 100.000 el 2024). La llei suïssa classifica les bicicletes i els patinets elèctrics com a ciclomotors, i el 2024 en van ser 26.761 dels 32.053 robatoris, un 84%. Cotxes, camions, motos i ciclomotors de gasolina en van ser 4.757 (53 per 100.000). Espanya i Àustria compten només vehicles de motor i ciclomotors: a Espanya, les bicicletes i els patinets elèctrics no són vehicles de motor i robar-ne un és un furt. L'auge de les bicicletes elèctriques explica també que la taxa suïssa es multipliqués per 4,7 entre el 2015 i el 2024. Per això el robatori de vehicles entre Suïssa i un altre país té grau C.",
+            "es": "La cifra suiza de Eurostat es el total de sustracciones de vehículos de la Oficina Federal de Estadística menos las bicicletas (354,9 por 100.000 en 2024). La ley suiza clasifica las bicicletas y los patinetes eléctricos como ciclomotores, y en 2024 fueron 26.761 de las 32.053 sustracciones, un 84%. Coches, camiones, motos y ciclomotores de gasolina fueron 4.757 (53 por 100.000). España y Austria cuentan solo vehículos a motor y ciclomotores: en España, las bicicletas y los patinetes eléctricos no son vehículos a motor y robar uno es un hurto. El auge de las bicicletas eléctricas explica también que la tasa suiza se multiplicara por 4,7 entre 2015 y 2024. Por eso la sustracción de vehículos entre Suiza y otro país tiene grado C.",
+            "en": "Eurostat's Swiss figure is the Federal Statistical Office's vehicle theft total minus bicycles (354.9 per 100,000 in 2024). Swiss law classes e-bikes and e-scooters as mopeds, and in 2024 they were 26,761 of those 32,053 thefts, 84%. Cars, lorries, motorcycles and petrol mopeds came to 4,757 (53 per 100,000). Spain and Austria count only motor vehicles and mopeds: in Spain e-bikes and e-scooters are not motor vehicles, and taking one is ordinary theft. The e-bike boom is also why the Swiss rate grew 4.7 times from 2015 to 2024. So vehicle theft between Switzerland and another country is graded C.",
+        },
+        "https://www.bfs.admin.ch/bfs/en/home/statistics/crime-criminal-justice/police.html",
+    ),
     "ch-pks-residence-groups": caveat(
         "warn",
         {
@@ -286,6 +303,21 @@ CAVEATS = {
 }
 
 
+def swiss_vehicles(measure, o):
+    # Eurostat's Swiss vehicle theft is PKS Fahrzeugdiebstahl without bicycles, so it includes e-bikes and e-scooters.
+    if measure == "veh":
+        o["flags"].append("not-comparable")
+        o["caveats"].append(CAVEAT_VEHICLE)
+
+
+def bfs_vehicles_without_bicycles(year):
+    """BFS rate per 100,000 for "Fahrzeugdiebstahl (ohne Fahrrad)", Switzerland (selected offences by canton)."""
+    rows = read_sheets(BFS / "pks_selected_offences_cantons_2009-2025.xlsx", ["19.2.1.1.3"])["19.2.1.1.3"]
+    start = next(i for i, r in enumerate(rows) if r and r[0] == "davon Fahrzeugdiebstahl (ohne Fahrrad) (Art. 139)")
+    row = next(r for r in rows[start + 1:] if r and r[0] and r[0].split()[0] == str(year))
+    return float(row[1]) * 100
+
+
 def main():
     offences = years_table(BFS / "pks_offences_stgb_by_canton_2009-2025.csv", 4)
     accused = years_table(BFS / "pks_accused_stgb_by_offence_canton_residence_group_2009-2025.csv", 5)
@@ -298,7 +330,7 @@ def main():
     write("regions/ch-switzerland.json", region(
         "ch-switzerland", "L", "twin", None, "CH", ("Suïssa", "Suiza", "Switzerland"),
         eurostat_populations("CH"), map="ch-switzerland"))
-    write("observations/ch-switzerland.json", sort_obs(eurostat_observations("CH") + pks_observations(offences, pop, "Schweiz")))
+    write("observations/ch-switzerland.json", sort_obs(eurostat_observations("CH", swiss_vehicles) + pks_observations(offences, pop, "Schweiz")))
     swiss_split = residence_split(accused, pop, "Schweiz")
     write("factors/ch-switzerland.json", swiss_split + nationality_split() + ctz_factors("CH", ("convictions",)))
 
@@ -318,7 +350,7 @@ def main():
             r = region(rid, "none", "part", "ch-switzerland", "CH", names, eurostat_populations(nuts))
         write(f"factors/{rid}.json", residence_split(accused, pop, name))
         write(f"regions/{rid}.json", r)
-        write(f"observations/{rid}.json", sort_obs(eurostat_observations(nuts) + pks_observations(offences, pop, name)))
+        write(f"observations/{rid}.json", sort_obs(eurostat_observations(nuts, swiss_vehicles) + pks_observations(offences, pop, name)))
 
     # Figures in the design (Who page): non-residents are 19.8% of accused in 2025; all foreign nationals are 2.1 times
     # their share of residents, foreign residents alone 1.2 times.
@@ -329,6 +361,11 @@ def main():
     foreign_res = 1 - res("nationals")
     assert round((1 - share("nationals")) / foreign_res, 1) == 2.1
     assert round(share("foreign-residents") / res("foreign-residents"), 1) == 1.2
+    # Eurostat's Swiss vehicle theft is the BFS row without bicycles (357.4 against 354.9 per 100,000 in 2024; the BFS
+    # rounds its rates), so it still holds e-bikes and e-scooters. The caveat quotes these figures.
+    veh = {o["period"]["year"]: o for o in eurostat_observations("CH") if o["measure"] == "veh"}
+    assert (veh[2024]["count"], veh[2024]["rate"], veh[2015]["rate"]) == (31807, 354.9, 76.28)
+    assert abs(bfs_vehicles_without_bicycles(2024) / veh[2024]["rate"] - 1) < 0.01
     print("ch: wrote Switzerland and", len(cantons), "cantons")
 
 

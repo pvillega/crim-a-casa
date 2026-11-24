@@ -828,8 +828,12 @@
     "sourceId": "eurostat-crim-gen-reg",
     "family": "eurostat",
     "provisional": false,
-    "flags": [],
-    "caveats": []
+    "flags": [
+      "not-comparable"
+    ],
+    "caveats": [
+      "ch-vehicle-theft-ebikes"
+    ]
   },
   {
     "measure": "veh",
@@ -844,8 +848,12 @@
     "sourceId": "eurostat-crim-gen-reg",
     "family": "eurostat",
     "provisional": false,
-    "flags": [],
-    "caveats": []
+    "flags": [
+      "not-comparable"
+    ],
+    "caveats": [
+      "ch-vehicle-theft-ebikes"
+    ]
   },
   {
     "measure": "veh",
@@ -860,8 +868,12 @@
     "sourceId": "eurostat-crim-gen-reg",
     "family": "eurostat",
     "provisional": false,
-    "flags": [],
-    "caveats": []
+    "flags": [
+      "not-comparable"
+    ],
+    "caveats": [
+      "ch-vehicle-theft-ebikes"
+    ]
   },
   {
     "measure": "veh",
@@ -876,8 +888,12 @@
     "sourceId": "eurostat-crim-gen-reg",
     "family": "eurostat",
     "provisional": false,
-    "flags": [],
-    "caveats": []
+    "flags": [
+      "not-comparable"
+    ],
+    "caveats": [
+      "ch-vehicle-theft-ebikes"
+    ]
   },
   {
     "measure": "veh",
@@ -892,8 +908,12 @@
     "sourceId": "eurostat-crim-gen-reg",
     "family": "eurostat",
     "provisional": false,
-    "flags": [],
-    "caveats": []
+    "flags": [
+      "not-comparable"
+    ],
+    "caveats": [
+      "ch-vehicle-theft-ebikes"
+    ]
   },
   {
     "measure": "veh",
@@ -908,8 +928,12 @@
     "sourceId": "eurostat-crim-gen-reg",
     "family": "eurostat",
     "provisional": false,
-    "flags": [],
-    "caveats": []
+    "flags": [
+      "not-comparable"
+    ],
+    "caveats": [
+      "ch-vehicle-theft-ebikes"
+    ]
   },
   {
     "measure": "veh",
@@ -924,8 +948,12 @@
     "sourceId": "eurostat-crim-gen-reg",
     "family": "eurostat",
     "provisional": false,
-    "flags": [],
-    "caveats": []
+    "flags": [
+      "not-comparable"
+    ],
+    "caveats": [
+      "ch-vehicle-theft-ebikes"
+    ]
   },
   {
     "measure": "veh",
@@ -940,8 +968,12 @@
     "sourceId": "eurostat-crim-gen-reg",
     "family": "eurostat",
     "provisional": false,
-    "flags": [],
-    "caveats": []
+    "flags": [
+      "not-comparable"
+    ],
+    "caveats": [
+      "ch-vehicle-theft-ebikes"
+    ]
   },
   {
     "measure": "veh",
@@ -956,8 +988,12 @@
     "sourceId": "eurostat-crim-gen-reg",
     "family": "eurostat",
     "provisional": false,
-    "flags": [],
-    "caveats": []
+    "flags": [
+      "not-comparable"
+    ],
+    "caveats": [
+      "ch-vehicle-theft-ebikes"
+    ]
   },
   {
     "measure": "veh",
@@ -972,8 +1008,12 @@
     "sourceId": "eurostat-crim-gen-reg",
     "family": "eurostat",
     "provisional": false,
-    "flags": [],
-    "caveats": []
+    "flags": [
+      "not-comparable"
+    ],
+    "caveats": [
+      "ch-vehicle-theft-ebikes"
+    ]
   },
   {
     "measure": "asl",

@@ -1,0 +1,14 @@
+{
+  "severity": "strong",
+  "short": {
+    "ca": "La xifra suïssa de robatori de vehicles inclou bicicletes i patinets elèctrics; l'espanyola no. No es pot comparar.",
+    "es": "La cifra suiza de sustracción de vehículos incluye bicicletas y patinetes eléctricos; la española no. No se puede comparar.",
+    "en": "Switzerland's vehicle theft figure includes e-bikes and e-scooters; Spain's does not, so they cannot be compared."
+  },
+  "long": {
+    "ca": "La xifra suïssa d'Eurostat és el total de robatoris de vehicles de l'Oficina Federal d'Estadística menys les bicicletes (354,9 per 100.000 el 2024). La llei suïssa classifica les bicicletes i els patinets elèctrics com a ciclomotors, i el 2024 en van ser 26.761 dels 32.053 robatoris, un 84%. Cotxes, camions, motos i ciclomotors de gasolina en van ser 4.757 (53 per 100.000). Espanya i Àustria compten només vehicles de motor i ciclomotors: a Espanya, les bicicletes i els patinets elèctrics no són vehicles de motor i robar-ne un és un furt. L'auge de les bicicletes elèctriques explica també que la taxa suïssa es multipliqués per 4,7 entre el 2015 i el 2024. Per això el robatori de vehicles entre Suïssa i un altre país té grau C.",
+    "es": "La cifra suiza de Eurostat es el total de sustracciones de vehículos de la Oficina Federal de Estadística menos las bicicletas (354,9 por 100.000 en 2024). La ley suiza clasifica las bicicletas y los patinetes eléctricos como ciclomotores, y en 2024 fueron 26.761 de las 32.053 sustracciones, un 84%. Coches, camiones, motos y ciclomotores de gasolina fueron 4.757 (53 por 100.000). España y Austria cuentan solo vehículos a motor y ciclomotores: en España, las bicicletas y los patinetes eléctricos no son vehículos a motor y robar uno es un hurto. El auge de las bicicletas eléctricas explica también que la tasa suiza se multiplicara por 4,7 entre 2015 y 2024. Por eso la sustracción de vehículos entre Suiza y otro país tiene grado C.",
+    "en": "Eurostat's Swiss figure is the Federal Statistical Office's vehicle theft total minus bicycles (354.9 per 100,000 in 2024). Swiss law classes e-bikes and e-scooters as mopeds, and in 2024 they were 26,761 of those 32,053 thefts, 84%. Cars, lorries, motorcycles and petrol mopeds came to 4,757 (53 per 100,000). Spain and Austria count only motor vehicles and mopeds: in Spain e-bikes and e-scooters are not motor vehicles, and taking one is ordinary theft. The e-bike boom is also why the Swiss rate grew 4.7 times from 2015 to 2024. So vehicle theft between Switzerland and another country is graded C."
+  },
+  "link": "https://www.bfs.admin.ch/bfs/en/home/statistics/crime-criminal-justice/police.html"
+}

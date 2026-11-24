@@ -48,6 +48,7 @@ Every twin's `map` is its own id (WP5 geometry). Populations are Eurostat's 1 Ja
 
 - Eurostat, 2015 to 2024, for hom, rob, bur, the, veh, asl. Eurostat letter flags become `series-break` (b) and `estimated` (e); `p` sets `provisional`.
 - `ch-pks`, 2015 to 2025, for Switzerland and every canton: robbery (Art. 140) and all Criminal Code offences (`tot`). Rates use residents on 31 December of the year before, as the BFS does, which equals Eurostat's 1 January population. Other PKS articles are left out because they do not match the measures: burglary (Einbruchdiebstahl) covers every kind of premises, vehicle theft (Fahrzeugdiebstahl) includes bicycles, and homicide (Tötungsdelikte) includes attempts.
+- Swiss vehicle theft (Eurostat, Switzerland and every canton) carries the flag `not-comparable` and the caveat `ch-vehicle-theft-ebikes`. Eurostat's figure is the PKS Fahrzeugdiebstahl without bicycles (BFS 357.4 against Eurostat 354.9 per 100,000 in 2024), and Swiss law classes e-bikes and e-scooters as mopeds: in 2024 they were 26,761 of its 32,053 thefts (BFS PKS 2024 report, table T 26). Spain's Balance counts only motor vehicles and mopeds (arts. 244, 253 and 254), so do Austria's 1,624 (Bundeskriminalamt: 882 cars, 904 motorcycles and mopeds, 85 lorries including attempts; bicycles apart). The Swiss rate grew 4.7 times from 2015 to 2024, no other twin's did.
 
 ## National sources beside Eurostat (`pipeline/eu/national.py`)
 
