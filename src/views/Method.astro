@@ -6,11 +6,11 @@ import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import GradeBadge from "../components/viz/GradeBadge.astro";
 import type { Locale } from "../i18n";
-import { grades, stages } from "../i18n/common";
-import { csvHref, groupOf, method, sourceGroups } from "../i18n/method";
+import { bases, counted, grades, groups as groupNames, separation, stages } from "../i18n/common";
+import { csvHref, groupOf, kindGroups, method, MIN_RESIDENT_SHARE, sourceGroups, whoCaveats } from "../i18n/method";
 import { MIN_EVENTS, SAME_BAND } from "../lib/compare";
 import { formatNumber, formatRate, formatShare } from "../lib/format";
-import type { Grade } from "../lib/types";
+import type { Basis, Grade } from "../lib/types";
 
 interface Props {
   lang: Locale;
@@ -30,7 +30,7 @@ const [sources, caveats, regions, observations, factors, measures, grading] = aw
 ]);
 
 // Anchors are record ids; the page's own section ids must not collide with them.
-const anchors = ["sources", "method", "caveats", "downloads", ...sourceGroups.map((g) => `group-${g}`)];
+const anchors = ["sources", "method", "who", "caveats", "downloads", ...sourceGroups.map((g) => `group-${g}`)];
 for (const id of [...sources, ...caveats].map((e) => e.id)) {
   if (anchors.includes(id)) throw new Error(`Sources and method page: anchor "${id}" is used twice`);
   anchors.push(id);
@@ -132,6 +132,29 @@ const regionsWithCsv = observations
   .map((o) => ({ id: o.id, name: regionById.get(o.id)!.name[lang] }))
   .sort((a, b) => a.name.localeCompare(b.name, lang));
 const per = (n: number) => formatNumber(lang, n);
+
+// "Who is counted": the countries each basis is used for, read from the factors that have a count,
+// as the counted groups or as a resident population.
+const countryName = new Intl.DisplayNames([lang], { type: "region" });
+const basisCountries = new Map<Basis, Set<string>>();
+for (const f of factors)
+  for (const x of f.data)
+    if (x.numerator)
+      for (const b of [x.basis, ...x.denominators.map((d) => d.basis)])
+        basisCountries.set(b, (basisCountries.get(b) ?? new Set()).add(countryName.of(regionById.get(f.id)!.country)!));
+const basisList: Basis[] = ["nationality", "residence", "birth", "background"];
+// The separation tag each basis carries on the Who page; country of birth is only a resident population.
+const basisSeparation: Partial<Record<Basis, keyof (typeof separation)["en"]>> = {
+  nationality: "not-separated",
+  residence: "separated",
+  background: "residents-only",
+};
+// Each shared caveat is linked where the text explains it, once WP0's record exists.
+const whoLink = (key: keyof typeof whoCaveats) => {
+  const c = caveatById.get(whoCaveats[key]);
+  return c ? { id: whoCaveats[key], text: c.short[lang] } : null;
+};
+const wl = Object.fromEntries((Object.keys(whoCaveats) as (keyof typeof whoCaveats)[]).map((k) => [k, whoLink(k)]));
 const gradesList: Grade[] = ["A", "B", "C"];
 ---
 
@@ -140,7 +163,7 @@ const gradesList: Grade[] = ["A", "B", "C"];
     <h1>{t.title}</h1>
     <p class="lead">{t.lead(sources.length)}</p>
     <nav class="chips" aria-label={t.title}>
-      {(["sources", "method", "caveats", "downloads"] as const).map((k) => <a class="chip" href={`#${k}`}>{t.toc[k]}</a>)}
+      {(["sources", "method", "who", "caveats", "downloads"] as const).map((k) => <a class="chip" href={`#${k}`}>{t.toc[k]}</a>)}
     </nav>
 
     <section id="sources" aria-labelledby="sources-h">
@@ -263,6 +286,86 @@ const gradesList: Grade[] = ["A", "B", "C"];
       <h3>{t.rulesTitle}</h3>
       <ul class="rules">
         {t.rules(MIN_EVENTS, formatShare(lang, SAME_BAND, 0)).map((r) => <li>{r}</li>)}
+      </ul>
+    </section>
+
+    <section id="who" aria-labelledby="who-h">
+      <h2 id="who-h">{t.who.title}</h2>
+      <p class="lead">{t.who.lead}</p>
+
+      <h3>{t.who.kindsTitle}</h3>
+      <div class="grades">
+        {
+          t.who.kinds.map((k, i) => {
+            const c = [wl.naturalised, null, wl.nonResidents][i];
+            return (
+              <div class="grade-row">
+                <div>
+                  <b>{groupNames[lang][kindGroups[i]]}</b>
+                </div>
+                <div>
+                  <p>{k.text}</p>
+                  {c && (
+                    <p class="dim">
+                      <a href={`#${c.id}`}>{c.text}</a>
+                    </p>
+                  )}
+                </div>
+              </div>
+            );
+          })
+        }
+      </div>
+      <p class="dim">{t.who.local}</p>
+
+      <h3>{t.who.basesTitle}</h3>
+      <div class="grades">
+        {
+          basisList.map((b) => {
+            const countries = [...(basisCountries.get(b) ?? [])].sort((x, y) => x.localeCompare(y, lang));
+            const c = b === "nationality" ? wl.visitors : null;
+            return (
+              <div class="grade-row">
+                <div class="tags">
+                  <span class="stage">{bases[lang][b]}</span>
+                  {basisSeparation[b] && <span class="stage tag">{separation[lang][basisSeparation[b]!]}</span>}
+                </div>
+                <div>
+                  <p>{t.who.bases[b]}</p>
+                  <p class="dim">{countries.length ? `${t.who.usedIn}: ${countries.join(", ")}` : t.who.notUsed}</p>
+                  {c && (
+                    <p class="dim">
+                      <a href={`#${c.id}`}>{c.text}</a>
+                    </p>
+                  )}
+                </div>
+              </div>
+            );
+          })
+        }
+      </div>
+
+      <h3>{t.who.ratioTitle}</h3>
+      <p class="dim">{t.who.ratio(MIN_EVENTS, formatShare(lang, MIN_RESIDENT_SHARE))}</p>
+
+      <h3>{t.who.partsTitle}</h3>
+      <p class="dim">{t.who.parts}</p>
+
+      <p class="dim">
+        {t.who.countedLead}{" "}
+        {(["people", "events", "offences"] as const).map((u) => <span class="stage tag">{counted[lang][u]}</span>)}
+      </p>
+
+      <h3>{t.who.peopleTitle}</h3>
+      <p class="dim">{t.who.people}</p>
+      <ul class="rules">
+        {
+          [wl.people, wl.adjusted].filter((c) => c).map((c) => (
+            <li>
+              <a href={`#${c!.id}`}>{c!.text}</a>
+            </li>
+          ))
+        }
       </ul>
     </section>
 
@@ -404,6 +507,15 @@ const gradesList: Grade[] = ["A", "B", "C"];
     border-radius: var(--radius-pill);
     font-size: var(--fs-1);
     color: var(--text);
+  }
+  .method .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .method .tag {
+    color: var(--dim);
+    border-style: dashed;
   }
   .method .meta {
     display: flex;
