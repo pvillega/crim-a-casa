@@ -1,0 +1,14 @@
+{
+  "severity": "strong",
+  "short": {
+    "ca": "Espanya compta com a robatori amb violència les estrebades; molts països les compten com a furt. No es pot comparar.",
+    "es": "España cuenta como robo con violencia los tirones; muchos países los cuentan como hurto. No se puede comparar.",
+    "en": "Spain counts bag snatches as violent robbery; many countries count them as theft, so the figures cannot be compared."
+  },
+  "long": {
+    "ca": "Espanya envia a Eurostat la mateixa xifra que el Balanç de Criminalitat (24.734 robatoris amb violència o intimidació a Catalunya el 2024). Amb aquesta definició, la taxa catalana és de 7 a 45 vegades la de cada país europeu (Hongria 6,9, Txèquia 12,7, Suïssa 23,6 per 100.000), una diferència massa gran i massa regular per ser real. Per això el robatori amb violència entre Espanya i un bessó europeu té grau C.",
+    "es": "España envía a Eurostat la misma cifra que el Balance de Criminalidad (24.734 robos con violencia o intimidación en Cataluña en 2024). Con esa definición, la tasa catalana es de 7 a 45 veces la de cada país europeo (Hungría 6,9, Chequia 12,7, Suiza 23,6 por 100.000), una diferencia demasiado grande y regular para ser real. Por eso el robo con violencia entre España y un gemelo europeo tiene grado C.",
+    "en": "Spain sends Eurostat the same count as the Ministry's Balance (24,734 robberies with violence or intimidation in Catalonia in 2024). With that definition Catalonia's rate is 7 to 45 times every European country's (Hungary 6.9, Czechia 12.7, Switzerland 23.6 per 100,000), a gap too large and too regular to be real. So violent robbery between Spain and a European twin is graded C."
+  },
+  "link": null
+}

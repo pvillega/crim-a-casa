@@ -31,6 +31,7 @@ SRC_GEN_REG = "eurostat-crim-gen-reg"
 SRC_OFF_CAT = "eurostat-crim-off-cat"
 SRC_POP = "eurostat-demo-r-pjanaggr3"
 CAVEAT_THEFT_ES = "eurostat-theft-spain"
+CAVEAT_ROBBERY_ES = "eurostat-robbery-spain"
 
 
 def read_tsv(name):

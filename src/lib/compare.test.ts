@@ -154,3 +154,15 @@ test("seed data reproduces the design's Catalonia vs New York verdicts", () => {
   assert.deepEqual([bcn.pooled, bcn.years, bcn.a.small], [true, [2023, 2025], false]);
   assert.equal(bcn.verdict.kind === "higher" && bcn.verdict.side, "b");
 });
+
+test("Spain's violent robbery gets no verdict against European twins, whose robbery leaves out snatch thefts", () => {
+  const load = (id: string): DuelInput => ({ id, observations: JSON.parse(readFileSync(new URL(`../data/observations/${id}.json`, import.meta.url), "utf8")) });
+  // Before: Barcelona 56× Prague (Balance against Eurostat, B) and Catalonia 44× Hungary (Eurostat both sides, A).
+  for (const [home, twin] of [["es-barcelona", "cz-prague"], ["es-catalonia", "hu-hungary"], ["es-barcelona", "ch-zurich"]]) {
+    const d = duel(load(home), load(twin), "rob")!;
+    assert.equal(d.grade, "C", `${home} vs ${twin}`);
+    assert.deepEqual(d.verdict, { kind: "none", reason: "not-comparable" });
+  }
+  // Against the UK and the US the same Balance figure keeps its verdict.
+  assert.notEqual(duel(load("es-catalonia"), load("gb-greater-london"), "rob")!.grade, "C");
+});

@@ -611,8 +611,10 @@
       "es-balance",
       "ch-pks"
     ],
-    "grade": "B",
-    "caveats": []
+    "grade": "C",
+    "caveats": [
+      "eurostat-robbery-spain"
+    ]
   },
   {
     "measure": "bur",
@@ -658,8 +660,10 @@
       "es-balance",
       "eurostat"
     ],
-    "grade": "B",
-    "caveats": []
+    "grade": "C",
+    "caveats": [
+      "eurostat-robbery-spain"
+    ]
   },
   {
     "measure": "bur",

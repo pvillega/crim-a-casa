@@ -149,6 +149,6 @@ test("split checks catch broken splits", () => {
   assert.match(splitProblems([e("nationals", 500), e("foreign", 400), e("ma", 5, { parent: "africa" })]).join(), /parent africa is not in the split/);
   const otherTotal = { count: 400, total: 999, unit: "events", unknownShare: 0.1 };
   assert.match(splitProblems([e("nationals", 500), e("foreign", 400, { numerator: otherTotal })]).join(), /share one numerator.total/);
-  assert.match(splitProblems([e("nationals", 500), e("foreign", 400), e("morocco", 5, { parent: "foreign" })]).join(), /legacy groups/);
+  assert.match(splitProblems([e("nationals", 500), e("foreign", 400), e("non-citizen", 5, { parent: "foreign" })]).join(), /legacy groups/);
   assert.match(splitProblems([e("non-residents", 5)]).join(), /no denominators/);
 });

@@ -173,8 +173,12 @@
       "sourceId": "eurostat-crim-gen-reg",
       "family": "eurostat",
       "provisional": false,
-      "flags": [],
-      "caveats": []
+      "flags": [
+        "not-comparable"
+      ],
+      "caveats": [
+        "eurostat-robbery-spain"
+      ]
     },
     {
       "measure": "rob",
@@ -189,8 +193,12 @@
       "sourceId": "eurostat-crim-gen-reg",
       "family": "eurostat",
       "provisional": false,
-      "flags": [],
-      "caveats": []
+      "flags": [
+        "not-comparable"
+      ],
+      "caveats": [
+        "eurostat-robbery-spain"
+      ]
     },
     {
       "measure": "rob",
@@ -205,8 +213,12 @@
       "sourceId": "eurostat-crim-gen-reg",
       "family": "eurostat",
       "provisional": false,
-      "flags": [],
-      "caveats": []
+      "flags": [
+        "not-comparable"
+      ],
+      "caveats": [
+        "eurostat-robbery-spain"
+      ]
     },
     {
       "measure": "rob",
@@ -221,8 +233,12 @@
       "sourceId": "eurostat-crim-gen-reg",
       "family": "eurostat",
       "provisional": false,
-      "flags": [],
-      "caveats": []
+      "flags": [
+        "not-comparable"
+      ],
+      "caveats": [
+        "eurostat-robbery-spain"
+      ]
     },
     {
       "measure": "rob",
@@ -237,8 +253,12 @@
       "sourceId": "eurostat-crim-gen-reg",
       "family": "eurostat",
       "provisional": false,
-      "flags": [],
-      "caveats": []
+      "flags": [
+        "not-comparable"
+      ],
+      "caveats": [
+        "eurostat-robbery-spain"
+      ]
     },
     {
       "measure": "rob",
@@ -253,8 +273,12 @@
       "sourceId": "eurostat-crim-gen-reg",
       "family": "eurostat",
       "provisional": false,
-      "flags": [],
-      "caveats": []
+      "flags": [
+        "not-comparable"
+      ],
+      "caveats": [
+        "eurostat-robbery-spain"
+      ]
     },
     {
       "measure": "rob",
@@ -269,8 +293,12 @@
       "sourceId": "eurostat-crim-gen-reg",
       "family": "eurostat",
       "provisional": false,
-      "flags": [],
-      "caveats": []
+      "flags": [
+        "not-comparable"
+      ],
+      "caveats": [
+        "eurostat-robbery-spain"
+      ]
     },
     {
       "measure": "rob",
@@ -285,8 +313,12 @@
       "sourceId": "eurostat-crim-gen-reg",
       "family": "eurostat",
       "provisional": false,
-      "flags": [],
-      "caveats": []
+      "flags": [
+        "not-comparable"
+      ],
+      "caveats": [
+        "eurostat-robbery-spain"
+      ]
     },
     {
       "measure": "rob",
@@ -301,8 +333,12 @@
       "sourceId": "eurostat-crim-gen-reg",
       "family": "eurostat",
       "provisional": false,
-      "flags": [],
-      "caveats": []
+      "flags": [
+        "not-comparable"
+      ],
+      "caveats": [
+        "eurostat-robbery-spain"
+      ]
     },
     {
       "measure": "rob",
@@ -317,8 +353,12 @@
       "sourceId": "eurostat-crim-gen-reg",
       "family": "eurostat",
       "provisional": false,
-      "flags": [],
-      "caveats": []
+      "flags": [
+        "not-comparable"
+      ],
+      "caveats": [
+        "eurostat-robbery-spain"
+      ]
     },
     {
       "measure": "bur",
@@ -1175,8 +1215,12 @@
       "sourceId": "eurostat-crim-gen-reg",
       "family": "eurostat",
       "provisional": false,
-      "flags": [],
-      "caveats": []
+      "flags": [
+        "not-comparable"
+      ],
+      "caveats": [
+        "eurostat-robbery-spain"
+      ]
     },
     {
       "measure": "rob",
@@ -1191,8 +1235,12 @@
       "sourceId": "eurostat-crim-gen-reg",
       "family": "eurostat",
       "provisional": false,
-      "flags": [],
-      "caveats": []
+      "flags": [
+        "not-comparable"
+      ],
+      "caveats": [
+        "eurostat-robbery-spain"
+      ]
     },
     {
       "measure": "rob",
@@ -1207,8 +1255,12 @@
       "sourceId": "eurostat-crim-gen-reg",
       "family": "eurostat",
       "provisional": false,
-      "flags": [],
-      "caveats": []
+      "flags": [
+        "not-comparable"
+      ],
+      "caveats": [
+        "eurostat-robbery-spain"
+      ]
     },
     {
       "measure": "rob",
@@ -1223,8 +1275,12 @@
       "sourceId": "eurostat-crim-gen-reg",
       "family": "eurostat",
       "provisional": false,
-      "flags": [],
-      "caveats": []
+      "flags": [
+        "not-comparable"
+      ],
+      "caveats": [
+        "eurostat-robbery-spain"
+      ]
     },
     {
       "measure": "rob",
@@ -1239,8 +1295,12 @@
       "sourceId": "eurostat-crim-gen-reg",
       "family": "eurostat",
       "provisional": false,
-      "flags": [],
-      "caveats": []
+      "flags": [
+        "not-comparable"
+      ],
+      "caveats": [
+        "eurostat-robbery-spain"
+      ]
     },
     {
       "measure": "rob",
@@ -1255,8 +1315,12 @@
       "sourceId": "eurostat-crim-gen-reg",
       "family": "eurostat",
       "provisional": false,
-      "flags": [],
-      "caveats": []
+      "flags": [
+        "not-comparable"
+      ],
+      "caveats": [
+        "eurostat-robbery-spain"
+      ]
     },
     {
       "measure": "rob",
@@ -1271,8 +1335,12 @@
       "sourceId": "eurostat-crim-gen-reg",
       "family": "eurostat",
       "provisional": false,
-      "flags": [],
-      "caveats": []
+      "flags": [
+        "not-comparable"
+      ],
+      "caveats": [
+        "eurostat-robbery-spain"
+      ]
     },
     {
       "measure": "rob",
@@ -1287,8 +1355,12 @@
       "sourceId": "eurostat-crim-gen-reg",
       "family": "eurostat",
       "provisional": false,
-      "flags": [],
-      "caveats": []
+      "flags": [
+        "not-comparable"
+      ],
+      "caveats": [
+        "eurostat-robbery-spain"
+      ]
     },
     {
       "measure": "rob",
@@ -1303,8 +1375,12 @@
       "sourceId": "eurostat-crim-gen-reg",
       "family": "eurostat",
       "provisional": false,
-      "flags": [],
-      "caveats": []
+      "flags": [
+        "not-comparable"
+      ],
+      "caveats": [
+        "eurostat-robbery-spain"
+      ]
     },
     {
       "measure": "rob",
@@ -1319,8 +1395,12 @@
       "sourceId": "eurostat-crim-gen-reg",
       "family": "eurostat",
       "provisional": false,
-      "flags": [],
-      "caveats": []
+      "flags": [
+        "not-comparable"
+      ],
+      "caveats": [
+        "eurostat-robbery-spain"
+      ]
     },
     {
       "measure": "bur",
