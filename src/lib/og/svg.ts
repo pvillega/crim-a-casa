@@ -192,14 +192,17 @@ function bars(card: Extract<Card, { kind: "bars" }>): string {
 
 /**
  * The maps side by side in the right panel, from `top` to `bottom`: each with its name in its tone above it,
- * and below them the licence credits the geometry asks for (OpenStreetMap's ODbL).
+ * and below them the licence credits the geometry asks for, each wrapped onto at most two lines.
  */
 function mapsPanel(maps: CardMap[], top: number, bottom: number): string {
   const credits = [...new Set(maps.flatMap((m) => (m.credit ? [m.credit] : [])))];
   const gap = 16;
   const w = (WIDTH - P - MAPS_X - gap * (maps.length - 1)) / maps.length;
   const mapTop = top + 22;
-  const h = bottom - mapTop - (credits.length ? 20 : 0);
+  const creditW = WIDTH - P - MAPS_X;
+  // Every credit in full (licences require the wording), at most two lines each.
+  const creditLines = credits.flatMap((c) => wrap(c, creditW, 11, 400, 2));
+  const h = bottom - mapTop - (creditLines.length ? creditLines.length * 13 + 6 : 0);
   let svg = "";
   for (const [i, m] of maps.entries()) {
     const planar = loadPlanar(m.mapId);
@@ -210,7 +213,8 @@ function mapsPanel(maps: CardMap[], top: number, bottom: number): string {
     const map = renderSvg(planar, buildScene(planar, m.input), view, `og${i}`);
     svg += map.replace("<svg ", `<svg x="${n(x)}" y="${n(mapTop)}" `);
   }
-  if (credits.length) svg += text(WIDTH - P, bottom - 4, credits.join(" · "), fitSize(credits.join(" · "), WIDTH - P - MAPS_X, 14, 10), { fill: C.dim, anchor: "end" });
+  for (const [i, line] of creditLines.entries())
+    svg += text(WIDTH - P, bottom - 6 - (creditLines.length - 1 - i) * 13, line, 11, { fill: C.dim, anchor: "end" });
   return svg;
 }
 

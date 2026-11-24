@@ -23,8 +23,9 @@ interface Attribution {
   sources: Record<string, { attribution: string }>;
   maps: Record<string, string[]>;
 }
-// The sources whose licence asks for the credit on the image itself: ODbL for OpenStreetMap-derived maps.
-const CREDITED = new Set(["osm"]);
+// Sources whose credit is printed on the image itself: ODbL (OpenStreetMap), CC BY 4.0 (ICGC, Open Data BCN)
+// and the Open Government Licence (ONS). The wording is WP5's, from src/data/geo/attribution.json.
+const CREDITED = new Set(["osm", "icgc", "bcn", "ons"]);
 
 let attribution: Attribution | undefined;
 const planar = new Map<string, PlanarMap | null>();
