@@ -1,0 +1,121 @@
+---
+// Share controls for one page. Uses the Web Share API where the browser has it; otherwise plain links to
+// WhatsApp, Telegram, X and Bluesky. Copy link and download image always. No third-party scripts:
+// the links are ordinary URLs and the only script is the small custom element below.
+// Props: `url` (page path or absolute URL), `text` and `image` from the page's share in src/lib/og/cards.ts.
+import { locales, type Locale } from "../../i18n";
+import { share as strings } from "../../i18n/share";
+
+interface Props {
+  url: string;
+  text: string;
+  image: string;
+  /** Defaults to the language of `url`'s path. */
+  lang?: Locale;
+}
+
+const { url, text, image } = Astro.props;
+const abs = new URL(url, Astro.site);
+const lang = Astro.props.lang ?? locales.find((l) => abs.pathname.startsWith(`/${l}/`)) ?? "ca";
+const t = strings[lang];
+const e = encodeURIComponent;
+const links = [
+  ["WhatsApp", `https://wa.me/?text=${e(`${text} ${abs.href}`)}`],
+  ["Telegram", `https://t.me/share/url?url=${e(abs.href)}&text=${e(text)}`],
+  ["X", `https://x.com/intent/post?text=${e(text)}&url=${e(abs.href)}`],
+  ["Bluesky", `https://bsky.app/intent/compose?text=${e(`${text} ${abs.href}`)}`],
+];
+const file = image.split("/").pop();
+---
+
+<cc-share class="share" data-url={abs.href} data-text={text} data-copied={t.copied}>
+  <button type="button" class="chip primary" data-native hidden>{t.share}</button>
+  <ul class="links" aria-label={t.shareOn}>
+    {
+      links.map(([name, href]) => (
+        <li>
+          <a class="chip" href={href} target="_blank" rel="noopener noreferrer">
+            {name}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <button type="button" class="chip" data-copy hidden>{t.copy}</button>
+  <a class="chip" href={image} download={file}>{t.download}</a>
+  <span class="status" role="status"></span>
+</cc-share>
+
+<script>
+  class CcShare extends HTMLElement {
+    connectedCallback() {
+      const { url = "", text = "", copied = "" } = this.dataset;
+      const native = this.querySelector<HTMLButtonElement>("[data-native]")!;
+      const copy = this.querySelector<HTMLButtonElement>("[data-copy]")!;
+      const links = this.querySelector<HTMLElement>(".links")!;
+      const status = this.querySelector<HTMLElement>(".status")!;
+      if (typeof navigator.share === "function") {
+        native.hidden = false;
+        links.hidden = true;
+        // A dismissed sheet rejects with AbortError; nothing to report.
+        native.addEventListener("click", () => navigator.share({ title: document.title, text, url }).catch(() => {}));
+      }
+      if (navigator.clipboard) {
+        copy.hidden = false;
+        copy.addEventListener("click", () =>
+          navigator.clipboard.writeText(url).then(
+            () => (status.textContent = copied),
+            () => {},
+          ),
+        );
+      }
+    }
+  }
+  if (!customElements.get("cc-share")) customElements.define("cc-share", CcShare);
+</script>
+
+<style>
+  .share {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .links {
+    display: contents;
+    list-style: none;
+  }
+  [hidden] {
+    display: none !important;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    padding: 0 16px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    background: var(--panel);
+    color: var(--text);
+    font: inherit;
+    font-size: var(--fs-2);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .chip:hover {
+    border-color: var(--twin);
+  }
+  .chip:focus-visible {
+    outline: none;
+    box-shadow: var(--focus);
+  }
+  .primary {
+    border-color: var(--twin);
+    color: var(--twin);
+    font-weight: 600;
+  }
+  .status {
+    color: var(--dim);
+    font-size: var(--fs-1);
+  }
+</style>
