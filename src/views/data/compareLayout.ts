@@ -37,6 +37,32 @@ const FACES = {
 export const FLOOR = 3;
 const GRID = 48;
 export const YAW = -0.3;
+/** The phone stage's frame: about 4:3, so it is at least 260 px high on a 328 px wide screen. */
+export const NARROW: Frame = { width: 480, height: 390 };
+/**
+ * The narrowest CSS width each frame is shown at (the 16:10 one from a 481 px window, the phone one on a 320 px
+ * screen). The build lays labels out for it: labels keep their px size, so that is where they take the most room,
+ * and pinned at the edges nearest their columns they only move apart on a wider stage.
+ */
+export const NARROWEST = { wide: 440, narrow: 288 };
+
+/** Label type on the page: the name at 12 px over the figure at 20 px (17 px on a stage under 420 px). */
+const LABEL = { name: 12, figure: 20, small: 17, smallBelow: 420, line: 1.1, gap: 8, edge: 4 };
+/**
+ * A text's width in em of the site's sans serif, rounded up per character class so that it is never short: the
+ * page and the tests measure label boxes with it.
+ */
+export function textEm(text: string): number {
+  let em = 0;
+  for (const ch of text) em += ch === "≈" ? 0.9 : /[ .,'·]/.test(ch) ? 0.4 : /[iljtfrI]/.test(ch) ? 0.4 : /[A-ZÀ-ÖØ-Þ0-9mwMW]/.test(ch) ? 0.74 : 0.6;
+  return em;
+}
+export interface LabelBox {
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
+}
 
 const diagonal = (o: Outline) => {
   const [x0, y0, x1, y1] = bbox(o);
@@ -215,6 +241,9 @@ export interface StageLabel {
   tone: "home" | "twin";
   /** Which way the label opens: the column further left on screen opens left, the other right, at every angle. */
   side: "l" | "r";
+  /** The label's box in frame units, for a stage `px` CSS pixels wide, and which of its vertical edges is pinned. */
+  box: LabelBox;
+  pin: "left" | "right";
   name: string;
   figure: string;
   /** The column's centre line and the top of its top face, on screen, in frame px. */
@@ -239,7 +268,7 @@ const lineOf = (pts: number[][]) => pts.map((p, i) => `${i ? "L" : "M"}${r1(p[0]
  * engine's projection. Labels are returned for the caller to place: home's opens to the left of its column,
  * twin's to the right, so they never cover each other.
  */
-export function stageSvg(s: StageInput, frame: Frame, uid: string, yaw = YAW): Stage {
+export function stageSvg(s: StageInput, frame: Frame, uid: string, yaw = YAW, px = frame.width): Stage {
   const { layout } = s;
   const v = fitView(layout.map, frame, yaw);
   const R = layout.map.radius;
@@ -299,16 +328,53 @@ export function stageSvg(s: StageInput, frame: Frame, uid: string, yaw = YAW): S
         (p.d.small ? `<path d="${topFace}" fill="url(#cc-hatch-${uid})"/>` : "");
     }
     const tp = ring(p.sq, p.h);
-    labels.push({ tone: p.tone, side: "l", name: p.d.name, figure: p.d.figure, x: P(p.x, p.y, p.h)[0], y: Math.min(...tp.map((q) => q[1])) });
+    const box = { x0: 0, y0: 0, x1: 0, y1: 0 };
+    labels.push({ tone: p.tone, side: "l", name: p.d.name, figure: p.d.figure, x: P(p.x, p.y, p.h)[0], y: Math.min(...tp.map((q) => q[1])), box, pin: "right" });
   }
   labels.sort((a, b) => a.x - b.x);
   labels[1].side = "r";
+  placeLabels(labels, frame, px);
   const svg = `<svg viewBox="0 0 ${frame.width} ${frame.height}" width="${frame.width}" height="${frame.height}" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" aria-hidden="true" focusable="false">${body}</svg>`;
   const e = layout.enlarged;
   const scales: Stage["scales"] = e
     ? (["home", "twin"] as const).map((tone) => ({ tone, ...scaleBar(v, { ...layout.map, unitKm: tone === e.side ? 1 / e.factor : 1 }) }))
     : [{ tone: null, ...scaleBar(v, layout.map) }];
   return { svg, labels, scales, view: v };
+}
+
+/**
+ * Boxes for the two labels on a stage `px` CSS pixels wide: the left one ends 4 px past its column's centre line
+ * and the right one starts 4 px before its own, 8 px above the column. Each slides inward only as far as the frame
+ * needs; when the two would still meet, the taller column's label rises above the other instead.
+ */
+/** A label's CSS position on the page: its pinned side and bottom edge, in % of the stage. */
+export function labelCss(l: StageLabel, frame: Frame): string {
+  const p = (v: number) => (v * 100).toFixed(2);
+  const x = l.pin === "left" ? `left:${p(l.box.x0 / frame.width)}%` : `right:${p((frame.width - l.box.x1) / frame.width)}%`;
+  return `${x};bottom:${p((frame.height - l.box.y1) / frame.height)}%`;
+}
+
+function placeLabels(labels: StageLabel[], frame: Frame, px: number) {
+  const k = frame.width / px;
+  const fig = px < LABEL.smallBelow ? LABEL.small : LABEL.figure;
+  const edge = LABEL.edge * k;
+  for (const l of labels) {
+    const w = Math.max(textEm(l.name) * LABEL.name, textEm(l.figure) * fig * 1.1) * k;
+    const h = (LABEL.name + fig) * LABEL.line * k;
+    const y1 = l.y - LABEL.gap * k;
+    let x0 = l.side === "l" ? l.x + edge - w : l.x - edge;
+    l.pin = l.side === "l" ? "right" : "left";
+    if (x0 < edge) (x0 = edge), (l.pin = "left");
+    if (x0 + w > frame.width - edge) (x0 = frame.width - edge - w), (l.pin = "right");
+    l.box = { x0, x1: x0 + w, y0: y1 - h, y1 };
+  }
+  const [a, b] = labels.map((l) => l.box);
+  if (a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1) {
+    const [taller, other] = labels[0].y <= labels[1].y ? labels : [labels[1], labels[0]];
+    const h = taller.box.y1 - taller.box.y0;
+    taller.box.y1 = other.box.y0 - 2 * k;
+    taller.box.y0 = taller.box.y1 - h;
+  }
 }
 
 /**

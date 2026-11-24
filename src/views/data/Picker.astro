@@ -210,6 +210,13 @@ const Name = heading ? "h1" : "b";
   .pick[data-look="float"] .name {
     overflow-wrap: normal;
   }
+  /* From 1024 px the dropdown grows to its content (its strip caps it at 60% of the stage). */
+  @media (min-width: 1024px) {
+    .pick[data-look="float"] {
+      width: auto;
+      min-width: min(300px, 100%);
+    }
+  }
   /* Phones: the strip is its own row, so the dropdown takes its full width and never drops the residents. */
   @media (max-width: 480px) {
     .pick[data-look="float"] {

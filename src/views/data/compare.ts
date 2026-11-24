@@ -3,7 +3,7 @@
 // at every angle and the scale bars do not move (the view's scale is the same at every rotation). Under reduced
 // motion the build-time drawing stays as it is.
 import type { Ring } from "../../lib/map3d/project.ts";
-import { stageSvg, YAW, type StageInput } from "./compareLayout.ts";
+import { labelCss, stageSvg, YAW, type StageInput } from "./compareLayout.ts";
 
 const STEP = Math.PI / 12;
 
@@ -41,14 +41,15 @@ class CcCompare extends HTMLElement {
       frame = requestAnimationFrame(() => {
         for (const st of stages) {
           const f = { width: +st.dataset.w!, height: +st.dataset.h! };
-          const out = stageSvg(input, f, st.dataset.uid!, yaw);
+          if (!st.clientWidth) continue;
+          // Labels are laid out for the stage's real width here (the build assumes the narrowest).
+          const out = stageSvg(input, f, st.dataset.uid!, yaw, st.clientWidth);
           st.querySelector("svg")!.outerHTML = out.svg;
           for (const l of out.labels) {
             const el = st.querySelector<HTMLElement>(`.cm-label.${l.tone}`)!;
             el.classList.toggle("l", l.side === "l");
             el.classList.toggle("r", l.side === "r");
-            const x = ((l.x / f.width) * 100).toFixed(1);
-            el.style.cssText = `left:${x}%;top:${((l.y / f.height) * 100).toFixed(1)}%;--x:${x}cqw`;
+            el.style.cssText = labelCss(l, f);
           }
         }
       });
@@ -80,6 +81,7 @@ class CcCompare extends HTMLElement {
         draw();
       });
     }
+    new ResizeObserver(draw).observe(this);
     this.classList.add("is-live");
   }
 }

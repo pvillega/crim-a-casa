@@ -10,11 +10,10 @@ import type { Duel } from "../../lib/compare";
 import { formatRate } from "../../lib/format";
 import { mapCredits } from "../../lib/map3d/maps";
 import { FRAME, type Frame, type Ring } from "../../lib/map3d/project";
-import { labelStyle } from "../../lib/map3d/svg";
 import { strings as mapStrings } from "../../components/map3d/strings";
 import { pairLayout } from "../../lib/og/maps";
 import { loadOgData } from "../../lib/og/load";
-import { stageSvg, type StageInput } from "./compareLayout";
+import { labelCss, NARROW, NARROWEST, stageSvg, YAW, type StageInput } from "./compareLayout";
 
 interface Props {
   duel: Duel;
@@ -25,8 +24,6 @@ interface Props {
   note?: string | null;
 }
 
-/** The phone frame: about 4:3, so the stage is at least 260 px high on a 328 px wide screen. */
-const NARROW: Frame = { width: 480, height: 390 };
 
 const { duel: d, lang, caption, note } = Astro.props;
 const data = await loadOgData();
@@ -38,8 +35,8 @@ const input: StageInput | null = layout ? { layout, home: side(A.name[lang], d.a
 const uid = `cm-${d.a.id}-${d.b.id}`;
 const stages = input
   ? [
-      { cls: "wide", frame: FRAME, uid: `${uid}-w`, ...stageSvg(input, FRAME, `${uid}-w`) },
-      { cls: "narrow", frame: NARROW, uid: `${uid}-n`, ...stageSvg(input, NARROW, `${uid}-n`) },
+      { cls: "wide", frame: FRAME, uid: `${uid}-w`, ...stageSvg(input, FRAME, `${uid}-w`, YAW, NARROWEST.wide) },
+      { cls: "narrow", frame: NARROW, uid: `${uid}-n`, ...stageSvg(input, NARROW, `${uid}-n`, YAW, NARROWEST.narrow) },
     ]
   : [];
 // What <cc-compare> needs to redraw: the placed outlines in steps of 1/1000 of the stage's radius (under half a
@@ -86,7 +83,7 @@ const scaleWord = new Intl.NumberFormat(lang);
       >
         <Fragment set:html={st.svg} />
         {st.labels.map((l) => (
-          <span class:list={["cm-label", l.tone, l.side]} style={`${labelStyle(l.x, l.y, 0, st.view)};--x:${pct(l.x, st.frame)}cqw`}>
+          <span class:list={["cm-label", l.tone, l.side]} style={labelCss(l, st.frame)}>
             <span>{l.name}</span>
             <b>{l.figure}</b>
           </span>
@@ -150,6 +147,11 @@ const scaleWord = new Intl.NumberFormat(lang);
       max-width: 100%;
     }
   }
+  @media (min-width: 1024px) {
+    .cm-strip > :global(*) {
+      max-width: 60%;
+    }
+  }
   .cm-stage {
     position: relative;
     border: 1px solid var(--line);
@@ -174,9 +176,10 @@ const scaleWord = new Intl.NumberFormat(lang);
     cursor: grab;
     user-select: none;
   }
+  /* Inset, so the strip over the stage cannot cover the ring's top edge. */
   .cm-stage:focus-visible {
     outline: 2px solid var(--twin);
-    outline-offset: 2px;
+    outline-offset: -3px;
   }
   .cm-stage :global(svg) {
     position: absolute;
@@ -184,10 +187,8 @@ const scaleWord = new Intl.NumberFormat(lang);
     width: 100%;
     height: 100%;
   }
-  /* The name over the figure, in the region's colour with a dark halo. The label of the column further left on
-     screen ends 4 px past its centre line and the other starts 4 px before its own, so they open away from each
-     other at every angle; each slides inward only as far as it would otherwise leave the stage (--x is its anchor
-     across the stage). */
+  /* The name over the figure, in the region's colour with a dark halo, placed by its box from the layout (pinned
+     at the edge nearest its column, so a wider stage only moves the two labels apart). */
   .cm-label {
     position: absolute;
     display: grid;
@@ -197,7 +198,6 @@ const scaleWord = new Intl.NumberFormat(lang);
     white-space: nowrap;
     pointer-events: none;
     text-shadow: 0 0 3px #070b14, 0 0 3px #070b14, 0 0 6px #070b14;
-    transform: translate(max(calc(-100% + 4px), calc(4px - var(--x))), calc(-100% - 8px));
   }
   .cm-label span {
     font-size: 12px;
@@ -212,7 +212,6 @@ const scaleWord = new Intl.NumberFormat(lang);
   }
   .cm-label.r {
     justify-items: start;
-    transform: translate(min(-4px, calc(100cqw - var(--x) - 100% - 4px)), calc(-100% - 8px));
   }
   @container (max-width: 420px) {
     .cm-label b {

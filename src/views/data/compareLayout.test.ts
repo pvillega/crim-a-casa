@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadOutline } from "../../lib/og/maps.ts";
-import { compareLayout, inside, OVERLAP, stageSvg } from "./compareLayout.ts";
+import { compareLayout, inside, NARROW, NARROWEST, OVERLAP, stageSvg, type LabelBox, type StageInput } from "./compareLayout.ts";
 
 const width = (o: number[][]) => {
   const xs = o.flatMap((r) => r.filter((_, i) => i % 2 === 0));
@@ -62,4 +62,50 @@ test("at every angle the label of the column further left opens left and the oth
     assert.ok(left.x <= right.x, `yaw ${yaw}`);
     assert.notEqual(left.tone, right.tone);
   }
+});
+
+test("for every pair, measure and language the two labels never meet and stay inside the stage", async () => {
+  const { readdirSync, readFileSync } = await import("node:fs");
+  const { pairMeasures } = await import("../../lib/og/cards.ts");
+  const { pairLayout } = await import("../../lib/og/maps.ts");
+  const { allPairs } = await import("../../lib/pairs.ts");
+  const { formatRate } = await import("../../lib/format.ts");
+  const { FRAME } = await import("../../lib/map3d/project.ts");
+  const dir = new URL("../../data/", import.meta.url);
+  const read = (p: string) => JSON.parse(readFileSync(new URL(p, dir), "utf8"));
+  const byFile = (sub: string) => new Map(readdirSync(new URL(`${sub}/`, dir)).map((f) => [f.replace(/\.json$/, ""), read(`${sub}/${f}`)]));
+  const data = {
+    regions: byFile("regions"),
+    observations: byFile("observations"),
+    factors: byFile("factors"),
+    caveats: byFile("caveats"),
+    sources: byFile("sources"),
+    measures: read("measures.json").sort((a: { order: number }, b: { order: number }) => a.order - b.order),
+    pairs: read("pairs.json"),
+  };
+  // The phone frame from a 320 px screen to its 480 px breakpoint, and the 16:10 frame at its narrowest and widest.
+  const stages = [
+    { frame: NARROW, px: [NARROWEST.narrow, 328, 358, 419, 448] },
+    { frame: FRAME, px: [NARROWEST.wide, 563, 708, 856] },
+  ];
+  let checked = 0;
+  for (const { home, twin } of allPairs(data.pairs)) {
+    const A = data.regions.get(home), B = data.regions.get(twin);
+    const layout = A?.map && B?.map ? pairLayout(A.map, B.map) : null;
+    if (!layout) continue;
+    for (const { d } of pairMeasures(data as never, home, twin))
+      for (const lang of ["ca", "es", "en"] as const) {
+        const side = (name: string, s: typeof d.a) => ({ name, figure: `${s.small ? "≈" : ""}${formatRate(lang, s.rate)}`, value: s.rate, small: s.small });
+        const input: StageInput = { layout, home: side(A.name[lang], d.a), twin: side(B.name[lang], d.b), outline: d.grade === "C" };
+        for (const { frame, px } of stages)
+          for (const w of px) {
+            const [a, b]: LabelBox[] = stageSvg(input, frame, "t", undefined, w).labels.map((l) => l.box);
+            const where = `${home}/${twin} ${d.measure} ${lang} ${frame.width}@${w}px`;
+            assert.ok(!(a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1), `${where}: labels meet`);
+            for (const x of [a, b]) assert.ok(x.x0 >= 0 && x.y0 >= 0 && x.x1 <= frame.width && x.y1 <= frame.height, `${where}: label leaves the stage`);
+            checked++;
+          }
+      }
+  }
+  assert.ok(checked > 1000, `${checked} stages`);
 });
