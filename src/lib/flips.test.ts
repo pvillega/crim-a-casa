@@ -8,7 +8,7 @@ import type { Measure, MeasureId, Observation } from "./types.ts";
 const read = (p: string) => JSON.parse(readFileSync(new URL(`../data/${p}`, import.meta.url), "utf8"));
 const measures: Measure[] = read("measures.json");
 
-test("on today's data 18 pairs abroad and 13 inside Catalonia flip", () => {
+test("on today's data 32 pairs abroad and 13 inside Catalonia flip", () => {
   const pairs = allPairs();
   const ids = [...new Set(pairs.flatMap((p) => [p.home, p.twin]))];
   const observations = new Map<string, Observation[]>(
@@ -16,7 +16,7 @@ test("on today's data 18 pairs abroad and 13 inside Catalonia flip", () => {
   );
   const list = flips({ observations, measures }, pairs);
   const inside = list.filter((f) => (catalanRegions as readonly string[]).includes(f.twin));
-  assert.equal(list.length - inside.length, 18);
+  assert.equal(list.length - inside.length, 32);
   assert.equal(inside.length, 13);
 });
 

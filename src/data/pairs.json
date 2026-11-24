@@ -98,5 +98,101 @@
   {
     "home": "es-barcelona",
     "twin": "ch-zurich"
+  },
+  {
+    "home": "es-girona-province",
+    "twin": "fr-haute-savoie"
+  },
+  {
+    "home": "es-girona-province",
+    "twin": "fr-pyrenees-atlantiques"
+  },
+  {
+    "home": "es-girona-province",
+    "twin": "fr-gard"
+  },
+  {
+    "home": "es-girona-province",
+    "twin": "at-tyrol"
+  },
+  {
+    "home": "es-girona-province",
+    "twin": "it-genoa"
+  },
+  {
+    "home": "es-girona-province",
+    "twin": "ch-vaud"
+  },
+  {
+    "home": "es-girona-province",
+    "twin": "gb-suffolk"
+  },
+  {
+    "home": "es-girona-province",
+    "twin": "gb-dorset"
+  },
+  {
+    "home": "es-tarragona-province",
+    "twin": "fr-haute-savoie"
+  },
+  {
+    "home": "es-tarragona-province",
+    "twin": "fr-pyrenees-atlantiques"
+  },
+  {
+    "home": "es-tarragona-province",
+    "twin": "fr-gard"
+  },
+  {
+    "home": "es-tarragona-province",
+    "twin": "at-tyrol"
+  },
+  {
+    "home": "es-tarragona-province",
+    "twin": "it-genoa"
+  },
+  {
+    "home": "es-tarragona-province",
+    "twin": "ch-vaud"
+  },
+  {
+    "home": "es-tarragona-province",
+    "twin": "gb-suffolk"
+  },
+  {
+    "home": "es-tarragona-province",
+    "twin": "gb-dorset"
+  },
+  {
+    "home": "es-lleida-province",
+    "twin": "fr-pyrenees-orientales"
+  },
+  {
+    "home": "es-lleida-province",
+    "twin": "fr-savoie"
+  },
+  {
+    "home": "es-lleida-province",
+    "twin": "at-vorarlberg"
+  },
+  {
+    "home": "es-lleida-province",
+    "twin": "at-salzburg"
+  },
+  {
+    "home": "es-lleida-province",
+    "twin": "it-south-tyrol"
+  },
+  {
+    "home": "es-lleida-province",
+    "twin": "pt-algarve"
+  },
+  {
+    "home": "es-lleida-province",
+    "twin": "ch-luzern"
+  },
+  {
+    "home": "es-lleida-province",
+    "twin": "gb-cumbria"
   }
 ]

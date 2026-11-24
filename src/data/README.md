@@ -44,7 +44,7 @@ Data threads may add rows for their own families; keep the file sorted by measur
 
 ## Pairs
 
-`pairs.json` is the curated duel list, `{home, twin}` in display order, 25 rows: 9 for Catalonia (tier L), 1 for Barcelona province (M), 15 for Barcelona city (S). The design document says 16 for Barcelona city; the list it came from names 15, and `ch-zurich` is one twin (canton or city is WP4's call; keep the id). A twin's region file must have the same tier as its home region; the test skips twins whose file does not exist yet.
+`pairs.json` is the curated duel list, `{home, twin}` in display order, 49 rows: 9 for Catalonia (tier L), 1 for Barcelona province (M), 15 for Barcelona city (S), then 8 each for the provinces of Girona, Tarragona and Lleida (tier none; Girona and Tarragona share the same eight). The design document says 16 for Barcelona city; the list it came from names 15, and `ch-zurich` is one twin (canton or city is WP4's call; keep the id). A twin's region file must have the same tier as its home region; the test skips twins whose file does not exist yet.
 
 ## Seed files (WP0)
 

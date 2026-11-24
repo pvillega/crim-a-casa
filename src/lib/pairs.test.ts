@@ -53,8 +53,14 @@ test("optionsFor: regions abroad first, then the other five Catalan regions", ()
   // Barcelona city sits last in the order, yet the other five still follow it in the fixed order.
   assert.deepEqual(optionsFor("es-barcelona").compare.slice(-5), catalanRegions.slice(0, 5));
 
-  // The small provinces have no region of their size abroad.
-  assert.deepEqual(optionsFor("es-girona-province").compare, catalanRegions.filter((id) => id !== "es-girona-province"));
+  // The smaller provinces list their eight regions abroad too, ahead of the other Catalan regions.
+  assert.deepEqual(optionsFor("es-girona-province").compare, [
+    "fr-haute-savoie", "fr-pyrenees-atlantiques", "fr-gard", "at-tyrol", "it-genoa", "ch-vaud", "gb-suffolk", "gb-dorset",
+    ...catalanRegions.filter((id) => id !== "es-girona-province"),
+  ]);
+  assert.deepEqual(optionsFor("es-lleida-province").compare.slice(0, 8), [
+    "fr-pyrenees-orientales", "fr-savoie", "at-vorarlberg", "at-salzburg", "it-south-tyrol", "pt-algarve", "ch-luzern", "gb-cumbria",
+  ]);
 
   // A region abroad shows itself above the six Catalan regions and compares with its Catalan partner only.
   assert.deepEqual(optionsFor("us-new-york-city"), { region: ["us-new-york-city", ...catalanRegions], compare: ["es-catalonia"] });
