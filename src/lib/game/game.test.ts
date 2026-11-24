@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { gameData } from "./rounds.ts";
-import { daySeed, pickRounds } from "./pick.ts";
+import { daySeed, decodeResult, encodeResult, pickRounds } from "./pick.ts";
 import type { OgData } from "../og/cards.ts";
 import type { Observation } from "../types.ts";
 
@@ -75,4 +75,25 @@ test("one day's rounds are the same for everyone and differ from the next day's"
   assert.ok(a.every((i) => i >= 0 && i < 100));
   assert.notDeepEqual(a, pickRounds(100, 10, daySeed(new Date("2026-11-25T00:30:00Z"))));
   assert.equal(pickRounds(4, 10, day).length, 4);
+});
+
+test("a shared result code decodes to the same day, mode and marks, and edited codes are rejected", () => {
+  const cases = [
+    { day: 20261124, practice: false, results: [true, false, true, true, false, false, true, true, true, false] },
+    { day: 20200101, practice: true, results: [false, false, false, false, false, false, false, false, false, false] },
+    { day: 20341231, practice: false, results: [true, true, true, true, true, true, true, true, true, true] },
+    { day: 20270301, practice: false, results: [true, false, true, false] },
+  ];
+  const codes = cases.map(encodeResult);
+  cases.forEach((c, i) => assert.deepEqual(decodeResult(codes[i]), c));
+  // Two results that differ in one round get different codes, and the score is not readable from the code.
+  assert.notEqual(codes[0], encodeResult({ ...cases[0], results: cases[0].results.map((r, i) => (i === 9 ? !r : r)) }));
+  // Changing any one character of a code is caught by the check character or the range checks.
+  let accepted = 0;
+  for (const code of codes)
+    for (let i = 0; i < code.length; i++)
+      for (const ch of "0123456789abcdefghijklmnopqrstuvwxyz")
+        if (ch !== code[i] && decodeResult(code.slice(0, i) + ch + code.slice(i + 1))) accepted++;
+  assert.equal(accepted, 0);
+  for (const bad of ["", "zzzzzzzzz", "ABC", "12", "../x"]) assert.equal(decodeResult(bad), null);
 });

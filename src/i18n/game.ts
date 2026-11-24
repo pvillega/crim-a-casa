@@ -42,6 +42,11 @@ export const game = {
 
 export const client = {
   ca: {
+    shared: "Resultat compartit",
+    sharedDay: "{score} de {total} el {date}",
+    sharedPractice: "{score} de {total} en rondes lliures",
+    sharedLead: "Algú ha compartit la seva puntuació. La superes?",
+    playToday: "Juga les rondes d'avui",
     round: "Ronda {n} de {total}",
     score: "Punts: {score}",
     question: "La xifra de {b} és més alta o més baixa?",
@@ -58,6 +63,11 @@ export const client = {
     practice: "(rondes lliures)",
   },
   es: {
+    shared: "Resultado compartido",
+    sharedDay: "{score} de {total} el {date}",
+    sharedPractice: "{score} de {total} en rondas libres",
+    sharedLead: "Alguien ha compartido su puntuación. ¿La superas?",
+    playToday: "Juega las rondas de hoy",
     round: "Ronda {n} de {total}",
     score: "Puntos: {score}",
     question: "¿La cifra de {b} es más alta o más baja?",
@@ -74,6 +84,11 @@ export const client = {
     practice: "(rondas libres)",
   },
   en: {
+    shared: "Shared result",
+    sharedDay: "{score} out of {total} on {date}",
+    sharedPractice: "{score} out of {total} in practice rounds",
+    sharedLead: "Someone shared their score. Can you beat it?",
+    playToday: "Play today's game",
     round: "Round {n} of {total}",
     score: "Score: {score}",
     question: "Is the figure for {b} higher or lower?",

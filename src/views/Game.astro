@@ -80,6 +80,16 @@ const sourceSets = [...new Set(g.rounds.map((r) => r.s.join(",")))].map((key) =>
         </div>
       </section>
 
+      <section class="gm-card gm-end" data-shared hidden tabindex="-1" aria-labelledby="gm-shared">
+        <p class="gm-kicker" data-shared-kicker></p>
+        <p class="gm-final" id="gm-shared" data-shared-score></p>
+        <p class="gm-marks" data-shared-marks aria-hidden="true"></p>
+        <p class="gm-dim" data-shared-lead></p>
+        <p class="gm-links">
+          <button type="button" data-play-today></button>
+        </p>
+      </section>
+
       <section class="gm-card gm-end" data-end hidden tabindex="-1" aria-labelledby="gm-final">
         <p class="gm-final" id="gm-final" data-final></p>
         <p class="gm-marks" data-marks aria-hidden="true"></p>
@@ -95,7 +105,7 @@ const sourceSets = [...new Set(g.rounds.map((r) => r.s.join(",")))].map((key) =>
       <template data-tpl-grade="B"><GradeBadge grade="B" lang={lang} /></template>
       {g.stages.map((s) => <template data-tpl-stage={s}><BasisChips stage={s} lang={lang} /></template>)}
       {sourceSets.map((set) => <template data-tpl-src={set.key}><SourcesLink sources={set.ids} lang={lang} /></template>)}
-      <template data-tpl-share><ShareSheet url={url} text="CCGAMESCORE" image={image} lang={lang} /></template>
+      <template data-tpl-share><ShareSheet url={`${url}#r=CCGAMECODE`} text="CCGAMESCORE" image={image} lang={lang} /></template>
       <script type="application/json" data-game set:html={payload} />
     </cc-game>
 
@@ -106,7 +116,7 @@ const sourceSets = [...new Set(g.rounds.map((r) => r.s.join(",")))].map((key) =>
 </Base>
 
 <script>
-  import { daySeed, marks, pickRounds, ROUNDS } from "../lib/game/pick";
+  import { daySeed, decodeResult, encodeResult, marks, pickRounds, ROUNDS } from "../lib/game/pick";
   import type { GameData } from "../lib/game/rounds";
 
   type Payload = GameData & { t: Record<string, string>; intl: string };
@@ -127,15 +137,22 @@ const sourceSets = [...new Set(g.rounds.map((r) => r.s.join(",")))].map((key) =>
       let at = 0;
       let results: boolean[] = [];
       let label = "";
+      let practice = false;
+      let day = 0;
+      const dateOf = (n: number) =>
+        new Intl.DateTimeFormat(d.intl, { dateStyle: "medium", timeZone: "UTC" }).format(
+          new Date(Date.UTC(Math.floor(n / 10000), (Math.floor(n / 100) % 100) - 1, n % 100)),
+        );
 
       const start = (seed: number, daily: boolean) => {
         picks = pickRounds(d.rounds.length, ROUNDS, seed);
         at = 0;
         results = [];
-        label = daily
-          ? new Intl.DateTimeFormat(d.intl, { dateStyle: "medium", timeZone: "UTC" }).format(new Date())
-          : t.practice;
+        practice = !daily;
+        day = daySeed(new Date());
+        label = daily ? dateOf(day) : t.practice;
         $("[data-end]").hidden = true;
+        $("[data-shared]").hidden = true;
         $("[data-play]").hidden = false;
         $("[data-progress]").hidden = false;
         show();
@@ -193,8 +210,11 @@ const sourceSets = [...new Set(g.rounds.map((r) => r.s.join(",")))].map((key) =>
         const frag = tpl("[data-tpl-share]") as DocumentFragment;
         const sheet = frag.querySelector<HTMLElement>("cc-share")!;
         sheet.dataset.text = text;
+        // The link carries the result, so whoever opens it sees the score (decodeResult below).
+        const code = encodeResult({ day, practice, results });
+        sheet.dataset.url = sheet.dataset.url!.replace("CCGAMECODE", code);
         for (const a of sheet.querySelectorAll<HTMLAnchorElement>("a[href]")) {
-          a.href = a.href.replace("CCGAMESCORE", encodeURIComponent(text));
+          a.href = a.href.replace("CCGAMESCORE", encodeURIComponent(text)).replace("CCGAMECODE", code);
         }
         // The score is text: the sheet's image download would offer the home card, so it is left out.
         sheet.querySelector("a[download]")?.remove();
@@ -231,8 +251,32 @@ const sourceSets = [...new Set(g.rounds.map((r) => r.s.join(",")))].map((key) =>
       });
       $("[data-again]").addEventListener("click", () => start((Math.random() * 2 ** 32) >>> 0, false));
 
+      // A shared link (#r=<code>) opens on the result it carries, with a button to play today's game.
+      const showShared = () => {
+        const m = /^#r=([0-9a-z]+)$/.exec(location.hash);
+        const r = m && decodeResult(m[1]);
+        if (!r) return false;
+        const score = r.results.filter(Boolean).length;
+        const total = r.results.length;
+        set("[data-shared-kicker]", t.shared);
+        set("[data-shared-score]", fill(r.practice ? t.sharedPractice : t.sharedDay, { score, total, date: dateOf(r.day) }));
+        set("[data-shared-marks]", marks(r.results));
+        set("[data-shared-lead]", t.sharedLead);
+        $("[data-play]").hidden = true;
+        $("[data-progress]").hidden = true;
+        $("[data-end]").hidden = true;
+        $("[data-shared]").hidden = false;
+        return true;
+      };
+      $("[data-play-today]").textContent = t.playToday;
+      $("[data-play-today]").addEventListener("click", () => {
+        history.replaceState(history.state, "", location.pathname + location.search);
+        start(daySeed(new Date()), true);
+        $<HTMLButtonElement>("[data-guess]").focus();
+      });
+
       this.hidden = false;
-      start(daySeed(new Date()), true);
+      if (!showShared()) start(daySeed(new Date()), true);
     }
   }
   if (!customElements.get("cc-game")) customElements.define("cc-game", CcGame);
