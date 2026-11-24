@@ -65,6 +65,23 @@ test("a flagged family pair ranks as C, and ties go to the unflagged pair", () =
   assert.equal(d.year, 2023);
 });
 
+test("same grade and year: the pair with one family on both sides wins", () => {
+  // Spain has homicide in the Balance and in Eurostat; a European twin only in Eurostat. Both pairs are A.
+  const rows: ComparabilityRow[] = [
+    { measure: "hom", families: ["es-balance", "eurostat"], grade: "A", caveats: [] },
+    { measure: "hom", families: ["eurostat", "eurostat"], grade: "A", caveats: [] },
+  ];
+  const hom = (year: number, count: number, family: string) => obs(year, count, 1e6, family, { measure: "hom" });
+  const twin = side("ch", [hom(2024, 40, "eurostat"), hom(2025, 40, "eurostat")]);
+  const d = duel(side("es", [hom(2024, 69, "es-balance"), hom(2024, 66, "eurostat")]), twin, "hom", rows)!;
+  assert.equal(d.a.observation.family, "eurostat");
+  assert.equal(d.a.count, 66);
+  // The later year still comes first: a 2025 Balance figure beats the 2024 Eurostat one.
+  const later = duel(side("es", [hom(2025, 70, "es-balance"), hom(2024, 66, "eurostat")]), twin, "hom", rows)!;
+  assert.equal(later.year, 2025);
+  assert.equal(later.a.observation.family, "es-balance");
+});
+
 test("best grade wins over a later year, then latest common year", () => {
   const a = side("a", [obs(2025, 300, 1e6, "fam-x"), obs(2024, 300, 1e6, "fam-x")]);
   const b = side("b", [obs(2025, 100, 1e6, "fam-y"), obs(2024, 100, 1e6, "fam-z")]);

@@ -61,6 +61,26 @@ export function gradeFor(
   return row ? { grade: row.grade, caveats: row.caveats } : { grade: "C", caveats: [] };
 }
 
+interface FamilyPair {
+  grade: Grade;
+  year: number;
+  fa: string;
+  fb: string;
+  flagged: boolean;
+}
+
+/**
+ * Order for choosing a duel's source families: better grade, then unflagged, then the later year, then the
+ * same family on both sides (Eurostat against Eurostat shares one category list), then by name.
+ */
+function ranksBefore(x: FamilyPair, y: FamilyPair): boolean {
+  const keys = (p: FamilyPair) => [gradeRank[p.grade], p.flagged ? 1 : 0, -p.year, p.fa === p.fb ? 0 : 1];
+  const kx = keys(x);
+  const ky = keys(y);
+  for (let i = 0; i < kx.length; i++) if (kx[i] !== ky[i]) return kx[i] < ky[i];
+  return x.fa + x.fb < y.fa + y.fb;
+}
+
 /**
  * Compares two regions on one measure. Takes the best grade any pair of their source families
  * reaches, then the latest year both have in those families. Returns null when they share no year.
@@ -91,14 +111,8 @@ export function duel(
       // (Spain's Balance theft rather than Eurostat's flagged one).
       const flagged = flaggedAt(obsA, fa, year) || flaggedAt(obsB, fb, year);
       const grade: Grade = flagged ? "C" : row.grade;
-      const better =
-        !best ||
-        gradeRank[grade] < gradeRank[best.grade] ||
-        (grade === best.grade &&
-          ((!flagged && best.flagged) ||
-            (flagged === best.flagged &&
-              (year > best.year || (year === best.year && fa + fb < best.fa + best.fb)))));
-      if (better) best = { grade, caveats: row.caveats, year, fa, fb, flagged };
+      const candidate = { grade, caveats: row.caveats, year, fa, fb, flagged };
+      if (!best || ranksBefore(candidate, best)) best = candidate;
     }
   }
   if (!best) return null;
