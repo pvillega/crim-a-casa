@@ -1,0 +1,9 @@
+---
+import DuelScorecard from "../../../../views/DuelScorecard.astro";
+import { scorecardPaths } from "../../../../views/DuelRoutes";
+
+export const getStaticPaths = () => scorecardPaths("en");
+const { home, twin } = Astro.props;
+---
+
+<DuelScorecard lang="en" home={home} twin={twin} />

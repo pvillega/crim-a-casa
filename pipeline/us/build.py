@@ -43,7 +43,7 @@ REGIONS = {
     ),
     "us-bronx": dict(
         tier="S", role="twin", parent="us-new-york-city",
-        name=loc("el Bronx", "el Bronx", "the Bronx"), slug=loc("bronx", "bronx", "bronx"),
+        name=loc("El Bronx", "El Bronx", "The Bronx"), slug=loc("bronx", "bronx", "bronx"),
         census="Bronx", nypd="BRONX", acs="0500000US36005", arrests="us-nypd-arrests",
     ),
     "us-brooklyn": dict(

@@ -67,7 +67,42 @@ export function verdictLine(lang: Locale, duel: Duel, names: { a: string; b: str
   if (v.kind === "same") return { ca: "Aproximadament igual", es: "Aproximadamente igual", en: "About the same" }[lang];
   const where = v.side === "a" ? names.a : names.b;
   const r = formatRatio(lang, v.ratio);
-  return { ca: `${r} més alt a ${where}`, es: `${r} más alto en ${where}`, en: `${r} higher in ${where}` }[lang];
+  return {
+    ca: `${r} més alt ${afterPreposition("ca", "a", where)}`,
+    es: `${r} más alto ${afterPreposition("es", "en", where)}`,
+    en: `${r} higher ${afterPreposition("en", "in", where)}`,
+  }[lang];
+}
+
+const commonNouns: L<Record<string, string>> = {
+  ca: { Província: "la província", Cantó: "el cantó", Comtat: "el comtat" },
+  es: { Provincia: "la provincia", Cantón: "el cantón", Condado: "el condado" },
+  en: { Canton: "the canton" },
+};
+
+/**
+ * A place name after a preposition, inside a sentence. Names are stored as labels ("El Bronx", "The Bronx"),
+ * so the article turns lower case and contracts where the language requires: "a El Bronx" → "al Bronx",
+ * "de El Bronx" → "del Bronx", "de Àustria" → "d'Àustria", "in The Bronx" → "in the Bronx".
+ */
+export function afterPreposition(lang: Locale, prep: string, name: string): string {
+  const m = /^(El|La|Els|Les|Los|Las|The|L')(\s?)(.*)$/.exec(name);
+  let rest = m ? `${m[1].toLowerCase()}${m[2]}${m[3]}` : name;
+  // Labels that open with a common noun take its article in a sentence: "a la província de Barcelona".
+  const noun = /^(\S+) /.exec(rest)?.[1];
+  const article = noun && commonNouns[lang][noun];
+  if (article) rest = `${article} ${rest.slice(noun.length + 1)}`;
+  if (lang === "ca") {
+    const contracted = { a: "al", de: "del", per: "pel" }[prep];
+    if (contracted && /^el /.test(rest)) return `${contracted} ${rest.slice(3)}`;
+    if (contracted && /^els /.test(rest)) return `${contracted}s ${rest.slice(4)}`;
+    if (prep === "de" && /^[aeiouàèéíòóúh]/i.test(rest)) return `d'${rest}`;
+  }
+  if (lang === "es") {
+    const contracted = { a: "al", de: "del" }[prep];
+    if (contracted && /^el /.test(rest)) return `${contracted} ${rest.slice(3)}`;
+  }
+  return `${prep} ${rest}`;
 }
 
 // Who page split. Wording follows the design's default: "foreign nationals" (estrangers, extranjeros);

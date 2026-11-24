@@ -1,0 +1,9 @@
+---
+import Duel from "../../../../views/Duel.astro";
+import { duelPaths } from "../../../../views/DuelRoutes";
+
+export const getStaticPaths = () => duelPaths("en");
+const { home, twin, measure } = Astro.props;
+---
+
+<Duel lang="en" home={home} twin={twin} measure={measure} />

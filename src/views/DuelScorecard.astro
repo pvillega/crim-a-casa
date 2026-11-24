@@ -1,0 +1,223 @@
+---
+// All core measures for one pair, one verdict row each, linking to that measure's duel page.
+import Base from "../layouts/Base.astro";
+import GradeBadge from "../components/viz/GradeBadge.astro";
+import CaveatNote from "../components/viz/CaveatNote.astro";
+import ShareSheet from "../components/share/ShareSheet.astro";
+import { path, type Locale } from "../i18n";
+import { common, verdictLine } from "../i18n/common";
+import { duelText } from "../i18n/duel";
+import { viz } from "../i18n/viz";
+import { duel as compare } from "../lib/compare";
+import { formatNumber, formatRate } from "../lib/format";
+import { scorecardShare } from "../lib/og/cards";
+import { loadOgData } from "../lib/og/load";
+
+interface Props {
+  lang: Locale;
+  home: string;
+  twin: string;
+}
+
+const { lang, home, twin } = Astro.props;
+const t = duelText[lang];
+const data = await loadOgData();
+const A = data.regions.get(home)!;
+const B = data.regions.get(twin)!;
+const names = { a: A.name[lang], b: B.name[lang] };
+const side = (id: string) => ({ id, observations: data.observations.get(id) ?? [] });
+const rows = data.measures
+  .filter((m) => m.core)
+  .map((m) => {
+    const d = compare(side(home), side(twin), m.id);
+    return { m, d, href: d ? path("duel", lang, { a: A.slug, b: B.slug, measure: m.slug }) : null };
+  });
+const share = scorecardShare(data, lang, home, twin)!;
+const params = { a: A.slug, b: B.slug };
+const url = path("scorecard", lang, params);
+const latestPop = (r: typeof A) => [...r.population].sort((x, y) => y.year - x.year)[0].value;
+const millions = (r: typeof A) => `${formatNumber(lang, latestPop(r) / 1e6, 1)} M`;
+const rate = (s: { small: boolean; rate: number }) => `${s.small ? "≈" : ""}${formatRate(lang, s.rate)}`;
+const matched = rows.filter((r) => r.d && r.d.grade !== "C").length;
+// The strongest caveats across the pair; CaveatNote picks one line and keeps three behind "How to read this".
+const caveats = [...new Set(rows.flatMap((r) => r.d?.caveats ?? []))];
+---
+
+<Base lang={lang} page="scorecard" params={params} title={t.scorecardTitle(names.a, names.b)} description={share.text} image={share.image} imageAlt={share.text} tier={A.tier}>
+  <article class="dl-score">
+    <h1 class="dl-pair">
+      <span class="dl-home"><i class="dl-dot" aria-hidden="true"></i>{names.a} <small>{millions(A)}</small></span>
+      <small>{t.vs}</small>
+      <span class="dl-twin"><i class="dl-dot" aria-hidden="true"></i>{names.b} <small>{millions(B)}</small></span>
+    </h1>
+    <p class="dl-lead">{t.scorecardLead(matched)}</p>
+    <ol class="dl-rows">
+      {
+        rows.map(({ m, d, href }) => {
+          const v = d?.verdict;
+          const tone = v?.kind === "higher" ? (v.side === "a" ? "dl-home" : "dl-twin") : "dl-dim";
+          const body = (
+            <>
+              <span class="dl-m">{m.name[lang]}</span>
+              {d ? <GradeBadge grade={d.grade} lang={lang} compact /> : <span />}
+              <span class:list={["dl-v", tone]}>{d ? verdictLine(lang, d, names) : t.noData}</span>
+              {d && (
+                <span class="dl-nums">
+                  <b class="dl-home num">{rate(d.a)}</b> · <b class="dl-twin num">{rate(d.b)}</b>{" "}
+                  <span>{m.unitLabel[lang]} · {d.pooled ? viz[lang].pooled(d.years[0], d.years[1]) : d.year}</span>
+                </span>
+              )}
+            </>
+          );
+          return <li class:list={{ "dl-none": !d || d.verdict.kind === "none" }}>{href ? <a href={href}>{body}<span class="dl-go" aria-hidden="true">→</span></a> : <div>{body}</div>}</li>;
+        })
+      }
+    </ol>
+    <CaveatNote caveats={caveats} lang={lang} />
+    <details class="dl-share">
+      <summary class="dl-chip">{common[lang].share}</summary>
+      <img src={share.image} width="1200" height="630" loading="lazy" decoding="async" alt={t.shareAlt(share.text)} />
+      <ShareSheet url={url} text={share.text} image={share.image} lang={lang} />
+    </details>
+  </article>
+</Base>
+
+<style is:global>
+  .dl-score {
+    display: grid;
+    gap: 16px;
+    padding-block: 12px 32px;
+  }
+  .dl-pair {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    font-size: var(--fs-4);
+  }
+  .dl-pair small {
+    font-family: var(--font-body);
+    font-weight: 400;
+  }
+  .dl-dot {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    margin-inline-end: 8px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .dl-pair .dl-home .dl-dot {
+    color: var(--home);
+  }
+  .dl-pair .dl-twin .dl-dot {
+    color: var(--twin);
+  }
+  .dl-lead {
+    margin: 0;
+    color: var(--dim);
+    font-size: var(--fs-2);
+  }
+  .dl-rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+  .dl-rows a,
+  .dl-rows li > div {
+    display: grid;
+    grid-template-columns: 11rem auto 1fr auto;
+    grid-template-areas: "m g v go" "m g n go";
+    align-items: center;
+    gap: 2px 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--panel);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .dl-rows a:hover {
+    border-color: var(--line-strong);
+  }
+  .dl-m {
+    grid-area: m;
+    font-weight: 600;
+  }
+  .dl-rows .grade {
+    grid-area: g;
+  }
+  .dl-v {
+    grid-area: v;
+    font-family: var(--font-display);
+    font-size: var(--fs-3);
+    font-weight: 700;
+  }
+  .dl-v.dl-home {
+    color: var(--home);
+  }
+  .dl-v.dl-twin {
+    color: var(--twin);
+  }
+  .dl-v.dl-dim,
+  .dl-none .dl-v {
+    color: var(--dim);
+    font-weight: 600;
+  }
+  .dl-nums {
+    grid-area: n;
+    color: var(--dim);
+    font-size: var(--fs-1);
+  }
+  .dl-nums b.dl-home {
+    color: var(--home);
+  }
+  .dl-nums b.dl-twin {
+    color: var(--twin);
+  }
+  .dl-go {
+    grid-area: go;
+    color: var(--twin);
+    font-size: var(--fs-4);
+  }
+  .dl-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    padding: 0 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    color: var(--dim);
+    font-size: var(--fs-2);
+    cursor: pointer;
+    list-style: none;
+    width: fit-content;
+  }
+  .dl-chip::-webkit-details-marker {
+    display: none;
+  }
+  .dl-share[open] .dl-chip {
+    border-color: var(--twin);
+    color: var(--twin);
+  }
+  .dl-share img {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    margin: 12px 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  @media (max-width: 599px) {
+    .dl-rows a,
+    .dl-rows li > div {
+      grid-template-columns: auto 1fr auto;
+      grid-template-areas: "m m go" "g v go" "n n go";
+      gap: 6px 10px;
+    }
+  }
+</style>

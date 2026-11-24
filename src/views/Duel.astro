@@ -1,0 +1,435 @@
+---
+// One pair, one measure: verdict, two 3D maps on one height and colour scale with the other side's level as a
+// plane, the table on demand, the share card, and a "Who was arrested" link per side (no bands on duel maps).
+import Base from "../layouts/Base.astro";
+import Map3D from "../components/map3d/Map3D.astro";
+import Figure from "../components/viz/Figure.astro";
+import Verdict from "../components/viz/Verdict.astro";
+import CaveatNote from "../components/viz/CaveatNote.astro";
+import ShareSheet from "../components/share/ShareSheet.astro";
+import { mapSplit } from "../components/viz/logic";
+import { path, type Locale } from "../i18n";
+import { verdictLine } from "../i18n/common";
+import { duelText } from "../i18n/duel";
+import { viz } from "../i18n/viz";
+import { csvHref } from "../i18n/method";
+import { duel as compare } from "../lib/compare";
+import { formatNumber, formatRate } from "../lib/format";
+import { duelShare } from "../lib/og/cards";
+import { duelMaps } from "../lib/og/maps";
+import { loadOgData } from "../lib/og/load";
+import type { MeasureId } from "../lib/types";
+
+interface Props {
+  lang: Locale;
+  home: string;
+  twin: string;
+  measure: MeasureId;
+}
+
+const { lang, home, twin, measure } = Astro.props;
+const t = duelText[lang];
+const data = await loadOgData();
+const A = data.regions.get(home)!;
+const B = data.regions.get(twin)!;
+const side = (id: string) => ({ id, observations: data.observations.get(id) ?? [] });
+const d = compare(side(home), side(twin), measure)!;
+const m = data.measures.find((x) => x.id === measure)!;
+const names = { a: A.name[lang], b: B.name[lang] };
+const line = verdictLine(lang, d, names);
+const share = duelShare(data, lang, home, twin, measure)!;
+const params = { a: A.slug, b: B.slug, measure: m.slug };
+const url = path("duel", lang, params);
+const when = d.pooled ? viz[lang].pooled(d.years[0], d.years[1]) : String(d.year);
+
+// Measures this pair has a duel for, as chips that link to their own pages.
+const chips = data.measures
+  .filter((x) => x.core && compare(side(home), side(twin), x.id))
+  .map((x) => ({ id: x.id, name: x.name[lang], href: path("duel", lang, { ...params, measure: x.slug }) }));
+
+const latestPop = (r: typeof A) => [...r.population].sort((x, y) => y.year - x.year)[0].value;
+const millions = (r: typeof A) => `${formatNumber(lang, latestPop(r) / 1e6, 1)} M`;
+
+// Both maps on one scale; grade C draws outlines and no plane, as the verdict is withheld.
+const maps = duelMaps(data, d, measure, names) ?? [];
+const outline = d.grade === "C";
+const rate = (s: typeof d.a) => `${s.small ? "≈" : ""}${formatRate(lang, s.rate)}`;
+const sides = [
+  { R: A, s: d.a, other: { R: B, s: d.b }, map: maps[0] },
+  { R: B, s: d.b, other: { R: A, s: d.a }, map: maps[1] },
+];
+
+// Table rows: each side's figure, then its parts when the map draws them with their own figures.
+const tableRows = sides.flatMap(({ R, s, map }) => {
+  const parts = (map?.input.items ?? []).filter((i) => i.featureId !== R.id);
+  const distinct = new Set(parts.map((i) => i.value)).size > 1;
+  const partRows = distinct
+    ? parts
+        .map((i) => {
+          const o = (data.observations.get(i.featureId) ?? []).find(
+            (x) => x.measure === measure && x.family === s.observation.family && x.period.year === s.observation.period.year && x.period.kind !== "pooled3",
+          );
+          return { name: data.regions.get(i.featureId)?.name[lang] ?? i.featureId, pop: o?.population ?? null, count: o?.count ?? null, rate: i.value, small: !!i.small, total: false, tone: "" };
+        })
+        .sort((x, y) => y.rate - x.rate)
+    : [];
+  return [
+    { name: R.name[lang], pop: d.pooled ? null : s.observation.population, count: s.count, rate: s.rate, small: s.small, total: true, tone: R.id === home ? "home" : "twin" },
+    ...partRows,
+  ];
+});
+const sources = [...new Set([d.a.observation.sourceId, d.b.observation.sourceId])];
+
+// "Who was arrested": each side's Who page with this measure in the fragment, the nearest larger region when the
+// side has no split, and "Not recorded" when the police record no nationality.
+const factors = Object.fromEntries(data.factors);
+const regionList = [...data.regions.values()].map((r) => ({ id: r.id, parent: r.parent }));
+const who = sides.map(({ R }) => {
+  const split = mapSplit(R.id, measure, factors, regionList);
+  const name = R.name[lang];
+  if (!split) return { R, name, kind: "none" as const };
+  if (!split.split.recorded) return { R, name, kind: "not-recorded" as const };
+  const P = data.regions.get(split.region)!;
+  return {
+    R,
+    name,
+    kind: "link" as const,
+    href: `${path("who", lang, { region: P.slug })}#${m.slug[lang]}`,
+    place: P.name[lang],
+    fellBack: split.region !== R.id,
+  };
+});
+---
+
+<Base
+  lang={lang}
+  page="duel"
+  params={params}
+  title={`${m.name[lang]}: ${names.a} vs ${names.b}`}
+  description={share.text}
+  image={share.image}
+  imageAlt={line}
+  tier={A.tier}
+>
+  <article class="dl-duel">
+    <p class="dl-pair">
+      <a href={path("scorecard", lang, params)}>
+        <span class="dl-who dl-home"><i class="dl-dot" aria-hidden="true"></i>{names.a} <small>{millions(A)}</small></span>
+        <small>{t.vs}</small>
+        <span class="dl-who dl-twin"><i class="dl-dot" aria-hidden="true"></i>{names.b} <small>{millions(B)}</small></span>
+      </a>
+    </p>
+    <nav class="dl-chips" aria-label={t.measures}>
+      {chips.map((c) => <a class="dl-chip" href={c.href} aria-current={c.id === measure ? "page" : undefined}>{c.name}</a>)}
+      <a class="dl-chip dl-all" href={path("scorecard", lang, params)}>{t.scorecard}</a>
+    </nav>
+
+    <Verdict duel={d} lang={lang} as="h1" />
+
+    <Figure title={t.mapsTitle(m.name[lang])} summary={t.mapsSummary(line, names.a, names.b)} sources={sources} caveats={d.caveats} lang={lang} stage="recorded">
+      {
+        !outline && (
+          <label class="dl-toggle">
+            <input type="checkbox" data-plane checked />
+            {t.plane}
+          </label>
+        )
+      }
+      <div class="dl-maps" data-duel-maps>
+        {
+          sides.map(({ R, s, other, map }) => (
+            <div class="dl-side">
+              <p class:list={["dl-cap", R.id === home ? "dl-home" : "dl-twin"]}>
+                <i class="dl-dot" aria-hidden="true" />
+                {R.name[lang]} <b class="num">{rate(s)}</b>
+              </p>
+              {map && (
+                <Map3D
+                  map={map.mapId}
+                  items={map.input.items}
+                  max={map.input.max}
+                  tone={map.tone}
+                  mode={outline ? "outline" : "solid"}
+                  plane={outline ? null : { value: other.s.rate, label: `${other.R.name[lang]} ${rate(other.s)}`, tone: other.R.id === home ? "home" : "twin" }}
+                  labels={map.input.items.length > 1 ? 2 : 0}
+                  lang={lang}
+                  sync={`duel-${home}-${twin}`}
+                />
+              )}
+            </div>
+          ))
+        }
+      </div>
+      {!outline && <p class="dl-help">{t.planeHelp}</p>}
+      <Fragment slot="table">
+        <table>
+          <thead>
+            <tr><th scope="col">{t.area}</th><th scope="col">{t.residents}</th><th scope="col">{t.cases}</th><th scope="col">{t.rate}</th></tr>
+          </thead>
+          <tbody>
+            {
+              tableRows.map((r) => (
+                <tr class:list={{ "dl-tot": r.total }}>
+                  <th scope="row" class={r.tone && `dl-${r.tone}`}>{r.total && <i class="dl-dot" aria-hidden="true" />}{r.name}</th>
+                  <td>{r.pop === null ? "" : formatNumber(lang, r.pop)}</td>
+                  <td>{r.count === null ? "" : formatNumber(lang, r.count)}</td>
+                  <td>{r.small ? "≈" : ""}{formatRate(lang, r.rate)}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        <p class="dl-tnote">{m.unitLabel[lang]} · {when}.{tableRows.some((r) => r.small) && ` ${viz[lang].few}`} <a href={csvHref(home)} download>CSV {names.a}</a> · <a href={csvHref(twin)} download>CSV {names.b}</a></p>
+      </Fragment>
+    </Figure>
+
+    {
+      outline && d.caveats.length === 0 ? (
+        <p class="dl-help">{t.notGraded} <a href={`${path("method", lang)}#method`}>{viz[lang].method}</a></p>
+      ) : (
+        <CaveatNote caveats={d.caveats} lang={lang} />
+      )
+    }
+
+    <details class="dl-share">
+      <summary class="dl-chip">{t.shareTitle}</summary>
+      <img src={share.image} width="1200" height="630" loading="lazy" decoding="async" alt={t.shareAlt(line)} />
+      <ShareSheet url={url} text={share.text} image={share.image} lang={lang} />
+    </details>
+
+    <section class="dl-whos" aria-labelledby="who-h">
+      <h2 id="who-h">{t.whoTitle}</h2>
+      <ul>
+        {
+          who.map((w) => (
+            <li class:list={["dl-card", w.R.id === home ? "dl-home" : "dl-twin"]}>
+              <span class="dl-name"><i class="dl-dot" aria-hidden="true" />{w.name}</span>
+              {w.kind === "link" ? (
+                <>
+                  <a href={w.href}>{t.whoLink(w.place)} →</a>
+                  {w.fellBack && <small>{t.whoFallback(w.place)}</small>}
+                </>
+              ) : (
+                <>
+                  <b>{t.whoNotRecorded}</b>
+                  <small>{w.kind === "not-recorded" ? t.whoNotRecordedWhy(w.name) : t.whoNone(w.name)}</small>
+                </>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </article>
+</Base>
+
+<script>
+  // "Show the other side's level": drops or restores the plane on both maps.
+  for (const box of document.querySelectorAll<HTMLInputElement>("input[data-plane]")) {
+    const maps = [...(box.closest("figure")?.querySelectorAll<HTMLElement & { payload?: any; update?: (p: any) => void }>("cc-map3d") ?? [])];
+    const planes = new Map(maps.map((el) => [el, el.payload?.input.plane ?? null]));
+    box.addEventListener("change", () => {
+      for (const el of maps) {
+        if (!el.payload || !el.update) continue;
+        if (!planes.get(el)) planes.set(el, el.payload.input.plane);
+        el.update({ input: { ...el.payload.input, plane: box.checked ? planes.get(el) : null }, texts: el.payload.texts });
+        el.querySelector<HTMLElement>(".cc-plane-label")?.toggleAttribute("hidden", !box.checked);
+      }
+    });
+  }
+</script>
+
+<style is:global>
+  .dl-duel {
+    display: grid;
+    gap: 16px;
+    padding-block: 12px 32px;
+  }
+  .dl-pair {
+    margin: 0;
+  }
+  .dl-pair a {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .dl-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-inline-end: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .dl-home .dl-dot,
+  .dl-duel th.dl-home .dl-dot {
+    color: var(--home);
+  }
+  .dl-twin .dl-dot,
+  .dl-duel th.dl-twin .dl-dot {
+    color: var(--twin);
+  }
+  .dl-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .dl-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    padding: 0 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    color: var(--dim);
+    font-size: var(--fs-2);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .dl-chip[aria-current] {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .dl-chip.dl-all {
+    color: var(--twin);
+    border-style: dashed;
+  }
+  .dl-duel .verdict .line {
+    font-size: var(--fs-5);
+  }
+  .dl-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: var(--target);
+    color: var(--dim);
+    font-size: var(--fs-2);
+    cursor: pointer;
+  }
+  .dl-toggle input {
+    accent-color: var(--twin);
+    width: 18px;
+    height: 18px;
+    margin: 0;
+  }
+  .dl-maps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .dl-side {
+    display: grid;
+    align-content: start;
+    gap: 4px;
+    min-width: 0;
+  }
+  .dl-cap {
+    margin: 0;
+    font-size: var(--fs-2);
+  }
+  .dl-cap b {
+    font-size: var(--fs-3);
+  }
+  .dl-cap.dl-home b {
+    color: var(--home);
+  }
+  .dl-cap.dl-twin b {
+    color: var(--twin);
+  }
+  .dl-help,
+  .dl-tnote {
+    margin: 0;
+    color: var(--dim);
+    font-size: var(--fs-1);
+  }
+  .dl-duel table th,
+  .dl-duel table td {
+    padding: 4px 6px;
+    border-bottom: 1px solid var(--line);
+    text-align: right;
+    font-weight: 400;
+  }
+  .dl-duel table th:first-child {
+    text-align: left;
+  }
+  .dl-duel tbody th {
+    color: var(--text) !important;
+    padding-inline-start: 21px;
+  }
+  .dl-duel tr.dl-tot th,
+  .dl-duel tr.dl-tot td {
+    font-weight: 600;
+  }
+  .dl-duel tr.dl-tot th {
+    padding-inline-start: 6px;
+  }
+  .dl-share summary {
+    list-style: none;
+    width: fit-content;
+  }
+  .dl-share summary::-webkit-details-marker {
+    display: none;
+  }
+  .dl-share[open] summary {
+    border-color: var(--twin);
+    color: var(--twin);
+  }
+  .dl-share img {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    margin: 12px 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .dl-whos h2 {
+    margin: 0 0 8px;
+    font-size: var(--fs-3);
+  }
+  .dl-whos ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .dl-card {
+    display: grid;
+    gap: 4px;
+    align-content: start;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--panel);
+    font-size: var(--fs-2);
+  }
+  .dl-card .dl-name {
+    font-weight: 600;
+  }
+  .dl-card small {
+    font-size: var(--fs-1);
+  }
+  .dl-card a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+  }
+  @media (max-width: 599px) {
+    .dl-maps,
+    .dl-whos ul {
+      grid-template-columns: 1fr;
+    }
+    .dl-duel .verdict .line {
+      font-size: 24px;
+    }
+  }
+</style>

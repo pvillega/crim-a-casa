@@ -5,9 +5,9 @@
   "parent": "us-new-york-city",
   "country": "US",
   "name": {
-    "ca": "el Bronx",
-    "es": "el Bronx",
-    "en": "the Bronx"
+    "ca": "El Bronx",
+    "es": "El Bronx",
+    "en": "The Bronx"
   },
   "slug": {
     "ca": "bronx",
