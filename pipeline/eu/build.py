@@ -36,22 +36,22 @@ CTZ = {"at-austria": "AT", "cz-czechia": "CZ", "hu-hungary": "HU", "pt-portugal"
 EUROSTAT_LICENCE = "Free reuse with attribution (Eurostat copyright notice)"
 EUROSTAT_ATTRIBUTION = "Source: Eurostat"
 SOURCES = {
-    SRC_GEN_REG: source("Eurostat", "Recorded offences by offence category and NUTS 3 region (crim_gen_reg)",
+    SRC_GEN_REG: source("Eurostat", "Recorded offences by offence category and NUTS 3 region",
                         "https://ec.europa.eu/eurostat/databrowser/view/crim_gen_reg/default/table",
                         EUROSTAT_LICENCE, EUROSTAT_ATTRIBUTION, EUROSTAT_FAMILY, "recorded"),
-    SRC_OFF_CAT: source("Eurostat", "Recorded offences by offence category, countries (crim_off_cat)",
+    SRC_OFF_CAT: source("Eurostat", "Recorded offences by offence category, countries",
                         "https://ec.europa.eu/eurostat/databrowser/view/crim_off_cat/default/table",
                         EUROSTAT_LICENCE, EUROSTAT_ATTRIBUTION, EUROSTAT_FAMILY, "recorded"),
-    SRC_POP: source("Eurostat", "Population on 1 January by broad age group, sex and NUTS 3 region (demo_r_pjanaggr3)",
+    SRC_POP: source("Eurostat", "Population on 1 January by broad age group, sex and NUTS 3 region",
                     "https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjanaggr3/default/table",
                     EUROSTAT_LICENCE, EUROSTAT_ATTRIBUTION, "eurostat-demo", "population"),
-    SRC_MIGR: source("Eurostat", "Population on 1 January by citizenship (migr_pop1ctz)",
+    SRC_MIGR: source("Eurostat", "Population on 1 January by citizenship",
                      "https://ec.europa.eu/eurostat/databrowser/view/migr_pop1ctz/default/table",
                      EUROSTAT_LICENCE, EUROSTAT_ATTRIBUTION, "eurostat-demo", "population"),
-    SRC_CTZ["arrests"]: source("Eurostat", "Suspects by citizenship (crim_just_ctz)",
+    SRC_CTZ["arrests"]: source("Eurostat", "Suspects by citizenship",
                                "https://ec.europa.eu/eurostat/databrowser/view/crim_just_ctz/default/table",
                                EUROSTAT_LICENCE, EUROSTAT_ATTRIBUTION, "eurostat-justice", "arrests"),
-    SRC_CTZ["convictions"]: source("Eurostat", "Convicted persons by citizenship (crim_just_ctz)",
+    SRC_CTZ["convictions"]: source("Eurostat", "Convicted persons by citizenship",
                                    "https://ec.europa.eu/eurostat/databrowser/view/crim_just_ctz/default/table",
                                    EUROSTAT_LICENCE, EUROSTAT_ATTRIBUTION, "eurostat-justice", "convictions"),
 }
