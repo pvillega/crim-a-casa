@@ -20,7 +20,29 @@ const C = {
   dim: "#9AA8C9",
   home: "#FFC53D",
   twin: "#3DE1FF",
+  // Who split groups (--group-* in tokens.css).
+  nationals: "#C9D4F0",
+  foreign: "#9B8CFF",
+  g1: "#56B4E9",
+  g2: "#2FBF8F",
+  g3: "#F0E442",
+  g4: "#D78BC0",
+  other: "#7C8AAE",
 };
+
+export type SplitColour = "nationals" | "foreign" | "g1" | "g2" | "g3" | "g4" | "other" | "unknown";
+export interface SplitBar {
+  label: string;
+  /** Shares of 100%, left to right; what they leave is drawn empty (unknown). */
+  segments: { share: number; colour: SplitColour; hatched?: boolean }[];
+  left: { text: string; colour: SplitColour };
+  right: { text: string; colour: SplitColour };
+}
+export interface LegendItem {
+  text: string;
+  colour: SplitColour;
+  hatched?: boolean;
+}
 
 /** Amber is always the home region and cyan the compared one; plain and dim carry no region. */
 export type Tone = "home" | "twin" | "plain" | "dim";
@@ -63,6 +85,7 @@ export type Card = Frame &
   (
     | { kind: "bars"; headline: string; bars: Bar[]; max: number; outline: boolean; /** "" for none. */ unit: string }
     | { kind: "rows"; title: Run[]; subtitle?: string; rows: Row[] }
+    | { kind: "split"; headline: string; tags: Chip[]; bars: SplitBar[]; legend: LegendItem[] }
   );
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -79,17 +102,15 @@ function text(
   return `<text x="${n(x)}" y="${n(y)}" font-size="${size}" font-weight="${weight}" fill="${fill}"${a}>${esc(content)}</text>`;
 }
 
-function chips(list: Chip[], y: number): { svg: string; width: number } {
+function chips(list: Chip[], y: number, h = 40, size = 20): { svg: string; width: number } {
   let x = P;
   let svg = "";
-  const h = 40;
-  const size = 20;
   for (const chip of list) {
     const letter = chip.grade ? `${chip.grade} ` : "";
     const w = 40 + textWidth(letter, size, 700) + textWidth(chip.text, size);
     const dash = chip.grade === "C" ? ` stroke-dasharray="6 4"` : "";
     svg += `<rect x="${n(x)}" y="${y}" width="${n(w)}" height="${h}" rx="${h / 2}" fill="${C.panel}" stroke="${C.lineStrong}" stroke-width="1.5"${dash}/>`;
-    svg += `<text x="${n(x + 20)}" y="${y + 27}" font-size="${size}" fill="${C.text}">`;
+    svg += `<text x="${n(x + 20)}" y="${n(y + h / 2 + size * 0.35)}" font-size="${size}" fill="${C.text}">`;
     if (letter) svg += `<tspan font-weight="700">${esc(letter)}</tspan>`;
     svg += `${esc(chip.text)}</text>`;
     x += w + 12;
@@ -110,7 +131,8 @@ function frame(card: Frame, body: string): string {
   const url = text(WIDTH - P, 587, card.url, fitSize(card.url, urlWidth, 22, 14), { fill: C.dim, anchor: "end" });
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" font-family="Space Grotesk">` +
-    `<defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="${C.line}" stroke-opacity="0.5"/></pattern></defs>` +
+    `<defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="${C.line}" stroke-opacity="0.5"/></pattern>` +
+    `<pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="${C.panel}"/><rect width="3" height="8" fill="${C.other}"/></pattern></defs>` +
     `<rect width="${WIDTH}" height="${HEIGHT}" fill="${C.ink}"/><rect width="${WIDTH}" height="${HEIGHT}" fill="url(#grid)"/>` +
     `<rect width="${WIDTH / 2}" height="6" fill="${C.home}"/><rect x="${WIDTH / 2}" width="${WIDTH / 2}" height="6" fill="${C.twin}"/>` +
     brand +
@@ -209,8 +231,69 @@ function rows(card: Extract<Card, { kind: "rows" }>): string {
   return svg;
 }
 
+/** Headline on up to two lines, shrinking until it fits. Returns the SVG and the last baseline. */
+function headlineText(headline: string, sizes: number[]): { svg: string; y: number; size: number } {
+  let size = sizes[0];
+  for (size of sizes) if (wrap(headline, INNER, size, 700, 9).length <= 2) break;
+  const lines = wrap(headline, INNER, size, 700, 2);
+  let y = 132 + size;
+  let svg = "";
+  for (const [i, line] of lines.entries()) svg += text(P, y + i * Math.round(size * 1.12), line, size, { weight: 700 });
+  return { svg, y: y + (lines.length - 1) * Math.round(size * 1.12), size };
+}
+
+function split(card: Extract<Card, { kind: "split" }>): string {
+  const head = headlineText(card.headline, [56, 48, 42]);
+  let svg = head.svg;
+  let y = head.y + 18;
+  svg += chips(card.tags, y, 32, 17).svg;
+  y += 32 + 32;
+  const fillOf = (c: SplitColour) => (c === "unknown" ? C.panel : C[c]);
+  for (const bar of card.bars) {
+    // Bar label at the left in dim; the local and foreign end labels sit at each end of the same line.
+    const rightW = textWidth(bar.right.text, 20, 700);
+    const leftW = textWidth(bar.left.text, 20, 700);
+    const labelW = textWidth(bar.label, 20);
+    svg += text(P, y, bar.label, 20, { fill: C.dim });
+    svg += text(P + labelW + 20, y, bar.left.text, 20, { weight: 700, fill: fillOf(bar.left.colour) });
+    if (P + labelW + 20 + leftW + 24 < WIDTH - P - rightW)
+      svg += text(WIDTH - P, y, bar.right.text, 20, { weight: 700, fill: fillOf(bar.right.colour), anchor: "end" });
+    const top = y + 12;
+    const h = 38;
+    svg += `<rect x="${P}" y="${top}" width="${INNER}" height="${h}" rx="6" fill="${C.panel}"/>`;
+    svg += `<clipPath id="c${top}"><rect x="${P}" y="${top}" width="${INNER}" height="${h}" rx="6"/></clipPath><g clip-path="url(#c${top})">`;
+    let x = P;
+    const scale = Math.min(1, 1 / Math.max(bar.segments.reduce((s, g) => s + g.share, 0), 1e-9));
+    for (const seg of bar.segments) {
+      const w = seg.share * scale * INNER;
+      if (w <= 0) continue;
+      svg += `<rect x="${n(x)}" y="${top}" width="${n(w)}" height="${h}" fill="${seg.hatched ? "url(#hatch)" : fillOf(seg.colour)}"/>`;
+      x += w;
+      // A 2 px ink gap between parts, so neighbours never rely on colour alone.
+      svg += `<rect x="${n(x - 1)}" y="${top}" width="2" height="${h}" fill="${C.ink}"/>`;
+    }
+    svg += `</g>`;
+    y += 84;
+  }
+  // Legend: one swatch per foreign part, with its share of the stage and of residents.
+  if (card.legend.length) {
+    const ly = y - 18;
+    let size = 18;
+    const width = (s: number) => card.legend.reduce((w, l) => w + 26 + textWidth(l.text, s) + 22, 0);
+    while (size > 13 && width(size) > INNER) size--;
+    let x = P;
+    for (const item of card.legend) {
+      const sw = item.colour === "unknown" ? `fill="none" stroke="${C.lineStrong}" stroke-dasharray="3 2"` : `fill="${item.hatched ? "url(#hatch)" : C[item.colour]}"`;
+      svg += `<rect x="${n(x)}" y="${ly - size * 0.75}" width="16" height="16" rx="3" ${sw}/>`;
+      svg += text(x + 24, ly, item.text, size, { fill: C.text });
+      x += 26 + textWidth(item.text, size) + 22;
+    }
+  }
+  return svg;
+}
+
 export function cardSvg(card: Card): string {
-  return frame(card, card.kind === "bars" ? bars(card) : rows(card));
+  return frame(card, card.kind === "bars" ? bars(card) : card.kind === "rows" ? rows(card) : split(card));
 }
 
 /** The card as a PNG, drawn only with the bundled Space Grotesk files. */

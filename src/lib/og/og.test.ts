@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
-import { allShares, duelShare, pickWhoFactor, whoShare, type OgData } from "./cards.ts";
+import { allShares, duelShare, whoShare, type OgData } from "./cards.ts";
 import { renderPng } from "./svg.ts";
 import { wrap, textWidth } from "./font.ts";
 import type { Factor, Observation } from "../types.ts";
@@ -60,35 +60,63 @@ test("a grade C duel says the figures are not comparable and draws outlines", ()
   assert.equal(s.card.note, read("caveats/tot-not-comparable.json").short.en);
 });
 
-test("Who cards need the same basis on both sides and print it", () => {
+test("Who cards show the split down to continent level, on the same basis, with its tags", () => {
   const data = seed();
-  const prison: Factor = {
-    stage: "prison",
-    year: 2024,
-    basis: "nationality",
-    group: "foreign",
-    numerator: { count: 4454, total: 8594, unit: "people", unknownShare: 0, includesNonResidents: true },
-    denominators: [{ basis: "nationality", share: 0.1874, count: null, total: null, year: 2025, sourceId: "es-ine-ecp" }],
-    sourceId: "es-idescat-prison",
-    caveats: ["who-not-adjusted"],
-  };
-  // Arrests by nationality against residents by birthplace: mixed basis, so it never headlines,
-  // even though it is the later year and arrests come first.
-  const mixed: Factor = {
-    ...prison,
+  const f = (group: string, count: number, share: number | null, extra: Partial<Factor> = {}): Factor => ({
     stage: "arrests",
     year: 2030,
-    denominators: [{ basis: "birth", share: 0.25, count: null, total: null, year: 2030, sourceId: "es-ine-ecp" }],
-  };
-  data.factors.set(CAT, [mixed, prison]);
+    basis: "nationality",
+    group,
+    numerator: { count, total: 1000, unit: "events", unknownShare: 0, includesNonResidents: true },
+    denominators: share === null ? [] : [{ basis: "nationality", share, count: null, total: null, year: 2030, sourceId: "es-ine-ecp" }],
+    sourceId: "es-idescat-prison",
+    caveats: ["who-visitors-not-separated"],
+    ...extra,
+  });
+  // No nationals entry: nationals are 1,000 less 600 foreign (40%) and 80% of residents. Continents leave
+  // 600 - 570 = 30 events (3.0%) and 20% - 18% = 2% of residents as "other". Morocco must not appear.
+  data.factors.set(CAT, [
+    f("foreign", 600, 0.2),
+    f("africa", 300, 0.05, { parent: "foreign" }),
+    f("americas", 150, 0.06, { parent: "foreign" }),
+    f("europe", 100, 0.05, { parent: "foreign" }),
+    f("asia", 20, 0.02, { parent: "foreign" }),
+    f("ma", 200, 0.01, { parent: "africa" }),
+  ]);
   const s = whoShare(data, "en", CAT)!;
-  // 4,454 of 8,594 is 51.8%, against 18.7% of residents.
-  assert.match(s.text, /51\.8% of the prison population, 18\.7% of residents/);
-  assert.ok(s.card.chips.some((c) => c.text === "Same basis: nationality"));
+  assert.match(s.text, /Foreign nationals: 60\.0% of arrests, 20\.0% of residents/);
+  assert.match(s.text, /same basis: nationality; residents and visitors not separated/);
+  assert.ok(s.card.kind === "split");
+  if (s.card.kind !== "split") return;
+  assert.deepEqual(s.card.tags.map((t) => t.text), ["Same basis: nationality", "Counts events, not people", "Residents and visitors not separated"]);
+  assert.deepEqual(s.card.legend.map((l) => l.text), [
+    "Africa 30.0% · 5.0%",
+    "The Americas 15.0% · 6.0%",
+    "Europe 10.0% · 5.0%",
+    "Asia 2.0% · 2.0%",
+    "Other 3.0% · 2.0%",
+  ]);
+  const [stageBar, residentsBar] = s.card.bars;
+  assert.equal(stageBar.left.text, "Nationals 40.0%");
+  assert.equal(residentsBar.left.text, "Nationals 80.0%");
+  assert.ok(!JSON.stringify(s.card).includes("Morocco"));
 
-  assert.equal(pickWhoFactor([mixed]), null);
-  data.factors.set(CAT, [mixed]);
+  // Foreign nationals against residents by birthplace only: mixed basis, so no card.
+  data.factors.set(CAT, [
+    { ...f("foreign", 600, null), denominators: [{ basis: "birth", share: 0.25, count: null, total: null, year: 2030, sourceId: "es-ine-ecp" }] },
+  ]);
   assert.equal(whoShare(data, "en", CAT), null);
+
+  // Residence basis: non-residents have no resident population, so they are hatched and never headline.
+  const r = (group: string, count: number, share: number | null) => {
+    const x = f(group, count, share);
+    return { ...x, basis: "residence" as const, denominators: x.denominators.map((d) => ({ ...d, basis: "residence" as const })) };
+  };
+  data.factors.set(CAT, [r("nationals", 500, 0.7), r("foreign-residents", 280, 0.29), r("asylum", 22, 0.01), r("non-residents", 198, null)]);
+  const ch = whoShare(data, "en", CAT)!;
+  assert.match(ch.text, /Foreign residents: 28\.0% of arrests, 29\.0% of residents/);
+  assert.match(ch.text, /residents and visitors separated/);
+  assert.ok(ch.card.kind === "split" && ch.card.legend.some((l) => l.hatched && l.text === "Foreign non-residents 19.8%"));
 });
 
 test("every share text fits a post with its link, and every image stays under 60 KB at 1200×630", () => {

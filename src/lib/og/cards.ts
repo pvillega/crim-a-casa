@@ -6,12 +6,12 @@
 //   /og/<lang>/home.png, /og/<lang>/region/<id>.png, /og/<lang>/compare/<a>-vs-<b>.png,
 //   /og/<lang>/compare/<a>-vs-<b>/<measure>.png, /og/<lang>/who/<id>.png
 import { locales, path, ui, type Locale } from "../../i18n.ts";
-import { bases, grades, stages, tiers, verdictLine } from "../../i18n/common.ts";
-import { groups, share as strings, stageBar, stageOf } from "../../i18n/share.ts";
+import { bases, counted, grades, groupLabel, separation, stages, tiers, verdictLine } from "../../i18n/common.ts";
+import { share as strings, stageOf } from "../../i18n/share.ts";
 import { duel, type Duel } from "../compare.ts";
 import { formatRate, formatShare } from "../format.ts";
-import type { Caveat, Factor, Measure, MeasureId, Observation, Pair, Region, Source } from "../types.ts";
-import type { Card, Chip, Row } from "./svg.ts";
+import type { Caveat, CountUnit, Factor, GroupId, Measure, MeasureId, Observation, Pair, Region, Source } from "../types.ts";
+import type { Card, Chip, LegendItem, Row, SplitBar, SplitColour } from "./svg.ts";
 
 export interface OgData {
   regions: Map<string, Region>;
@@ -174,50 +174,198 @@ export function regionShare(data: OgData, lang: Locale, id: string): Share | nul
   return { image: `/og/${lang}/region/${id}.png`, text, card };
 }
 
+/** One part of a split bar: a group's share of the stage or of residents. */
+export interface SplitPart {
+  group: GroupId | "unknown";
+  label: string;
+  /** Share of the stage's total. */
+  stage: number;
+  /** Share of residents, or null for a group with no resident population (drawn hatched). */
+  residents: number | null;
+}
+
+/** A split reduced to what the card draws: the local group, the foreign parts and the headline group. */
+export interface WhoSplit {
+  factors: Factor[];
+  stage: Factor["stage"];
+  year: number;
+  basis: Factor["basis"];
+  unit: CountUnit;
+  /** The year of the resident figures. */
+  residentsYear: number;
+  local: SplitPart;
+  /** The foreign side, in the fixed colour order; never below continent level. */
+  parts: SplitPart[];
+  /** The group the headline and share text name, compared on the same basis on both sides. */
+  headline: SplitPart & { residents: number };
+  /** The whole foreign side, whatever parts are drawn. */
+  side: { stage: number; residents: number };
+  unknown: number;
+}
+
+const stageOrder: Record<Factor["stage"], number> = { arrests: 0, convictions: 1, prison: 2, survey: 3 };
+const continents = ["africa", "americas", "europe", "asia"] as const;
+// The foreign side's top-level groups per basis, in colour order. Nationality and birth split `foreign` by continent.
+const sideGroups: Record<Factor["basis"], readonly GroupId[]> = {
+  nationality: ["foreign"],
+  birth: ["foreign"],
+  residence: ["foreign-residents", "asylum", "non-residents"],
+  background: ["first-generation", "second-generation"],
+};
+
 /**
- * The factor a Who card headlines: the latest year whose numerator and one denominator use the same basis,
- * preferring arrests, then convictions, prison and survey. Mixed-basis ratios never headline a card, so a region
- * without such a factor gets no Who image (its Who page shares the home image instead).
+ * Reduces one split (entries sharing stage, year, basis, measure and unit) to the card's bars, or null when
+ * no foreign-side group has a resident share on the split's own basis: a mixed-basis ratio never headlines.
+ * Nationals are total less foreign when the split has no `nationals` entry, as the design defines them.
+ * Countries are left out: cards stop at continent level.
  */
-export function pickWhoFactor(factors: Factor[]): { factor: Factor; denominator: Factor["denominators"][number] } | null {
-  const order: Record<Factor["stage"], number> = { arrests: 0, convictions: 1, prison: 2, survey: 3 };
-  const usable = factors
-    .map((factor) => ({ factor, denominator: factor.denominators.find((d) => d.basis === factor.basis) }))
-    .filter((x): x is { factor: Factor; denominator: Factor["denominators"][number] } => !!x.factor.numerator && !!x.denominator);
-  usable.sort((x, y) => y.factor.year - x.factor.year || order[x.factor.stage] - order[y.factor.stage]);
+export function whoSplit(factors: Factor[], lang: Locale): WhoSplit | null {
+  const f0 = factors[0];
+  if (!f0?.numerator) return null;
+  const { total } = f0.numerator;
+  const unknown = f0.numerator.unknownShare ?? 0;
+  const known = 1 - unknown;
+  const entry = (g: GroupId) => factors.find((f) => f.group === g && f.numerator);
+  const res = (f: Factor | undefined) => f?.denominators.find((d) => d.basis === f0.basis) ?? null;
+  const part = (g: GroupId, f: Factor | undefined): SplitPart | null =>
+    f ? { group: g, label: groupLabel(lang, g), stage: f.numerator!.count / total, residents: res(f)?.share ?? null } : null;
+
+  const top = sideGroups[f0.basis].map((g) => part(g, entry(g))).filter((p): p is SplitPart => !!p);
+  if (top.length === 0) return null;
+  const headline = top.find((p) => p.residents !== null);
+  if (!headline) return null;
+
+  const localId: GroupId = f0.basis === "background" ? "native-background" : "nationals";
+  const sideStage = top.reduce((s, p) => s + p.stage, 0);
+  const sideRes = top.every((p) => p.residents !== null || p.group === "non-residents")
+    ? top.reduce((s, p) => s + (p.residents ?? 0), 0)
+    : null;
+  const local = part(localId, entry(localId)) ?? {
+    group: localId,
+    label: groupLabel(lang, localId),
+    stage: Math.max(known - sideStage, 0),
+    residents: sideRes === null ? null : Math.max(1 - sideRes, 0),
+  };
+  if (local.residents === null) return null;
+
+  // One foreign block, or its continents (child entries, or top-level continents in splits written before
+  // `parent` existed) with the rest as "other". The resident bar splits by continent only when every one has a figure.
+  let parts = top;
+  if (top.length === 1 && top[0].group === "foreign") {
+    const foreign = top[0];
+    const conts = continents
+      .map((g) => factors.find((f) => f.group === g && f.numerator && (f.parent ?? "foreign") === "foreign"))
+      .map((f, i) => part(continents[i], f))
+      .filter((p): p is SplitPart => !!p);
+    if (conts.length > 0) {
+      const withRes = conts.every((p) => p.residents !== null);
+      const rest: SplitPart = {
+        group: "other",
+        label: groupLabel(lang, "other"),
+        stage: Math.max(foreign.stage - conts.reduce((s, p) => s + p.stage, 0), 0),
+        residents: withRes ? Math.max(foreign.residents! - conts.reduce((s, p) => s + p.residents!, 0), 0) : null,
+      };
+      // "Other" only when it is at least 0.5% on either bar, so rounding leftovers do not get a swatch.
+      parts = [...conts, ...(rest.stage >= 0.005 || (rest.residents ?? 0) >= 0.005 ? [rest] : [])];
+      if (!withRes) parts = parts.map((p) => ({ ...p, residents: null }));
+    }
+  }
+  const years = factors.flatMap((f) => (res(f) ? [res(f)!.year] : []));
+  return {
+    factors,
+    stage: f0.stage,
+    year: f0.year,
+    basis: f0.basis,
+    unit: f0.numerator.unit,
+    residentsYear: Math.max(...years),
+    local,
+    parts,
+    headline: headline as SplitPart & { residents: number },
+    side: { stage: sideStage, residents: sideRes ?? 1 - local.residents },
+    unknown,
+  };
+}
+
+/** The split a Who card shows: all offences, the latest year, then arrests, convictions, prison and survey. */
+export function pickWhoSplit(factors: Factor[], lang: Locale): WhoSplit | null {
+  const splits = new Map<string, Factor[]>();
+  for (const f of factors) {
+    if (f.measure || !f.numerator) continue;
+    const key = `${f.stage}|${f.year}|${f.basis}|${f.numerator.unit}`;
+    splits.set(key, [...(splits.get(key) ?? []), f]);
+  }
+  const usable = [...splits.values()].map((s) => whoSplit(s, lang)).filter((s): s is WhoSplit => !!s);
+  usable.sort((x, y) => y.year - x.year || stageOrder[x.stage] - stageOrder[y.stage]);
   return usable[0] ?? null;
 }
 
-/** A group's share at one justice stage against its share of residents, on the same basis. */
+/** Colours of the split, as in --group-* in tokens.css: continents and residence groups take 1 to 4 in order. */
+function splitColour(p: SplitPart, i: number): SplitColour {
+  if (p.group === "nationals" || p.group === "native-background") return "nationals";
+  if (p.group === "foreign") return "foreign";
+  if (p.group === "other" || p.group === "unknown") return p.group;
+  return (["g1", "g2", "g3", "g4"] as const)[i] ?? "other";
+}
+
+/** The Who card: who was counted at one stage against who lives there, as two aligned 100% bars. */
 export function whoShare(data: OgData, lang: Locale, id: string): Share | null {
   const R = data.regions.get(id);
-  const pick = pickWhoFactor(data.factors.get(id) ?? []);
-  if (!R || !pick) return null;
-  const { factor: f, denominator: d } = pick;
+  const s = R && pickWhoSplit(data.factors.get(id) ?? [], lang);
+  if (!R || !s) return null;
   const t = strings[lang];
-  const numShare = f.numerator!.count / f.numerator!.total;
-  const group = groups[lang][f.group] ?? bases[lang][f.basis];
-  const basis = t.sameBasis(bases[lang][f.basis].toLowerCase());
-  const x = formatShare(lang, numShare);
-  const y = formatShare(lang, d.share);
-  const headline = `${group}: ${x} ${stageOf[lang][f.stage]}, ${y} ${t.residents}`;
+  const pct = (v: number) => formatShare(lang, v);
+  const h = s.headline;
+  const headline = `${h.label}: ${pct(h.stage)} ${stageOf[lang][s.stage]}, ${pct(h.residents)} ${t.residents}`;
+  const sep: keyof (typeof separation)["en"] =
+    s.basis === "residence" ? "separated" : s.basis === "background" ? "residents-only" : "not-separated";
+  const basis = t.sameBasis(bases[lang][s.basis].toLowerCase());
+  const coloured = s.parts.map((p, i) => ({ p, colour: splitColour(p, i) }));
+  const foreignLabel = s.parts.length === 1 ? s.parts[0].label : groupLabel(lang, "foreign");
+  const endColour: SplitColour = s.parts.length === 1 ? coloured[0].colour : "foreign";
+  const bars: SplitBar[] = [
+    {
+      label: `${stages[lang][s.stage]} · ${s.year}`,
+      segments: [
+        { share: s.local.stage, colour: "nationals" },
+        ...coloured.map(({ p, colour }) => ({ share: p.stage, colour, hatched: p.residents === null && p.group === "non-residents" })),
+      ],
+      left: { text: `${s.local.label} ${pct(s.local.stage)}`, colour: "nationals" },
+      right: { text: `${foreignLabel} ${pct(s.side.stage)}`, colour: endColour },
+    },
+    {
+      label: `${t.residentsBar} · ${s.residentsYear}`,
+      segments: [
+        { share: s.local.residents!, colour: "nationals" },
+        ...(s.parts.every((p) => p.residents === null || p.group === "non-residents")
+          ? s.parts.some((p) => p.residents !== null)
+            ? coloured.filter(({ p }) => p.residents !== null).map(({ p, colour }) => ({ share: p.residents!, colour }))
+            : [{ share: 1 - s.local.residents!, colour: endColour }]
+          : coloured.map(({ p, colour }) => ({ share: p.residents ?? 0, colour }))),
+      ],
+      left: { text: `${s.local.label} ${pct(s.local.residents!)}`, colour: "nationals" },
+      right: { text: `${foreignLabel} ${pct(s.side.residents)}`, colour: endColour },
+    },
+  ];
+  const legend: LegendItem[] = coloured.map(({ p, colour }) => ({
+    text: p.residents === null ? `${p.label} ${pct(p.stage)}` : `${p.label} ${pct(p.stage)} · ${pct(p.residents)}`,
+    colour,
+    hatched: p.residents === null && p.group === "non-residents",
+  }));
+  if (s.unknown > 0) legend.push({ text: `${t.unknown} ${pct(s.unknown)}`, colour: "unknown" });
+  const caveats = [...new Set(s.factors.flatMap((f) => f.caveats))];
   const card: Card = {
-    kind: "bars",
-    kicker: `${R.name[lang]} · ${f.year}`,
+    kind: "split",
+    kicker: `${R.name[lang]} · ${s.year}`,
     headline,
-    bars: [
-      { label: stageBar[lang][f.stage], value: x, amount: numShare, tone: R.role === "home" ? "home" : "twin" },
-      { label: `${t.residentsBar} (${d.year})`, value: y, amount: d.share, tone: "dim" },
-    ],
-    // Shares are drawn on the whole 0 to 100% scale.
-    max: 1,
-    outline: false,
-    unit: "",
-    note: topCaveat(data, f.caveats, lang),
-    chips: [{ text: basis }, { text: stages[lang][f.stage] }],
+    tags: [{ text: basis }, { text: counted[lang][s.unit] }, { text: separation[lang][sep] }],
+    bars,
+    legend: s.parts.length > 1 || s.unknown > 0 ? legend : [],
+    note: topCaveat(data, caveats, lang),
+    chips: [{ text: stages[lang][s.stage] }],
     url: HOST + path("who", lang, { region: R.slug }),
   };
-  const text = `${R.name[lang]}, ${f.year}. ${headline} (${basis.charAt(0).toLowerCase()}${basis.slice(1)}).`;
+  const lower = (x: string) => x.charAt(0).toLowerCase() + x.slice(1);
+  const text = `${R.name[lang]}, ${s.year}. ${headline} (${lower(basis)}; ${lower(separation[lang][sep])}).`;
   return { image: `/og/${lang}/who/${id}.png`, text, card };
 }
 
