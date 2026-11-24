@@ -179,3 +179,14 @@ test("Swiss vehicle theft gets no verdict, because Eurostat's Swiss figure count
   // Austria counts motor vehicles and mopeds, as Spain does, and keeps its verdict.
   assert.equal(duel(load("es-catalonia"), load("at-austria"), "veh")!.verdict.kind, "higher");
 });
+
+test("Czech assault gets no verdict, because Czechia records only injuries serious enough to be a crime", () => {
+  const load = (id: string): DuelInput => ({ id, observations: JSON.parse(readFileSync(new URL(`../data/observations/${id}.json`, import.meta.url), "utf8")) });
+  // Before: Catalonia 5.2× Czechia (Eurostat both sides, A).
+  const d = duel(load("es-catalonia"), load("cz-czechia"), "asl")!;
+  assert.equal(d.grade, "C");
+  assert.deepEqual(d.verdict, { kind: "none", reason: "not-comparable" });
+  assert.ok(d.caveats.includes("eurostat-assault-czechia"));
+  // Portugal sends minor assault too and keeps its verdict.
+  assert.notEqual(duel(load("es-catalonia"), load("pt-portugal"), "asl")!.grade, "C");
+});

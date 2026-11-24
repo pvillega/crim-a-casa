@@ -764,8 +764,12 @@
     "sourceId": "eurostat-crim-gen-reg",
     "family": "eurostat",
     "provisional": false,
-    "flags": [],
-    "caveats": []
+    "flags": [
+      "not-comparable"
+    ],
+    "caveats": [
+      "eurostat-assault-czechia"
+    ]
   },
   {
     "measure": "asl",
@@ -780,8 +784,12 @@
     "sourceId": "eurostat-crim-gen-reg",
     "family": "eurostat",
     "provisional": false,
-    "flags": [],
-    "caveats": []
+    "flags": [
+      "not-comparable"
+    ],
+    "caveats": [
+      "eurostat-assault-czechia"
+    ]
   },
   {
     "measure": "asl",
@@ -796,8 +804,12 @@
     "sourceId": "eurostat-crim-gen-reg",
     "family": "eurostat",
     "provisional": false,
-    "flags": [],
-    "caveats": []
+    "flags": [
+      "not-comparable"
+    ],
+    "caveats": [
+      "eurostat-assault-czechia"
+    ]
   },
   {
     "measure": "asl",
@@ -812,8 +824,12 @@
     "sourceId": "eurostat-crim-gen-reg",
     "family": "eurostat",
     "provisional": false,
-    "flags": [],
-    "caveats": []
+    "flags": [
+      "not-comparable"
+    ],
+    "caveats": [
+      "eurostat-assault-czechia"
+    ]
   },
   {
     "measure": "asl",
@@ -828,8 +844,12 @@
     "sourceId": "eurostat-crim-gen-reg",
     "family": "eurostat",
     "provisional": false,
-    "flags": [],
-    "caveats": []
+    "flags": [
+      "not-comparable"
+    ],
+    "caveats": [
+      "eurostat-assault-czechia"
+    ]
   },
   {
     "measure": "asl",
@@ -844,8 +864,12 @@
     "sourceId": "eurostat-crim-gen-reg",
     "family": "eurostat",
     "provisional": false,
-    "flags": [],
-    "caveats": []
+    "flags": [
+      "not-comparable"
+    ],
+    "caveats": [
+      "eurostat-assault-czechia"
+    ]
   },
   {
     "measure": "asl",
@@ -860,8 +884,12 @@
     "sourceId": "eurostat-crim-gen-reg",
     "family": "eurostat",
     "provisional": false,
-    "flags": [],
-    "caveats": []
+    "flags": [
+      "not-comparable"
+    ],
+    "caveats": [
+      "eurostat-assault-czechia"
+    ]
   },
   {
     "measure": "asl",
@@ -876,8 +904,12 @@
     "sourceId": "eurostat-crim-gen-reg",
     "family": "eurostat",
     "provisional": false,
-    "flags": [],
-    "caveats": []
+    "flags": [
+      "not-comparable"
+    ],
+    "caveats": [
+      "eurostat-assault-czechia"
+    ]
   },
   {
     "measure": "asl",
@@ -892,8 +924,12 @@
     "sourceId": "eurostat-crim-gen-reg",
     "family": "eurostat",
     "provisional": false,
-    "flags": [],
-    "caveats": []
+    "flags": [
+      "not-comparable"
+    ],
+    "caveats": [
+      "eurostat-assault-czechia"
+    ]
   },
   {
     "measure": "asl",
@@ -908,7 +944,11 @@
     "sourceId": "eurostat-crim-gen-reg",
     "family": "eurostat",
     "provisional": false,
-    "flags": [],
-    "caveats": []
+    "flags": [
+      "not-comparable"
+    ],
+    "caveats": [
+      "eurostat-assault-czechia"
+    ]
   }
 ]

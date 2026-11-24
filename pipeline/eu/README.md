@@ -27,6 +27,12 @@ Eurostat's theft figure (ICCS 0502) for Spain leaves out minor thefts (*delitos 
 
 So every Eurostat theft row for a Spanish region carries the flag `not-comparable` and the caveat `eurostat-theft-spain`, which makes any duel that uses it grade C. WP4 does not write `es-*` files. `pipeline/eu/out/es-eurostat.json` holds the Eurostat rows for `es-catalonia` (ES51) and `es-barcelona-province` (ES511), keyed by region id, ready to append unchanged to `src/data/observations/es-*.json`. The flag is applied only here. Barcelona city has no NUTS 3 region, so it has no Eurostat rows.
 
+## Assault
+
+Eurostat's assault (ICCS 02011) is serious plus minor assault, and most countries send both (Spain 123,030 in 2024, of which 28,724 serious). Czechia cannot: an injury that does not hamper daily life for about a week is a misdemeanour there, not a crime, so its assault equals its serious assault (4,253 both). Czech assault rows carry the flag `not-comparable` and the caveat `eurostat-assault-czechia`. Germany sent serious assault only up to 2019 and all assault from 2023 (612,865 against 133,084), with no Eurostat `b` flag, so German 2023 assault rows carry `series-break`. Both rules live in `common.py` and apply to every region of the country.
+
+Residential burglary may also differ: Switzerland sends 27,576 for 2024, against 19,693 forced entries into flats and houses in the BFS report; the rest is probably residential sneak-in theft (Einschleichdiebstahl), which ICCS counts as burglary and Spain counts as theft. This is not confirmed, so the burglary rows are unchanged.
+
 ## Regions
 
 | Id | Unit | Tier | Note |

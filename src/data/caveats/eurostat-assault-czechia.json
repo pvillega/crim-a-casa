@@ -1,0 +1,14 @@
+{
+  "severity": "strong",
+  "short": {
+    "ca": "A Txèquia les lesions lleus no són delicte i no surten a la xifra; a Espanya sí. No es pot comparar.",
+    "es": "En Chequia las lesiones leves no son delito y no entran en la cifra; en España sí. No se puede comparar.",
+    "en": "In Czechia minor injuries are not a crime and are left out; in Spain they count, so the figures cannot be compared."
+  },
+  "long": {
+    "ca": "La xifra de lesions d'Eurostat hauria d'incloure les agressions greus i les lleus. Al codi penal txec, una lesió que no dificulta la vida diària durant una setmana aproximadament és una infracció administrativa, no un delicte, i la policia no la registra. Per això la xifra txeca coincideix amb la d'agressions greus (4.253 el 2024), mentre que Espanya n'envia 123.030, de les quals 28.724 greus. Per això les lesions entre Espanya i Txèquia tenen grau C.",
+    "es": "La cifra de lesiones de Eurostat debería incluir las agresiones graves y las leves. En el código penal checo, una lesión que no dificulta la vida diaria durante una semana aproximadamente es una infracción administrativa, no un delito, y la policía no la registra. Por eso la cifra checa coincide con la de agresiones graves (4.253 en 2024), mientras que España envía 123.030, de las que 28.724 son graves. Por eso las lesiones entre España y Chequia tienen grado C.",
+    "en": "Eurostat's assault figure should include serious and minor assault. Under the Czech criminal code an injury that does not hamper daily life for about a week is a misdemeanour, not a crime, and the police do not record it. So the Czech figure equals its serious assault (4,253 in 2024), while Spain sends 123,030, of which 28,724 serious. So assault between Spain and Czechia is graded C."
+  },
+  "link": null
+}

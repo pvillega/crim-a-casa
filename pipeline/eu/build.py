@@ -10,8 +10,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import national  # noqa: E402
 from common import (  # noqa: E402
-    CAVEAT_ROBBERY_ES, CAVEAT_THEFT_ES, EUROSTAT_FAMILY, SRC_CTZ, SRC_GEN_REG, SRC_MIGR, SRC_OFF_CAT, SRC_POP,
-    caveat, ctz_factors, eurostat_observations, eurostat_populations, region, source, write,
+    CAVEAT_ASSAULT_CZ, CAVEAT_ROBBERY_ES, CAVEAT_THEFT_ES, EUROSTAT_FAMILY, SRC_CTZ, SRC_GEN_REG, SRC_MIGR, SRC_OFF_CAT, SRC_POP,
+    caveat, ctz_factors, eurostat_observations, eurostat_populations, region, source, table, write,
 )
 
 # (id, NUTS code, tier, ISO country, (ca, es, en), slugs or None, caveat for every observation or None)
@@ -58,6 +58,19 @@ SOURCES = {
 }
 
 CAVEATS = {
+    CAVEAT_ASSAULT_CZ: caveat(
+        "strong",
+        {
+            "ca": "A Txèquia les lesions lleus no són delicte i no surten a la xifra; a Espanya sí. No es pot comparar.",
+            "es": "En Chequia las lesiones leves no son delito y no entran en la cifra; en España sí. No se puede comparar.",
+            "en": "In Czechia minor injuries are not a crime and are left out; in Spain they count, so the figures cannot be compared.",
+        },
+        {
+            "ca": "La xifra de lesions d'Eurostat hauria d'incloure les agressions greus i les lleus. Al codi penal txec, una lesió que no dificulta la vida diària durant una setmana aproximadament és una infracció administrativa, no un delicte, i la policia no la registra. Per això la xifra txeca coincideix amb la d'agressions greus (4.253 el 2024), mentre que Espanya n'envia 123.030, de les quals 28.724 greus. Per això les lesions entre Espanya i Txèquia tenen grau C.",
+            "es": "La cifra de lesiones de Eurostat debería incluir las agresiones graves y las leves. En el código penal checo, una lesión que no dificulta la vida diaria durante una semana aproximadamente es una infracción administrativa, no un delito, y la policía no la registra. Por eso la cifra checa coincide con la de agresiones graves (4.253 en 2024), mientras que España envía 123.030, de las que 28.724 son graves. Por eso las lesiones entre España y Chequia tienen grado C.",
+            "en": "Eurostat's assault figure should include serious and minor assault. Under the Czech criminal code an injury that does not hamper daily life for about a week is a misdemeanour, not a crime, and the police do not record it. So the Czech figure equals its serious assault (4,253 in 2024), while Spain sends 123,030, of which 28,724 serious. So assault between Spain and Czechia is graded C.",
+        },
+    ),
     CAVEAT_ROBBERY_ES: caveat(
         "strong",
         {
@@ -170,6 +183,14 @@ def main():
     assert by_year(cat, "the")[2024]["flags"] == ["not-comparable"]
     assert by_year(cat, "rob")[2024]["flags"] == ["not-comparable"]
     assert by_year(cat, "rob")[2024]["count"] == 24734
+    # The assault rules in common.py: Czech assault is serious assault only; Germany adds minor assault from 2023.
+    cz = by_year(eurostat_observations("CZ"), "asl")[2024]
+    assert cz["count"] == table("crim_off_cat")[("A", "ICCS020111", "NR", "CZ")][2024][0] == 4253
+    assert cz["flags"] == ["not-comparable"]
+    es_asl = table("crim_gen_reg")[("A", "NR", "ICCS02011", "ES")][2024][0]
+    assert (es_asl, table("crim_off_cat")[("A", "ICCS020111", "NR", "ES")][2024][0]) == (123030, 28724)
+    de = by_year(eurostat_observations("DE"), "asl")
+    assert (de[2019]["count"], de[2023]["count"], de[2023]["flags"]) == (133084, 612865, ["series-break"])
     print("eu: wrote", len(TWINS), "twins and", sum(map(len, spain.values())), "Spanish hand-off rows")
 
 

@@ -19,11 +19,11 @@ const seed = (): OgData => ({
   pairs: read("pairs.json"),
 });
 
-test("today's data gives 40 facts: Catalonia or Barcelona higher in 22, lower in 18", () => {
+test("today's data gives 39 facts: Catalonia or Barcelona higher in 21, lower in 18", () => {
   for (const lang of ["ca", "es", "en"] as const) {
     const list = facts(seed(), lang);
-    assert.equal(list.length, 40, lang);
-    assert.equal(list.filter((f) => f.up).length, 22, lang);
+    assert.equal(list.length, 39, lang);
+    assert.equal(list.filter((f) => f.up).length, 21, lang);
   }
 });
 

@@ -32,6 +32,14 @@ SRC_OFF_CAT = "eurostat-crim-off-cat"
 SRC_POP = "eurostat-demo-r-pjanaggr3"
 CAVEAT_THEFT_ES = "eurostat-theft-spain"
 CAVEAT_ROBBERY_ES = "eurostat-robbery-spain"
+CAVEAT_ASSAULT_CZ = "eurostat-assault-czechia"
+
+# What a country sends, applied to every one of its regions. Assault (ICCS 02011) is serious plus minor assault, but in
+# Czechia an injury that does not hamper daily life for about a week is a misdemeanour, not a crime, so its count equals
+# its serious assault (4,253 both in 2024). Germany sent serious assault only up to 2019 and all assault from 2023
+# (154,541 serious of 612,865), with no Eurostat b flag.
+NOT_COMPARABLE = {("CZ", "asl"): CAVEAT_ASSAULT_CZ}
+SERIES_BREAKS = {("DE", "asl"): 2023}
 
 
 def read_tsv(name):
@@ -101,6 +109,11 @@ def eurostat_observations(geo, extra=None):
                 continue
             o = observation(measure, year, int(count), pop, rate, source, EUROSTAT_FAMILY,
                             provisional="p" in letters, flags=eurostat_flags(letters))
+            if SERIES_BREAKS.get((geo[:2], measure)) == year and "series-break" not in o["flags"]:
+                o["flags"].append("series-break")
+            if (geo[:2], measure) in NOT_COMPARABLE:
+                o["flags"].append("not-comparable")
+                o["caveats"].append(NOT_COMPARABLE[(geo[:2], measure)])
             if extra:
                 extra(measure, o)
             obs.append(o)
