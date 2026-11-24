@@ -72,6 +72,15 @@ const card = (f: (typeof mine)[number]) => {
     href: scorecards.has(`${f.home}|${f.twin}`) ? path("scorecard", lang, { a: A.slug, b: B.slug }) : null,
   };
 };
+// Columns for n cards with up to `max` across: all in one row when they fit, else `max` or one fewer, whichever
+// leaves fewer empty places in the last row; on a tie, `more` takes `max`.
+const fit = (n: number, max: number, more = false) => {
+  if (n <= max) return Math.max(n, 1);
+  if (max <= 2) return max;
+  const empty = (c: number) => Math.ceil(n / c) * c - n;
+  return empty(max) < empty(max - 1) || (more && empty(max) === empty(max - 1)) ? max : max - 1;
+};
+const colVars = (n: number) => `--narrow: ${fit(n, 2)}; --mid: ${fit(n, 3)}; --wide: ${fit(n, 3, true)}`;
 
 // ---------- Page ----------
 const built = new Map((await trendsRegions()).map((r) => [r.id, r.data]));
@@ -193,7 +202,7 @@ const caveats = [...new Set(used.flatMap((o) => o.caveats))];
     <p class="dim lead">{t.flipSummary}</p>
     {
       mine.length ? (
-        <div class="flips">
+        <div class="flips" style={colVars(shown.length)}>
           {shown.map((f) => (
             <FlipCard {...card(f)} lang={lang} />
           ))}
@@ -206,7 +215,7 @@ const caveats = [...new Set(used.flatMap((o) => o.caveats))];
       rest.length > 0 && (
         <details class="more">
           <summary class="chip">{t.all(mine.length)}</summary>
-          <div class="flips">
+          <div class="flips" style={colVars(rest.length)}>
             {rest.map((f) => (
               <FlipCard {...card(f)} lang={lang} />
             ))}
@@ -277,7 +286,7 @@ const caveats = [...new Set(used.flatMap((o) => o.caveats))];
     margin: 0;
     padding: 0;
     display: grid;
-    /* The same columns as the flips below: three on desktop, fewer on narrower screens. */
+    /* Columns of at least 300 px: four in the full-width column (seven charts sit four and three). */
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
     gap: 18px 20px;
   }
@@ -347,10 +356,31 @@ const caveats = [...new Set(used.flatMap((o) => o.caveats))];
     margin: 6px 0 0;
     font-size: var(--fs-1);
   }
+  /* Cards are at least 300 px wide, two across from 608 px and three from 916 px, in the count fit() gives, so
+     the visible cards fill their rows. From 1396 px a card is at least 460 px, wide enough for nearly every region
+     and offence name in a Catalan or Spanish card on one line; four cards sit two and two, six three and three. */
+  #capgiren {
+    container: flips / inline-size;
+  }
   .flips {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
+  }
+  @container flips (min-width: 608px) {
+    .flips {
+      grid-template-columns: repeat(var(--narrow), minmax(0, 1fr));
+    }
+  }
+  @container flips (min-width: 916px) {
+    .flips {
+      grid-template-columns: repeat(var(--mid), minmax(0, 1fr));
+    }
+  }
+  @container flips (min-width: 1396px) {
+    .flips {
+      grid-template-columns: repeat(var(--wide), minmax(0, 1fr));
+    }
   }
   .more > summary {
     list-style: none;

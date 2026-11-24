@@ -41,8 +41,8 @@
 
   /* Page frame. The shell (header, main, footer) is fluid up to --page-max, with a gutter that grows with
      the window. Charts, maps, tables and their captions take the full width; only long-form pages
-     (privacy) stop their text at --measure. */
-  --page-max: 90rem;
+     (privacy) stop their text at --measure. The limit is in px so it does not grow with the type scale. */
+  --page-max: 1530px;
   --gutter: clamp(16px, 3vw, 40px);
   --measure: 70ch;
 

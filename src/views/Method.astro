@@ -555,6 +555,12 @@ const picks = t.picks;
   .method p {
     margin: 0;
   }
+  /* Running text stops at about 90 characters a line (70ch: this font's letters average narrower than "0");
+     source and caveat entries, the grade rows and tables, and the ruled lines between them keep the full width. */
+  .method p:not(.gap),
+  .method .rules li {
+    max-width: var(--measure);
+  }
   .method h2 {
     margin-top: 28px;
   }
@@ -636,6 +642,7 @@ const picks = t.picks;
   }
   .method .gap {
     padding: 10px 0;
+    padding-inline-end: max(0px, 100% - var(--measure)); /* the rule runs the full width, the text stops */
     border-top: 1px solid var(--line);
     font-size: var(--fs-2);
   }
