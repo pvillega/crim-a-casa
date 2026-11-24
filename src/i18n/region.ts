@@ -6,6 +6,10 @@ import { afterPreposition } from "./common.ts";
 
 type L<T> = Record<Locale, T>;
 
+/** Why some columns have no bands: no source publishes a split for areas this small, the area's own split
+ *  covers all offences together only, or both on one map. */
+export type DashedWhy = "level" | "offence" | "both";
+
 export interface RegionStrings {
   /** Kicker over the headline number: "Violent robbery in Catalonia · 2025". */
   kicker: (measure: string, place: string, year: number) => string;
@@ -26,7 +30,8 @@ export interface RegionStrings {
   noFiguresNote: string;
   /** The key under the banded map. */
   key: string;
-  dashed: string;
+  /** The key's dashed-outline entry, by why the dashed columns have no bands for the measure on screen. */
+  dashed: Record<DashedWhy, string>;
   /** Under the map, when some areas have no nationality split of their own: n of all, and the split chip's label. */
   noAreaSplit: (n: number, all: number, split: string) => string;
   /** The same for the town columns, which the split hides. */
@@ -70,7 +75,11 @@ export const region: L<RegionStrings> = {
     notRecordedNote: "La policia d'aquí no registra la nacionalitat de les persones detingudes, i no la substituïm per cap altra dada.",
     noFiguresNote: "No tenim dades de nacionalitat de les detencions per a aquest mapa.",
     key: "Alçada: fets registrats · Color: detencions per nacionalitat",
-    dashed: "Contorns discontinus: sense dades de nacionalitat en aquest nivell",
+    dashed: {
+      level: "Contorns discontinus: cap font publica dades de nacionalitat d'àrees tan petites",
+      offence: "Contorns discontinus: aquí les dades de nacionalitat només es publiquen per al conjunt de delictes",
+      both: "Contorns discontinus: cap font publica dades de nacionalitat d'aquestes àrees, o només per al conjunt de delictes",
+    },
     noAreaSplit: (n, all, split) =>
       `Cap font publica les detencions per nacionalitat d'àrees tan petites, així que ${n === all ? "aquestes columnes no tenen" : `${n} de les ${all} columnes no tenen`} colors a «${split}». Si en tries una, veuràs les xifres de la zona més petita que les publica.`,
     noTownSplit: (split) => `Cap font publica les detencions per nacionalitat de cada municipi, així que a «${split}» les seves columnes no es mostren.`,
@@ -108,7 +117,11 @@ export const region: L<RegionStrings> = {
     notRecordedNote: "La policía de aquí no registra la nacionalidad de las personas detenidas, y no la sustituimos por ningún otro dato.",
     noFiguresNote: "No tenemos datos de nacionalidad de las detenciones para este mapa.",
     key: "Altura: hechos registrados · Color: detenciones por nacionalidad",
-    dashed: "Contornos discontinuos: sin datos de nacionalidad en este nivel",
+    dashed: {
+      level: "Contornos discontinuos: ninguna fuente publica datos de nacionalidad de zonas tan pequeñas",
+      offence: "Contornos discontinuos: aquí los datos de nacionalidad solo se publican para el conjunto de delitos",
+      both: "Contornos discontinuos: ninguna fuente publica datos de nacionalidad de estas zonas, o solo para el conjunto de delitos",
+    },
     noAreaSplit: (n, all, split) =>
       `Ninguna fuente publica las detenciones por nacionalidad de zonas tan pequeñas, así que ${n === all ? "estas columnas no llevan" : `${n} de las ${all} columnas no llevan`} colores en «${split}». Si eliges una, verás las cifras de la zona más pequeña que las publica.`,
     noTownSplit: (split) => `Ninguna fuente publica las detenciones por nacionalidad de cada municipio, así que en «${split}» sus columnas no se muestran.`,
@@ -146,7 +159,11 @@ export const region: L<RegionStrings> = {
     notRecordedNote: "Police here do not record the nationality of the people they arrest, and nothing else is used in its place.",
     noFiguresNote: "There are no figures on the nationality of arrests for this map.",
     key: "Height: recorded crime · Colour: arrests by nationality",
-    dashed: "Dashed outlines: no nationality figures at this level",
+    dashed: {
+      level: "Dashed outlines: no source publishes nationality figures for areas this small",
+      offence: "Dashed outlines: here nationality figures are published only for all offences together",
+      both: "Dashed outlines: no source publishes nationality figures for these areas, or only for all offences together",
+    },
     noAreaSplit: (n, all, split) =>
       `No source publishes arrests by nationality for areas this small, so ${n === all ? "these columns have" : `${n} of the ${all} columns have`} no colours under "${split}". Select one to see the figures for the smallest area that publishes them.`,
     noTownSplit: (split) => `No source publishes arrests by nationality for individual towns, so their columns are hidden under "${split}".`,
@@ -241,6 +258,8 @@ export interface AtlasMeasure {
   few: number[];
   /** Areas with their own split for this measure. */
   s: Record<string, AreaSplit>;
+  /** Why this measure's dashed columns have no bands; absent when every column with a rate is banded. */
+  d?: DashedWhy;
   /** URL of the panels fragment, when any area has a split to show. */
   panels: string | null;
 }

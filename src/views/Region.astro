@@ -15,7 +15,7 @@ import ComparePicker from "./data/ComparePicker.astro";
 import { path, type Locale } from "../i18n";
 import { groupLabel } from "../i18n/common";
 import { csvHref } from "../i18n/method";
-import { labelText, packValues, rateText, region as strings, tableHtml, tableRows, type AreaSplit, type AtlasMeasure, type AtlasModel } from "../i18n/region";
+import { labelText, packValues, rateText, region as strings, tableHtml, tableRows, type AreaSplit, type DashedWhy, type AtlasMeasure, type AtlasModel } from "../i18n/region";
 import { mapSplit, type MapSplit } from "../components/viz/logic";
 import { MIN_EVENTS } from "../lib/compare";
 import { loadMap } from "../lib/map3d/maps";
@@ -125,6 +125,14 @@ const atlasMeasures: AtlasMeasure[] = shown.map(({ m, p }) => {
     const a = own(ms, part, m.id) ? areaSplit(ms!) : null;
     if (a) s[part] = a;
   }
+  // Dashed columns: a rate but no bands. "offence" when the area's own split covers all offences only; "level" otherwise.
+  const why = new Set(
+    parts.filter((part) => p.v[part] && !s[part]).map((part) => {
+      const ms = splits.get(m.id)!.get(part);
+      return ms?.split.recorded && ms.region === part && ms.measure === null && m.id !== "tot" ? "offence" : "level";
+    }),
+  );
+  const d: DashedWhy | undefined = why.size === 2 ? "both" : [...why][0];
   const values = Object.entries(p.v);
   const top = values.sort((a, b) => b[1][0] - a[1][0])[0];
   const name = m.name[lang];
@@ -140,6 +148,7 @@ const atlasMeasures: AtlasMeasure[] = shown.map(({ m, p }) => {
     summary,
     ...packValues([...parts, ...towns], { ...p.v, ...p.t }),
     s,
+    ...(d && chipState === "on" && { d }),
     panels: [...splits.get(m.id)!.values()].some((x) => x?.split.recorded) ? panelUrl(m) : null,
   };
 });
@@ -187,9 +196,8 @@ const texts0 = Object.fromEntries([...items0, ...towers0].map((i) => [i.featureI
 const table0 = m0 ? tableRows(model, m0, false) : null;
 const initialPanel = !panels && m0 && defaultSel ? panelsFor(m0.id as MeasureId).find((x) => x.p === defaultSel && x.ms.split.recorded) : undefined;
 
-// The key under the banded map: the groups its columns use, and the dashed outline when some area has no split.
+// The key under the banded map: the groups its columns use; its dashed-outline entry follows the measure (`d`).
 const keyGroups = [...new Set(atlasMeasures.flatMap((m) => Object.values(m.s).flatMap((s) => s.b.map(([g]) => g))))];
-const someDashed = atlasMeasures.some((m) => parts.some((p, i) => m.v[i] != null && !m.s[p]));
 // Areas whose nationality figures all come from a larger area: no source publishes them at this level.
 const noOwnSplit = parts.filter((p) => {
   const ss = shown.map(({ m }) => splits.get(m.id)!.get(p)).filter((x) => x?.split.recorded);
@@ -281,7 +289,7 @@ const title = R.name[lang];
                 </span>
               ))}
               <span class="dim">{t.key}</span>
-              {someDashed && <span class="dim">{t.dashed}</span>}
+              <span class="dim" data-dashed hidden={!m0.d}>{m0.d && t.dashed[m0.d]}</span>
             </div>
             <p slot="notes">{t.readLead}</p>
             <div slot="table" class="table-wrap">
@@ -394,6 +402,9 @@ const title = R.name[lang];
         // The ramp key does not apply to banded columns (display: flex beats the hidden attribute).
         if (legend) legend.style.display = split ? "none" : "";
         $("[data-key]")!.hidden = !split;
+        const dashed = $("[data-dashed]")!;
+        dashed.hidden = !m.d;
+        dashed.textContent = m.d ? t.dashed[m.d] : "";
 
         if (m.head) {
           const name = this.dataset.name!;
