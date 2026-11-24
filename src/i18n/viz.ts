@@ -150,7 +150,7 @@ type PanelStrings = {
   noSplitHere: (area: string, used: string) => string;
   allOffences: (measure: string) => string;
   recordedVsArrests: (place: string, recorded: string, measure: string, year: number, arrests: string) => string;
-  topTitle: (year: number) => string;
+  topTitle: (place: string, year: number) => string;
   groupsTitle: string;
   ofArrests: string;
   who: (place: string) => string;
@@ -159,33 +159,33 @@ type PanelStrings = {
 export const panel: Record<Locale, PanelStrings> = {
   ca: {
     notCrimes: "Proporció de detencions, no de delictes",
-    noSplitHere: (area, used) => `${area} no té divisió per nacionalitat; es mostra ${used}.`,
+    noSplitHere: (area, used) => `Cap font publica les detencions per nacionalitat ${afterPreposition("ca", "a", area)}, així que la seva columna del mapa no té colors. Aquestes xifres són ${afterPreposition("ca", "de", used)}, la zona més petita que les publica.`,
     allOffences: (measure) => `No hi ha divisió per a ${measure.toLowerCase()}: es mostren tots els delictes.`,
     recordedVsArrests: (place, recorded, measure, year, arrests) =>
       `${place} va registrar ${recorded} fets de ${measure.toLowerCase()} el ${year} i va fer ${arrests} detencions per aquests fets.`,
-    topTitle: (year) => `Nacionalitats estrangeres més freqüents · tots els delictes, ${year}`,
+    topTitle: (place, year) => `Nacionalitats estrangeres més freqüents · ${place}, tots els delictes, ${year}`,
     groupsTitle: "Grups",
     ofArrests: "de les detencions",
     who: (place) => `Qui va ser detingut ${afterPreposition("ca", "a", place)}`,
   },
   es: {
     notCrimes: "Proporción de detenciones, no de delitos",
-    noSplitHere: (area, used) => `${area} no tiene división por nacionalidad; se muestra ${used}.`,
+    noSplitHere: (area, used) => `Ninguna fuente publica las detenciones por nacionalidad ${afterPreposition("es", "en", area)}, así que su columna del mapa no lleva colores. Estas cifras son ${afterPreposition("es", "de", used)}, la zona más pequeña que las publica.`,
     allOffences: (measure) => `No hay división para ${measure.toLowerCase()}: se muestran todos los delitos.`,
     recordedVsArrests: (place, recorded, measure, year, arrests) =>
       `${place} registró ${recorded} hechos de ${measure.toLowerCase()} en ${year} e hizo ${arrests} detenciones por ellos.`,
-    topTitle: (year) => `Nacionalidades extranjeras más frecuentes · todos los delitos, ${year}`,
+    topTitle: (place, year) => `Nacionalidades extranjeras más frecuentes · ${place}, todos los delitos, ${year}`,
     groupsTitle: "Grupos",
     ofArrests: "de las detenciones",
     who: (place) => `Quién fue detenido ${afterPreposition("es", "en", place)}`,
   },
   en: {
     notCrimes: "Share of arrests, not of crimes",
-    noSplitHere: (area, used) => `${area} has no split by nationality; showing ${used} instead.`,
+    noSplitHere: (area, used) => `No source publishes arrests by nationality ${afterPreposition("en", "for", area)}, so its column on the map has no colours. These figures are for ${used}, the smallest area that publishes them.`,
     allOffences: (measure) => `No split for ${measure.toLowerCase()}: showing all offences instead.`,
     recordedVsArrests: (place, recorded, measure, year, arrests) =>
       `${place} recorded ${recorded} ${measure.toLowerCase()} offences in ${year} and made ${arrests} arrests for them.`,
-    topTitle: (year) => `Largest foreign nationalities · all offences, ${year}`,
+    topTitle: (place, year) => `Largest foreign nationalities · ${place}, all offences, ${year}`,
     groupsTitle: "Groups",
     ofArrests: "of arrests",
     who: (place) => `Who was arrested ${afterPreposition("en", "in", place)}`,

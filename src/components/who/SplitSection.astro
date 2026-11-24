@@ -4,6 +4,7 @@
 // The page reads #<measure-slug> and opens on that offence; pressing a chip writes the fragment back, so the
 // state can be shared, and the flag links carry it into the other languages. Without JavaScript the opening
 // split shows and the chips stay hidden.
+import { getEntry } from "astro:content";
 import type { Locale } from "../../i18n";
 import { bases, counted, groupLabel, stages as stageNames } from "../../i18n/common";
 import { stageOf } from "../../i18n/share";
@@ -45,7 +46,13 @@ const variantLabel = (stage: string, basis: string, unit: string) => {
   return parts.filter(Boolean).join(" · ");
 };
 
-const panels = plan.splits.map((sp) => {
+const publisherOf = async (id: string) => {
+  const src = await getEntry("sources", id);
+  if (!src) throw new Error(`Who: unknown source "${id}"`);
+  return src.data.publisher;
+};
+
+const panels = await Promise.all(plan.splits.map(async (sp) => {
   const m = splitComparison(sp.factors);
   if (!m.recorded) throw new Error(`Who: split ${sp.key} has no numerator`);
   const measureName = sp.measure ? measureById.get(sp.measure)!.name[lang] : null;
@@ -78,11 +85,13 @@ const panels = plan.splits.map((sp) => {
   }
 
   // By offence, a source may publish fewer groups than for all offences (Spain: nationals and foreign only).
+  // The page says so beside the bars, so the missing continents and countries read as the source's limit.
   let offenceNote: string | null = null;
   if (sp.measure) {
     const all = plan.splits.find((s) => s.key === `${sp.stage}|${sp.variant}|`)!;
     if (all.factors.length > sp.factors.length) {
-      offenceNote = t.offenceNote(list.format(m.rows.map((r) => groupLabel(lang, r.group).toLowerCase())));
+      const groups = list.format(m.rows.map((r) => groupLabel(lang, r.group).toLowerCase()));
+      offenceNote = t.offenceNote(await publisherOf(sp.factors[0].sourceId), groups, t.allOffences);
     }
   }
 
@@ -114,7 +123,7 @@ const panels = plan.splits.map((sp) => {
     rest: [...m.caveats.filter((id) => !listed.has(id)), ...(listed.has(whoCaveats.adjusted) || m.caveats.includes(whoCaveats.adjusted) ? [] : [whoCaveats.adjusted])],
     share: { ...share, url: slug ? `${share.url}#${slug}` : share.url },
   };
-});
+}));
 
 // Fragment slug → panel to open, and every measure's slug in every language for the flag links.
 const fragments: Record<string, string> = {};
@@ -203,10 +212,10 @@ const iVariant = `${iBasis}|${iUnit}`;
           level={3}
           stage={p.sp.stage}
         >
+          {p.offenceNote && <p class="offence-note">{p.offenceNote}</p>}
           <SplitBars factors={p.sp.factors} lang={lang} place={place} open={p.open} />
           <SplitBars slot="table" factors={p.sp.factors} lang={lang} variant="table" />
           <Fragment slot="notes">
-            {p.offenceNote && <p>{p.offenceNote}</p>}
             {p.insight && (
               <p>
                 {p.insight.text} {p.insight.link && <a href={p.insight.link.href}>{p.insight.link.label}</a>}
@@ -364,6 +373,13 @@ const iVariant = `${iBasis}|${iUnit}`;
   .panel {
     display: grid;
     gap: 14px;
+  }
+  .offence-note {
+    margin: 0 0 10px;
+    padding-inline-start: 10px;
+    border-inline-start: 2px dashed var(--line-strong);
+    font-size: var(--fs-2);
+    text-wrap: pretty;
   }
   .lim {
     color: var(--text);

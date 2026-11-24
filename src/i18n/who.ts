@@ -24,7 +24,8 @@ type WhoStrings = {
   swiss: (share: string) => string;
   swissLink: string;
   separated: (all: string, residents: string, nonResidents: string, place: string) => string;
-  offenceNote: (groups: string) => string;
+  /** Under a per-offence split that has fewer groups than the all-offences one: why, and where the rest is. */
+  offenceNote: (publisher: string, groups: string, all: string) => string;
   splitLimits: string;
   ageHeading: string;
   ratesIntro: (per: string) => string;
@@ -69,7 +70,8 @@ export const who: Record<Locale, WhoStrings> = {
     swissLink: "Qui es compta a Suïssa",
     separated: (all, residents, nonResidents, place) =>
       `Tots els estrangers junts són ${all} la seva proporció de residents. Els estrangers residents sols són ${residents}: el ${nonResidents} de totes les persones comptades no viuen ${afterPreposition("ca", "a", place)}.`,
-    offenceNote: (groups) => `Per delicte, la font només publica ${groups}; el desglossament per origen és per al total de delictes.`,
+    offenceNote: (publisher, groups, all) =>
+      `Per tipus de delicte, la font (${publisher}) només publica ${groups}. Els continents i els països només els publica per al conjunt de delictes, així que aquest desglossament només surt a «${all}».`,
     splitLimits: "Què no pot dir aquesta divisió",
     ageHeading: "Altres xifres de la font",
     ratesIntro: (per) => `L'oficina d'estadística publica taxes per cada ${per} habitants de cada grup, que no depenen de la proporció de residents:`,
@@ -107,7 +109,8 @@ export const who: Record<Locale, WhoStrings> = {
     swissLink: "A quién se cuenta en Suiza",
     separated: (all, residents, nonResidents, place) =>
       `Todos los extranjeros juntos son ${all} su proporción de residentes. Los extranjeros residentes solos son ${residents}: el ${nonResidents} de todas las personas contadas no viven ${afterPreposition("es", "en", place)}.`,
-    offenceNote: (groups) => `Por delito, la fuente solo publica ${groups}; el desglose por origen es para el total de delitos.`,
+    offenceNote: (publisher, groups, all) =>
+      `Por tipo de delito, la fuente (${publisher}) solo publica ${groups}. Los continentes y los países solo los publica para el conjunto de delitos, así que ese desglose solo aparece en «${all}».`,
     splitLimits: "Qué no puede decir esta división",
     ageHeading: "Otras cifras de la fuente",
     ratesIntro: (per) => `La oficina de estadística publica tasas por cada ${per} residentes de cada grupo, que no dependen de la proporción de residentes:`,
@@ -145,7 +148,8 @@ export const who: Record<Locale, WhoStrings> = {
     swissLink: "Who is counted in Switzerland",
     separated: (all, residents, nonResidents, place) =>
       `All foreign nationals together are ${all} their share of residents. Foreign residents alone are ${residents}: ${nonResidents} of everyone counted do not live ${afterPreposition("en", "in", place)}.`,
-    offenceNote: (groups) => `By offence, the source publishes only ${groups}; the breakdown by origin is for all offences together.`,
+    offenceNote: (publisher, groups, all) =>
+      `By offence type, the source (${publisher}) publishes only ${groups}. It publishes continents and countries only for all offences together, so that breakdown appears only under “${all}”.`,
     splitLimits: "What this split cannot tell you",
     ageHeading: "Other figures from the source",
     ratesIntro: (per) => `The statistics office publishes rates per ${per} residents of each group, which do not depend on the share of residents:`,

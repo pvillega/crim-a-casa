@@ -63,7 +63,7 @@ const groupsList = s.recorded ? s.rows.filter((r) => !["nationals", "native-back
   {
     s.recorded && split.top && split.top.items.length > 0 && (
       <div class="list">
-        <h4>{t.topTitle(split.top.year)}</h4>
+        <h4>{t.topTitle(place, split.top.year)}</h4>
         <ol>
           {split.top.items.map((i) => (
             <li>
@@ -123,8 +123,11 @@ const groupsList = s.recorded ? s.rows.filter((r) => !["nationals", "native-back
     margin: 0;
     font-size: var(--fs-2);
   }
+  /* Says whose figures these are when they are not the selected area's, and why its column has no colours. */
   .fallback {
-    color: var(--dim);
+    padding-inline-start: 10px;
+    border-inline-start: 2px dashed var(--line-strong);
+    text-wrap: pretty;
   }
   .list h4 {
     margin: 0 0 4px;
@@ -132,24 +135,30 @@ const groupsList = s.recorded ? s.rows.filter((r) => !["nationals", "native-back
     font-size: var(--fs-1);
     font-weight: 600;
   }
+  .list h4 {
+    text-wrap: balance;
+  }
+  /* Rows share the list's columns, so counts and shares line up and "of arrests" stays on one line. */
   .list ol {
     margin: 0;
     padding: 0;
     list-style: none;
     display: grid;
-    gap: 2px;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 2px 10px;
     font-size: var(--fs-2);
   }
   .list li {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto 9em;
-    gap: 10px;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
     align-items: baseline;
   }
   .list .dim {
     color: var(--dim);
     font-size: var(--fs-1);
     text-align: end;
+    white-space: nowrap;
   }
   .who {
     display: inline-flex;
