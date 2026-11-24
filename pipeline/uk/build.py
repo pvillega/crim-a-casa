@@ -315,6 +315,21 @@ caveats = {
         ),
         "link": "https://www.gov.uk/government/publications/counting-rules-for-recorded-crime",
     },
+    # Named difference for the grade B theft row against es-balance in src/data/comparability.json.
+    "gb-es-theft-definition": {
+        "severity": "info",
+        "short": loc(
+            "A Espanya un furt que força un pany o una finestra és robatori amb força; a Anglaterra és furt si no és un robatori en edifici.",
+            "En España un hurto que fuerza una cerradura o ventana es robo con fuerza; en Inglaterra es hurto si no es un robo en edificio.",
+            "Spain counts a theft that forces a lock or window as robbery with force; England and Wales count it as theft unless it is burglary.",
+        ),
+        "long": loc(
+            "Cap dels dos costats inclou robatoris en domicilis, robatoris de vehicles ni robatoris amb violència. La xifra anglesa suma furts a la persona, a botigues, de bicicletes i altres furts, i deixa fora els furts de dins dels vehicles. Els furts de qualsevol import compten als dos costats.",
+            "Ninguno de los dos lados incluye robos en domicilios, sustracciones de vehículos ni robos con violencia. La cifra inglesa suma hurtos a la persona, en tiendas, de bicicletas y otros hurtos, y deja fuera los hurtos del interior de vehículos. Los hurtos de cualquier importe cuentan en los dos lados.",
+            "Neither side includes burglary, vehicle theft or robbery. The English figure adds theft from the person, shoplifting, bicycle theft and other theft, and leaves out theft from inside vehicles. Thefts of any value count on both sides.",
+        ),
+        "link": None,
+    },
     "gb-burglary-home-only": {
         "severity": "info",
         "short": loc(

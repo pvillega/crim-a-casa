@@ -34,7 +34,7 @@ The measures use these offence codes:
 | `asl` | Home Office subgroup "Violence with injury" |
 | `tot` | All codes. Fraud is excluded because it is recorded nationally. |
 
-Every non-homicide row carries `gb-one-crime-per-victim`, the named difference behind the grade B rows in `comparability.json`. Burglary rows also carry `gb-burglary-home-only`. Rows for boroughs, Outer London and the groups carry `gb-met-unassigned`.
+Every non-homicide row carries `gb-one-crime-per-victim`, the named difference behind the grade B rows in `comparability.json`. The theft row against `es-balance` is also grade B and carries `gb-es-theft-definition`: in Spain a theft that forces a lock or window is robbery with force, not theft. Assault against `es-balance` stays grade C, because the Balance counts only serious and less serious injuries and leaves out minor ones, which the Home Office "violence with injury" subgroup includes. Burglary rows also carry `gb-burglary-home-only`. Rows for boroughs, Outer London and the groups carry `gb-met-unassigned`.
 
 ## Nationality (`factors/`)
 

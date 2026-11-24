@@ -477,6 +477,17 @@
     "caveats": []
   },
   {
+    "measure": "the",
+    "families": [
+      "es-balance",
+      "gb-police"
+    ],
+    "grade": "B",
+    "caveats": [
+      "gb-es-theft-definition"
+    ]
+  },
+  {
     "measure": "tot",
     "families": [
       "es-balance",
