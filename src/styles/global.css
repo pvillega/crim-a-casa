@@ -1,0 +1,119 @@
+/* The one global stylesheet: import it once, in src/layouts/Base.astro. Components keep their own scoped styles. */
+@import "./tokens.css";
+
+/* Space Grotesk (OFL, see /fonts/OFL.txt), weights 400 to 700, Latin subset. The .ttf is the same subset for resvg. */
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/space-grotesk.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--fs-3);
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+.num {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+h1 {
+  font-size: var(--fs-5);
+  font-weight: 700;
+}
+h2 {
+  font-size: var(--fs-4);
+  font-weight: 600;
+}
+h3 {
+  font-size: var(--fs-3);
+  font-weight: 600;
+}
+small,
+.dim {
+  color: var(--dim);
+  font-size: var(--fs-2);
+}
+
+a {
+  color: var(--twin);
+  text-underline-offset: 0.15em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--twin);
+  outline-offset: 2px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  min-height: var(--target);
+  min-width: var(--target);
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  padding: 0.35em 0.6em;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+}
+td.num,
+th.num {
+  text-align: end;
+}
+
+.home {
+  color: var(--home);
+}
+.twin {
+  color: var(--twin);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

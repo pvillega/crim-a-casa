@@ -1,0 +1,31 @@
+{
+  "id": "es-barcelona",
+  "tier": "S",
+  "role": "home",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Barcelona",
+    "es": "Barcelona",
+    "en": "Barcelona"
+  },
+  "slug": {
+    "ca": "barcelona",
+    "es": "barcelona",
+    "en": "barcelona"
+  },
+  "population": [
+    {
+      "year": 2024,
+      "value": 1702547,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 1731649,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "map": "es-barcelona",
+  "featureId": "es-barcelona"
+}

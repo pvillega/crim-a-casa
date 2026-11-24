@@ -1,0 +1,14 @@
+{
+  "severity": "info",
+  "short": {
+    "ca": "Les xifres del darrer any del Balanç són provisionals i poden canviar.",
+    "es": "Las cifras del último año del Balance son provisionales y pueden cambiar.",
+    "en": "The Balance figures for the latest year are provisional and may change."
+  },
+  "long": {
+    "ca": "El Ministeri de l'Interior revisa les xifres d'un any quan publica el Balanç de l'any següent. Les diferències solen ser petites.",
+    "es": "El Ministerio del Interior revisa las cifras de un año cuando publica el Balance del año siguiente. Las diferencias suelen ser pequeñas.",
+    "en": "The Ministry of the Interior revises a year's figures when it publishes the next year's Balance. The changes are usually small."
+  },
+  "link": "https://estadisticasdecriminalidad.ses.mir.es/publico/portalestadistico/balances"
+}

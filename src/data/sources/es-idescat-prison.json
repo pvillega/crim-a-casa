@@ -1,0 +1,10 @@
+{
+  "publisher": "Idescat (Departament de Justícia i Qualitat Democràtica)",
+  "title": "Població penitenciària. Per nacionalitat i àrees geogràfiques de procedència (AEC 15859)",
+  "url": "https://www.idescat.cat/indicadors/?id=aec&n=15859&col=1",
+  "licence": "Free reuse with attribution (Idescat)",
+  "attribution": "Idescat, a partir de dades del Departament de Justícia",
+  "fetched": "2026-11-23",
+  "family": "es-cat-prisons",
+  "stage": "prison"
+}

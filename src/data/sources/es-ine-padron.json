@@ -1,0 +1,10 @@
+{
+  "publisher": "INE",
+  "title": "Cifras oficiales de población de los municipios españoles: Revisión del Padrón Municipal",
+  "url": "https://www.ine.es/dynt3/inebase/es/index.htm?padre=517",
+  "licence": "Free reuse with attribution (INE legal notice)",
+  "attribution": "Instituto Nacional de Estadística",
+  "fetched": "2026-11-23",
+  "family": "es-padron",
+  "stage": "population"
+}

@@ -1,0 +1,156 @@
+[
+  {
+    "id": "hom",
+    "name": {
+      "ca": "Homicidis",
+      "es": "Homicidios",
+      "en": "Homicide"
+    },
+    "slug": {
+      "ca": "homicidis",
+      "es": "homicidios",
+      "en": "homicide"
+    },
+    "per": 100000,
+    "unitLabel": {
+      "ca": "per 100.000 habitants",
+      "es": "por 100.000 habitantes",
+      "en": "per 100,000 residents"
+    },
+    "iccs": "0101",
+    "order": 1,
+    "core": true
+  },
+  {
+    "id": "rob",
+    "name": {
+      "ca": "Robatoris amb violència",
+      "es": "Robos con violencia",
+      "en": "Violent robbery"
+    },
+    "slug": {
+      "ca": "robatoris-violents",
+      "es": "robos-con-violencia",
+      "en": "violent-robbery"
+    },
+    "per": 100000,
+    "unitLabel": {
+      "ca": "per 100.000 habitants",
+      "es": "por 100.000 habitantes",
+      "en": "per 100,000 residents"
+    },
+    "iccs": "0401",
+    "order": 2,
+    "core": true
+  },
+  {
+    "id": "bur",
+    "name": {
+      "ca": "Robatoris en domicilis",
+      "es": "Robos en domicilios",
+      "en": "Home burglary"
+    },
+    "slug": {
+      "ca": "robatoris-en-domicilis",
+      "es": "robos-en-domicilios",
+      "en": "home-burglary"
+    },
+    "per": 100000,
+    "unitLabel": {
+      "ca": "per 100.000 habitants",
+      "es": "por 100.000 habitantes",
+      "en": "per 100,000 residents"
+    },
+    "iccs": "05012",
+    "order": 3,
+    "core": true
+  },
+  {
+    "id": "the",
+    "name": {
+      "ca": "Furts",
+      "es": "Hurtos",
+      "en": "Theft"
+    },
+    "slug": {
+      "ca": "furts",
+      "es": "hurtos",
+      "en": "theft"
+    },
+    "per": 100000,
+    "unitLabel": {
+      "ca": "per 100.000 habitants",
+      "es": "por 100.000 habitantes",
+      "en": "per 100,000 residents"
+    },
+    "iccs": "0502",
+    "order": 4,
+    "core": true
+  },
+  {
+    "id": "veh",
+    "name": {
+      "ca": "Robatoris de vehicles",
+      "es": "Sustracción de vehículos",
+      "en": "Vehicle theft"
+    },
+    "slug": {
+      "ca": "robatoris-de-vehicles",
+      "es": "sustraccion-de-vehiculos",
+      "en": "vehicle-theft"
+    },
+    "per": 100000,
+    "unitLabel": {
+      "ca": "per 100.000 habitants",
+      "es": "por 100.000 habitantes",
+      "en": "per 100,000 residents"
+    },
+    "iccs": "05021",
+    "order": 5,
+    "core": true
+  },
+  {
+    "id": "asl",
+    "name": {
+      "ca": "Lesions",
+      "es": "Lesiones",
+      "en": "Assault"
+    },
+    "slug": {
+      "ca": "lesions",
+      "es": "lesiones",
+      "en": "assault"
+    },
+    "per": 100000,
+    "unitLabel": {
+      "ca": "per 100.000 habitants",
+      "es": "por 100.000 habitantes",
+      "en": "per 100,000 residents"
+    },
+    "iccs": "0201",
+    "order": 6,
+    "core": true
+  },
+  {
+    "id": "tot",
+    "name": {
+      "ca": "Tots els fets penals",
+      "es": "Todas las infracciones penales",
+      "en": "All recorded offences"
+    },
+    "slug": {
+      "ca": "tots-els-fets",
+      "es": "todas-las-infracciones",
+      "en": "all-offences"
+    },
+    "per": 1000,
+    "unitLabel": {
+      "ca": "per 1.000 habitants",
+      "es": "por 1.000 habitantes",
+      "en": "per 1,000 residents"
+    },
+    "iccs": null,
+    "order": 7,
+    "core": false
+  }
+]

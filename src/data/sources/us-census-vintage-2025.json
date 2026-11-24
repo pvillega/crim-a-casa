@@ -1,0 +1,10 @@
+{
+  "publisher": "US Census Bureau",
+  "title": "Population estimates, Vintage 2025",
+  "url": "https://www.census.gov/programs-surveys/popest.html",
+  "licence": "Public domain (US Government work)",
+  "attribution": "US Census Bureau",
+  "fetched": "2026-11-23",
+  "family": "us-census",
+  "stage": "population"
+}

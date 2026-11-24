@@ -1,0 +1,29 @@
+[
+  {
+    "stage": "prison",
+    "year": 2024,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+      "count": 4454,
+      "total": 8594,
+      "unit": "people",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1874,
+        "count": 1522819,
+        "total": 8124126,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-idescat-prison",
+    "caveats": [
+      "who-not-adjusted"
+    ]
+  }
+]

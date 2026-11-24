@@ -1,0 +1,102 @@
+[
+  {
+    "home": "es-catalonia",
+    "twin": "gb-greater-london"
+  },
+  {
+    "home": "es-catalonia",
+    "twin": "us-new-york-city"
+  },
+  {
+    "home": "es-catalonia",
+    "twin": "ch-switzerland"
+  },
+  {
+    "home": "es-catalonia",
+    "twin": "at-austria"
+  },
+  {
+    "home": "es-catalonia",
+    "twin": "se-sweden"
+  },
+  {
+    "home": "es-catalonia",
+    "twin": "cz-czechia"
+  },
+  {
+    "home": "es-catalonia",
+    "twin": "hu-hungary"
+  },
+  {
+    "home": "es-catalonia",
+    "twin": "pt-portugal"
+  },
+  {
+    "home": "es-catalonia",
+    "twin": "fr-auvergne-rhone-alpes"
+  },
+  {
+    "home": "es-barcelona-province",
+    "twin": "gb-outer-london"
+  },
+  {
+    "home": "es-barcelona",
+    "twin": "gb-inner-london-west"
+  },
+  {
+    "home": "es-barcelona",
+    "twin": "gb-outer-london-south"
+  },
+  {
+    "home": "es-barcelona",
+    "twin": "gb-birmingham"
+  },
+  {
+    "home": "es-barcelona",
+    "twin": "us-manhattan"
+  },
+  {
+    "home": "es-barcelona",
+    "twin": "us-bronx"
+  },
+  {
+    "home": "es-barcelona",
+    "twin": "us-philadelphia"
+  },
+  {
+    "home": "es-barcelona",
+    "twin": "us-phoenix"
+  },
+  {
+    "home": "es-barcelona",
+    "twin": "us-san-antonio"
+  },
+  {
+    "home": "es-barcelona",
+    "twin": "at-vienna"
+  },
+  {
+    "home": "es-barcelona",
+    "twin": "de-munich"
+  },
+  {
+    "home": "es-barcelona",
+    "twin": "it-milan"
+  },
+  {
+    "home": "es-barcelona",
+    "twin": "cz-prague"
+  },
+  {
+    "home": "es-barcelona",
+    "twin": "hu-budapest"
+  },
+  {
+    "home": "es-barcelona",
+    "twin": "se-stockholm"
+  },
+  {
+    "home": "es-barcelona",
+    "twin": "ch-zurich"
+  }
+]

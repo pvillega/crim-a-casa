@@ -1,0 +1,1103 @@
+[
+  {
+    "measure": "hom",
+    "families": [
+      "es-balance",
+      "es-balance"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "hom",
+    "families": [
+      "es-mossos",
+      "es-mossos"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "hom",
+    "families": [
+      "gb-police",
+      "gb-police"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "hom",
+    "families": [
+      "us-nypd",
+      "us-nypd"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "hom",
+    "families": [
+      "us-rtci",
+      "us-rtci"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "hom",
+    "families": [
+      "ch-pks",
+      "ch-pks"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "hom",
+    "families": [
+      "eurostat",
+      "eurostat"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "families": [
+      "es-balance",
+      "es-balance"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "families": [
+      "es-mossos",
+      "es-mossos"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "families": [
+      "gb-police",
+      "gb-police"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "families": [
+      "us-nypd",
+      "us-nypd"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "families": [
+      "us-rtci",
+      "us-rtci"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "families": [
+      "ch-pks",
+      "ch-pks"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "families": [
+      "eurostat",
+      "eurostat"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "families": [
+      "es-balance",
+      "es-balance"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "families": [
+      "es-mossos",
+      "es-mossos"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "families": [
+      "gb-police",
+      "gb-police"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "families": [
+      "us-nypd",
+      "us-nypd"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "families": [
+      "us-rtci",
+      "us-rtci"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "families": [
+      "ch-pks",
+      "ch-pks"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "families": [
+      "eurostat",
+      "eurostat"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "the",
+    "families": [
+      "es-balance",
+      "es-balance"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "the",
+    "families": [
+      "es-mossos",
+      "es-mossos"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "the",
+    "families": [
+      "gb-police",
+      "gb-police"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "the",
+    "families": [
+      "us-nypd",
+      "us-nypd"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "the",
+    "families": [
+      "us-rtci",
+      "us-rtci"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "the",
+    "families": [
+      "ch-pks",
+      "ch-pks"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "the",
+    "families": [
+      "eurostat",
+      "eurostat"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "families": [
+      "es-balance",
+      "es-balance"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "families": [
+      "es-mossos",
+      "es-mossos"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "families": [
+      "gb-police",
+      "gb-police"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "families": [
+      "us-nypd",
+      "us-nypd"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "families": [
+      "us-rtci",
+      "us-rtci"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "families": [
+      "ch-pks",
+      "ch-pks"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "families": [
+      "eurostat",
+      "eurostat"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "asl",
+    "families": [
+      "es-balance",
+      "es-balance"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "asl",
+    "families": [
+      "es-mossos",
+      "es-mossos"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "asl",
+    "families": [
+      "gb-police",
+      "gb-police"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "asl",
+    "families": [
+      "us-nypd",
+      "us-nypd"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "asl",
+    "families": [
+      "us-rtci",
+      "us-rtci"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "asl",
+    "families": [
+      "ch-pks",
+      "ch-pks"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "asl",
+    "families": [
+      "eurostat",
+      "eurostat"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "tot",
+    "families": [
+      "es-balance",
+      "es-balance"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "tot",
+    "families": [
+      "es-mossos",
+      "es-mossos"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "tot",
+    "families": [
+      "gb-police",
+      "gb-police"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "tot",
+    "families": [
+      "us-nypd",
+      "us-nypd"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "tot",
+    "families": [
+      "us-rtci",
+      "us-rtci"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "tot",
+    "families": [
+      "ch-pks",
+      "ch-pks"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "tot",
+    "families": [
+      "eurostat",
+      "eurostat"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "hom",
+    "families": [
+      "es-balance",
+      "gb-police"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "families": [
+      "es-balance",
+      "gb-police"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "families": [
+      "es-balance",
+      "gb-police"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "families": [
+      "es-balance",
+      "gb-police"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "tot",
+    "families": [
+      "es-balance",
+      "gb-police"
+    ],
+    "grade": "C",
+    "caveats": [
+      "tot-not-comparable"
+    ]
+  },
+  {
+    "measure": "hom",
+    "families": [
+      "es-balance",
+      "us-nypd"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "families": [
+      "es-balance",
+      "us-nypd"
+    ],
+    "grade": "B",
+    "caveats": [
+      "rob-us-es-definition"
+    ]
+  },
+  {
+    "measure": "bur",
+    "families": [
+      "es-balance",
+      "us-nypd"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "families": [
+      "es-balance",
+      "us-nypd"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "tot",
+    "families": [
+      "es-balance",
+      "us-nypd"
+    ],
+    "grade": "C",
+    "caveats": [
+      "tot-not-comparable"
+    ]
+  },
+  {
+    "measure": "hom",
+    "families": [
+      "es-balance",
+      "us-rtci"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "families": [
+      "es-balance",
+      "us-rtci"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "families": [
+      "es-balance",
+      "us-rtci"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "families": [
+      "es-balance",
+      "us-rtci"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "tot",
+    "families": [
+      "es-balance",
+      "us-rtci"
+    ],
+    "grade": "C",
+    "caveats": [
+      "tot-not-comparable"
+    ]
+  },
+  {
+    "measure": "hom",
+    "families": [
+      "es-balance",
+      "ch-pks"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "families": [
+      "es-balance",
+      "ch-pks"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "families": [
+      "es-balance",
+      "ch-pks"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "families": [
+      "es-balance",
+      "ch-pks"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "tot",
+    "families": [
+      "es-balance",
+      "ch-pks"
+    ],
+    "grade": "C",
+    "caveats": [
+      "tot-not-comparable"
+    ]
+  },
+  {
+    "measure": "hom",
+    "families": [
+      "es-balance",
+      "eurostat"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "families": [
+      "es-balance",
+      "eurostat"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "families": [
+      "es-balance",
+      "eurostat"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "families": [
+      "es-balance",
+      "eurostat"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "tot",
+    "families": [
+      "es-balance",
+      "eurostat"
+    ],
+    "grade": "C",
+    "caveats": [
+      "tot-not-comparable"
+    ]
+  },
+  {
+    "measure": "hom",
+    "families": [
+      "gb-police",
+      "us-nypd"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "families": [
+      "gb-police",
+      "us-nypd"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "families": [
+      "gb-police",
+      "us-nypd"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "families": [
+      "gb-police",
+      "us-nypd"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "tot",
+    "families": [
+      "gb-police",
+      "us-nypd"
+    ],
+    "grade": "C",
+    "caveats": [
+      "tot-not-comparable"
+    ]
+  },
+  {
+    "measure": "hom",
+    "families": [
+      "gb-police",
+      "us-rtci"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "families": [
+      "gb-police",
+      "us-rtci"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "families": [
+      "gb-police",
+      "us-rtci"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "families": [
+      "gb-police",
+      "us-rtci"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "tot",
+    "families": [
+      "gb-police",
+      "us-rtci"
+    ],
+    "grade": "C",
+    "caveats": [
+      "tot-not-comparable"
+    ]
+  },
+  {
+    "measure": "hom",
+    "families": [
+      "gb-police",
+      "ch-pks"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "families": [
+      "gb-police",
+      "ch-pks"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "families": [
+      "gb-police",
+      "ch-pks"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "families": [
+      "gb-police",
+      "ch-pks"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "tot",
+    "families": [
+      "gb-police",
+      "ch-pks"
+    ],
+    "grade": "C",
+    "caveats": [
+      "tot-not-comparable"
+    ]
+  },
+  {
+    "measure": "hom",
+    "families": [
+      "gb-police",
+      "eurostat"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "families": [
+      "gb-police",
+      "eurostat"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "families": [
+      "gb-police",
+      "eurostat"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "families": [
+      "gb-police",
+      "eurostat"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "tot",
+    "families": [
+      "gb-police",
+      "eurostat"
+    ],
+    "grade": "C",
+    "caveats": [
+      "tot-not-comparable"
+    ]
+  },
+  {
+    "measure": "hom",
+    "families": [
+      "us-nypd",
+      "ch-pks"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "families": [
+      "us-nypd",
+      "ch-pks"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "families": [
+      "us-nypd",
+      "ch-pks"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "families": [
+      "us-nypd",
+      "ch-pks"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "tot",
+    "families": [
+      "us-nypd",
+      "ch-pks"
+    ],
+    "grade": "C",
+    "caveats": [
+      "tot-not-comparable"
+    ]
+  },
+  {
+    "measure": "hom",
+    "families": [
+      "us-nypd",
+      "eurostat"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "families": [
+      "us-nypd",
+      "eurostat"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "families": [
+      "us-nypd",
+      "eurostat"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "families": [
+      "us-nypd",
+      "eurostat"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "tot",
+    "families": [
+      "us-nypd",
+      "eurostat"
+    ],
+    "grade": "C",
+    "caveats": [
+      "tot-not-comparable"
+    ]
+  },
+  {
+    "measure": "hom",
+    "families": [
+      "us-rtci",
+      "ch-pks"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "families": [
+      "us-rtci",
+      "ch-pks"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "families": [
+      "us-rtci",
+      "ch-pks"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "families": [
+      "us-rtci",
+      "ch-pks"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "tot",
+    "families": [
+      "us-rtci",
+      "ch-pks"
+    ],
+    "grade": "C",
+    "caveats": [
+      "tot-not-comparable"
+    ]
+  },
+  {
+    "measure": "hom",
+    "families": [
+      "us-rtci",
+      "eurostat"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "families": [
+      "us-rtci",
+      "eurostat"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "families": [
+      "us-rtci",
+      "eurostat"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "families": [
+      "us-rtci",
+      "eurostat"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "tot",
+    "families": [
+      "us-rtci",
+      "eurostat"
+    ],
+    "grade": "C",
+    "caveats": [
+      "tot-not-comparable"
+    ]
+  },
+  {
+    "measure": "hom",
+    "families": [
+      "ch-pks",
+      "eurostat"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "families": [
+      "ch-pks",
+      "eurostat"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "families": [
+      "ch-pks",
+      "eurostat"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "families": [
+      "ch-pks",
+      "eurostat"
+    ],
+    "grade": "B",
+    "caveats": []
+  },
+  {
+    "measure": "tot",
+    "families": [
+      "ch-pks",
+      "eurostat"
+    ],
+    "grade": "C",
+    "caveats": [
+      "tot-not-comparable"
+    ]
+  }
+]

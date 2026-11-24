@@ -1,0 +1,38 @@
+[
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 309,
+    "population": 8580000,
+    "rate": 3.6,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 15092,
+    "population": 8580000,
+    "rate": 175.9,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date"
+    ]
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "id": "es-catalonia",
+  "tier": "L",
+  "role": "home",
+  "parent": null,
+  "country": "ES",
+  "name": {
+    "ca": "Catalunya",
+    "es": "Cataluña",
+    "en": "Catalonia"
+  },
+  "slug": {
+    "ca": "catalunya",
+    "es": "cataluna",
+    "en": "catalonia"
+  },
+  "population": [
+    {
+      "year": 2024,
+      "value": 8034743,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 8146265,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "map": "es-catalonia",
+  "featureId": "es-catalonia"
+}

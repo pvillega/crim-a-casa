@@ -1,0 +1,14 @@
+{
+  "severity": "info",
+  "short": {
+    "ca": "Nova York compta les denúncies per data de denúncia; Espanya, per data de registre.",
+    "es": "Nueva York cuenta las denuncias por fecha de denuncia; España, por fecha de registro.",
+    "en": "New York counts complaints by report date; Spain counts by date recorded."
+  },
+  "long": {
+    "ca": "Les dades de l'NYPD inclouen totes les denúncies rebudes durant l'any, també les de fets d'anys anteriors.",
+    "es": "Los datos de la NYPD incluyen todas las denuncias recibidas durante el año, también las de hechos de años anteriores.",
+    "en": "The NYPD data include every complaint received during the year, including those about earlier events."
+  },
+  "link": null
+}

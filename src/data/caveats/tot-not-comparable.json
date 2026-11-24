@@ -1,0 +1,14 @@
+{
+  "severity": "strong",
+  "short": {
+    "ca": "Els totals de cada país compten coses diferents: no es poden comparar.",
+    "es": "Los totales de cada país cuentan cosas distintas: no se pueden comparar.",
+    "en": "Each country's total counts different things, so the totals cannot be compared."
+  },
+  "long": {
+    "ca": "Cada policia decideix quines infraccions registra i com les compta. Per això el total mai es classifica entre països.",
+    "es": "Cada policía decide qué infracciones registra y cómo las cuenta. Por eso el total nunca se clasifica entre países.",
+    "en": "Each police force decides which offences it records and how it counts them, so totals are never ranked across countries."
+  },
+  "link": null
+}

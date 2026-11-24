@@ -1,0 +1,26 @@
+{
+  "id": "us-new-york-city",
+  "tier": "L",
+  "role": "twin",
+  "parent": null,
+  "country": "US",
+  "name": {
+    "ca": "Nova York",
+    "es": "Nueva York",
+    "en": "New York City"
+  },
+  "slug": {
+    "ca": "nova-york",
+    "es": "nueva-york",
+    "en": "new-york-city"
+  },
+  "population": [
+    {
+      "year": 2025,
+      "value": 8580000,
+      "sourceId": "us-census-vintage-2025"
+    }
+  ],
+  "map": "us-new-york-city",
+  "featureId": "us-new-york-city"
+}

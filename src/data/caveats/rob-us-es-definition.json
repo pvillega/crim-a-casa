@@ -1,0 +1,14 @@
+{
+  "severity": "warn",
+  "short": {
+    "ca": "Als EUA el robatori inclou tots els robatoris amb força o amenaça; a Espanya, els robatoris amb violència o intimidació.",
+    "es": "En EE. UU. el robo incluye todo robo con fuerza o amenaza; en España, los robos con violencia o intimidación.",
+    "en": "US robbery covers any theft by force or threat; the Spanish figure covers robbery with violence or intimidation."
+  },
+  "long": {
+    "ca": "Les dues definicions descriuen el mateix delicte, però la frontera amb el furt i amb les lesions no és idèntica.",
+    "es": "Las dos definiciones describen el mismo delito, pero la frontera con el hurto y con las lesiones no es idéntica.",
+    "en": "Both definitions describe the same offence, but the line between robbery, theft and assault is drawn slightly differently."
+  },
+  "link": null
+}

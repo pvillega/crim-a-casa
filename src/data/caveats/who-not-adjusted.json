@@ -1,0 +1,14 @@
+{
+  "severity": "warn",
+  "short": {
+    "ca": "No està ajustat per edat ni sexe: la població estrangera és més jove i amb més homes.",
+    "es": "No está ajustado por edad ni sexo: la población extranjera es más joven y con más hombres.",
+    "en": "Not adjusted for age or sex: the foreign population is younger and more often male."
+  },
+  "long": {
+    "ca": "La majoria de delictes els cometen homes joves. Un grup amb més homes joves tindrà una proporció més alta encara que el risc individual sigui el mateix.",
+    "es": "La mayoría de delitos los cometen hombres jóvenes. Un grupo con más hombres jóvenes tendrá una proporción más alta aunque el riesgo individual sea el mismo.",
+    "en": "Most offences are committed by young men. A group with more young men has a higher share even when individual risk is the same."
+  },
+  "link": null
+}
