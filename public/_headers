@@ -8,3 +8,11 @@
 
 /og/*
   Cache-Control: public, max-age=3600
+
+# Split panel fragments the atlas fetches for one measure: not pages, so keep them out of search results.
+/regio/:region/:measure/panells/
+  X-Robots-Tag: noindex
+/es/region/:region/:measure/paneles/
+  X-Robots-Tag: noindex
+/en/region/:region/:measure/panels/
+  X-Robots-Tag: noindex

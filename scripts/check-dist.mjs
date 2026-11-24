@@ -205,6 +205,24 @@ for (const [url, { file, src }] of pages) {
   }
 }
 
+// ---------- Sitemap and robots.txt ----------
+// Every page with a canonical link is in sitemap.xml with all three languages; the 404 page is not.
+const sitemapXml = exists.has("/sitemap.xml") ? fs.readFileSync(path.join(dist, "sitemap.xml"), "utf8") : "";
+if (!sitemapXml) fail("no sitemap.xml in dist");
+else {
+  const listed = new Set([...sitemapXml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1].replace(/&amp;/g, "&")));
+  for (const [url, { src }] of pages) {
+    const head = src.slice(0, src.indexOf("</head>"));
+    const indexable = head.includes('<link rel="canonical"') && !head.includes('name="robots" content="noindex"');
+    if (indexable && !listed.has(SITE + url)) fail(`${url} is missing from sitemap.xml`);
+    if (!indexable && listed.has(SITE + url)) fail(`${url} is noindex or has no canonical but is in sitemap.xml`);
+  }
+  const perUrl = sitemapXml.split("<url>").slice(1);
+  if (perUrl.some((u) => ["ca", "es", "en", "x-default"].some((l) => !u.includes(`hreflang="${l}"`)))) fail("a sitemap.xml entry lacks one of the hreflang alternates");
+}
+const robots = exists.has("/robots.txt") ? fs.readFileSync(path.join(dist, "robots.txt"), "utf8") : "";
+if (!robots.includes(`Sitemap: ${SITE}/sitemap.xml`)) fail("robots.txt does not point to the sitemap");
+
 // ---------- Report ----------
 const q = (i, p) => {
   const s = rawSizes.map((r) => r[i]).sort((a, b) => a - b);
