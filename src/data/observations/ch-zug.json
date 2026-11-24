@@ -508,8 +508,12 @@
     "sourceId": "eurostat-crim-gen-reg",
     "family": "eurostat",
     "provisional": false,
-    "flags": [],
-    "caveats": []
+    "flags": [
+      "definition-differs"
+    ],
+    "caveats": [
+      "ch-burglary-sneak-in"
+    ]
   },
   {
     "measure": "bur",
@@ -524,8 +528,12 @@
     "sourceId": "eurostat-crim-gen-reg",
     "family": "eurostat",
     "provisional": false,
-    "flags": [],
-    "caveats": []
+    "flags": [
+      "definition-differs"
+    ],
+    "caveats": [
+      "ch-burglary-sneak-in"
+    ]
   },
   {
     "measure": "bur",
@@ -540,8 +548,12 @@
     "sourceId": "eurostat-crim-gen-reg",
     "family": "eurostat",
     "provisional": false,
-    "flags": [],
-    "caveats": []
+    "flags": [
+      "definition-differs"
+    ],
+    "caveats": [
+      "ch-burglary-sneak-in"
+    ]
   },
   {
     "measure": "bur",
@@ -556,8 +568,12 @@
     "sourceId": "eurostat-crim-gen-reg",
     "family": "eurostat",
     "provisional": false,
-    "flags": [],
-    "caveats": []
+    "flags": [
+      "definition-differs"
+    ],
+    "caveats": [
+      "ch-burglary-sneak-in"
+    ]
   },
   {
     "measure": "bur",
@@ -572,8 +588,12 @@
     "sourceId": "eurostat-crim-gen-reg",
     "family": "eurostat",
     "provisional": false,
-    "flags": [],
-    "caveats": []
+    "flags": [
+      "definition-differs"
+    ],
+    "caveats": [
+      "ch-burglary-sneak-in"
+    ]
   },
   {
     "measure": "bur",
@@ -588,8 +608,12 @@
     "sourceId": "eurostat-crim-gen-reg",
     "family": "eurostat",
     "provisional": false,
-    "flags": [],
-    "caveats": []
+    "flags": [
+      "definition-differs"
+    ],
+    "caveats": [
+      "ch-burglary-sneak-in"
+    ]
   },
   {
     "measure": "bur",
@@ -604,8 +628,12 @@
     "sourceId": "eurostat-crim-gen-reg",
     "family": "eurostat",
     "provisional": false,
-    "flags": [],
-    "caveats": []
+    "flags": [
+      "definition-differs"
+    ],
+    "caveats": [
+      "ch-burglary-sneak-in"
+    ]
   },
   {
     "measure": "bur",
@@ -620,8 +648,12 @@
     "sourceId": "eurostat-crim-gen-reg",
     "family": "eurostat",
     "provisional": false,
-    "flags": [],
-    "caveats": []
+    "flags": [
+      "definition-differs"
+    ],
+    "caveats": [
+      "ch-burglary-sneak-in"
+    ]
   },
   {
     "measure": "bur",
@@ -636,8 +668,12 @@
     "sourceId": "eurostat-crim-gen-reg",
     "family": "eurostat",
     "provisional": false,
-    "flags": [],
-    "caveats": []
+    "flags": [
+      "definition-differs"
+    ],
+    "caveats": [
+      "ch-burglary-sneak-in"
+    ]
   },
   {
     "measure": "bur",
@@ -652,8 +688,12 @@
     "sourceId": "eurostat-crim-gen-reg",
     "family": "eurostat",
     "provisional": false,
-    "flags": [],
-    "caveats": []
+    "flags": [
+      "definition-differs"
+    ],
+    "caveats": [
+      "ch-burglary-sneak-in"
+    ]
   },
   {
     "measure": "the",

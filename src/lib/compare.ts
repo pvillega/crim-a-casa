@@ -45,6 +45,13 @@ export interface Duel {
 
 const gradeRank: Record<Grade, number> = { A: 0, B: 1, C: 2 };
 
+/** The table's grade after the observations' flags: not-comparable forces C, definition-differs caps at B. */
+function flaggedGrade(grade: Grade, obs: Observation[]): Grade {
+  if (obs.some((o) => o.flags.includes("not-comparable"))) return "C";
+  if (grade === "A" && obs.some((o) => o.flags.includes("definition-differs"))) return "B";
+  return grade;
+}
+
 /** Grade for one measure and two source families. A pair that is not in the table is C. */
 export function gradeFor(
   measure: string,
@@ -96,9 +103,6 @@ export function duel(
   const obsA = annual(a);
   const obsB = annual(b);
 
-  const flaggedAt = (obs: Observation[], fam: string, y: number) =>
-    obs.some((o) => o.family === fam && o.period.year === y && o.flags.includes("not-comparable"));
-
   let best: { grade: Grade; caveats: string[]; year: number; fa: string; fb: string; flagged: boolean } | null = null;
   for (const fa of new Set(obsA.map((o) => o.family))) {
     for (const fb of new Set(obsB.map((o) => o.family))) {
@@ -107,10 +111,11 @@ export function duel(
       if (common.length === 0) continue;
       const year = Math.max(...common);
       const row = gradeFor(measure, fa, fb, table);
-      // A flagged figure ranks as C here, so an unflagged pair of the same grade wins and the outline shows it
-      // (Spain's Balance theft rather than Eurostat's flagged one).
-      const flagged = flaggedAt(obsA, fa, year) || flaggedAt(obsB, fb, year);
-      const grade: Grade = flagged ? "C" : row.grade;
+      // A flagged figure ranks by its flagged grade here, so an unflagged pair of the same table grade wins and the
+      // outline shows it (Spain's Balance theft rather than Eurostat's flagged one).
+      const atYear = [...obsA.filter((o) => o.family === fa), ...obsB.filter((o) => o.family === fb)].filter((o) => o.period.year === year);
+      const flagged = atYear.some((o) => o.flags.includes("not-comparable") || o.flags.includes("definition-differs"));
+      const grade = flaggedGrade(row.grade, atYear);
       const candidate = { grade, caveats: row.caveats, year, fa, fb, flagged };
       if (!best || ranksBefore(candidate, best)) best = candidate;
     }
@@ -149,7 +154,7 @@ export function duel(
   const sb = side(b.id, usedB);
 
   const used = [...usedA, ...usedB];
-  const grade: Grade = used.some((o) => o.flags.includes("not-comparable")) ? "C" : best.grade;
+  const grade = flaggedGrade(best.grade, used);
   const caveats = [...new Set([...best.caveats, ...used.flatMap((o) => o.caveats)])];
 
   let verdict: Verdict;

@@ -190,3 +190,15 @@ test("Czech assault gets no verdict, because Czechia records only injuries serio
   // Portugal sends minor assault too and keeps its verdict.
   assert.notEqual(duel(load("es-catalonia"), load("pt-portugal"), "asl")!.grade, "C");
 });
+
+test("Swiss burglary is graded B at most, because Switzerland appears to count sneak-in thefts", () => {
+  const load = (id: string): DuelInput => ({ id, observations: JSON.parse(readFileSync(new URL(`../data/observations/${id}.json`, import.meta.url), "utf8")) });
+  // Before: Catalonia against Switzerland was A (Eurostat both sides).
+  const d = duel(load("es-catalonia"), load("ch-switzerland"), "bur")!;
+  assert.equal(d.grade, "B");
+  assert.equal(d.verdict.kind, "higher");
+  assert.ok(d.caveats.includes("ch-burglary-sneak-in"));
+  // The cap never lifts a grade: Barcelona against Zurich stays B, and Catalonia against Austria stays A.
+  assert.equal(duel(load("es-barcelona"), load("ch-zurich"), "bur")!.grade, "B");
+  assert.equal(duel(load("es-catalonia"), load("at-austria"), "bur")!.grade, "A");
+});

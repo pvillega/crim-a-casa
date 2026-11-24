@@ -21,6 +21,7 @@ An observation's `family` must equal its source's `family`. `comparability.json`
 - Same family on both sides is A for every measure (one national statistic). Cross-country: homicide A; robbery, burglary and vehicle theft B; `tot` C with `tot-not-comparable`. Theft and assault across countries are C until someone adds a row with a named difference.
 - `us-nypd` against `us-rtci` is not graded: WP3 decides.
 - Use the flag `not-comparable` on an observation to force C for anything it touches (WP4: Eurostat theft for Spain).
+- Use the flag `definition-differs` to cap anything it touches at B, for a likely but unconfirmed difference in definition (Swiss burglary).
 - The id of a row is `<measure>:<families sorted>`, so a reversed duplicate fails the build.
 
 Data threads may add rows for their own families; keep the file sorted by measure, then families.

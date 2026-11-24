@@ -9,6 +9,8 @@ Reads data/eu/eurostat/ and data/switzerland/bfs/; writes src/data/{regions,obse
   and Tötungsdelikte include attempts.
 - Eurostat's vehicle theft is Fahrzeugdiebstahl without bicycles, which still counts e-bikes and e-scooters (84% of it
   in 2024), so every Swiss vehicle theft row is flagged not-comparable (caveat ch-vehicle-theft-ebikes).
+- Eurostat's Swiss home burglary appears to include sneak-in thefts, so it is flagged definition-differs (grade B at
+  most, caveat ch-burglary-sneak-in) until the BFS confirms what it sends.
 - Factors: accused persons by PKS residence group (arrests stage), with residents-only shares, plus Eurostat
   convictions by citizenship for Switzerland.
 """
@@ -245,7 +247,22 @@ SOURCES = {
                         BFS_LICENCE, BFS_ATTRIBUTION, "ch-statpop", "population"),
 }
 CAVEAT_VEHICLE = "ch-vehicle-theft-ebikes"
+CAVEAT_BURGLARY = "ch-burglary-sneak-in"
 CAVEATS = {
+    CAVEAT_BURGLARY: caveat(
+        "warn",
+        {
+            "ca": "La xifra suïssa de robatoris en domicilis sembla incloure entrades sense força, que Espanya compta com a furt.",
+            "es": "La cifra suiza de robos en domicilios parece incluir entradas sin fuerza, que España cuenta como hurto.",
+            "en": "Switzerland's home burglary figure appears to include entries without force, which Spain counts as theft.",
+        },
+        {
+            "ca": "Suïssa envia a Eurostat 27.576 robatoris en domicilis el 2024, però la policia suïssa en compta 19.693 amb entrada forçada en pisos i cases. La diferència probablement són furts en habitatges on el lladre entra sense forçar res (Einschleichdiebstahl), que la definició internacional compta com a robatori en domicili i Espanya com a furt. L'Oficina Federal d'Estadística no ho ha confirmat. Fins que ho confirmi, el robatori en domicili entre Suïssa i un altre país té com a màxim grau B.",
+            "es": "Suiza envía a Eurostat 27.576 robos en domicilios en 2024, pero la policía suiza cuenta 19.693 con entrada forzada en pisos y casas. La diferencia probablemente son hurtos en viviendas donde el ladrón entra sin forzar nada (Einschleichdiebstahl), que la definición internacional cuenta como robo en domicilio y España como hurto. La Oficina Federal de Estadística no lo ha confirmado. Hasta que lo confirme, el robo en domicilio entre Suiza y otro país tiene como máximo grado B.",
+            "en": "Switzerland sends Eurostat 27,576 home burglaries for 2024, while Swiss police count 19,693 forced entries into flats and houses. The difference is probably thefts from homes entered without force (Einschleichdiebstahl), which the international definition counts as burglary and Spain counts as theft. The Federal Statistical Office has not confirmed this. Until it does, home burglary between Switzerland and another country is graded B at most.",
+        },
+        "https://www.bfs.admin.ch/bfs/en/home/statistics/crime-criminal-justice/police.html",
+    ),
     CAVEAT_VEHICLE: caveat(
         "strong",
         {
@@ -303,11 +320,15 @@ CAVEATS = {
 }
 
 
-def swiss_vehicles(measure, o):
+def swiss_eurostat(measure, o):
     # Eurostat's Swiss vehicle theft is PKS Fahrzeugdiebstahl without bicycles, so it includes e-bikes and e-scooters.
     if measure == "veh":
         o["flags"].append("not-comparable")
         o["caveats"].append(CAVEAT_VEHICLE)
+    # Swiss home burglary appears to include sneak-in thefts, which Spain counts as theft (unconfirmed by the BFS).
+    if measure == "bur":
+        o["flags"].append("definition-differs")
+        o["caveats"].append(CAVEAT_BURGLARY)
 
 
 def bfs_vehicles_without_bicycles(year):
@@ -330,7 +351,7 @@ def main():
     write("regions/ch-switzerland.json", region(
         "ch-switzerland", "L", "twin", None, "CH", ("Suïssa", "Suiza", "Switzerland"),
         eurostat_populations("CH"), map="ch-switzerland"))
-    write("observations/ch-switzerland.json", sort_obs(eurostat_observations("CH", swiss_vehicles) + pks_observations(offences, pop, "Schweiz")))
+    write("observations/ch-switzerland.json", sort_obs(eurostat_observations("CH", swiss_eurostat) + pks_observations(offences, pop, "Schweiz")))
     swiss_split = residence_split(accused, pop, "Schweiz")
     write("factors/ch-switzerland.json", swiss_split + nationality_split() + ctz_factors("CH", ("convictions",)))
 
@@ -350,7 +371,7 @@ def main():
             r = region(rid, "none", "part", "ch-switzerland", "CH", names, eurostat_populations(nuts))
         write(f"factors/{rid}.json", residence_split(accused, pop, name))
         write(f"regions/{rid}.json", r)
-        write(f"observations/{rid}.json", sort_obs(eurostat_observations(nuts, swiss_vehicles) + pks_observations(offences, pop, name)))
+        write(f"observations/{rid}.json", sort_obs(eurostat_observations(nuts, swiss_eurostat) + pks_observations(offences, pop, name)))
 
     # Figures in the design (Who page): non-residents are 19.8% of accused in 2025; all foreign nationals are 2.1 times
     # their share of residents, foreign residents alone 1.2 times.
@@ -366,6 +387,8 @@ def main():
     veh = {o["period"]["year"]: o for o in eurostat_observations("CH") if o["measure"] == "veh"}
     assert (veh[2024]["count"], veh[2024]["rate"], veh[2015]["rate"]) == (31807, 354.9, 76.28)
     assert abs(bfs_vehicles_without_bicycles(2024) / veh[2024]["rate"] - 1) < 0.01
+    # The burglary caveat quotes Eurostat's 2024 count.
+    assert [o["count"] for o in eurostat_observations("CH") if o["measure"] == "bur" and o["period"]["year"] == 2024] == [27576]
     print("ch: wrote Switzerland and", len(cantons), "cantons")
 
 

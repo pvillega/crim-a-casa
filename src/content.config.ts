@@ -23,8 +23,8 @@ export const grade = z.enum(["A", "B", "C"]);
 // "population" is for denominator sources; the other stages are the basis chips.
 export const stage = z.enum(["recorded", "arrests", "convictions", "prison", "survey", "population"]);
 export const basis = z.enum(["nationality", "birth", "background", "residence"]);
-// not-comparable forces grade C for any comparison that uses the observation.
-export const flag = z.enum(["not-comparable", "estimated", "partial", "series-break"]);
+// not-comparable forces grade C for any comparison that uses the observation; definition-differs caps it at B.
+export const flag = z.enum(["not-comparable", "definition-differs", "estimated", "partial", "series-break"]);
 
 const localized = <T extends z.ZodType>(value: T) => z.object({ ca: value, es: value, en: value });
 const text = z.string().min(1);

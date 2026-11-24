@@ -1,0 +1,14 @@
+{
+  "severity": "warn",
+  "short": {
+    "ca": "La xifra suïssa de robatoris en domicilis sembla incloure entrades sense força, que Espanya compta com a furt.",
+    "es": "La cifra suiza de robos en domicilios parece incluir entradas sin fuerza, que España cuenta como hurto.",
+    "en": "Switzerland's home burglary figure appears to include entries without force, which Spain counts as theft."
+  },
+  "long": {
+    "ca": "Suïssa envia a Eurostat 27.576 robatoris en domicilis el 2024, però la policia suïssa en compta 19.693 amb entrada forçada en pisos i cases. La diferència probablement són furts en habitatges on el lladre entra sense forçar res (Einschleichdiebstahl), que la definició internacional compta com a robatori en domicili i Espanya com a furt. L'Oficina Federal d'Estadística no ho ha confirmat. Fins que ho confirmi, el robatori en domicili entre Suïssa i un altre país té com a màxim grau B.",
+    "es": "Suiza envía a Eurostat 27.576 robos en domicilios en 2024, pero la policía suiza cuenta 19.693 con entrada forzada en pisos y casas. La diferencia probablemente son hurtos en viviendas donde el ladrón entra sin forzar nada (Einschleichdiebstahl), que la definición internacional cuenta como robo en domicilio y España como hurto. La Oficina Federal de Estadística no lo ha confirmado. Hasta que lo confirme, el robo en domicilio entre Suiza y otro país tiene como máximo grado B.",
+    "en": "Switzerland sends Eurostat 27,576 home burglaries for 2024, while Swiss police count 19,693 forced entries into flats and houses. The difference is probably thefts from homes entered without force (Einschleichdiebstahl), which the international definition counts as burglary and Spain counts as theft. The Federal Statistical Office has not confirmed this. Until it does, home burglary between Switzerland and another country is graded B at most."
+  },
+  "link": "https://www.bfs.admin.ch/bfs/en/home/statistics/crime-criminal-justice/police.html"
+}
