@@ -261,8 +261,8 @@ const title = R.name[lang];
             lang={lang}
           >
             <div class="dt-stage">
-              <Map3D map={R.map} items={items0} towers={towers0} max={max0} tone={tone} texts={texts0} labels={parts.length > 1 ? 4 : 1} lang={lang} />
               <ComparePicker lang={lang} region={id} vs={null} measure={m0?.id as MeasureId} track={shown.map(({ m }) => m.id)} />
+              <Map3D map={R.map} items={items0} towers={towers0} max={max0} tone={tone} texts={texts0} labels={parts.length > 1 ? 4 : 1} lang={lang} />
             </div>
             <div class="key" data-key hidden>
               {keyGroups.map((g) => (

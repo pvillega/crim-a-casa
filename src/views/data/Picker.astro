@@ -87,14 +87,14 @@ const Name = heading ? "h1" : "b";
     /* As wide as the map, which keeps its 16:10 frame under 60% of the viewport height. */
     max-width: calc(60vh * 1.6);
   }
+  /* A 48 px strip over the map, as on the comparison stage, so the dropdown never covers a column or a label. */
   :global(.dt-float) {
-    position: absolute;
-    top: 8px;
-    right: 8px;
+    position: relative;
     z-index: 4;
     display: flex;
+    align-items: center;
     justify-content: flex-end;
-    width: 100%;
+    min-height: 48px;
     pointer-events: none;
   }
   :global(.dt-float > *) {
