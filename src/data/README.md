@@ -38,7 +38,7 @@ Data threads may add rows for their own families; keep the file sorted by measur
 - `non-residents` (and any other group with no resident population) has `denominators: []`.
 - Sums (`src/data/data.test.ts`): the top-level counts add up to `total × (1 − unknownShare)` within 0.1%, and the children of a group add up to at most the group. The page shows the remainder as "Other countries". The checks apply to splits that have `nationals`, `native-background` or any `parent`. Splits written before the split design only get the shared-total check.
 - Legacy group names (`eu`, `rest-of-europe` and Spanish country names such as `morocco`) are accepted until WP1 replaces them. A designed split may not contain them. `non-citizen` stays for the US "not recorded" entries.
-- Shared caveats: `who-split-not-crimes`, `who-visitors-not-separated`, `who-no-resident-population`, `who-naturalised-count-as-nationals` and `who-not-adjusted`.
+- Shared caveats: `map-split-arrests-not-crimes` (the banded 3D map), `who-split-not-crimes`, `who-visitors-not-separated`, `who-no-resident-population`, `who-naturalised-count-as-nationals` and `who-not-adjusted`.
 - Shared UI: `groups`, `groupLabel`, `counted` and `separation` in `src/i18n/common.ts`, and the colours `--group-nationals`, `--group-foreign`, `--group-1` to `--group-4` and `--group-other` in `src/styles/tokens.css`.
 
 ## Pairs

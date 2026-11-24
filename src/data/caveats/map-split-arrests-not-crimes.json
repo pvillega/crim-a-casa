@@ -1,0 +1,14 @@
+{
+  "severity": "strong",
+  "short": {
+    "ca": "L'alçada és la criminalitat registrada; els colors, la nacionalitat de les persones detingudes, no dels autors de tots els delictes.",
+    "es": "La altura es la criminalidad registrada; los colores, la nacionalidad de las personas detenidas, no de los autores de todos los delitos.",
+    "en": "Height is recorded crime; colours show the nationality of people arrested, not of everyone who committed the crimes."
+  },
+  "long": {
+    "ca": "La nacionalitat només es coneix per a les persones detingudes, i la majoria de delictes registrats no acaben en cap detenció. Per exemple, la província de Barcelona va registrar 22.034 robatoris amb violència el 2025 i hi va haver 3.382 detencions per aquest delicte. Les franges mostren com es reparteixen aquestes detencions, no els delictes.",
+    "es": "La nacionalidad solo se conoce para las personas detenidas, y la mayoría de delitos registrados no terminan en ninguna detención. Por ejemplo, la provincia de Barcelona registró 22.034 robos con violencia en 2025 y hubo 3.382 detenciones por este delito. Las franjas muestran cómo se reparten esas detenciones, no los delitos.",
+    "en": "Nationality is known only for people arrested, and most recorded offences lead to no arrest. For example, Barcelona province recorded 22,034 violent robberies in 2025 and made 3,382 arrests for them. The bands show how those arrests divide, not the crimes."
+  },
+  "link": null
+}
