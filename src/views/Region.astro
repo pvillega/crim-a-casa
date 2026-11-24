@@ -1,0 +1,699 @@
+---
+// One region: the 3D map of its parts for one measure at a time, with the split by nationality on the columns,
+// the Data table, its twins, and its trend. The Home page is this view for Catalonia, with the flips under it.
+// With `panels`, renders only the panels under the banded map for that measure: a fragment the page fetches
+// once when the split is turned on, so selecting an area needs no request.
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Map3D from "../components/map3d/Map3D.astro";
+import Figure from "../components/viz/Figure.astro";
+import CaveatNote from "../components/viz/CaveatNote.astro";
+import SplitPanel from "../components/viz/SplitPanel.astro";
+import Sparkline from "../components/viz/Sparkline.astro";
+import ShareSheet from "../components/share/ShareSheet.astro";
+import { path, type Locale } from "../i18n";
+import { groupLabel } from "../i18n/common";
+import { csvHref } from "../i18n/method";
+import { labelText, packValues, rateText, region as strings, tableHtml, tableRows, type AreaSplit, type AtlasMeasure, type AtlasModel } from "../i18n/region";
+import { millions } from "../i18n/shell";
+import { mapSplit, type MapSplit } from "../components/viz/logic";
+import { MIN_EVENTS } from "../lib/compare";
+import { loadMap } from "../lib/map3d/maps";
+import { css, groupColor, NO_RESIDENTS } from "../lib/map3d/project";
+import { homeShare, regionShare } from "../lib/og/cards";
+import { loadOgData } from "../lib/og/load";
+import type { MeasureId, Observation } from "../lib/types";
+import { panelsSegment } from "../pages/regio/_paths";
+
+interface Props {
+  lang: Locale;
+  id: string;
+  /** The Home page: same atlas, the home page's URL and share card. */
+  home?: boolean;
+  panels?: MeasureId;
+}
+
+const { lang, id, home = false, panels } = Astro.props;
+const t = strings[lang];
+const [regionFiles, obsFiles, factorFiles, measureFiles, pairFiles] = await Promise.all([
+  getCollection("regions"),
+  getCollection("observations"),
+  getCollection("factors"),
+  getCollection("measures"),
+  getCollection("pairs"),
+]);
+const regions = new Map(regionFiles.map((r) => [r.id, r.data]));
+const observations = new Map(obsFiles.map((o) => [o.id, o.data]));
+const factors = Object.fromEntries(factorFiles.map((f) => [f.id, f.data]));
+const regionList = regionFiles.map((r) => ({ id: r.id, parent: r.data.parent }));
+const R = regions.get(id);
+if (!R?.map) throw new Error(`Region page: ${id} has no map`);
+const tone = R.role === "twin" ? "twin" : "home";
+const { map } = loadMap(R.map);
+// A map's parts are the feature ids in its file, not the regions naming it as parent.
+const parts = map.parts.map((p) => p.id);
+const towns = map.points.map((p) => p.id).filter((p) => regions.has(p));
+const nameOf = (rid: string) => regions.get(rid)?.name[lang] ?? map.parts.find((p) => p.id === rid)?.name ?? rid;
+const popOf = (rid: string) => {
+  const list = regions.get(rid)?.population ?? [];
+  return list.length ? list.reduce((a, b) => (b.year > a.year ? b : a)).value : 0;
+};
+const measures = measureFiles.map((m) => m.data).sort((a, b) => a.order - b.order);
+const annual = (rid: string, m: MeasureId) => (observations.get(rid) ?? []).filter((o) => o.measure === m && o.period.kind !== "pooled3");
+
+/**
+ * The figures one measure draws. The region's latest figure picks the source family and year; parts use their own
+ * figure in that family and year, so a map never mixes sources. When the region's latest family does not cover
+ * every part, an older or other family that does is used (Barcelona's districts are Mossos data); when none
+ * does, every part takes the region's figure.
+ */
+function pick(m: MeasureId) {
+  const own = annual(id, m);
+  if (!own.length) return null;
+  const at = (rid: string, f: string, y: number) => annual(rid, m).find((o) => o.family === f && o.period.year === y);
+  const cands = [...new Set(own.map((o) => o.family))]
+    .map((f) => {
+      const year = Math.max(...own.filter((o) => o.family === f).map((o) => o.period.year));
+      return { f, year, o: at(id, f, year)! };
+    })
+    .sort((a, b) => b.year - a.year);
+  const covers = (c: (typeof cands)[number]) => parts.every((p) => p === id || at(p, c.f, c.year));
+  const c = cands.find(covers) ?? cands[0];
+  const used: Observation[] = [c.o];
+  const v: Record<string, [number, boolean]> = {};
+  for (const p of parts) {
+    const o = covers(c) ? (p === id ? c.o : at(p, c.f, c.year)!) : c.o;
+    if (o !== c.o) used.push(o);
+    v[p] = [o.rate, o.count < MIN_EVENTS];
+  }
+  const tv: Record<string, [number, boolean]> = {};
+  for (const tw of towns) {
+    const o = at(tw, c.f, c.year);
+    if (o) (tv[tw] = [o.rate, o.count < MIN_EVENTS]), used.push(o);
+  }
+  return { ...c, v, t: tv, used, at };
+}
+
+// The split on the map: a column is banded only by its own area's split for this measure; anything else
+// (an all-offences split, or a larger region's) shows only in the panel.
+const own = (s: MapSplit | null, p: string, m: MeasureId) =>
+  !!s && s.split.recorded && s.region === p && (s.measure === m || (m === "tot" && s.measure === null));
+function areaSplit(s: MapSplit): AreaSplit | null {
+  if (!s.split.recorded || !s.split.local) return null;
+  const local = s.split.local;
+  return {
+    b: s.bands.map((b) => [b.group, +b.share.toFixed(4)]),
+    f: +(1 - local.share).toFixed(4),
+    n: s.split.total,
+    r: local.resident == null ? null : +(1 - local.resident).toFixed(4),
+  };
+}
+
+const shown = measures.map((m) => ({ m, p: pick(m.id) })).filter((x): x is { m: (typeof measures)[number]; p: NonNullable<ReturnType<typeof pick>> } => !!x.p);
+const splits = new Map(shown.map(({ m }) => [m.id, new Map(parts.map((p) => [p, mapSplit(p, m.id, factors, regionList)]))]));
+const anyRecorded = [...splits.values()].some((byPart) => [...byPart.values()].some((s) => s?.split.recorded));
+const anyNotRecorded = [...splits.values()].some((byPart) => [...byPart.values()].some((s) => s && !s.split.recorded));
+const chipState = anyRecorded ? "on" : anyNotRecorded ? "not-recorded" : "none";
+
+const unitOf = (m: (typeof measures)[number]) => m.unitLabel[lang];
+const first = Math.max(0, shown.findIndex((x) => x.m.id === "rob"));
+const panelUrl = (m: (typeof measures)[number]) =>
+  path("region", lang, { region: R.slug }) + `${m.slug[lang]}/${panelsSegment[lang]}/`;
+
+const atlasMeasures: AtlasMeasure[] = shown.map(({ m, p }) => {
+  const s: Record<string, AreaSplit> = {};
+  for (const part of parts) {
+    const ms = splits.get(m.id)!.get(part) ?? null;
+    const a = own(ms, part, m.id) ? areaSplit(ms!) : null;
+    if (a) s[part] = a;
+  }
+  const values = Object.entries(p.v);
+  const top = values.sort((a, b) => b[1][0] - a[1][0])[0];
+  const name = m.name[lang];
+  const summary =
+    (parts.length > 1
+      ? t.highest(nameOf(top[0]), rateText(lang, top[1][0], top[1][1]), unitOf(m), p.year)
+      : t.single(R.name[lang], rateText(lang, p.o.rate, p.o.count < MIN_EVENTS), unitOf(m), p.year)) + (Object.keys(p.t).length ? t.towns : "");
+  return {
+    id: m.id,
+    name,
+    unit: unitOf(m),
+    head: { rate: p.o.rate, small: p.o.count < MIN_EVENTS, year: p.year },
+    summary,
+    ...packValues([...parts, ...towns], { ...p.v, ...p.t }),
+    s,
+    panels: [...splits.get(m.id)!.values()].some((x) => x?.split.recorded) ? panelUrl(m) : null,
+  };
+});
+
+// When the split is turned on with nothing selected: the most populous area with its own split, else the most populous area.
+const withOwn = parts.filter((p) => shown.some(({ m }) => own(splits.get(m.id)!.get(p) ?? null, p, m.id)));
+const byPop = (ids: string[]) => [...ids].sort((a, b) => popOf(b) - popOf(a))[0];
+const defaultSel = byPop(withOwn) ?? byPop(parts) ?? null;
+
+const model: AtlasModel = {
+  lang,
+  parts,
+  towns,
+  names: [...parts, ...towns].map(nameOf),
+  pop: [...parts, ...towns].map(popOf),
+  tone,
+  first,
+  sel: defaultSel,
+  measures: atlasMeasures,
+};
+
+// Panels for one measure: every area with a split (its own or a fallback) gets one, keyed by the area.
+function panelsFor(mid: MeasureId) {
+  const x = shown.find((s) => s.m.id === mid);
+  if (!x) return [];
+  return parts.flatMap((p) => {
+    const ms = splits.get(mid)!.get(p);
+    if (!ms) return [];
+    const recorded = ms.split.recorded ? (x.p.at(p, x.p.f, ms.year) ?? annual(p, mid).find((o) => o.period.year === ms.year))?.count : undefined;
+    const target = regions.get(ms.region)!;
+    const whoHref = path("who", lang, { region: target.slug }) + (ms.measure ? `#${x.m.slug[lang]}` : "");
+    // For all recorded offences the all-offences split is the measure's own, not a fallback.
+    const split = mid === "tot" && ms.measure === null ? { ...ms, measure: mid } : ms;
+    return [{ p, mid, ms: split, recorded, whoHref }];
+  });
+}
+
+// ---------- Everything below is the full page ----------
+const m0 = atlasMeasures[first];
+const p0 = shown[first]?.p;
+const items0 = p0 ? Object.entries(p0.v).map(([p, [value, small]]) => ({ featureId: p, value, small, population: popOf(p) })) : [];
+const towers0 = p0 ? Object.entries(p0.t).map(([tw, [value, small]]) => ({ featureId: tw, value, small, population: popOf(tw) })) : [];
+const max0 = Math.max(0, ...items0.map((i) => i.value), ...towers0.map((i) => i.value));
+const texts0 = Object.fromEntries([...items0, ...towers0].map((i) => [i.featureId, labelText(lang, nameOf(i.featureId), i.value, i.small)]));
+const table0 = m0 ? tableRows(model, m0, false) : null;
+const initialPanel = !panels && m0 && defaultSel ? panelsFor(m0.id as MeasureId).find((x) => x.p === defaultSel && x.ms.split.recorded) : undefined;
+
+// The key under the banded map: the groups its columns use, and the dashed outline when some area has no split.
+const keyGroups = [...new Set(atlasMeasures.flatMap((m) => Object.values(m.s).flatMap((s) => s.b.map(([g]) => g))))];
+const someDashed = atlasMeasures.some((m) => parts.some((p, i) => m.v[i] != null && !m.s[p]));
+const keyLabel = (g: string) => (g === "unknown" ? t.notRecorded : groupLabel(lang, g as Parameters<typeof groupLabel>[1]));
+
+const sources = [...new Set(shown.flatMap(({ p }) => p.used.map((o) => o.sourceId)))];
+const caveatsOf = (mid: string) => [...new Set(shown.find((s) => s.m.id === mid)!.p.used.flatMap((o) => o.caveats))];
+// One note per distinct caveat list; most measures of a map share theirs.
+const caveatSets: { ids: string[]; measures: string[] }[] = [];
+for (const { m } of shown) {
+  const ids = caveatsOf(m.id);
+  const same = caveatSets.find((c) => c.ids.join() === ids.join());
+  if (same) same.measures.push(m.id);
+  else if (ids.length) caveatSets.push({ ids, measures: [m.id] });
+}
+const allCaveats = [...new Set([...shown.flatMap(({ m }) => caveatsOf(m.id)), ...(anyRecorded ? ["map-split-arrests-not-crimes"] : [])])];
+
+// Duels: this region's pairs, home first in the URL. Each link follows the measure on screen.
+const pairs = pairFiles.map((p) => p.data).filter((p) => p.home === id || p.twin === id);
+const duelLinks = pairs.map((p) => {
+  const a = regions.get(p.home)!;
+  const b = regions.get(p.twin)!;
+  const other = p.home === id ? b : a;
+  const hrefs = Object.fromEntries(
+    // A duel page exists only when both sides have the measure; otherwise the pair's scorecard.
+    shown.map(({ m }) => [
+      m.id,
+      m.core && annual(other.id, m.id).length
+        ? path("duel", lang, { a: a.slug, b: b.slug, measure: m.slug })
+        : path("scorecard", lang, { a: a.slug, b: b.slug }),
+    ]),
+  );
+  return { name: other.name[lang], pop: millions(lang, popOf(other.id)), tone: other.role === "home" ? "home" : "twin", hrefs };
+});
+
+// Trend: the region's own series per measure, in the family the map uses.
+const trend = shown
+  .map(({ m, p }) => {
+    const points = annual(id, m.id)
+      .filter((o) => o.family === p.f)
+      .sort((a, b) => a.period.year - b.period.year)
+      .map((o) => ({ year: o.period.year, value: o.rate, provisional: o.provisional, small: o.count < MIN_EVENTS }));
+    return { m, points };
+  })
+  .filter((x) => x.points.length > 1);
+const trendYears = [...new Set(trend.flatMap((x) => x.points.map((p) => p.year)))].sort();
+
+const data = await loadOgData();
+const share = home ? homeShare(data, lang) : regionShare(data, lang, id);
+const pageUrl = home ? path("home", lang) : path("region", lang, { region: R.slug });
+const hasWho = !!factors[id];
+const title = home ? "crimacasa" : R.name[lang];
+---
+
+{
+  panels ? (
+    <div class="atlas-panels">
+      {panelsFor(panels).map((x) => (
+        <div data-measure={x.mid} data-panel={x.p}>
+          <SplitPanel split={x.ms} recorded={x.recorded} lang={lang} whoHref={x.whoHref} />
+        </div>
+      ))}
+    </div>
+  ) : (
+    <Base
+      lang={lang}
+      page={home ? "home" : "region"}
+      params={home ? undefined : { region: R.slug }}
+      title={title}
+      description={share?.text}
+      image={share?.image}
+      imageAlt={share?.text}
+      tier={R.tier === "none" ? undefined : R.tier}
+    >
+      <cc-atlas class="atlas" data-split={chipState}>
+        <header class="head">
+          {home ? <h1 class="visually-hidden">crimacasa · {R.name[lang]}</h1> : <h1>{R.name[lang]}</h1>}
+          {m0?.head && (
+            <>
+              <p class="kicker" data-kicker>{t.kicker(m0.name, R.name[lang], m0.head.year)}</p>
+              <p class="big num">
+                <span data-big>{rateText(lang, m0.head.rate, m0.head.small)}</span> <small data-unit>{m0.unit}</small>
+              </p>
+            </>
+          )}
+        </header>
+
+        <div class="chips" role="group" aria-label={t.measures}>
+          {atlasMeasures.map((m, i) => (
+            <button type="button" class="chip" data-m={i} aria-pressed={i === first ? "true" : "false"}>
+              {m.name}
+            </button>
+          ))}
+          <span class="sep" aria-hidden="true" />
+          <button type="button" class="chip split-chip" data-split-chip aria-pressed="false" disabled={chipState !== "on"}>
+            {t.split}
+            {chipState === "not-recorded" && <span class="chip-note">· {t.notRecorded}</span>}
+            {chipState === "none" && <span class="chip-note">· {t.noFigures}</span>}
+          </button>
+        </div>
+        {chipState === "not-recorded" && <p class="dim note">{t.notRecordedNote}</p>}
+
+        {m0 && table0 && (
+          <Figure title={t.mapTitle(m0.name, R.name[lang])} summary={m0.summary} sources={sources} caveats={allCaveats} csvHref={csvHref(id)} lang={lang} stage="recorded">
+            <Map3D map={R.map} items={items0} towers={towers0} max={max0} tone={tone} texts={texts0} labels={parts.length > 1 ? 4 : 1} lang={lang} />
+            <div class="key" data-key hidden>
+              {keyGroups.map((g) => (
+                <span class="sw">
+                  <i class:list={{ hatch: NO_RESIDENTS.has(g) }} style={`background:${css(groupColor(g))}`} />
+                  {keyLabel(g)}
+                </span>
+              ))}
+              <span class="dim">{t.key}</span>
+              {someDashed && <span class="dim">{t.dashed}</span>}
+            </div>
+            <div slot="table" class="table-wrap">
+              <table class="atlas-table" data-table set:html={tableHtml(table0)} />
+            </div>
+          </Figure>
+        )}
+
+        <div class="panel-box" data-panel-box hidden>
+          <div class="atlas-panels">
+            {initialPanel && (
+              <div data-measure={initialPanel.mid} data-panel={initialPanel.p} hidden>
+                <SplitPanel split={initialPanel.ms} recorded={initialPanel.recorded} lang={lang} whoHref={initialPanel.whoHref} />
+              </div>
+            )}
+          </div>
+          <p class="dim status" data-status hidden></p>
+        </div>
+
+        <div class="caveats">
+          {caveatSets.map((c) => (
+            <div data-caveat={c.measures.join(" ")} hidden={!c.measures.includes(m0?.id ?? "")}>
+              <CaveatNote caveats={c.ids} lang={lang} />
+            </div>
+          ))}
+          {anyRecorded && (
+            <div data-caveat="split" hidden>
+              <CaveatNote caveats={["map-split-arrests-not-crimes"]} lang={lang} />
+            </div>
+          )}
+        </div>
+
+        <nav class="twins" aria-label={t.compareWith}>
+          <span class="kicker">{t.compareWith}</span>
+          {duelLinks.length ? (
+            duelLinks.map((d) => (
+              <a class={`chip ${d.tone}`} href={d.hrefs[m0?.id ?? ""]} data-hrefs={JSON.stringify(d.hrefs)}>
+                {d.name} <span class="dim">{d.pop}</span>
+              </a>
+            ))
+          ) : (
+            <span class="dim">{t.compareNone}</span>
+          )}
+        </nav>
+
+        <script type="application/json" data-atlas set:html={JSON.stringify(model).replace(/</g, "\\u003c")} />
+      </cc-atlas>
+
+      <slot />
+
+      {trend.length > 0 && (
+        <Figure
+          title={t.trendTitle}
+          summary={t.trendSummary(R.name[lang], trendYears[0], trendYears[trendYears.length - 1])}
+          sources={[...new Set(trend.flatMap((x) => annual(id, x.m.id).map((o) => o.sourceId)))]}
+          lang={lang}
+          stage="recorded"
+        >
+          <ul class="trend">
+            {trend.map(({ m, points }) => (
+              <li>
+                <span>
+                  {m.name[lang]} <small class="dim">{unitOf(m)}</small>
+                </span>
+                <Sparkline points={points} lang={lang} tone={tone} />
+              </li>
+            ))}
+          </ul>
+          <div slot="table" class="table-wrap">
+            <table class="atlas-table">
+              <thead>
+                <tr>
+                  <th scope="col">{t.measures}</th>
+                  {trendYears.map((y) => <th class="num" scope="col">{y}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {trend.map(({ m, points }) => (
+                  <tr>
+                    <th scope="row">{m.name[lang]}</th>
+                    {trendYears.map((y) => {
+                      const p = points.find((q) => q.year === y);
+                      return <td class="num">{p ? rateText(lang, p.value, p.small) : "–"}</td>;
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Figure>
+      )}
+
+      {hasWho && !home && (
+        <p><a class="who" href={path("who", lang, { region: R.slug })}>{t.who}: {R.name[lang]} →</a></p>
+      )}
+
+      {share && <ShareSheet url={pageUrl} text={share.text} image={share.image} lang={lang} />}
+    </Base>
+  )
+}
+
+<script>
+  import { areaInfo, labelText, rateText, region as strings, tableHtml, tableRows, valuesOf, type AtlasModel } from "../i18n/region";
+
+  type MapEl = HTMLElement & { update(next: { input: object; texts: Record<string, string> }): void; select(id: string | null): void };
+
+  class CcAtlas extends HTMLElement {
+    connectedCallback() {
+      const model: AtlasModel = JSON.parse(this.querySelector("script[data-atlas]")!.textContent!);
+      const t = strings[model.lang];
+      const map = this.querySelector("cc-map3d") as MapEl | null;
+      const $ = <T extends HTMLElement>(sel: string) => this.querySelector<T>(sel);
+      const box = $("[data-panel-box]")!;
+      const status = $("[data-status]")!;
+      const holder = box.querySelector(".atlas-panels")!;
+      const loaded = new Map<string, Promise<void>>();
+      let mi = model.first;
+      let split = false;
+      let sel: string | null = null;
+      const info = areaInfo(model);
+
+      // Panels for a measure arrive in one fragment the first time the split shows that measure.
+      const load = (url: string) => {
+        let p = loaded.get(url);
+        if (!p) {
+          p = fetch(url)
+            .then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status)))))
+            .then((html) => {
+              const doc = new DOMParser().parseFromString(html, "text/html");
+              for (const el of doc.querySelectorAll<HTMLElement>(".atlas-panels > [data-panel]")) {
+                if (holder.querySelector(`[data-measure="${el.dataset.measure}"][data-panel="${CSS.escape(el.dataset.panel!)}"]`)) continue;
+                el.hidden = true;
+                holder.append(el);
+              }
+            });
+          p.catch(() => loaded.delete(url));
+          loaded.set(url, p);
+        }
+        return p;
+      };
+
+      const showPanel = async () => {
+        const m = model.measures[mi];
+        box.hidden = !split;
+        if (!split || !m.panels || !sel) return;
+        const find = () => holder.querySelector<HTMLElement>(`[data-measure="${m.id}"][data-panel="${CSS.escape(sel!)}"]`);
+        if (!find()) {
+          status.hidden = false;
+          status.textContent = t.loading;
+          try {
+            await load(m.panels);
+            status.hidden = true;
+          } catch {
+            status.textContent = t.failed;
+            return;
+          }
+        }
+        const want = find();
+        for (const el of holder.querySelectorAll<HTMLElement>("[data-panel]")) el.hidden = el !== want;
+      };
+
+      const render = () => {
+        const m = model.measures[mi];
+        const { v, t: tv } = valuesOf(model, m);
+        const rows = (vals: Record<string, [number, boolean]>, banded: boolean) =>
+          Object.entries(vals).map(([id, [value, small]]) => ({
+            featureId: id,
+            value,
+            small,
+            population: info.get(id)!.pop,
+            bands: banded && m.s[id] ? m.s[id].b.map(([group, share]) => ({ group, share })) : undefined,
+          }));
+        const items = rows(v, split);
+        const towers = rows(tv, false);
+        const max = Math.max(0, ...items.map((i) => i.value), ...towers.map((i) => i.value));
+        const texts: Record<string, string> = {};
+        for (const i of [...items, ...towers]) texts[i.featureId] = labelText(model.lang, info.get(i.featureId)!.name, i.value, i.small, split ? (m.s[i.featureId]?.f ?? null) : null, i.featureId === sel);
+        // The map moves and hides its labels but neither writes their text nor creates them: area labels in
+        // banded mode (areas are flat under town columns otherwise) are cloned here, and town labels hidden.
+        const stage = $(".cc-stage");
+        const spans = new Map([...this.querySelectorAll<HTMLElement>(".cc-label")].map((el) => [el.dataset.id!, el]));
+        const shownIds = new Set([...items, ...(split ? [] : towers)].map((i) => i.featureId));
+        for (const [fid, text] of Object.entries(texts)) {
+          let el = spans.get(fid);
+          if (!el && stage && spans.size) {
+            el = [...spans.values()][0].cloneNode() as HTMLElement;
+            el.dataset.id = fid;
+            stage.append(el);
+            spans.set(fid, el);
+          }
+          if (el) el.textContent = text;
+        }
+        for (const [fid, el] of spans) if (!shownIds.has(fid)) el.hidden = true;
+        map?.update({ input: { items, towers, max, tone: model.tone, mode: "solid", plane: null, columns: split ? "centres" : "areas" }, texts });
+        for (const b of this.querySelectorAll<HTMLButtonElement>(".cc-areas button[data-id]")) if (texts[b.dataset.id!]) b.firstChild!.textContent = texts[b.dataset.id!];
+        const legend = $(".cc-legend");
+        // The ramp key does not apply to banded columns (display: flex beats the hidden attribute).
+        if (legend) legend.style.display = split ? "none" : "";
+        $("[data-key]")!.hidden = !split;
+
+        if (m.head) {
+          const name = this.querySelector("h1")!.textContent!.replace(/^crimacasa · /, "");
+          $("[data-kicker]")!.textContent = t.kicker(m.name, name, m.head.year);
+          $("[data-big]")!.textContent = rateText(model.lang, m.head.rate, m.head.small);
+          $("[data-unit]")!.textContent = m.unit;
+          const title = $("figure .title");
+          if (title) title.textContent = t.mapTitle(m.name, name);
+        }
+        const summary = $("figure .summary");
+        // Town columns are hidden while the split is on, so the sentence about them goes too.
+        if (summary) summary.textContent = split ? m.summary.replace(t.towns, "") : m.summary;
+        for (const b of this.querySelectorAll<HTMLButtonElement>("[data-m]")) b.setAttribute("aria-pressed", String(+b.dataset.m! === mi));
+        $("[data-split-chip]")!.setAttribute("aria-pressed", String(split));
+        for (const c of this.querySelectorAll<HTMLElement>("[data-caveat]")) c.hidden = split ? c.dataset.caveat !== "split" : !c.dataset.caveat!.split(" ").includes(m.id);
+        for (const a of this.querySelectorAll<HTMLAnchorElement>("a[data-hrefs]")) {
+          const href = JSON.parse(a.dataset.hrefs!)[m.id];
+          if (href) a.href = href;
+        }
+        const table = this.querySelector<HTMLTableElement>("[data-table]");
+        if (table) table.innerHTML = tableHtml(tableRows(model, m, split));
+        void showPanel();
+      };
+
+      this.addEventListener("click", (e) => {
+        const b = (e.target as Element).closest<HTMLButtonElement>("button[data-m], button[data-split-chip]");
+        if (!b || b.disabled) return;
+        if (b.dataset.m !== undefined) mi = +b.dataset.m;
+        else {
+          split = !split;
+          if (split && !sel && model.sel) {
+            sel = model.sel;
+            map?.select(sel);
+          }
+        }
+        render();
+      });
+      this.addEventListener("cc-select", (e) => {
+        sel = (e as CustomEvent<{ id: string | null }>).detail.id;
+        if (split) render();
+        else void showPanel();
+      });
+    }
+  }
+
+  if (!customElements.get("cc-atlas")) customElements.define("cc-atlas", CcAtlas);
+</script>
+
+<style>
+  .atlas {
+    display: grid;
+    gap: 12px;
+    margin: 8px 0 24px;
+  }
+  .head h1 {
+    margin: 4px 0 0;
+  }
+  .kicker {
+    margin: 0;
+    color: var(--dim);
+    font-size: var(--fs-1);
+  }
+  .big {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--fs-5);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  .big small {
+    font-family: var(--font-body);
+    font-size: var(--fs-1);
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--dim);
+  }
+  .chips,
+  .twins {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: var(--target);
+    padding: 0 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    background: none;
+    color: var(--dim);
+    font-size: var(--fs-2);
+    text-decoration: none;
+  }
+  .chip[aria-pressed="true"] {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .chip:disabled {
+    border-style: dashed;
+    cursor: not-allowed;
+  }
+  .chip-note {
+    font-size: var(--fs-1);
+  }
+  .sep {
+    width: 1px;
+    height: 22px;
+    background: var(--line);
+    margin: 0 2px;
+  }
+  .twins .chip {
+    color: var(--text);
+  }
+  .twins .chip.twin {
+    border-color: var(--twin);
+  }
+  .twins .chip.home {
+    border-color: var(--home);
+  }
+  .note {
+    margin: 0;
+    font-size: var(--fs-1);
+  }
+  .key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+    margin-top: 6px;
+    font-size: var(--fs-1);
+  }
+  .key[hidden] {
+    display: none;
+  }
+  .sw i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 5px;
+    border-radius: 2px;
+    vertical-align: -1px;
+  }
+  .sw i.hatch {
+    background-image: repeating-linear-gradient(45deg, transparent 0 2px, rgba(7, 11, 20, 0.7) 2px 4px) !important;
+  }
+  .status {
+    margin: 0;
+  }
+  .table-wrap {
+    overflow-x: auto;
+  }
+  .atlas-table {
+    width: 100%;
+    font-size: var(--fs-1);
+  }
+  /* Rows are rebuilt by the script on every switch, so their rules cannot be scoped. */
+  .atlas-table :global(th[scope="row"]) {
+    font-weight: 400;
+    text-align: start;
+  }
+  .atlas-table :global(tr.group th) {
+    padding-top: 10px;
+    color: var(--dim);
+    font-weight: 600;
+    text-align: start;
+  }
+  .trend {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .trend li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    align-items: center;
+    font-size: var(--fs-2);
+  }
+  .trend small {
+    display: block;
+    font-size: var(--fs-1);
+  }
+  .who {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+  }
+</style>

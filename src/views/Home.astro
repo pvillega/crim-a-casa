@@ -1,0 +1,120 @@
+---
+// The Home page: Catalonia's atlas (the Region view), then the strip of flips: duels whose verdict reverses
+// between two A or B measures. The tier navigation in the header switches to the other home regions.
+import { getCollection } from "astro:content";
+import Region from "./Region.astro";
+import GradeBadge from "../components/viz/GradeBadge.astro";
+import { path, type Locale } from "../i18n";
+import { verdictLine } from "../i18n/common";
+import { home as strings } from "../i18n/home";
+import { findFlip } from "../lib/og/cards";
+import { loadOgData } from "../lib/og/load";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = strings[lang];
+const homeId = (await getCollection("regions", (r) => r.data.role === "home" && r.data.tier === "L"))[0].id;
+const data = await loadOgData();
+const flips = data.pairs
+  .map((pair) => findFlip({ ...data, pairs: [pair] }))
+  .filter((f) => !!f)
+  .slice(0, 3)
+  .map((f) => {
+    const a = data.regions.get(f.pair.home)!;
+    const b = data.regions.get(f.pair.twin)!;
+    const names = { a: a.name[lang], b: b.name[lang] };
+    return {
+      a,
+      b,
+      href: path("scorecard", lang, { a: a.slug, b: b.slug }),
+      rows: f.duels.map(({ m, d }) => ({
+        name: m.name[lang],
+        grade: d.grade,
+        line: verdictLine(lang, d, names),
+        tone: d.verdict.kind === "higher" && d.verdict.side === "a" ? "home" : "twin",
+        href: path("duel", lang, { a: a.slug, b: b.slug, measure: m.slug }),
+      })),
+    };
+  });
+---
+
+<Region lang={lang} id={homeId} home>
+  {
+    flips.length > 0 && (
+      <section class="flips" aria-labelledby="flips-h">
+        <h2 id="flips-h">{t.flips}</h2>
+        <p class="dim">{t.flipsSummary}</p>
+        <ul>
+          {flips.map((f) => (
+            <li>
+              <a class="pair" href={f.href}>
+                <span class="home">{f.a.name[lang]}</span> vs <span class="twin">{f.b.name[lang]}</span>
+              </a>
+              {f.rows.map((r) => (
+                <a class="row" href={r.href}>
+                  <GradeBadge grade={r.grade} lang={lang} compact />
+                  <span class="m">{r.name}</span>
+                  <span class={r.tone}>{r.line}</span>
+                </a>
+              ))}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</Region>
+
+<style>
+  .flips {
+    margin: 8px 0 24px;
+  }
+  .flips h2 {
+    margin-bottom: 2px;
+  }
+  .flips > p {
+    margin: 0 0 10px;
+    font-size: var(--fs-1);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 8px;
+  }
+  li {
+    display: grid;
+    gap: 4px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--panel);
+  }
+  .pair {
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 8px;
+    align-items: center;
+    min-height: var(--target);
+    color: var(--text);
+    text-decoration: none;
+    font-size: var(--fs-2);
+  }
+  .row .m {
+    color: var(--dim);
+    font-size: var(--fs-1);
+  }
+  .row > span:last-child {
+    grid-column: 2;
+  }
+</style>

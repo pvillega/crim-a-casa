@@ -1,0 +1,10 @@
+---
+// The panels under the banded map for one measure, fetched by the Region page (not a page of its own).
+import type { GetStaticPaths } from "astro";
+import Region from "../../../../../views/Region.astro";
+import { panelPaths } from "../../../../regio/_paths";
+
+export const getStaticPaths = (() => panelPaths("en")) satisfies GetStaticPaths;
+---
+
+<Region lang="en" id={Astro.props.id} panels={Astro.props.measure} />

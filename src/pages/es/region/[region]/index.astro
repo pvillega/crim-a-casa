@@ -1,0 +1,9 @@
+---
+import type { GetStaticPaths } from "astro";
+import Region from "../../../../views/Region.astro";
+import { regionPaths } from "../../../regio/_paths";
+
+export const getStaticPaths = (() => regionPaths("es")) satisfies GetStaticPaths;
+---
+
+<Region lang="es" id={Astro.props.id} />
