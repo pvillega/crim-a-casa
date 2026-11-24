@@ -1,9 +1,9 @@
 ---
-// The page shell: head with canonical, hreflang and Open Graph tags, header with flags and tier navigation,
+// The page shell: head with canonical, hreflang and Open Graph tags, header with flags and the three tabs,
 // footer with the privacy link, and the Cloudflare Web Analytics beacon. Every page uses it.
 import "../styles/global.css";
 import { alternates, defaultLocale, locales, ui, type AnyPageId, type Locale, type PageParams } from "../i18n";
-import { ogLocale } from "../i18n/shell";
+import { ogLocale, type Section } from "../i18n/shell";
 import type { Tier } from "../lib/types";
 import Header from "../components/shell/Header.astro";
 import Footer from "../components/shell/Footer.astro";
@@ -21,13 +21,27 @@ interface Props {
   image?: string;
   // Alt text for the share image.
   imageAlt?: string;
-  // The size tier the page belongs to, marked in the tier navigation.
+  // The tab the page belongs to, marked as current. Omitted, it follows from `page`: region, comparison and
+  // Who pages are Data, the Trends pages are Trends, the game is Game, and every other page has no tab.
+  section?: Section;
+  // Accepted and unused, so the views that still pass it build until they move to `section`.
   tier?: Tier;
 }
 
+const sectionOf: Partial<Record<AnyPageId, Section>> = {
+  region: "data",
+  scorecard: "data",
+  duel: "data",
+  who: "data",
+  trends: "trends",
+  trendsRegion: "trends",
+  game: "game",
+};
+
 // Markdown pages pass their frontmatter; .astro pages pass props directly.
 const props = Astro.props as Props & { frontmatter?: Props };
-const { lang, page, params, title, description, image, imageAlt, tier } = props.frontmatter ?? props;
+const { lang, page, params, title, description, image, imageAlt, section } = props.frontmatter ?? props;
+const current = section ?? (page && sectionOf[page]) ?? "none";
 const urls = page ? alternates(page, params) : null;
 const fullTitle = page === "home" ? "crimacasa" : `${title} · crimacasa`;
 const desc = description ?? `${ui[lang].tagline}.`;
@@ -82,7 +96,7 @@ const abs = (p: string) => new URL(p, Astro.site).href;
   </head>
   <body>
     <div class="shell">
-      <Header lang={lang} page={page} params={params} tier={tier} />
+      <Header lang={lang} page={page} params={params} section={current} />
       <main id="main" tabindex="-1">
         <slot />
       </main>

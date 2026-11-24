@@ -1,0 +1,83 @@
+---
+// The top-level navigation: Data, Trends and surprises, Game. Size is a choice inside the Data tab.
+// The current tab is marked aria-current="page"; the landing page and the footer pages have none.
+import { getEntry } from "astro:content";
+import { path, type Locale } from "../../i18n";
+import { shell, type Section } from "../../i18n/shell";
+
+interface Props {
+  lang: Locale;
+  section?: Section;
+}
+
+const { lang, section } = Astro.props;
+const t = shell[lang];
+// The Data tab opens Catalonia, which was the old home atlas.
+const catalonia = (await getEntry("regions", "es-catalonia"))!.data;
+// The Trends pages arrive in a later package. Until a page exists at /evolucio/ the tab is shown without a
+// link, so every built link resolves; it becomes a link by itself once the route file is added.
+const trendsBuilt = Object.keys(import.meta.glob(["../../pages/evolucio.astro", "../../pages/evolucio/index.astro"])).length > 0;
+const tabs = [
+  { id: "data", label: t.data, href: path("region", lang, { region: catalonia.slug }) },
+  { id: "trends", label: t.trends, href: trendsBuilt ? path("trends", lang) : null },
+  { id: "game", label: t.game, href: path("game", lang) },
+] as const;
+---
+
+<nav class="sections" aria-label={t.sections}>
+  {
+    tabs.map((tab) =>
+      tab.href ? (
+        <a href={tab.href} aria-current={tab.id === section ? "page" : undefined}>
+          {tab.label}
+        </a>
+      ) : (
+        <span aria-disabled="true">{tab.label}</span>
+      ),
+    )
+  }
+</nav>
+
+<style>
+  .sections {
+    display: flex;
+    gap: 2px;
+    margin: 0 -16px;
+    padding: 0 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  a,
+  span {
+    display: flex;
+    align-items: center;
+    min-height: var(--target);
+    padding: 0 10px;
+    margin-bottom: -1px;
+    border-bottom: 2px solid transparent;
+    color: var(--dim);
+    font-size: var(--fs-2);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  span {
+    opacity: 0.6;
+  }
+  a:hover {
+    color: var(--text);
+  }
+  a[aria-current] {
+    color: var(--text);
+    border-bottom-color: var(--home);
+  }
+  a:focus-visible {
+    outline-offset: -2px;
+  }
+  @media (max-width: 480px) {
+    a,
+    span {
+      padding: 0 8px;
+      font-size: var(--fs-1);
+    }
+  }
+</style>

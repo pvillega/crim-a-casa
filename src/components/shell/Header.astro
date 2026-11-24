@@ -1,19 +1,18 @@
 ---
 import type { AnyPageId, Locale, PageParams } from "../../i18n";
 import { routes } from "../../i18n";
-import { shell } from "../../i18n/shell";
-import type { Tier } from "../../lib/types";
+import { shell, type Section } from "../../i18n/shell";
 import FlagSwitcher from "./FlagSwitcher.astro";
-import TierNav from "./TierNav.astro";
+import SectionNav from "./SectionNav.astro";
 
 interface Props {
   lang: Locale;
   page?: AnyPageId;
   params?: PageParams;
-  tier?: Tier;
+  section?: Section;
 }
 
-const { lang, page, params, tier } = Astro.props;
+const { lang, page, params, section } = Astro.props;
 ---
 
 <header class="shell-header">
@@ -22,14 +21,14 @@ const { lang, page, params, tier } = Astro.props;
     <a class="brand" href={routes.home[lang]} aria-label={shell[lang].home}>crim<i>a</i>casa</a>
     <FlagSwitcher lang={lang} page={page} params={params} />
   </div>
-  <TierNav lang={lang} tier={tier} />
+  <SectionNav lang={lang} section={section} />
 </header>
 
 <style>
   .shell-header {
     display: grid;
-    gap: 10px;
-    padding: 12px 0 4px;
+    gap: 4px;
+    padding: 12px 0 0;
   }
   .top {
     display: flex;

@@ -9,6 +9,8 @@ export const routes = {
   home: { ca: "/", es: "/es/", en: "/en/" },
   method: { ca: "/metode/", es: "/es/metodo/", en: "/en/method/" },
   game: { ca: "/joc/", es: "/es/juego/", en: "/en/game/" },
+  // Trends and surprises for Catalonia; trendsRegion is the same page for any other region.
+  trends: { ca: "/evolucio/", es: "/es/evolucion/", en: "/en/trends/" },
   privacy: { ca: "/privacitat/", es: "/es/privacidad/", en: "/en/privacy/" },
 } satisfies Record<string, Record<Locale, string>>;
 export type PageId = keyof typeof routes;
@@ -23,6 +25,7 @@ export const paramRoutes = {
     en: "/en/compare/[a]-vs-[b]/[measure]/",
   },
   who: { ca: "/qui/[region]/", es: "/es/quien/[region]/", en: "/en/who/[region]/" },
+  trendsRegion: { ca: "/evolucio/[region]/", es: "/es/evolucion/[region]/", en: "/en/trends/[region]/" },
 } satisfies Record<string, Record<Locale, string>>;
 export type ParamPageId = keyof typeof paramRoutes;
 export type AnyPageId = PageId | ParamPageId;

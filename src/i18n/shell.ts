@@ -1,16 +1,21 @@
-// Strings for the page shell: header, flag switcher, tier navigation, footer and the 404 page.
+// Strings for the page shell: header, flag switcher, section tabs, footer and the 404 page.
 // Site text names publishers and pages, never a folder or file.
 import type { Locale } from "../i18n.ts";
 import { formatNumber } from "../lib/format.ts";
 
 type L<T> = Record<Locale, T>;
 
+/** The tab a page belongs to; "none" for the landing page and the footer pages. */
+export type Section = "data" | "trends" | "game" | "none";
+
 export const shell = {
   ca: {
     skip: "Salta al contingut",
     home: "crimacasa, inici",
     language: "Idioma",
-    tiers: "Mides",
+    sections: "Seccions",
+    data: "Dades",
+    trends: "Evolució i sorpreses",
     game: "Joc",
     method: "Fonts i mètode",
     privacy: "Privacitat",
@@ -19,7 +24,9 @@ export const shell = {
     skip: "Saltar al contenido",
     home: "crimacasa, inicio",
     language: "Idioma",
-    tiers: "Tamaños",
+    sections: "Secciones",
+    data: "Datos",
+    trends: "Evolución y sorpresas",
     game: "Juego",
     method: "Fuentes y método",
     privacy: "Privacidad",
@@ -28,14 +35,16 @@ export const shell = {
     skip: "Skip to content",
     home: "crimacasa, home",
     language: "Language",
-    tiers: "Sizes",
+    sections: "Sections",
+    data: "Data",
+    trends: "Trends and surprises",
     game: "Game",
     method: "Sources and method",
     privacy: "Privacy",
   },
 } satisfies L<Record<string, string>>;
 
-/** Residents in millions for the tier tabs: "8,1 M" in Catalan and Spanish, "8.1M" in English. */
+/** Residents in millions, as region pages print them: "8,1 M" in Catalan and Spanish, "8.1M" in English. */
 export const millions = (lang: Locale, value: number) =>
   `${formatNumber(lang, value / 1e6, 1)}${lang === "en" ? "" : "\u00a0"}M`;
 
