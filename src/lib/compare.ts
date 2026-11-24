@@ -76,19 +76,29 @@ export function duel(
   const obsA = annual(a);
   const obsB = annual(b);
 
-  let best: { grade: Grade; caveats: string[]; year: number; fa: string; fb: string } | null = null;
+  const flaggedAt = (obs: Observation[], fam: string, y: number) =>
+    obs.some((o) => o.family === fam && o.period.year === y && o.flags.includes("not-comparable"));
+
+  let best: { grade: Grade; caveats: string[]; year: number; fa: string; fb: string; flagged: boolean } | null = null;
   for (const fa of new Set(obsA.map((o) => o.family))) {
     for (const fb of new Set(obsB.map((o) => o.family))) {
       const yearsB = new Set(obsB.filter((o) => o.family === fb).map((o) => o.period.year));
       const common = obsA.filter((o) => o.family === fa && yearsB.has(o.period.year)).map((o) => o.period.year);
       if (common.length === 0) continue;
       const year = Math.max(...common);
-      const { grade, caveats } = gradeFor(measure, fa, fb, table);
+      const row = gradeFor(measure, fa, fb, table);
+      // A flagged figure ranks as C here, so an unflagged pair of the same grade wins and the outline shows it
+      // (Spain's Balance theft rather than Eurostat's flagged one).
+      const flagged = flaggedAt(obsA, fa, year) || flaggedAt(obsB, fb, year);
+      const grade: Grade = flagged ? "C" : row.grade;
       const better =
         !best ||
         gradeRank[grade] < gradeRank[best.grade] ||
-        (grade === best.grade && (year > best.year || (year === best.year && fa + fb < best.fa + best.fb)));
-      if (better) best = { grade, caveats, year, fa, fb };
+        (grade === best.grade &&
+          ((!flagged && best.flagged) ||
+            (flagged === best.flagged &&
+              (year > best.year || (year === best.year && fa + fb < best.fa + best.fb)))));
+      if (better) best = { grade, caveats: row.caveats, year, fa, fb, flagged };
     }
   }
   if (!best) return null;

@@ -49,6 +49,22 @@ test("a not-comparable flag forces grade C", () => {
   assert.equal(d.verdict.kind, "none");
 });
 
+test("a flagged family pair ranks as C, and ties go to the unflagged pair", () => {
+  // Spain's theft: the Balance, and a Eurostat figure flagged not-comparable. The twin has only Eurostat.
+  const eurostat: ComparabilityRow = { measure: "the", families: ["eurostat", "eurostat"], grade: "A", caveats: [] };
+  const theft = (year: number, count: number, family: string, flags: Observation["flags"] = []) =>
+    obs(year, count, 1e6, family, { measure: "the", flags });
+  const spain = side("es", [theft(2024, 6000, "eurostat", ["not-comparable"]), theft(2023, 20000, "es-balance")]);
+  const twin = side("at", [theft(2023, 15000, "eurostat"), theft(2024, 15000, "eurostat")]);
+  const d = duel(spain, twin, "the", [eurostat])!;
+  assert.equal(d.grade, "C");
+  assert.deepEqual(d.verdict, { kind: "none", reason: "not-comparable" });
+  // The outline shows the Balance figure, even though the flagged Eurostat pair has a later year.
+  assert.equal(d.a.observation.family, "es-balance");
+  assert.equal(d.a.count, 20000);
+  assert.equal(d.year, 2023);
+});
+
 test("best grade wins over a later year, then latest common year", () => {
   const a = side("a", [obs(2025, 300, 1e6, "fam-x"), obs(2024, 300, 1e6, "fam-x")]);
   const b = side("b", [obs(2025, 100, 1e6, "fam-y"), obs(2024, 100, 1e6, "fam-z")]);
