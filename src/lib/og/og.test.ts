@@ -163,6 +163,10 @@ test("every share text fits a post with its link, and every image stays under 60
   assert.ok(shares.length > 0);
   for (const s of shares) assert.ok(s.text.length + 24 <= 280, `${s.image}: ${s.text.length} characters`);
   assert.equal(new Set(shares.map((s) => s.image)).size, shares.length, "image paths are unique");
+  // No card prints the recorded-crime chip; Who cards keep their stage (arrests, convictions, prison).
+  const recorded = new Set(["Fets registrats", "Hechos registrados", "Recorded crime"]);
+  for (const s of shares) assert.ok(!s.card.chips.some((c) => recorded.has(c.text)), `${s.image} prints the recorded-crime chip`);
+  assert.ok(shares.some((s) => s.image.includes("/who/") && s.card.chips.some((c) => c.text === "Arrests")));
   // Rendering all of them takes minutes (the build does it); the longest text of each card type stands in.
   // home, region, who, scorecard (compare/<pair>.png) or duel (compare/<pair>/<measure>.png).
   const kind = (s: (typeof shares)[number]) => {

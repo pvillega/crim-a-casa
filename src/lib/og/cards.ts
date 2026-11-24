@@ -62,9 +62,11 @@ function topCaveat(data: OgData, ids: string[], lang: Locale): string | undefine
   return found[0]?.short[lang];
 }
 
-function stageChip(data: OgData, sourceId: string, lang: Locale): Chip {
+/** The stage chip, only when the data is not recorded crime (arrests, convictions, prison, survey); pvillega
+ * asked for no "Recorded crime" label anywhere, as the pages do (BasisChips). */
+function stageChips(data: OgData, sourceId: string, lang: Locale): Chip[] {
   const stage = data.sources.get(sourceId)?.stage;
-  return { text: stages[lang][stage && stage !== "population" ? stage : "recorded"] };
+  return stage && stage !== "population" && stage !== "recorded" ? [{ text: stages[lang][stage] }] : [];
 }
 
 function duelOf(data: OgData, home: string, twin: string, measure: MeasureId): Duel | null {
@@ -96,7 +98,7 @@ export function duelShare(data: OgData, lang: Locale, home: string, twin: string
     outline: d.grade === "C",
     unit,
     note: topCaveat(data, d.caveats, lang),
-    chips: [{ grade: d.grade, text: grades[lang][d.grade].meaning }, stageChip(data, d.a.observation.sourceId, lang)],
+    chips: [{ grade: d.grade, text: grades[lang][d.grade].meaning }, ...stageChips(data, d.a.observation.sourceId, lang)],
     url: HOST + path("duel", lang, { a: A.slug, b: B.slug, measure: m.slug }),
     maps: cardMaps(
       [
@@ -132,7 +134,7 @@ export function scorecardShare(data: OgData, lang: Locale, home: string, twin: s
         tone: v.kind === "higher" ? (v.side === "a" ? "home" : "twin") : "dim",
       };
     }),
-    chips: [stageChip(data, duels[0].d.a.observation.sourceId, lang), { text: yrs.join(", ") }],
+    chips: [...stageChips(data, duels[0].d.a.observation.sourceId, lang), { text: yrs.join(", ") }],
     url: HOST + path("scorecard", lang, { a: A.slug, b: B.slug }),
   };
   // Lead with verdicts that point in different directions, then the rest in measure order.
@@ -196,7 +198,7 @@ export function regionShare(data: OgData, lang: Locale, id: string): Share | nul
     subtitle: latest.length ? `${unit} · ${years.join(", ")}` : undefined,
     rows: latest.map(({ m, o }) => ({ label: m.name[lang], value: rate(o) })),
     note: source ? `${strings[lang].source}: ${source.publisher}, ${source.title}` : undefined,
-    chips: latest[0] ? [stageChip(data, latest[0].o.sourceId, lang)] : [],
+    chips: latest[0] ? stageChips(data, latest[0].o.sourceId, lang) : [],
     url: HOST + path("region", lang, { region: R.slug }),
     maps: mapped || undefined,
   };
@@ -431,7 +433,7 @@ export function homeShare(data: OgData, lang: Locale): Share {
     kicker: "",
     title: [{ text: ui[lang].tagline }],
     rows,
-    chips: [{ text: stages[lang].recorded }],
+    chips: [],
     url: HOST + path("home", lang),
   };
   return { image: `/og/${lang}/home.png`, text: `${ui[lang].tagline}.${flipText}`, card };
