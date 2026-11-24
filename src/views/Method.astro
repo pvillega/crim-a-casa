@@ -6,6 +6,8 @@ import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import mapCredits from "../data/geo/attribution.json";
 import GradeBadge from "../components/viz/GradeBadge.astro";
+import LinkRow from "../components/viz/LinkRow.astro";
+import SourcesLink from "../components/viz/SourcesLink.astro";
 import type { Locale } from "../i18n";
 import { bases, counted, grades, groups as groupNames, separation, stages } from "../i18n/common";
 import { csvHref, groupOf, kindGroups, method, methodAnchors, sourceGroups, whoCaveats } from "../i18n/method";
@@ -116,6 +118,8 @@ const example =
   allObs.find((x) => x.population);
 const exampleMeasure = example && measureById.get(example.measure)!;
 const exampleSource = example && sources.find((s) => s.id === example.sourceId)!;
+const examplePop = example && regionById.get(example.region)!.population.find((p) => p.year === example.period.year);
+const exampleSources = example ? [example.sourceId, ...(examplePop ? [examplePop.sourceId] : [])] : [];
 
 // The grade table: one row per pair of source families, one column per measure, each family named by its
 // sources' publishers (recorded-crime sources first). Pairs whose families have no source record yet are left
@@ -189,6 +193,7 @@ const picks = t.picks;
       <h2 id="sources-h">{t.toc.sources}</h2>
       <nav class="chips" aria-label={t.toc.sources}>
         {groups.map((g) => <a class="chip" href={`#group-${g.id}`}>{t.groups[g.id]}</a>)}
+        <a class="chip" href="#maps">{t.maps.title}</a>
       </nav>
       {
         groups.map((g) => (
@@ -197,7 +202,7 @@ const picks = t.picks;
             {g.sources.map((s) => {
               const u = usage(s.id);
               return (
-                <div class="entry" id={s.id}>
+                <div class="entry" id={s.id} data-from={picks.from}>
                   <p>
                     <b>{s.data.publisher}</b> · {s.data.title}
                   </p>
@@ -237,8 +242,15 @@ const picks = t.picks;
             <span class="num">
               {per(example.count)} ÷ {per(example.population!)} × {per(exampleMeasure.per)} = {formatRate(lang, (example.count / example.population!) * exampleMeasure.per)}
             </span>{" "}
-            {exampleMeasure.unitLabel[lang]} (<a href={`#${exampleSource.id}`}>{exampleSource.data.publisher}, {exampleSource.data.title}</a>). {t.rateExample}
+            {exampleMeasure.unitLabel[lang]}. {t.rateExample}
           </p>
+        )
+      }
+      {
+        exampleSources.length > 0 && (
+          <LinkRow>
+            <SourcesLink sources={exampleSources} lang={lang} />
+          </LinkRow>
         )
       }
 
@@ -307,22 +319,32 @@ const picks = t.picks;
         {t.rules(MIN_EVENTS, formatShare(lang, SAME_BAND, 0)).map((r) => <li>{r}</li>)}
       </ul>
 
-      <h3 id={methodAnchors.game}>{picks.game.title}</h3>
+      <h3 id={methodAnchors.notes}>{picks.title}</h3>
+
+      <h4 id={methodAnchors.splits}>{picks.splits.title}</h4>
+      <ul class="rules">
+        {picks.splits.items(SPLIT_MIN_CASES, formatShare(lang, SPLIT_MIN_RESIDENT_SHARE)).map((r) => <li>{r}</li>)}
+        <li>
+          <a href="#who">{picks.splits.link}</a>
+        </li>
+      </ul>
+
+      <h4 id={methodAnchors.game}>{picks.game.title}</h4>
       <ul class="rules">
         {picks.game.items(MIN_EVENTS, formatShare(lang, SAME_BAND, 0)).map((r) => <li>{r}</li>)}
       </ul>
 
-      <h3 id={methodAnchors.facts}>{picks.facts.title}</h3>
+      <h4 id={methodAnchors.facts}>{picks.facts.title}</h4>
       <ul class="rules">
         {picks.facts.items(MIN_EVENTS, `${formatNumber(lang, FACT_MIN_RATIO)}×`, FACT_MIN_YEAR).map((r) => <li>{r}</li>)}
       </ul>
 
-      <h3 id={methodAnchors.trends}>{picks.trends.title}</h3>
+      <h4 id={methodAnchors.trends}>{picks.trends.title}</h4>
       <ul class="rules">
         {picks.trends.items(MIN_EVENTS, formatRatio(lang, FLIP_MIN_STRENGTH)).map((r) => <li>{r}</li>)}
       </ul>
 
-      <h3 id={methodAnchors.seriesBreaks}>{picks.breaks.title}</h3>
+      <h4 id={methodAnchors.seriesBreaks}>{picks.breaks.title}</h4>
       <ul class="rules">
         {picks.breaks.items.map((r) => <li>{r}</li>)}
       </ul>
@@ -439,7 +461,7 @@ const picks = t.picks;
       <p class="dim">{t.maps.lead}</p>
       {
         mapSources.map((m) => (
-          <div class="entry" id={m.id}>
+          <div class="entry" id={m.id} data-from={picks.from}>
             <p>
               <b>{m.publisher}</b>
             </p>
@@ -468,7 +490,7 @@ const picks = t.picks;
       <p class="dim">{t.caveatsLead}</p>
       {
         sortedCaveats.map((c) => (
-          <div class="entry" id={c.id}>
+          <div class="entry" id={c.id} data-from={picks.from}>
             <p>
               <span class="sev" data-s={c.data.severity}>
                 {t.severity[c.data.severity]}
@@ -585,11 +607,6 @@ const picks = t.picks;
     border-radius: 2px;
     scroll-margin-top: 16px;
   }
-  .method .entry:target {
-    background: var(--panel);
-    box-shadow: inset 2px 0 0 var(--twin);
-    border-radius: var(--radius);
-  }
   .method .entry b {
     font-weight: 600;
   }
@@ -637,6 +654,23 @@ const picks = t.picks;
     padding: 10px 0;
     border-top: 1px solid var(--line);
     align-items: start;
+  }
+  .method h4 {
+    margin: 14px 0 6px;
+    font-size: var(--fs-2);
+    font-weight: 600;
+  }
+  /* An entry reached from a popup's link is ringed and says so. */
+  .method .entry:target {
+    border: 1px solid var(--twin);
+    border-radius: var(--radius);
+    background: rgb(61 225 255 / 0.07);
+  }
+  .method .entry:target::before {
+    content: attr(data-from);
+    display: block;
+    color: var(--twin);
+    font-size: var(--fs-1);
   }
   .method .rules {
     margin: 0;

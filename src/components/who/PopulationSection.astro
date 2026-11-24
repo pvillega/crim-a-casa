@@ -3,9 +3,10 @@
 // resident population it is compared with. The same basis is the default and gets a solid ratio; a mixed basis
 // is an outline, and the other choice stays on the chart as a dashed line (ShareBars). A stage switch shows how
 // the share moves through the justice system. Every panel is rendered at build time.
-import { path, type Locale } from "../../i18n";
+import type { Locale } from "../../i18n";
 import { bases, groupLabel, stages as stageNames } from "../../i18n/common";
 import { stageOf } from "../../i18n/share";
+import { methodHref } from "../../i18n/method";
 import { who } from "../../i18n/who";
 import { formatShare } from "../../lib/format";
 import type { Basis, Caveat, Factor } from "../../lib/types";
@@ -23,13 +24,14 @@ interface Props {
 
 const { entries, lang, place, caveats } = Astro.props;
 const t = who[lang];
-const method = path("method", lang);
 const pct = (v: number) => formatShare(lang, v);
 
 const panels = entries.flatMap((f) => {
   const own = f.denominators.find((d) => d.basis === f.basis)!;
   const basesOf = [own.basis, ...f.denominators.map((d) => d.basis).filter((b) => b !== own.basis)];
   const limits = limitCaveats(f.caveats.map((id) => ({ id, ...caveats.get(id)! })));
+  // Caveats beyond the listed limits still reach How to read this, after the list.
+  const rest = f.caveats.filter((id) => !limits.some((c) => c.id === id));
   return [...new Set(basesOf)].map((basis: Basis, i) => {
     const den = f.denominators.find((d) => d.basis === basis)!;
     return {
@@ -41,6 +43,7 @@ const panels = entries.flatMap((f) => {
       summary: t.populationSummary(pct(f.numerator!.count / f.numerator!.total), stageOf[lang][f.stage], pct(den.share), bases[lang][basis]),
       sources: [f.sourceId, ...f.denominators.map((d) => d.sourceId)],
       limits,
+      rest,
     };
   });
 });
@@ -76,19 +79,25 @@ const basesByStage = entries.map((f) => ({ stage: f.stage, bases: panels.filter(
       </div>
       {panels.map((p) => (
         <div class="panel" data-key={p.key} hidden={p !== initial}>
-          <Figure title={p.title} summary={p.summary} sources={p.sources} caveats={p.f.caveats} csvHref="/data/factors.csv" lang={lang} level={3} stage={p.f.stage}>
+          <Figure title={p.title} summary={p.summary} sources={p.sources} caveats={p.rest} csvHref="/data/factors.csv" lang={lang} level={3} stage={p.f.stage}>
             <ShareBars factor={p.f} basis={p.basis} lang={lang} place={place} />
+            <Fragment slot="notes">
+              {p.limits.length > 0 && (
+                <>
+                  <p>
+                    <b class="lim">{t.populationLimits}</b>
+                  </p>
+                  <ul>
+                    {p.limits.map((c) => (
+                      <li>
+                        <a href={methodHref(lang, c.id)}>{c.short[lang]}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </Fragment>
           </Figure>
-          <section class="limits" aria-label={t.populationLimits}>
-            <h4 class="kicker">{t.populationLimits}</h4>
-            <ul>
-              {p.limits.map((c) => (
-                <li>
-                  <a href={`${method}#${c.id}`}>{c.short[lang]}</a>
-                </li>
-              ))}
-            </ul>
-          </section>
         </div>
       ))}
     </cc-who-pop>
@@ -179,26 +188,7 @@ const basesByStage = entries.map((f) => ({ stage: f.stage, bases: panels.filter(
     display: grid;
     gap: 14px;
   }
-  .limits {
-    display: grid;
-    gap: 6px;
-    padding-top: 10px;
-    border-top: 1px solid var(--line);
-  }
-  .limits ul {
-    margin: 0;
-    padding-inline-start: 1.2em;
-    display: grid;
-    gap: 4px;
-    color: var(--dim);
-    font-size: var(--fs-2);
-    line-height: 1.45;
-  }
-  .limits a {
-    color: inherit;
-    text-decoration-color: var(--line-strong);
-  }
-  .limits a:hover {
+  .lim {
     color: var(--text);
   }
 </style>

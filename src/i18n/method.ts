@@ -14,10 +14,12 @@ export const methodAnchors = {
   rates: "rates",
   grades: "grades",
   rules: "rules",
+  notes: "notes",
   game: "game-rounds",
   facts: "landing-facts",
   trends: "trend-changes",
   seriesBreaks: "series-breaks",
+  splits: "split-rules",
 } as const;
 
 /** The static CSV with every recorded-crime figure for one region (the `csvHref` of its figures). */
@@ -85,6 +87,13 @@ export const method = {
       "El web mostra el que es va registrar. No fa previsions.",
     ],
     picks: {
+      title: "Regles de les notes «Com llegir-ho»",
+      from: "Obert des d'una finestra",
+      splits: {
+        title: "Divisions per nacionalitat",
+        items: (min: number, share: string) => [`Una divisió és de persones detingudes, investigades, condemnades o empresonades, no de delictes.`, `Una ràtio necessita almenys ${min} casos i un grup d'almenys el ${share} dels habitants.`, `Als mapes, l'alçada és la criminalitat registrada i les franges són les detencions.`],
+        link: "Qui es compta",
+      },
       game: {
         title: "Com es trien les rondes del joc",
         items: (min: number, band: string) => [
@@ -159,8 +168,8 @@ export const method = {
       people: "La majoria dels delictes registrats no tenen cap sospitós identificat. La divisió descriu les persones detingudes, condemnades o empresonades, no qui va cometre tots els delictes. Tampoc no s'ajusta per edat ni per sexe.",
     },
     maps: {
-      title: "Crèdits dels mapes",
-      lead: "Els límits dels mapes surten d'aquestes fonts, simplificats per dibuixar-los. Els mapes no fan servir cap servei extern.",
+      title: "Límits dels mapes",
+      lead: "Els límits dels mapes surten d'aquestes fonts, simplificats per dibuixar-los. Els mapes no fan servir cap servei extern. Els mapes ja no porten cap línia de crèdit a sota: els límits d'un mapa surten a la finestra «Fonts» de la seva figura, que enllaça aquí. Només hi queda un crèdit visible quan la llicència ho demana, i les imatges per compartir continuen imprimint-lo.",
       drawn: "Mapes",
       licence: "Llicència",
     },
@@ -210,6 +219,13 @@ export const method = {
       "La web muestra lo que se registró. No hace previsiones.",
     ],
     picks: {
+      title: "Reglas de las notas «Cómo leerlo»",
+      from: "Abierto desde una ventana",
+      splits: {
+        title: "Divisiones por nacionalidad",
+        items: (min: number, share: string) => [`Una división es de personas detenidas, investigadas, condenadas o en prisión, no de delitos.`, `Una ratio necesita al menos ${min} casos y un grupo de al menos el ${share} de los habitantes.`, `En los mapas, la altura es la criminalidad registrada y las franjas son las detenciones.`],
+        link: "A quién se cuenta",
+      },
       game: {
         title: "Cómo se eligen las rondas del juego",
         items: (min: number, band: string) => [
@@ -283,8 +299,8 @@ export const method = {
       people: "La mayoría de los delitos registrados no tienen ningún sospechoso identificado. La división describe a las personas detenidas, condenadas o encarceladas, no quién cometió todos los delitos. Tampoco se ajusta por edad ni por sexo.",
     },
     maps: {
-      title: "Créditos de los mapas",
-      lead: "Los límites de los mapas salen de estas fuentes, simplificados para dibujarlos. Los mapas no usan ningún servicio externo.",
+      title: "Límites de los mapas",
+      lead: "Los límites de los mapas salen de estas fuentes, simplificados para dibujarlos. Los mapas no usan ningún servicio externo. Los mapas ya no llevan ninguna línea de crédito debajo: los límites de un mapa aparecen en la ventana «Fuentes» de su figura, que enlaza aquí. Solo queda un crédito visible cuando la licencia lo pide, y las imágenes para compartir siguen imprimiéndolo.",
       drawn: "Mapas",
       licence: "Licencia",
     },
@@ -334,6 +350,13 @@ export const method = {
       "The site shows what was recorded. It makes no forecasts.",
     ],
     picks: {
+      title: "Rules behind the \u201cHow to read this\u201d notes",
+      from: "Opened from a popup",
+      splits: {
+        title: "Splits by nationality",
+        items: (min: number, share: string) => [`A split is of people arrested, accused, convicted or in prison, not of crimes.`, `A ratio needs at least ${min} cases and a group of at least ${share} of residents.`, `On maps the height is recorded crime and the bands are arrests.`],
+        link: "Who is counted",
+      },
       game: {
         title: "How the game's rounds are chosen",
         items: (min: number, band: string) => [
@@ -407,8 +430,8 @@ export const method = {
       people: "Most recorded offences have no identified suspect. The split describes the people arrested, convicted or imprisoned, not who committed all the crimes. Nothing is adjusted for age or sex.",
     },
     maps: {
-      title: "Map credits",
-      lead: "Map boundaries come from these sources, simplified for drawing. The maps use no outside service.",
+      title: "Map boundaries",
+      lead: "Map boundaries come from these sources, simplified for drawing. The maps use no outside service. Maps no longer print a credit line under them: a map's boundaries are listed in the Sources popup of its figure, which links here. A credit stays under a map only where its licence asks for a visible one, and share images still print it.",
       drawn: "Maps",
       licence: "Licence",
     },

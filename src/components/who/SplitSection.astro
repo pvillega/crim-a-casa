@@ -4,11 +4,11 @@
 // The page reads #<measure-slug> and opens on that offence; pressing a chip writes the fragment back, so the
 // state can be shared, and the flag links carry it into the other languages. Without JavaScript the opening
 // split shows and the chips stay hidden.
-import { path, type Locale } from "../../i18n";
+import type { Locale } from "../../i18n";
 import { bases, counted, groupLabel, stages as stageNames } from "../../i18n/common";
 import { stageOf } from "../../i18n/share";
-import { viz } from "../../i18n/viz";
 import { who } from "../../i18n/who";
+import { methodHref } from "../../i18n/method";
 import { formatRatio, formatShare } from "../../lib/format";
 import type { Caveat, Measure, MeasureId } from "../../lib/types";
 import Figure from "../viz/Figure.astro";
@@ -24,11 +24,12 @@ interface Props {
   caveats: Map<string, Caveat>;
   /** Share of all accused in Switzerland who are not residents, and its Who page; shown beside unseparated splits. */
   swiss: { share: number; href: string } | null;
+  /** The page's share card; each panel shares the page with its offence in the fragment. */
+  share: { url: string; text: string; image: string };
 }
 
-const { plan, lang, place, measures, caveats, swiss } = Astro.props;
+const { plan, lang, place, measures, caveats, swiss, share } = Astro.props;
 const t = who[lang];
-const method = path("method", lang);
 const pct = (v: number) => formatShare(lang, v);
 const measureById = new Map(measures.map((m) => [m.id, m]));
 const list = new Intl.ListFormat(lang, { type: "conjunction" });
@@ -87,6 +88,9 @@ const panels = plan.splits.map((sp) => {
       return { id, ...c };
     }),
   );
+  // Caveats beyond the listed limits still reach How to read this, after the list.
+  const listed = new Set(limits.map((c) => c.id));
+  const slug = sp.measure ? measureById.get(sp.measure)!.slug[lang] : "";
   return {
     sp,
     m,
@@ -96,6 +100,8 @@ const panels = plan.splits.map((sp) => {
     offenceNote,
     open,
     limits,
+    rest: m.caveats.filter((id) => !listed.has(id)),
+    share: { ...share, url: slug ? `${share.url}#${slug}` : share.url },
   };
 });
 
@@ -179,32 +185,38 @@ const iVariant = `${iBasis}|${iUnit}`;
           title={p.title}
           summary={p.summary}
           sources={p.m.recorded ? p.m.sourceIds : []}
-          caveats={p.m.recorded ? p.m.caveats : []}
+          caveats={p.rest}
           csvHref="/data/factors.csv"
+          share={p.share}
           lang={lang}
           level={3}
           stage={p.sp.stage}
         >
           <SplitBars factors={p.sp.factors} lang={lang} place={place} open={p.open} />
-          {p.offenceNote && <p class="note">{p.offenceNote}</p>}
-          {p.insight && (
-            <p class="insight">
-              {p.insight.text}{" "}
-              {p.insight.link ? <a href={p.insight.link.href}>{p.insight.link.label}</a> : <a href={`${method}#who`}>{viz[lang].method}</a>}
-            </p>
-          )}
           <SplitBars slot="table" factors={p.sp.factors} lang={lang} variant="table" />
+          <Fragment slot="notes">
+            {p.offenceNote && <p>{p.offenceNote}</p>}
+            {p.insight && (
+              <p>
+                {p.insight.text} {p.insight.link && <a href={p.insight.link.href}>{p.insight.link.label}</a>}
+              </p>
+            )}
+            {p.limits.length > 0 && (
+              <>
+                <p>
+                  <b class="lim">{t.splitLimits}</b>
+                </p>
+                <ul>
+                  {p.limits.map((c) => (
+                    <li>
+                      <a href={methodHref(lang, c.id)}>{c.short[lang]}</a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </Fragment>
         </Figure>
-        <section class="limits" aria-label={t.splitLimits}>
-          <h4 class="kicker">{t.splitLimits}</h4>
-          <ul>
-            {p.limits.map((c) => (
-              <li>
-                <a href={`${method}#${c.id}`}>{c.short[lang]}</a>
-              </li>
-            ))}
-          </ul>
-        </section>
       </div>
     ))
   }
@@ -342,36 +354,7 @@ const iVariant = `${iBasis}|${iUnit}`;
     display: grid;
     gap: 14px;
   }
-  .note,
-  .insight {
-    margin: 0;
-    color: var(--dim);
-    font-size: var(--fs-2);
-    line-height: 1.45;
-  }
-  .insight {
-    margin-top: 12px;
-  }
-  .limits {
-    display: grid;
-    gap: 6px;
-    padding-top: 10px;
-    border-top: 1px solid var(--line);
-  }
-  .limits ul {
-    margin: 0;
-    padding-inline-start: 1.2em;
-    display: grid;
-    gap: 4px;
-    color: var(--dim);
-    font-size: var(--fs-2);
-    line-height: 1.45;
-  }
-  .limits a {
-    color: inherit;
-    text-decoration-color: var(--line-strong);
-  }
-  .limits a:hover {
+  .lim {
     color: var(--text);
   }
 </style>

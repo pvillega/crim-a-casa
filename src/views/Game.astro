@@ -7,8 +7,11 @@ import Base from "../layouts/Base.astro";
 import GradeBadge from "../components/viz/GradeBadge.astro";
 import BasisChips from "../components/viz/BasisChips.astro";
 import ShareSheet from "../components/share/ShareSheet.astro";
+import NoteLink from "../components/viz/NoteLink.astro";
+import SourcesLink from "../components/viz/SourcesLink.astro";
 import { path, type Locale } from "../i18n";
 import { client, game } from "../i18n/game";
+import { methodAnchors, methodHref } from "../i18n/method";
 import { gameData } from "../lib/game/rounds";
 import { homeShare } from "../lib/og/cards";
 import { loadOgData } from "../lib/og/load";
@@ -26,7 +29,9 @@ const method = path("method", lang);
 // The game has no image of its own (the score is text); the home card previews the site.
 const image = homeShare(data, lang).image;
 const intl = { ca: "ca-ES", es: "es-ES", en: "en-GB" }[lang];
-const payload = JSON.stringify({ ...g, t: client[lang], intl, method }).replace(/</g, "\\u003c");
+const payload = JSON.stringify({ ...g, t: client[lang], intl }).replace(/</g, "\\u003c");
+// One Sources popup per set of sources a round can have, rendered at build time; the script shows the round's.
+const sourceSets = [...new Set(g.rounds.map((r) => r.s.join(",")))].map((key) => ({ key, ids: key.split(",").map((i) => g.sources[+i].id) }));
 ---
 
 <Base lang={lang} page="game" section="game" title={t.title} description={t.description} image={image}>
@@ -68,9 +73,8 @@ const payload = JSON.stringify({ ...g, t: client[lang], intl, method }).replace(
         </div>
         <div class="gm-reveal" data-reveal hidden>
           <p class="gm-outcome"><b data-outcome></b> <span data-verdict></span></p>
-          <p class="gm-dim"><span data-src-label></span>: <span data-sources></span></p>
           <p class="gm-links">
-            <a data-duel></a>
+            <span class="gm-pair"><a data-duel></a><span data-sources></span></span>
             <button type="button" class="gm-next" data-next></button>
           </p>
         </div>
@@ -90,11 +94,14 @@ const payload = JSON.stringify({ ...g, t: client[lang], intl, method }).replace(
       <template data-tpl-grade="A"><GradeBadge grade="A" lang={lang} /></template>
       <template data-tpl-grade="B"><GradeBadge grade="B" lang={lang} /></template>
       {g.stages.map((s) => <template data-tpl-stage={s}><BasisChips stage={s} lang={lang} /></template>)}
+      {sourceSets.map((set) => <template data-tpl-src={set.key}><SourcesLink sources={set.ids} lang={lang} /></template>)}
       <template data-tpl-share><ShareSheet url={url} text="CCGAMESCORE" image={image} lang={lang} /></template>
       <script type="application/json" data-game set:html={payload} />
     </cc-game>
 
-    <p class="gm-dim gm-honesty">{t.honesty} <a href={`${method}#method`}>{t.method}</a></p>
+    <div class="gm-rules">
+      <NoteLink label={t.rules} fallbackHref={methodHref(lang, methodAnchors.game)} lang={lang}><p>{t.honesty}</p></NoteLink>
+    </div>
   </article>
 </Base>
 
@@ -102,7 +109,7 @@ const payload = JSON.stringify({ ...g, t: client[lang], intl, method }).replace(
   import { daySeed, marks, pickRounds, ROUNDS } from "../lib/game/pick";
   import type { GameData } from "../lib/game/rounds";
 
-  type Payload = GameData & { t: Record<string, string>; intl: string; method: string };
+  type Payload = GameData & { t: Record<string, string>; intl: string };
   const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
 
   class CcGame extends HTMLElement {
@@ -165,15 +172,7 @@ const payload = JSON.stringify({ ...g, t: client[lang], intl, method }).replace(
         set("[data-outcome]", ok ? t.right : t.wrong);
         $("[data-outcome]").dataset.ok = String(ok);
         set("[data-verdict]", `${r.v}.`);
-        set("[data-src-label]", r.s.length > 1 ? t.sources : t.source);
-        $("[data-sources]").replaceChildren(
-          ...r.s.flatMap((i, k) => {
-            const a = document.createElement("a");
-            a.href = `${d.method}#${d.sources[i].id}`;
-            a.textContent = d.sources[i].label;
-            return k ? [document.createTextNode("; "), a] : [a];
-          }),
-        );
+        $("[data-sources]").replaceChildren(tpl(`[data-tpl-src="${r.s.join(",")}"]`));
         const duel = $<HTMLAnchorElement>("[data-duel]");
         duel.href = `${p.path}${m.slug}/`;
         duel.textContent = `${t.duel} →`;
@@ -401,8 +400,14 @@ const payload = JSON.stringify({ ...g, t: client[lang], intl, method }).replace(
     font-size: var(--fs-2);
     color: var(--dim);
   }
-  .gm-honesty {
-    font-size: var(--fs-1);
+  .gm-pair {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 16px;
+  }
+  .gm-rules {
+    margin: 0;
   }
   @media (max-width: 599px) {
     .gm-rate {

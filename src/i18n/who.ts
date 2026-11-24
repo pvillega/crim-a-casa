@@ -38,7 +38,6 @@ type WhoStrings = {
   noSplit: (place: string, other: string) => string;
   noSplitAnywhere: (place: string) => string;
   otherWho: (place: string) => string;
-  shareHeading: string;
   shareText: (place: string) => string;
 };
 
@@ -82,7 +81,6 @@ export const who: Record<Locale, WhoStrings> = {
     noSplit: (place, other) => `Cap font publica aquesta divisió ${afterPreposition("ca", "per a", place)}. La regió més gran més propera que en té és ${other}.`,
     noSplitAnywhere: (place) => `Encara no hi ha cap font que publiqui una divisió per nacionalitat ${afterPreposition("ca", "per a", place)}.`,
     otherWho: (place) => `Qui es compta: ${place}`,
-    shareHeading: "Comparteix",
     shareText: (place) => `Qui es compta: locals i estrangers ${afterPreposition("ca", "a", place)}.`,
   },
   es: {
@@ -122,7 +120,6 @@ export const who: Record<Locale, WhoStrings> = {
     noSplit: (place, other) => `Ninguna fuente publica esta división ${afterPreposition("es", "para", place)}. La región más grande más cercana que la tiene es ${other}.`,
     noSplitAnywhere: (place) => `Todavía no hay ninguna fuente que publique una división por nacionalidad ${afterPreposition("es", "para", place)}.`,
     otherWho: (place) => `A quién se cuenta: ${place}`,
-    shareHeading: "Compartir",
     shareText: (place) => `A quién se cuenta: locales y extranjeros ${afterPreposition("es", "en", place)}.`,
   },
   en: {
@@ -162,7 +159,6 @@ export const who: Record<Locale, WhoStrings> = {
     noSplit: (place, other) => `No source publishes this split ${afterPreposition("en", "for", place)}. The nearest larger region that has one is ${other}.`,
     noSplitAnywhere: (place) => `No source publishes a split by nationality ${afterPreposition("en", "for", place)} yet.`,
     otherWho: (place) => `Who is counted: ${place}`,
-    shareHeading: "Share",
     shareText: (place) => `Who is counted: locals and foreign nationals in ${place}.`,
   },
 };

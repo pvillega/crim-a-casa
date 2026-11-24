@@ -6,13 +6,17 @@
 import { getCollection, getEntry } from "astro:content";
 import Base from "../layouts/Base.astro";
 import ShareSheet from "../components/share/ShareSheet.astro";
+import LinkRow from "../components/viz/LinkRow.astro";
+import NoteLink from "../components/viz/NoteLink.astro";
+import Popup from "../components/viz/Popup.astro";
 import SplitBars from "../components/viz/SplitBars.astro";
 import SplitSection from "../components/who/SplitSection.astro";
 import PopulationSection from "../components/who/PopulationSection.astro";
 import { planSplits, populationFactor, standIn } from "../components/who/logic";
 import { splitComparison } from "../components/viz/logic";
 import { path, type Locale } from "../i18n";
-import { groupLabel, separation } from "../i18n/common";
+import { common, groupLabel, separation } from "../i18n/common";
+import { whoCaveats } from "../i18n/method";
 import { viz } from "../i18n/viz";
 import { who } from "../i18n/who";
 import { homeShare, whoShare } from "../lib/og/cards";
@@ -87,6 +91,7 @@ const adjusted = shown.filter((f) => f.adjusted);
 const ogData = await loadOgData();
 const share = whoShare(ogData, lang, id) ?? homeShare(ogData, lang);
 const pageUrl = path("who", lang, { region: region.slug });
+const shareCard = { url: pageUrl, text: share.text, image: share.image };
 const description = t.lede;
 ---
 
@@ -107,7 +112,7 @@ const description = t.lede;
 
     <section aria-labelledby="who-split">
       <h2 id="who-split">{t.splitHeading}</h2>
-      {plan && <SplitSection plan={plan} lang={lang} place={place} measures={measures} caveats={caveats} swiss={swiss} />}
+      {plan && <SplitSection plan={plan} lang={lang} place={place} measures={measures} caveats={caveats} swiss={swiss} share={shareCard} />}
       {notRecorded && <SplitBars factors={notRecorded} lang={lang} place={place} />}
       {
         !plan && !notRecorded && (
@@ -172,17 +177,27 @@ const description = t.lede;
           ))}
           {adjusted.length === 0 && (
             <p class="intro">
-              {t.noAdjust(place)} <a href={`${method}#who-not-adjusted`}>{viz[lang].method}</a>
+              {t.noAdjust(place)}
             </p>
+          )}
+          {adjusted.length === 0 && (
+            <LinkRow>
+              <NoteLink caveats={[whoCaveats.adjusted]} lang={lang} />
+            </LinkRow>
           )}
         </section>
       )
     }
 
-    <section aria-labelledby="who-share" class="share">
-      <h2 id="who-share" class="visually-hidden">{t.shareHeading}</h2>
-      <ShareSheet url={pageUrl} text={share.text} image={share.image} lang={lang} />
-    </section>
+    {
+      !plan && (
+        <LinkRow>
+          <Popup label={common[lang].share} lang={lang}>
+            <ShareSheet url={pageUrl} text={share.text} image={share.image} lang={lang} />
+          </Popup>
+        </LinkRow>
+      )
+    }
   </article>
 </Base>
 
