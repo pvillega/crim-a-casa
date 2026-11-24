@@ -1,6 +1,6 @@
 ---
 // One 3D map: build-time SVG first, upgraded to three.js by <cc-map3d> when possible.
-// Contract (design doc, "Component contracts for wave 2"): map, items, max, tone, mode, plane, labels.
+// Contract (design doc, "Component contracts for wave 2"): map, items, max, tone, mode, labels (no plane since 24 November).
 // Boundary credits (src/data/geo/attribution.json, through mapCredits): those whose licence wants them beside the
 // map stay visible under it; the rest go to the Sources popup of the Figure around the map (see liftFromVisual),
 // or, outside a Figure, behind a "Map boundaries" link of their own.
@@ -9,9 +9,9 @@ import { getCollection } from "astro:content";
 import type { Locale } from "../../i18n";
 import { formatRate } from "../../lib/format";
 import { loadMap, mapCredits } from "../../lib/map3d/maps";
-import { buildScene, fitView, FRAME, layoutLabels, planeLabelAt, scaleBar, type MapItem, type PlaneSpec, type Tone, type TowerItem } from "../../lib/map3d/project";
+import { buildScene, fitView, FRAME, layoutLabels, scaleBar, type MapItem, type Tone, type TowerItem } from "../../lib/map3d/project";
 import { labelStyle, renderSvg } from "../../lib/map3d/svg";
-import type { Payload } from "../../lib/map3d/dom";
+import { areaOrder, type Payload } from "../../lib/map3d/dom";
 import SourcesLink from "../viz/SourcesLink.astro";
 import { strings } from "./strings";
 
@@ -25,7 +25,6 @@ interface Props {
   columns?: "areas" | "centres";
   /** Label text per featureId, replacing "<name> <value>", such as "Barcelona 368 · 74% foreign nationals". */
   texts?: Record<string, string>;
-  plane?: PlaneSpec | null;
   /** How many of the highest areas carry a label (the selection is always labelled). */
   labels?: number;
   lang: Locale;
@@ -35,7 +34,7 @@ interface Props {
   sync?: string;
 }
 
-const { map: mapId, items: rawItems, max, tone = "home", mode = "solid", columns = "areas", texts: customTexts = {}, plane = null, labels = 3, lang, towers = [], yaw = -0.3, selected = null, sync } = Astro.props;
+const { map: mapId, items: rawItems, max, tone = "home", mode = "solid", columns = "areas", texts: customTexts = {}, labels = 3, lang, towers = [], yaw = -0.3, selected = null, sync } = Astro.props;
 const t = strings[lang];
 const { map, url } = loadMap(mapId);
 const credits = mapCredits(mapId, lang);
@@ -48,7 +47,7 @@ const items = rawItems.map((i) => (columns === "centres" && i.population == null
 const geoName = new Map([...map.parts, ...map.points].map((p) => [p.id, p.name]));
 const nameOf = (id: string) => regions.get(id) ?? geoName.get(id) ?? id;
 
-const input = { items, towers, max, tone, mode, plane, columns };
+const input = { items, towers, max, tone, mode, columns };
 const scene = buildScene(map, { ...input, selected });
 const view = fitView(map, FRAME, yaw);
 const valued = [...items, ...(columns === "centres" ? [] : towers)];
@@ -56,26 +55,41 @@ const texts = Object.fromEntries(
   valued.map((i) => [i.featureId, customTexts[i.featureId] ?? `${nameOf(i.featureId)} ${i.small ? "≈" : ""}${formatRate(lang, i.value)}`]),
 );
 const placed = layoutLabels(scene, view, texts, labels, selected);
-const planeAt = planeLabelAt(scene, view);
 const bar = scaleBar(view, map);
 const uid = `${mapId}-${Math.random().toString(36).slice(2, 7)}`;
 const svg = renderSvg(map, scene, view, uid);
 const payload: Payload = { map: mapId, url, input, texts, labelCount: labels, yaw, selected, lang };
+// The map is the list of its areas (design doc, single-region view): one tab stop with role="listbox", the
+// areas as visually hidden options ordered by value, the selection referenced by aria-activedescendant.
+const options = areaOrder(payload, t.few);
+const optId = (id: string) => `${uid}-o-${id}`;
 ---
 
 <cc-map3d data-sync={sync} data-tone={tone} data-mode={mode}>
-  <div class="cc-stage" tabindex="0" role="group" aria-label={t.rotate}>
+  <div
+    class="cc-stage"
+    tabindex="0"
+    role={options.length ? "listbox" : "group"}
+    aria-label={options.length ? t.list : t.rotate}
+    aria-activedescendant={selected && options.some((o) => o.id === selected) ? optId(selected) : undefined}
+  >
     <Fragment set:html={svg} />
     {
       placed
         .filter((l) => l.shown)
         .map((l) => (
-          <span class:list={["cc-label", { sel: l.id === selected }]} data-id={l.id} style={labelStyle(l.x, l.y, l.stem, view)}>
+          <span class:list={["cc-label", { sel: l.id === selected }]} data-id={l.id} style={labelStyle(l.x, l.y, l.stem, view)} aria-hidden="true">
             {texts[l.id]}
           </span>
         ))
     }
-    {planeAt && scene.plane && <span class="cc-plane-label" data-tone={scene.plane.tone} style={labelStyle(planeAt.x, planeAt.y, 0, view)}>{scene.plane.label}</span>}
+    {
+      options.map((o) => (
+        <div role="option" class="visually-hidden" id={optId(o.id)} data-opt={o.id} aria-selected={o.id === selected ? "true" : "false"}>
+          {o.text}
+        </div>
+      ))
+    }
     <div class="cc-scale" style={`--bar:${((bar.px / FRAME.width) * 100).toFixed(1)}cqw`} aria-hidden="true">
       <i></i><span>{new Intl.NumberFormat(lang).format(bar.km)} km</span>
     </div>
@@ -99,7 +113,6 @@ const payload: Payload = { map: mapId, url, input, texts, labelCount: labels, ya
   <cc-lift data-maps={mapId}>
     <SourcesLink sources={[]} credits={credits.filter((c) => !c.visible)} label={t.credit} lang={lang} />
   </cc-lift>
-  <p class="cc-live visually-hidden" role="status"></p>
   <script type="application/json" set:html={JSON.stringify(payload).replace(/</g, "\\u003c")} />
 </cc-map3d>
 
@@ -141,18 +154,6 @@ const payload: Payload = { map: mapId, url, input, texts, labelCount: labels, ya
   }
   /* Labels and area buttons are also created in the browser (dom.ts), so these rules are global. */
   cc-map3d :global(.cc-label),
-  .cc-plane-label {
-    position: absolute;
-    transform: translate(-50%, -50%);
-    padding: 1px 7px;
-    border: 1px solid rgba(234, 240, 255, 0.55);
-    border-radius: var(--radius-pill);
-    background: rgba(7, 11, 20, 0.88);
-    font-size: 12px;
-    line-height: 16px;
-    white-space: nowrap;
-    pointer-events: none;
-  }
   cc-map3d :global(.cc-label::after) {
     content: "";
     position: absolute;
@@ -163,15 +164,6 @@ const payload: Payload = { map: mapId, url, input, texts, labelCount: labels, ya
   }
   cc-map3d :global(.cc-label.sel) {
     border-color: #fff;
-  }
-  .cc-plane-label {
-    border-style: dashed;
-    color: var(--home);
-    border-color: var(--home);
-  }
-  .cc-plane-label[data-tone="twin"] {
-    color: var(--twin);
-    border-color: var(--twin);
   }
   .cc-scale,
   .cc-legend {
@@ -210,13 +202,17 @@ const payload: Payload = { map: mapId, url, input, texts, labelCount: labels, ya
   cc-map3d[data-mode="outline"] :global(.cc-label) {
     border-style: dashed;
   }
+  /* Each credit link is a 44 px tall target; the margin keeps it clear of the stage. */
   .cc-credit {
-    margin: 4px 0 0;
+    margin: 14px 0 0;
     font-size: var(--fs-1);
     line-height: 1.4;
     color: var(--dim);
   }
   .cc-credit a {
+    display: inline-block;
+    padding-block: 14px;
+    margin-block: -14px;
     color: inherit;
   }
 </style>

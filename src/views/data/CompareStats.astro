@@ -47,8 +47,8 @@ const sides = (["a", "b"] as const).map((k) => {
       {
         sides.map((s) => (
           <th scope="col" class={s.tone}>
-            <i class="dot" aria-hidden="true" />
-            {s.name}
+            {/* The dot stays on the line of the name's first word. */}
+            <span class="nw"><i class="dot" aria-hidden="true" />{s.name.split(" ")[0]}</span>{s.name.includes(" ") && ` ${s.name.slice(s.name.indexOf(" ") + 1)}`}
           </th>
         ))
       }
@@ -123,6 +123,9 @@ const sides = (["a", "b"] as const).map((k) => {
     height: 9px;
     margin-inline-end: 6px;
     border-radius: 50%;
+  }
+  .nw {
+    white-space: nowrap;
   }
   .home .dot {
     background: var(--home);

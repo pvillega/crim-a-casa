@@ -274,6 +274,7 @@ const title = R.name[lang];
               <span class="dim">{t.key}</span>
               {someDashed && <span class="dim">{t.dashed}</span>}
             </div>
+            <p slot="notes">{t.readLead}</p>
             <div slot="table" class="table-wrap">
               <table class="atlas-table" data-table set:html={tableHtml(table0)} />
             </div>
@@ -379,7 +380,7 @@ const title = R.name[lang];
         const max = Math.max(0, ...items.map((i) => i.value), ...towers.map((i) => i.value));
         const texts: Record<string, string> = {};
         for (const i of [...items, ...towers]) texts[i.featureId] = labelText(model.lang, info.get(i.featureId)!.name, i.value, i.small, split ? (m.s[i.featureId]?.f ?? null) : null, i.featureId === sel);
-        map?.update({ input: { items, towers, max, tone: model.tone, mode: "solid", plane: null, columns: split ? "centres" : "areas" }, texts });
+        map?.update({ input: { items, towers, max, tone: model.tone, mode: "solid", columns: split ? "centres" : "areas" }, texts });
         const legend = $(".cc-legend");
         // The ramp key does not apply to banded columns (display: flex beats the hidden attribute).
         if (legend) legend.style.display = split ? "none" : "";

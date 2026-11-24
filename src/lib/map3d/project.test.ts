@@ -71,21 +71,19 @@ test("height is linear from zero and never truncated", () => {
   assert.ok(Math.abs(px(bcn, vb) - px(nyc, vn)) < 0.5, `${px(bcn, vb)} vs ${px(nyc, vn)}`);
 });
 
-test("scene: small areas hatch and are never 'highest'; grade C draws outlines, no plane, no ranking", () => {
+test("scene: small areas hatch and are never 'highest'; grade C draws outlines, no ranking", () => {
   const items = [
     { featureId: "us-manhattan", value: 9, small: true },
     { featureId: "us-bronx", value: 7 },
     { featureId: "us-brooklyn", value: 3 },
   ];
-  const s = buildScene(nyc, { items, plane: { value: 5, label: "x", tone: "home" } });
+  const s = buildScene(nyc, { items });
   assert.equal(s.max, 9);
   assert.equal(s.prisms.find((p) => p.id === "us-staten-island")!.kind, "empty");
   assert.ok(s.prisms.find((p) => p.id === "us-manhattan")!.small);
-  assert.equal(s.plane!.z, heightOf(nyc, 5, 9));
   assert.deepEqual(chooseLabels(s, 1, null), ["us-bronx"]);
   assert.deepEqual(chooseLabels(s, 1, "us-manhattan"), ["us-manhattan", "us-bronx"]);
-  const c = buildScene(nyc, { items, mode: "outline", plane: { value: 5, label: "x", tone: "home" } });
-  assert.equal(c.plane, null);
+  const c = buildScene(nyc, { items, mode: "outline" });
   assert.ok(c.prisms.every((p) => p.color === null));
   assert.deepEqual(chooseLabels(c, 3, null), []);
   const svg = renderSvg(nyc, c, fitView(nyc, FRAME, 0), "t");

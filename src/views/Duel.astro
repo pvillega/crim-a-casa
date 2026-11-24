@@ -102,7 +102,7 @@ const caption = t.mapsSummary(line, names.a, names.b, !enlarged, !outline);
     <Verdict duel={d} lang={lang} as="h1" />
 
     <Figure
-      title={t.mapsTitle(m.name[lang])}
+      title={t.mapsTitle(m.name[lang], enlarged && { name: enlarged.name, n: formatNumber(lang, enlarged.factor, 1) })}
       summary={caption}
       sources={sources}
       caveats={d.caveats}

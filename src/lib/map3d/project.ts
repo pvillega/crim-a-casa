@@ -287,11 +287,6 @@ export interface TowerItem extends MapItem {
   /** Residents; the column's footprint area is proportional to it. */
   population: number;
 }
-export interface PlaneSpec {
-  value: number;
-  label: string;
-  tone: Tone;
-}
 export interface SceneInput {
   items: MapItem[];
   towers?: TowerItem[];
@@ -300,7 +295,6 @@ export interface SceneInput {
   tone?: Tone;
   /** "outline" for grade C: dashed outlines without fill. */
   mode?: "solid" | "outline";
-  plane?: PlaneSpec | null;
   /** Drawn with a white edge and always labelled. */
   selected?: string | null;
   /**
@@ -390,7 +384,6 @@ export interface Scene {
   tone: Tone;
   outline: boolean;
   selected: string | null;
-  plane: { z: number; label: string; tone: Tone; ring: Ring } | null;
 }
 
 function centroid(r: Ring): [number, number] {
@@ -546,12 +539,7 @@ export function buildScene(map: PlanarMap, input: SceneInput): Scene {
     });
   }
 
-  let plane: Scene["plane"] = null;
-  if (input.plane && !outline) {
-    const [x0, y0, x1, y1] = map.bbox, e = map.radius * 0.06;
-    plane = { z: heightOf(map, input.plane.value, max), label: input.plane.label, tone: input.plane.tone, ring: [x0 - e, y0 - e, x1 + e, y0 - e, x1 + e, y1 + e, x0 - e, y1 + e] };
-  }
-  return { prisms, max, tone: input.tone ?? "home", outline, selected: input.selected ?? null, plane };
+  return { prisms, max, tone: input.tone ?? "home", outline, selected: input.selected ?? null };
 }
 
 /** Holographic floor: a disc of 1.04 × radius with a grid clipped to it, as world segments [x0, y0, x1, y1]. */
@@ -640,22 +628,6 @@ export function layoutLabels(scene: Scene, view: View, texts: Record<string, str
       return { id: p.id, x, y, width: labelWidth(texts[p.id]) };
     });
   return placeLabels(anchors, view.frame, chooseLabels(scene, count, selected), k);
-}
-
-/** Where the plane's label goes: above the plane corner highest on screen, kept inside the frame. */
-export function planeLabelAt(scene: Scene, view: View): { x: number; y: number } | null {
-  if (!scene.plane) return null;
-  const r = scene.plane.ring;
-  let best: [number, number, number] | null = null;
-  for (let i = 0; i < r.length; i += 2) {
-    const p = project(view, r[i], r[i + 1], scene.plane.z);
-    if (!best || p[1] < best[1]) best = p;
-  }
-  const w = labelWidth(scene.plane.label);
-  return {
-    x: Math.min(Math.max(best![0], w / 2 + 2), view.frame.width - w / 2 - 2),
-    y: Math.max(best![1] - 8, LABEL_HEIGHT / 2 + 1),
-  };
 }
 
 /** A km scale bar of a round length close to `targetPx`. The ground's horizontal screen scale is the same at every rotation. */

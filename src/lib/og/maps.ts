@@ -173,7 +173,7 @@ export function towers(data: OgData, map: PlanarMap, measure: MeasureId, obs: Ob
   });
 }
 
-/** Both sides of a duel on one height and colour scale, each with a plane at the other side's rate. */
+/** Both sides of a duel on one height and colour scale. */
 export function duelMaps(data: OgData, d: Duel, measure: MeasureId, names: { a: string; b: string }): DuelMap[] | undefined {
   const mapA = data.regions.get(d.a.id)?.map;
   const mapB = data.regions.get(d.b.id)?.map;
@@ -187,8 +187,8 @@ export function duelMaps(data: OgData, d: Duel, measure: MeasureId, names: { a: 
   const max = Math.max(...[...ia, ...ib, ...ta, ...tb].map((i) => i.value), d.a.rate, d.b.rate);
   const mode = d.grade === "C" ? "outline" : "solid";
   return [
-    { mapId: mapA, label: names.a, tone: "home", credit: mapCredit(mapA), input: { items: ia, towers: ta, max, tone: "home", mode, plane: { value: d.b.rate, label: "", tone: "twin" } } },
-    { mapId: mapB, label: names.b, tone: "twin", credit: mapCredit(mapB), input: { items: ib, towers: tb, max, tone: "twin", mode, plane: { value: d.a.rate, label: "", tone: "home" } } },
+    { mapId: mapA, label: names.a, tone: "home", credit: mapCredit(mapA), input: { items: ia, towers: ta, max, tone: "home", mode } },
+    { mapId: mapB, label: names.b, tone: "twin", credit: mapCredit(mapB), input: { items: ib, towers: tb, max, tone: "twin", mode } },
   ];
 }
 

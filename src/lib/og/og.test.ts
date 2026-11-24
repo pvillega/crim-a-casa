@@ -133,7 +133,6 @@ test("duel maps share one scale, never mix sources, and credit their licences", 
   assert.equal(bcn.input.items.length, 10);
   assert.ok(bcn.input.items.every((i) => i.value === rates[0]));
   assert.equal(bcn.input.max, vie.input.max);
-  assert.equal(bcn.input.plane?.value, rates[1]);
   assert.equal(vie.credit, "© OpenStreetMap contributors");
   assert.equal(mapsOf("es-barcelona", "ch-zurich", "rob")[1].credit, "Federal Office of Topography swisstopo");
   // The card draws the comparison stage and prints the same credits.

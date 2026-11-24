@@ -176,9 +176,7 @@ export function mount(host: HTMLElement, map: PlanarMap, payload: Payload): Live
 
   let scene = buildScene(map, { ...p.input, selected: p.selected });
   let built: Built[] = [];
-  let planeObj: Group | null = null;
   const heights = new Map<string, number>();
-  let planeZ = 0;
   let tween = 0;
 
   function dispose(o: Object3D) {
@@ -191,7 +189,6 @@ export function mount(host: HTMLElement, map: PlanarMap, payload: Payload): Live
 
   function build() {
     for (const b of built) { rig.inner.remove(b.body, b.top); dispose(b.body); dispose(b.top); }
-    if (planeObj) { rig.inner.remove(planeObj); dispose(planeObj); planeObj = null; }
     scene = buildScene(map, { ...p.input, selected: p.selected });
     built = scene.prisms.map((prism) => {
       const outlined = isOutlined(scene, prism);
@@ -225,21 +222,10 @@ export function mount(host: HTMLElement, map: PlanarMap, payload: Payload): Live
       rig.inner.add(body, top);
       return { prism, body, top };
     });
-    if (scene.plane) {
-      const { ring, tone } = scene.plane;
-      planeObj = new Group();
-      const fill = new Mesh(
-        new ShapeGeometry(shapes([[ring]])),
-        new MeshBasicMaterial({ color: color(TONE[tone]), transparent: true, opacity: 0.1, depthWrite: false }),
-      );
-      fill.renderOrder = 5;
-      planeObj.add(fill, ringLoop(ring, new LineDashedMaterial({ color: color(TONE[tone]), dashSize: 5 / view.k, gapSize: 4 / view.k })));
-      rig.inner.add(planeObj);
-    }
   }
 
   /** Puts every prism at `t` (0 to 1) of the way from its previous height to its target, then draws. */
-  function place(from: Map<string, number>, fromPlane: number, t: number) {
+  function place(from: Map<string, number>, t: number) {
     const e = 1 - (1 - t) ** 3;
     for (const b of built) {
       const h0 = from.get(b.prism.id) ?? 0;
@@ -248,10 +234,6 @@ export function mount(host: HTMLElement, map: PlanarMap, payload: Payload): Live
       b.body.scale.z = Math.max(h, 1e-3);
       b.body.visible = h > 1e-3 || b.prism.kind === "empty";
       b.top.position.z = h + 0.001 * map.radius;
-    }
-    if (scene.plane && planeObj) {
-      planeZ = fromPlane + (scene.plane.z - fromPlane) * e;
-      planeObj.position.z = planeZ;
     }
     draw();
   }
@@ -262,17 +244,17 @@ export function mount(host: HTMLElement, map: PlanarMap, payload: Payload): Live
     if (canvas.width !== Math.round(w * renderer.getPixelRatio())) renderer.setSize(w, h, false);
     renderer.render(three, rig.camera);
     // Labels follow the heights on screen right now.
-    const now: Scene = { ...scene, prisms: scene.prisms.map((x) => ({ ...x, h: heights.get(x.id) ?? x.h })), plane: scene.plane && { ...scene.plane, z: planeZ } };
+    const now: Scene = { ...scene, prisms: scene.prisms.map((x) => ({ ...x, h: heights.get(x.id) ?? x.h })) };
     applyLabels(host, map, now, view, p);
   }
 
   function glide() {
-    const from = new Map(heights), fromPlane = planeZ;
+    const from = new Map(heights);
     cancelAnimationFrame(tween);
     const t0 = performance.now();
     const step = (now: number) => {
       const t = Math.min(1, (now - t0) / GLIDE_MS);
-      place(from, fromPlane, t);
+      place(from, t);
       if (t < 1) tween = requestAnimationFrame(step);
     };
     tween = requestAnimationFrame(step);
@@ -280,7 +262,7 @@ export function mount(host: HTMLElement, map: PlanarMap, payload: Payload): Live
 
   build();
   // Opens at the static map's heights, so the swap from SVG is invisible.
-  place(new Map(scene.prisms.map((x) => [x.id, x.h])), scene.plane?.z ?? 0, 1);
+  place(new Map(scene.prisms.map((x) => [x.id, x.h])), 1);
   const resize = new ResizeObserver(() => draw());
   resize.observe(stage);
   const raycaster = new Raycaster();
@@ -300,9 +282,9 @@ export function mount(host: HTMLElement, map: PlanarMap, payload: Payload): Live
     },
     select(id) {
       p = { ...p, selected: id };
-      const from = new Map(heights), fromPlane = planeZ;
+      const from = new Map(heights);
       build();
-      place(from, fromPlane, 1);
+      place(from, 1);
     },
     pick(x, y) {
       const b = canvas.getBoundingClientRect();

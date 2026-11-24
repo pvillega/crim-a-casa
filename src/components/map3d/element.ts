@@ -61,21 +61,27 @@ class CcMap3d extends HTMLElement {
       down = null;
     });
     stage.addEventListener("pointercancel", () => (down = null));
-    // Left and Right rotate; Up and Down step through the areas, highest first, as a tap on the map selects one.
+    // A list box of the areas: Up and Down move the selection (highest first), Home and End jump to the ends,
+    // Escape clears it; Left and Right keep rotating. Focus stays on the stage (aria-activedescendant).
     stage.addEventListener("keydown", (e) => {
       if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
         e.preventDefault();
         this.setYaw(this.payload.yaw + (e.key === "ArrowLeft" ? -STEP : STEP));
-      } else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
-        const order = areaOrder(this.payload, strings[this.payload.lang as keyof typeof strings].few);
-        if (!order.length) return;
-        e.preventDefault();
-        const at = order.findIndex((a) => a.id === this.payload.selected);
-        const next = order[at < 0 ? 0 : (at + (e.key === "ArrowDown" ? 1 : order.length - 1)) % order.length];
-        this.select(next.id);
-        const live = this.querySelector<HTMLElement>(".cc-live");
-        if (live) live.textContent = next.text;
+        return;
       }
+      const order = this.order();
+      if (!order.length) return;
+      const at = order.findIndex((a) => a.id === this.payload.selected);
+      const n = order.length - 1;
+      const next = ({ ArrowDown: Math.min(n, at + 1), ArrowUp: Math.max(0, at - 1), Home: 0, End: n, Escape: -1 } as Record<string, number>)[e.key];
+      if (next === undefined || (next < 0 && at < 0)) return;
+      e.preventDefault();
+      this.select(order[next]?.id ?? null);
+    });
+    // Each option also selects on click, so touch screen readers can reach it.
+    stage.addEventListener("click", (e) => {
+      const id = (e.target as HTMLElement).dataset.opt;
+      if (id) this.select(id);
     });
     document.addEventListener("cc-map3d-yaw", this.onSync);
 
@@ -128,8 +134,36 @@ class CcMap3d extends HTMLElement {
       document.dispatchEvent(new CustomEvent("cc-map3d-yaw", { detail: { group: this.dataset.sync, yaw, from: this } }));
   }
 
+  private order() {
+    return areaOrder(this.payload, strings[this.payload.lang as keyof typeof strings].few);
+  }
+
+  /** Marks the selected option (rewriting the options first when the areas or their texts changed). */
+  private syncOptions(rebuild = false) {
+    const stage = this.querySelector<HTMLElement>(".cc-stage")!;
+    if (rebuild) {
+      for (const o of stage.querySelectorAll("[data-opt]")) o.remove();
+      for (const o of this.order()) {
+        const el = document.createElement("div");
+        el.setAttribute("role", "option");
+        el.className = "visually-hidden";
+        el.id = `${this.uid}-${o.id}`;
+        el.dataset.opt = o.id;
+        el.textContent = o.text;
+        stage.append(el);
+      }
+    }
+    stage.removeAttribute("aria-activedescendant");
+    for (const o of stage.querySelectorAll<HTMLElement>("[data-opt]")) {
+      const on = o.dataset.opt === this.payload.selected;
+      o.setAttribute("aria-selected", "" + on);
+      if (on) stage.setAttribute("aria-activedescendant", o.id);
+    }
+  }
+
   select(id: string | null) {
     this.payload = { ...this.payload, selected: id };
+    this.syncOptions();
     if (this.live) this.live.select(id);
     else this.redrawStatic();
     this.dispatchEvent(new CustomEvent("cc-select", { bubbles: true, detail: { id } }));
@@ -138,6 +172,7 @@ class CcMap3d extends HTMLElement {
   /** New data for the same map, such as another measure: heights, labels and the area list follow it. */
   update(next: Pick<Payload, "input" | "texts">) {
     this.payload = { ...this.payload, ...next };
+    this.syncOptions(true);
     if (this.live) this.live.update(this.payload);
     else this.redrawStatic();
   }

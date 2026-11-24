@@ -10,6 +10,8 @@ export interface RegionStrings {
   /** Kicker over the headline number: "Violent robbery in Catalonia · 2025". */
   kicker: (measure: string, place: string, year: number) => string;
   mapTitle: (measure: string, place: string) => string;
+  /** Opens "How to read this" on the map. */
+  readLead: string;
   /** Caption of a map with parts: the highest part and its rate. */
   highest: (part: string, rate: string, unit: string, year: number) => string;
   /** Caption of a one-area map. */
@@ -53,6 +55,7 @@ export const region: L<RegionStrings> = {
   ca: {
     kicker: (m, p, y) => `${m} ${afterPreposition("ca", "a", p)} · ${y}`,
     mapTitle: (m, p) => `${m}: ${p}`,
+    readLead: "Les xifres són fets que la policia ha registrat, per cada 100.000 habitants.",
     highest: (part, rate, unit, y) => `La taxa més alta és la ${afterPreposition("ca", "de", part)}: ${rate} ${unit} el ${y}.`,
     single: (p, rate, unit, y) => `${p}: ${rate} ${unit} el ${y}.`,
     towns: " Les columnes són els municipis de més de 20.000 habitants: l'alçada és la taxa i l'amplada, els habitants.",
@@ -87,6 +90,7 @@ export const region: L<RegionStrings> = {
   es: {
     kicker: (m, p, y) => `${m} ${afterPreposition("es", "en", p)} · ${y}`,
     mapTitle: (m, p) => `${m}: ${p}`,
+    readLead: "Las cifras son hechos que la policía ha registrado, por cada 100.000 habitantes.",
     highest: (part, rate, unit, y) => `La tasa más alta es la ${afterPreposition("es", "de", part)}: ${rate} ${unit} en ${y}.`,
     single: (p, rate, unit, y) => `${p}: ${rate} ${unit} en ${y}.`,
     towns: " Las columnas son los municipios de más de 20.000 habitantes: la altura es la tasa y la anchura, los habitantes.",
@@ -121,6 +125,7 @@ export const region: L<RegionStrings> = {
   en: {
     kicker: (m, p, y) => `${m} ${afterPreposition("en", "in", p)} · ${y}`,
     mapTitle: (m, p) => `${m}: ${p}`,
+    readLead: "The figures are offences recorded by the police per 100,000 residents.",
     highest: (part, rate, unit, y) => `The highest rate is ${afterPreposition("en", "in", part)}: ${rate} ${unit} in ${y}.`,
     single: (p, rate, unit, y) => `${p}: ${rate} ${unit} in ${y}.`,
     towns: " The columns are the towns over 20,000 residents: height is the rate, width the number of residents.",

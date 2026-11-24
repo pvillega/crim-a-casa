@@ -102,6 +102,11 @@ const scaleWord = new Intl.NumberFormat(lang);
   .cm-strip > :global(*) {
     max-width: 62%;
   }
+  @media (max-width: 480px) {
+    .cm-strip > :global(*) {
+      max-width: 100%;
+    }
+  }
   .cm-stage {
     position: relative;
     aspect-ratio: 640 / 400;
@@ -179,12 +184,16 @@ const scaleWord = new Intl.NumberFormat(lang);
     border: 1px solid var(--dim);
     border-top: 0;
   }
+  /* Each credit link is a 44 px tall target; the margin keeps it clear of the stage. */
   .cm-credit {
-    margin: 4px 0 0;
+    margin: 14px 0 0;
     font-size: var(--fs-1);
     color: var(--dim);
   }
   .cm-credit a {
+    display: inline-block;
+    padding-block: 14px;
+    margin-block: -14px;
     color: inherit;
   }
 </style>

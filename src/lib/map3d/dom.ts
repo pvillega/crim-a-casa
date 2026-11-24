@@ -1,6 +1,6 @@
 // Browser side shared by both renderers: the payload Map3D.astro inlines, and the code that moves the
 // HTML labels and scale bar for a view. live.ts calls it on every frame; static.ts after a redraw.
-import { layoutLabels, planeLabelAt, scaleBar, type PlanarMap, type Scene, type SceneInput, type View } from "./project.ts";
+import { layoutLabels, scaleBar, type PlanarMap, type Scene, type SceneInput, type View } from "./project.ts";
 import { labelStyle } from "./svg.ts";
 
 export interface Payload {
@@ -35,6 +35,8 @@ export function applyLabels(host: HTMLElement, map: PlanarMap, scene: Scene, vie
       el = document.createElement("span");
       el.className = "cc-label";
       el.dataset.id = l.id;
+      // The list box's options carry the text for assistive technology; labels are visual only.
+      el.setAttribute("aria-hidden", "true");
       stage.append(el);
     }
     if (el.textContent !== p.texts[l.id]) el.textContent = p.texts[l.id];
@@ -44,9 +46,6 @@ export function applyLabels(host: HTMLElement, map: PlanarMap, scene: Scene, vie
   }
   // Areas without a text in this view (town labels while the split is on).
   for (const el of spans.values()) el.hidden = true;
-  const plane = host.querySelector<HTMLElement>(".cc-plane-label");
-  const at = planeLabelAt(scene, view);
-  if (plane && at) plane.style.cssText = labelStyle(at.x, at.y, 0, view);
   const bar = host.querySelector<HTMLElement>(".cc-scale");
   if (bar) {
     const s = scaleBar(view, map);
@@ -57,7 +56,7 @@ export function applyLabels(host: HTMLElement, map: PlanarMap, scene: Scene, vie
 
 /**
  * The areas a keyboard steps through on the focused map, highest first: the same ones that carry a label, with
- * "fewer than 20 cases" spelled out for screen readers. Up and Down select the next one; the map announces it.
+ * "fewer than 20 cases" spelled out for screen readers. They are the options of the map's list box.
  */
 export function areaOrder(p: Payload, few: string): { id: string; text: string }[] {
   const { items, towers = [], columns } = p.input;

@@ -13,7 +13,8 @@ export const duelText = {
     scorecardTitle: (a: string, b: string) => `${a} vs ${b}: resum`,
     scorecardLead: (n: number) => `Un veredicte per mesura, sobre ${n} mesures comparables entre si. Toca'n una per veure els mapes.`,
     noData: "Sense dades d'un dels dos costats",
-    mapsTitle: (measure: string) => `${measure}: les dues regions a la mateixa escala`,
+    mapsTitle: (measure: string, enlarged: { name: string; n: string } | null) =>
+      enlarged ? `${measure}: ${enlarged.name} s'amplia ${enlarged.n}× perquè es vegi` : `${measure}: les dues regions a la mateixa escala`,
     mapsSummary: (line: string, a: string, b: string, same: boolean, pillars: boolean) =>
       `${line}. ${a} i ${b}${same ? " a la mateixa escala de km" : ""}, superposades${pillars ? "; les dues columnes comparen les taxes" : ""}.`,
     pillarsHelp: "Els dos contorns es dibuixen a la mateixa escala i un damunt de l'altre, perquè se'n puguin comparar les mides. No són a la seva posició real. Les dues columnes són les dues taxes en una sola escala que comença a zero.",
@@ -37,7 +38,8 @@ export const duelText = {
     scorecardTitle: (a: string, b: string) => `${a} vs ${b}: resumen`,
     scorecardLead: (n: number) => `Un veredicto por medida, sobre ${n} medidas comparables entre sí. Toca una para ver los mapas.`,
     noData: "Sin datos de uno de los dos lados",
-    mapsTitle: (measure: string) => `${measure}: las dos regiones a la misma escala`,
+    mapsTitle: (measure: string, enlarged: { name: string; n: string } | null) =>
+      enlarged ? `${measure}: ${enlarged.name} se amplía ${enlarged.n}× para que se vea` : `${measure}: las dos regiones a la misma escala`,
     mapsSummary: (line: string, a: string, b: string, same: boolean, pillars: boolean) =>
       `${line}. ${a} y ${b}${same ? " a la misma escala de km" : ""}, superpuestas${pillars ? "; las dos columnas comparan las tasas" : ""}.`,
     pillarsHelp: "Los dos contornos se dibujan a la misma escala y uno sobre otro, para que se puedan comparar sus tamaños. No están en su posición real. Las dos columnas son las dos tasas en una sola escala que empieza en cero.",
@@ -61,7 +63,8 @@ export const duelText = {
     scorecardTitle: (a: string, b: string) => `${a} vs ${b}: summary`,
     scorecardLead: (n: number) => `One verdict per measure, across ${n} measures matched between the two. Tap one to see the maps.`,
     noData: "No figures on one of the two sides",
-    mapsTitle: (measure: string) => `${measure}: both regions on one scale`,
+    mapsTitle: (measure: string, enlarged: { name: string; n: string } | null) =>
+      enlarged ? `${measure}: ${enlarged.name} enlarged ${enlarged.n}× so that it can be seen` : `${measure}: both regions on one scale`,
     mapsSummary: (line: string, a: string, b: string, same: boolean, pillars: boolean) =>
       `${line}. ${a} and ${b}${same ? " on one km scale" : ""}, overlapping${pillars ? "; the two columns compare the rates" : ""}.`,
     pillarsHelp: "Both outlines are drawn at the same scale and slid over each other, so their sizes can be compared. They are not at their real positions. The two pillars are the two rates on one scale that starts at zero.",

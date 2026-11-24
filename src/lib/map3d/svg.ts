@@ -75,7 +75,7 @@ export function frontsOf(scene: Scene): Fronts {
 
 /**
  * One coloured segment of a prism between heights z0 and z1: its walls, then its top unless `top` is false
- * (the part below the plane, whose top is drawn above it).
+ * (a band below another).
  */
 function segmentSvg(scene: Scene, v: View, p: Prism, z0: number, z1: number, uid: string, color: RGB | null, hatched: boolean, last: boolean, fronts: Fronts, top_ = true): string {
   const base = color ?? NO_DATA;
@@ -186,15 +186,6 @@ export function renderSvg(map: PlanarMap, scene: Scene, v: View, uid: string): s
     `<path d="${grid}" stroke="rgba(120,150,230,.13)" fill="none"/>`;
   const order = drawOrder(scene, v);
   const fronts = frontsOf(scene);
-  // A prism that rises through the plane draws its walls up to the plane here and the rest above it.
-  const through = (p: Prism) => !!scene.plane && p.h > scene.plane.z + 0.01 && p.kind !== "empty";
-  for (const p of order) body += prismSvg(scene, v, p, 0, through(p) ? scene.plane!.z : p.h, uid, fronts);
-  if (scene.plane) {
-    const { z, ring, tone } = scene.plane;
-    const d = pathOf(Array.from({ length: ring.length / 2 }, (_, i) => project(v, ring[2 * i], ring[2 * i + 1], z)));
-    body += `<path class="plane" d="${d}" fill="${css(TONE[tone], 0.1)}" stroke="${css(TONE[tone])}" stroke-width="1.2" stroke-dasharray="5 4"/>`;
-    // The parts that rise through the plane are drawn again above it.
-    for (const p of order) if (through(p)) body += prismSvg(scene, v, p, z, p.h, uid, fronts);
-  }
+  for (const p of order) body += prismSvg(scene, v, p, 0, p.h, uid, fronts);
   return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" stroke-width=".6" stroke-linejoin="round" aria-hidden="true" focusable="false">${body}</svg>`;
 }
