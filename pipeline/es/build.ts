@@ -11,9 +11,11 @@ import {
   districtResidents,
   mossosBarcelona,
   mossosExtra,
+  mossosSolved,
   municipalityMatcher,
   observationsFromCounts,
   padron,
+  lastYear,
   years,
   type BalancePlace,
 } from "./recorded.ts";
@@ -183,7 +185,26 @@ for (const [id, list] of observations) {
   writeJson(`observations/${id}.json`, list);
 }
 for (const r of regions) writeJson(`regions/${r.id}.json`, r);
-for (const [id, list] of buildFactors()) writeJson(`factors/${id}.json`, list);
+const factors = buildFactors();
+for (const [id, list] of factors) writeJson(`factors/${id}.json`, list);
+
+// The Who split counts people, not crimes: this caveat carries how many recorded offences were solved.
+const solved = mossosSolved(lastYear);
+writeJson("caveats/es-mossos-solved.json", {
+  severity: "strong",
+  short: {
+    ca: `Els Mossos van resoldre el ${solved.all}% dels fets coneguts el ${lastYear}: la resta no té cap persona identificada.`,
+    es: `Los Mossos resolvieron el ${solved.all}% de los hechos conocidos en ${lastYear}: el resto no tiene ninguna persona identificada.`,
+    en: `The Mossos solved ${solved.all}% of recorded offences in ${lastYear}; the rest have no identified suspect.`,
+  },
+  long: {
+    ca: `Aquesta divisió compta persones detingudes o investigades, no delictes. La majoria de fets registrats no tenen cap sospitós identificat: el ${lastYear} els Mossos d'Esquadra en van resoldre el ${solved.all}%, i el ${solved.theft}% dels furts.`,
+    es: `Esta división cuenta personas detenidas o investigadas, no delitos. La mayoría de hechos registrados no tienen ningún sospechoso identificado: en ${lastYear} los Mossos d'Esquadra resolvieron el ${solved.all}%, y el ${solved.theft}% de los hurtos.`,
+    en: `This split counts people arrested or investigated, not crimes. Most recorded offences have no identified suspect: in ${lastYear} the Mossos d'Esquadra solved ${solved.all}% of them, and ${solved.theft}% of thefts.`,
+  },
+  link: null,
+});
+
 
 console.log(`${regions.length} regions, ${[...observations.values()].reduce((s, l) => s + l.length, 0)} observations`);
 console.log(`Barcelona offences the Mossos assign to no district: ${[...mossos.unassigned].map(([y, n]) => `${y} ${n}`).join(", ")}`);
@@ -191,19 +212,23 @@ console.log(`Barcelona offences the Mossos assign to no district: ${[...mossos.u
 // The design document quotes these figures; the pipeline fails if they stop reproducing.
 const rate = (id: string, family: string, measure: string, year: number) =>
   observations.get(id)!.find((o) => o.family === family && o.measure === measure && o.period.year === year)!.rate;
-const foreignShare = (stage: string, year: number) => {
-  const f = buildFactors().get("es-catalonia")!.find((x) => x.stage === stage && x.year === year && x.group === "foreign")!;
-  return [Math.round((f.numerator!.count / f.numerator!.total) * 100), Math.round(f.denominators[0].share * 1000) / 10];
-};
+const cat = factors.get("es-catalonia")!;
+const entry = (stage: string, year: number, group: string, unit: string, measure?: string) =>
+  cat.find((x) => x.stage === stage && x.year === year && x.group === group && x.numerator!.unit === unit && (x as { measure?: string }).measure === measure)!;
+const pct = (stage: string, year: number, unit: string) => Math.round((entry(stage, year, "foreign", unit).numerator!.count / entry(stage, year, "foreign", unit).numerator!.total) * 100);
+const arrests2025 = (group: string, measure?: string) => entry("arrests", 2025, group, "events", measure).numerator!.count;
 const expected: [string, unknown, unknown][] = [
   ["Barcelona robbery 2025, Balance", Math.round(rate("es-barcelona", "es-balance", "rob", 2025)), 730],
   ["Barcelona robbery 2025, Mossos", Math.round(rate("es-barcelona", "es-mossos", "rob", 2025)), 737],
   ["Catalonia homicide 2025", rate("es-catalonia", "es-balance", "hom", 2025), 0.71],
   ["Catalonia robbery 2025", rate("es-catalonia", "es-balance", "rob", 2025), 303.1],
   ["Catalan towers", municipalities.length, 70],
-  ["Foreign share of arrests 2025 and residents", foreignShare("arrests", 2025), [53, 18.7]],
-  ["Foreign share of convictions 2025", foreignShare("convictions", 2025)[0], 43],
-  ["Foreign share of prisoners 2024", foreignShare("prison", 2024)[0], 52],
+  ["Foreign share of arrests 2025, convictions 2025 and prisoners 2024", [pct("arrests", 2025, "events"), pct("convictions", 2025, "people"), pct("prison", 2024, "people")], [53, 43, 52]],
+  ["Foreign share of residents 2025", Math.round(entry("arrests", 2025, "foreign", "events").denominators[0].share * 1000) / 10, 18.7],
+  ["Arrests 2025: total, Spanish, foreign", [entry("arrests", 2025, "foreign", "events").numerator!.total, arrests2025("nationals"), arrests2025("foreign")], [129899, 60742, 69157]],
+  ["Arrests 2025 by continent", ["africa", "americas", "europe", "asia"].map((g) => arrests2025(g)), [29439, 20239, 15956, 3233]],
+  ["Violent robbery arrests 2025: foreign, total", [arrests2025("foreign", "rob"), entry("arrests", 2025, "foreign", "events", "rob").numerator!.total], [2949, 4118]],
+  ["Mossos solved share 2025, overall and theft", [solved.all, solved.theft], [34, 23]],
 ];
 for (const [what, got, want] of expected)
   if (JSON.stringify(got) !== JSON.stringify(want)) throw new Error(`${what}: got ${JSON.stringify(got)}, design says ${JSON.stringify(want)}`);

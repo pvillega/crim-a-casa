@@ -216,3 +216,15 @@ export function balanceMunicipalities(): { code: string; name: string }[] {
   }
   return [...seen].map(([code, name]) => ({ code, name }));
 }
+
+/** Share of known offences the Mossos d'Esquadra solved in Catalonia in a year, overall and for theft. */
+export function mossosSolved(year: number) {
+  const sum = { known: 0, solved: 0, theftKnown: 0, theftSolved: 0 };
+  for (const row of csvObjects("mossos/fets_penals_coneguts_qnyt-emjc.csv.gz")) {
+    if (Number(row.Any) !== year) continue;
+    sum.known += Number(row.Coneguts);
+    sum.solved += Number(row.Resolts);
+    if (row["Tipus de fet"] === "Furt") (sum.theftKnown += Number(row.Coneguts)), (sum.theftSolved += Number(row.Resolts));
+  }
+  return { all: Math.round((sum.solved / sum.known) * 100), theft: Math.round((sum.theftSolved / sum.theftKnown) * 100) };
+}

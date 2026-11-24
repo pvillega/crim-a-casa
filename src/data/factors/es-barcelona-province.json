@@ -3,12 +3,53 @@
     "stage": "arrests",
     "year": 2020,
     "basis": "nationality",
+    "group": "nationals",
+    "numerator": {
+      "count": 27764,
+      "total": 55556,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8554,
+        "count": 4867385,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.8074,
+        "count": 4594218,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2020,
+    "basis": "nationality",
     "group": "foreign",
     "numerator": {
       "count": 27792,
       "total": 55556,
       "unit": "events",
-      "unknownShare": null,
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
@@ -31,8 +72,12 @@
     ],
     "sourceId": "es-mir-arrests",
     "caveats": [
+      "es-mossos-solved",
       "es-arrests-events",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -41,11 +86,12 @@
     "year": 2020,
     "basis": "nationality",
     "group": "africa",
+    "parent": "foreign",
     "numerator": {
       "count": 9646,
       "total": 55556,
       "unit": "events",
-      "unknownShare": null,
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
@@ -60,8 +106,12 @@
     ],
     "sourceId": "es-mir-arrests",
     "caveats": [
+      "es-mossos-solved",
       "es-arrests-events",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -70,11 +120,12 @@
     "year": 2020,
     "basis": "nationality",
     "group": "americas",
+    "parent": "foreign",
     "numerator": {
       "count": 10230,
       "total": 55556,
       "unit": "events",
-      "unknownShare": null,
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
@@ -89,8 +140,12 @@
     ],
     "sourceId": "es-mir-arrests",
     "caveats": [
+      "es-mossos-solved",
       "es-arrests-events",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -99,11 +154,12 @@
     "year": 2020,
     "basis": "nationality",
     "group": "asia",
+    "parent": "foreign",
     "numerator": {
       "count": 1441,
       "total": 55556,
       "unit": "events",
-      "unknownShare": null,
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
@@ -118,8 +174,12 @@
     ],
     "sourceId": "es-mir-arrests",
     "caveats": [
+      "es-mossos-solved",
       "es-arrests-events",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -128,18 +188,645 @@
     "year": 2020,
     "basis": "nationality",
     "group": "europe",
+    "parent": "foreign",
     "numerator": {
       "count": 6350,
       "total": 55556,
       "unit": "events",
-      "unknownShare": null,
+      "unknownShare": 0,
       "includesNonResidents": true
     },
-    "denominators": [],
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0418,
+        "count": 238134,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
     "sourceId": "es-mir-arrests",
     "caveats": [
+      "es-mossos-solved",
       "es-arrests-events",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2020,
+    "basis": "nationality",
+    "group": "oceania",
+    "parent": "foreign",
+    "numerator": {
+      "count": 84,
+      "total": 55556,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0001,
+        "count": 760,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2020,
+    "basis": "nationality",
+    "group": "other",
+    "parent": "foreign",
+    "numerator": {
+      "count": 41,
+      "total": 55556,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0,
+        "count": 94,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2020,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "hom",
+    "numerator": {
+      "count": 15,
+      "total": 28,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8554,
+        "count": 4867385,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.8074,
+        "count": 4594218,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2020,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "hom",
+    "numerator": {
+      "count": 13,
+      "total": 28,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1446,
+        "count": 822986,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.1926,
+        "count": 1096153,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2020,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "rob",
+    "numerator": {
+      "count": 590,
+      "total": 1680,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8554,
+        "count": 4867385,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.8074,
+        "count": 4594218,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2020,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "rob",
+    "numerator": {
+      "count": 1090,
+      "total": 1680,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1446,
+        "count": 822986,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.1926,
+        "count": 1096153,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2020,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "bur",
+    "numerator": {
+      "count": 273,
+      "total": 818,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8554,
+        "count": 4867385,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.8074,
+        "count": 4594218,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2020,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "bur",
+    "numerator": {
+      "count": 545,
+      "total": 818,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1446,
+        "count": 822986,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.1926,
+        "count": 1096153,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2020,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "the",
+    "numerator": {
+      "count": 4266,
+      "total": 11690,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8554,
+        "count": 4867385,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.8074,
+        "count": 4594218,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2020,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "the",
+    "numerator": {
+      "count": 7424,
+      "total": 11690,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1446,
+        "count": 822986,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.1926,
+        "count": 1096153,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2020,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "veh",
+    "numerator": {
+      "count": 270,
+      "total": 453,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8554,
+        "count": 4867385,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.8074,
+        "count": 4594218,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2020,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "veh",
+    "numerator": {
+      "count": 183,
+      "total": 453,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1446,
+        "count": 822986,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.1926,
+        "count": 1096153,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2020,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "asl",
+    "numerator": {
+      "count": 2807,
+      "total": 4791,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8554,
+        "count": 4867385,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.8074,
+        "count": 4594218,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2020,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "asl",
+    "numerator": {
+      "count": 1984,
+      "total": 4791,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1446,
+        "count": 822986,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.1926,
+        "count": 1096153,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2021,
+    "basis": "nationality",
+    "group": "nationals",
+    "numerator": {
+      "count": 31440,
+      "total": 61479,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8501,
+        "count": 4847689,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7993,
+        "count": 4557972,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -152,7 +839,7 @@
       "count": 30039,
       "total": 61479,
       "unit": "events",
-      "unknownShare": null,
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
@@ -175,8 +862,12 @@
     ],
     "sourceId": "es-mir-arrests",
     "caveats": [
+      "es-mossos-solved",
       "es-arrests-events",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -185,11 +876,12 @@
     "year": 2021,
     "basis": "nationality",
     "group": "africa",
+    "parent": "foreign",
     "numerator": {
       "count": 12001,
       "total": 61479,
       "unit": "events",
-      "unknownShare": null,
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
@@ -204,8 +896,12 @@
     ],
     "sourceId": "es-mir-arrests",
     "caveats": [
+      "es-mossos-solved",
       "es-arrests-events",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -214,11 +910,12 @@
     "year": 2021,
     "basis": "nationality",
     "group": "americas",
+    "parent": "foreign",
     "numerator": {
       "count": 9753,
       "total": 61479,
       "unit": "events",
-      "unknownShare": null,
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
@@ -233,8 +930,12 @@
     ],
     "sourceId": "es-mir-arrests",
     "caveats": [
+      "es-mossos-solved",
       "es-arrests-events",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -243,11 +944,12 @@
     "year": 2021,
     "basis": "nationality",
     "group": "asia",
+    "parent": "foreign",
     "numerator": {
       "count": 1527,
       "total": 61479,
       "unit": "events",
-      "unknownShare": null,
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
@@ -262,8 +964,12 @@
     ],
     "sourceId": "es-mir-arrests",
     "caveats": [
+      "es-mossos-solved",
       "es-arrests-events",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -272,11 +978,12 @@
     "year": 2021,
     "basis": "nationality",
     "group": "europe",
+    "parent": "foreign",
     "numerator": {
       "count": 6623,
       "total": 61479,
       "unit": "events",
-      "unknownShare": null,
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
@@ -291,8 +998,625 @@
     ],
     "sourceId": "es-mir-arrests",
     "caveats": [
+      "es-mossos-solved",
       "es-arrests-events",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2021,
+    "basis": "nationality",
+    "group": "oceania",
+    "parent": "foreign",
+    "numerator": {
+      "count": 78,
+      "total": 61479,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0001,
+        "count": 801,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2021,
+    "basis": "nationality",
+    "group": "other",
+    "parent": "foreign",
+    "numerator": {
+      "count": 57,
+      "total": 61479,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0,
+        "count": 104,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2021,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "hom",
+    "numerator": {
+      "count": 14,
+      "total": 25,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8501,
+        "count": 4847689,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7993,
+        "count": 4557972,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2021,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "hom",
+    "numerator": {
+      "count": 11,
+      "total": 25,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1499,
+        "count": 854573,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2007,
+        "count": 1144290,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2021,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "rob",
+    "numerator": {
+      "count": 666,
+      "total": 1993,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8501,
+        "count": 4847689,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7993,
+        "count": 4557972,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2021,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "rob",
+    "numerator": {
+      "count": 1327,
+      "total": 1993,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1499,
+        "count": 854573,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2007,
+        "count": 1144290,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2021,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "bur",
+    "numerator": {
+      "count": 212,
+      "total": 679,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8501,
+        "count": 4847689,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7993,
+        "count": 4557972,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2021,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "bur",
+    "numerator": {
+      "count": 467,
+      "total": 679,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1499,
+        "count": 854573,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2007,
+        "count": 1144290,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2021,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "the",
+    "numerator": {
+      "count": 5415,
+      "total": 13477,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8501,
+        "count": 4847689,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7993,
+        "count": 4557972,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2021,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "the",
+    "numerator": {
+      "count": 8062,
+      "total": 13477,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1499,
+        "count": 854573,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2007,
+        "count": 1144290,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2021,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "veh",
+    "numerator": {
+      "count": 245,
+      "total": 405,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8501,
+        "count": 4847689,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7993,
+        "count": 4557972,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2021,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "veh",
+    "numerator": {
+      "count": 160,
+      "total": 405,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1499,
+        "count": 854573,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2007,
+        "count": 1144290,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2021,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "asl",
+    "numerator": {
+      "count": 3297,
+      "total": 5537,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8501,
+        "count": 4847689,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7993,
+        "count": 4557972,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2021,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "asl",
+    "numerator": {
+      "count": 2240,
+      "total": 5537,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1499,
+        "count": 854573,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2007,
+        "count": 1144290,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2022,
+    "basis": "nationality",
+    "group": "nationals",
+    "numerator": {
+      "count": 35194,
+      "total": 72847,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8499,
+        "count": 4844199,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7949,
+        "count": 4530498,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -305,7 +1629,7 @@
       "count": 37653,
       "total": 72847,
       "unit": "events",
-      "unknownShare": null,
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
@@ -328,8 +1652,12 @@
     ],
     "sourceId": "es-mir-arrests",
     "caveats": [
+      "es-mossos-solved",
       "es-arrests-events",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -338,11 +1666,12 @@
     "year": 2022,
     "basis": "nationality",
     "group": "africa",
+    "parent": "foreign",
     "numerator": {
       "count": 15054,
       "total": 72847,
       "unit": "events",
-      "unknownShare": null,
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
@@ -357,8 +1686,12 @@
     ],
     "sourceId": "es-mir-arrests",
     "caveats": [
+      "es-mossos-solved",
       "es-arrests-events",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -367,11 +1700,12 @@
     "year": 2022,
     "basis": "nationality",
     "group": "americas",
+    "parent": "foreign",
     "numerator": {
       "count": 11830,
       "total": 72847,
       "unit": "events",
-      "unknownShare": null,
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
@@ -386,8 +1720,12 @@
     ],
     "sourceId": "es-mir-arrests",
     "caveats": [
+      "es-mossos-solved",
       "es-arrests-events",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -396,11 +1734,12 @@
     "year": 2022,
     "basis": "nationality",
     "group": "asia",
+    "parent": "foreign",
     "numerator": {
       "count": 1916,
       "total": 72847,
       "unit": "events",
-      "unknownShare": null,
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
@@ -415,8 +1754,12 @@
     ],
     "sourceId": "es-mir-arrests",
     "caveats": [
+      "es-mossos-solved",
       "es-arrests-events",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -425,11 +1768,12 @@
     "year": 2022,
     "basis": "nationality",
     "group": "europe",
+    "parent": "foreign",
     "numerator": {
       "count": 8724,
       "total": 72847,
       "unit": "events",
-      "unknownShare": null,
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
@@ -444,8 +1788,625 @@
     ],
     "sourceId": "es-mir-arrests",
     "caveats": [
+      "es-mossos-solved",
       "es-arrests-events",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2022,
+    "basis": "nationality",
+    "group": "oceania",
+    "parent": "foreign",
+    "numerator": {
+      "count": 73,
+      "total": 72847,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0001,
+        "count": 776,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2022,
+    "basis": "nationality",
+    "group": "other",
+    "parent": "foreign",
+    "numerator": {
+      "count": 56,
+      "total": 72847,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0,
+        "count": 111,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2022,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "hom",
+    "numerator": {
+      "count": 8,
+      "total": 16,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8499,
+        "count": 4844199,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7949,
+        "count": 4530498,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2022,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "hom",
+    "numerator": {
+      "count": 8,
+      "total": 16,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1501,
+        "count": 855403,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2051,
+        "count": 1169104,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2022,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "rob",
+    "numerator": {
+      "count": 729,
+      "total": 2431,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8499,
+        "count": 4844199,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7949,
+        "count": 4530498,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2022,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "rob",
+    "numerator": {
+      "count": 1702,
+      "total": 2431,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1501,
+        "count": 855403,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2051,
+        "count": 1169104,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2022,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "bur",
+    "numerator": {
+      "count": 221,
+      "total": 834,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8499,
+        "count": 4844199,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7949,
+        "count": 4530498,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2022,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "bur",
+    "numerator": {
+      "count": 613,
+      "total": 834,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1501,
+        "count": 855403,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2051,
+        "count": 1169104,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2022,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "the",
+    "numerator": {
+      "count": 6945,
+      "total": 18974,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8499,
+        "count": 4844199,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7949,
+        "count": 4530498,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2022,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "the",
+    "numerator": {
+      "count": 12029,
+      "total": 18974,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1501,
+        "count": 855403,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2051,
+        "count": 1169104,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2022,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "veh",
+    "numerator": {
+      "count": 289,
+      "total": 452,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8499,
+        "count": 4844199,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7949,
+        "count": 4530498,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2022,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "veh",
+    "numerator": {
+      "count": 163,
+      "total": 452,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1501,
+        "count": 855403,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2051,
+        "count": 1169104,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2022,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "asl",
+    "numerator": {
+      "count": 3745,
+      "total": 6402,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8499,
+        "count": 4844199,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7949,
+        "count": 4530498,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2022,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "asl",
+    "numerator": {
+      "count": 2657,
+      "total": 6402,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1501,
+        "count": 855403,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2051,
+        "count": 1169104,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2023,
+    "basis": "nationality",
+    "group": "nationals",
+    "numerator": {
+      "count": 37557,
+      "total": 81939,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.836,
+        "count": 4846649,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7773,
+        "count": 4506158,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -458,7 +2419,7 @@
       "count": 44382,
       "total": 81939,
       "unit": "events",
-      "unknownShare": null,
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
@@ -481,8 +2442,12 @@
     ],
     "sourceId": "es-mir-arrests",
     "caveats": [
+      "es-mossos-solved",
       "es-arrests-events",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -491,11 +2456,12 @@
     "year": 2023,
     "basis": "nationality",
     "group": "africa",
+    "parent": "foreign",
     "numerator": {
       "count": 17530,
       "total": 81939,
       "unit": "events",
-      "unknownShare": null,
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
@@ -510,8 +2476,12 @@
     ],
     "sourceId": "es-mir-arrests",
     "caveats": [
+      "es-mossos-solved",
       "es-arrests-events",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -520,11 +2490,12 @@
     "year": 2023,
     "basis": "nationality",
     "group": "americas",
+    "parent": "foreign",
     "numerator": {
       "count": 13715,
       "total": 81939,
       "unit": "events",
-      "unknownShare": null,
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
@@ -539,8 +2510,12 @@
     ],
     "sourceId": "es-mir-arrests",
     "caveats": [
+      "es-mossos-solved",
       "es-arrests-events",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -549,11 +2524,12 @@
     "year": 2023,
     "basis": "nationality",
     "group": "asia",
+    "parent": "foreign",
     "numerator": {
       "count": 2119,
       "total": 81939,
       "unit": "events",
-      "unknownShare": null,
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
@@ -568,8 +2544,12 @@
     ],
     "sourceId": "es-mir-arrests",
     "caveats": [
+      "es-mossos-solved",
       "es-arrests-events",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -578,11 +2558,12 @@
     "year": 2023,
     "basis": "nationality",
     "group": "europe",
+    "parent": "foreign",
     "numerator": {
       "count": 10811,
       "total": 81939,
       "unit": "events",
-      "unknownShare": null,
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
@@ -597,8 +2578,625 @@
     ],
     "sourceId": "es-mir-arrests",
     "caveats": [
+      "es-mossos-solved",
       "es-arrests-events",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2023,
+    "basis": "nationality",
+    "group": "oceania",
+    "parent": "foreign",
+    "numerator": {
+      "count": 152,
+      "total": 81939,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0002,
+        "count": 883,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2023,
+    "basis": "nationality",
+    "group": "other",
+    "parent": "foreign",
+    "numerator": {
+      "count": 55,
+      "total": 81939,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0,
+        "count": 123,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2023,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "hom",
+    "numerator": {
+      "count": 13,
+      "total": 26,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.836,
+        "count": 4846649,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7773,
+        "count": 4506158,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2023,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "hom",
+    "numerator": {
+      "count": 13,
+      "total": 26,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.164,
+        "count": 950707,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2227,
+        "count": 1291198,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2023,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "rob",
+    "numerator": {
+      "count": 787,
+      "total": 3095,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.836,
+        "count": 4846649,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7773,
+        "count": 4506158,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2023,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "rob",
+    "numerator": {
+      "count": 2308,
+      "total": 3095,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.164,
+        "count": 950707,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2227,
+        "count": 1291198,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2023,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "bur",
+    "numerator": {
+      "count": 235,
+      "total": 780,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.836,
+        "count": 4846649,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7773,
+        "count": 4506158,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2023,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "bur",
+    "numerator": {
+      "count": 545,
+      "total": 780,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.164,
+        "count": 950707,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2227,
+        "count": 1291198,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2023,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "the",
+    "numerator": {
+      "count": 8346,
+      "total": 24341,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.836,
+        "count": 4846649,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7773,
+        "count": 4506158,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2023,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "the",
+    "numerator": {
+      "count": 15995,
+      "total": 24341,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.164,
+        "count": 950707,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2227,
+        "count": 1291198,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2023,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "veh",
+    "numerator": {
+      "count": 340,
+      "total": 530,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.836,
+        "count": 4846649,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7773,
+        "count": 4506158,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2023,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "veh",
+    "numerator": {
+      "count": 190,
+      "total": 530,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.164,
+        "count": 950707,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2227,
+        "count": 1291198,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2023,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "asl",
+    "numerator": {
+      "count": 3845,
+      "total": 6647,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.836,
+        "count": 4846649,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7773,
+        "count": 4506158,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2023,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "asl",
+    "numerator": {
+      "count": 2802,
+      "total": 6647,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.164,
+        "count": 950707,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2227,
+        "count": 1291198,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "group": "nationals",
+    "numerator": {
+      "count": 40967,
+      "total": 91018,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8272,
+        "count": 4861738,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7632,
+        "count": 4485870,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -611,7 +3209,7 @@
       "count": 50051,
       "total": 91018,
       "unit": "events",
-      "unknownShare": null,
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
@@ -634,8 +3232,12 @@
     ],
     "sourceId": "es-mir-arrests",
     "caveats": [
+      "es-mossos-solved",
       "es-arrests-events",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -644,11 +3246,12 @@
     "year": 2024,
     "basis": "nationality",
     "group": "africa",
+    "parent": "foreign",
     "numerator": {
       "count": 20117,
       "total": 91018,
       "unit": "events",
-      "unknownShare": null,
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
@@ -663,8 +3266,12 @@
     ],
     "sourceId": "es-mir-arrests",
     "caveats": [
+      "es-mossos-solved",
       "es-arrests-events",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -673,11 +3280,12 @@
     "year": 2024,
     "basis": "nationality",
     "group": "americas",
+    "parent": "foreign",
     "numerator": {
       "count": 14976,
       "total": 91018,
       "unit": "events",
-      "unknownShare": null,
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
@@ -692,8 +3300,12 @@
     ],
     "sourceId": "es-mir-arrests",
     "caveats": [
+      "es-mossos-solved",
       "es-arrests-events",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -702,11 +3314,12 @@
     "year": 2024,
     "basis": "nationality",
     "group": "asia",
+    "parent": "foreign",
     "numerator": {
       "count": 2303,
       "total": 91018,
       "unit": "events",
-      "unknownShare": null,
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
@@ -721,8 +3334,12 @@
     ],
     "sourceId": "es-mir-arrests",
     "caveats": [
+      "es-mossos-solved",
       "es-arrests-events",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -731,11 +3348,12 @@
     "year": 2024,
     "basis": "nationality",
     "group": "europe",
+    "parent": "foreign",
     "numerator": {
       "count": 12444,
       "total": 91018,
       "unit": "events",
-      "unknownShare": null,
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
@@ -750,8 +3368,625 @@
     ],
     "sourceId": "es-mir-arrests",
     "caveats": [
+      "es-mossos-solved",
       "es-arrests-events",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "group": "oceania",
+    "parent": "foreign",
+    "numerator": {
+      "count": 144,
+      "total": 91018,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0002,
+        "count": 1052,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "group": "other",
+    "parent": "foreign",
+    "numerator": {
+      "count": 67,
+      "total": 91018,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0,
+        "count": 118,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "hom",
+    "numerator": {
+      "count": 8,
+      "total": 21,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8272,
+        "count": 4861738,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7632,
+        "count": 4485870,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "hom",
+    "numerator": {
+      "count": 13,
+      "total": 21,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1728,
+        "count": 1015934,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2368,
+        "count": 1391802,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "rob",
+    "numerator": {
+      "count": 811,
+      "total": 3183,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8272,
+        "count": 4861738,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7632,
+        "count": 4485870,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "rob",
+    "numerator": {
+      "count": 2372,
+      "total": 3183,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1728,
+        "count": 1015934,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2368,
+        "count": 1391802,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "bur",
+    "numerator": {
+      "count": 216,
+      "total": 765,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8272,
+        "count": 4861738,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7632,
+        "count": 4485870,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "bur",
+    "numerator": {
+      "count": 549,
+      "total": 765,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1728,
+        "count": 1015934,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2368,
+        "count": 1391802,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "the",
+    "numerator": {
+      "count": 10064,
+      "total": 28779,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8272,
+        "count": 4861738,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7632,
+        "count": 4485870,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "the",
+    "numerator": {
+      "count": 18715,
+      "total": 28779,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1728,
+        "count": 1015934,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2368,
+        "count": 1391802,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "veh",
+    "numerator": {
+      "count": 343,
+      "total": 585,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8272,
+        "count": 4861738,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7632,
+        "count": 4485870,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "veh",
+    "numerator": {
+      "count": 242,
+      "total": 585,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1728,
+        "count": 1015934,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2368,
+        "count": 1391802,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "asl",
+    "numerator": {
+      "count": 4049,
+      "total": 7196,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8272,
+        "count": 4861738,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7632,
+        "count": 4485870,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "asl",
+    "numerator": {
+      "count": 3147,
+      "total": 7196,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1728,
+        "count": 1015934,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2368,
+        "count": 1391802,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "nationals",
+    "numerator": {
+      "count": 42566,
+      "total": 95936,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8196,
+        "count": 4884822,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7496,
+        "count": 4467308,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -764,7 +3999,7 @@
       "count": 53370,
       "total": 95936,
       "unit": "events",
-      "unknownShare": null,
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
@@ -787,8 +4022,12 @@
     ],
     "sourceId": "es-mir-arrests",
     "caveats": [
+      "es-mossos-solved",
       "es-arrests-events",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -797,11 +4036,12 @@
     "year": 2025,
     "basis": "nationality",
     "group": "africa",
+    "parent": "foreign",
     "numerator": {
       "count": 21390,
       "total": 95936,
       "unit": "events",
-      "unknownShare": null,
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
@@ -816,8 +4056,12 @@
     ],
     "sourceId": "es-mir-arrests",
     "caveats": [
+      "es-mossos-solved",
       "es-arrests-events",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -826,11 +4070,12 @@
     "year": 2025,
     "basis": "nationality",
     "group": "americas",
+    "parent": "foreign",
     "numerator": {
       "count": 16824,
       "total": 95936,
       "unit": "events",
-      "unknownShare": null,
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
@@ -845,8 +4090,12 @@
     ],
     "sourceId": "es-mir-arrests",
     "caveats": [
+      "es-mossos-solved",
       "es-arrests-events",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -855,11 +4104,12 @@
     "year": 2025,
     "basis": "nationality",
     "group": "asia",
+    "parent": "foreign",
     "numerator": {
       "count": 2820,
       "total": 95936,
       "unit": "events",
-      "unknownShare": null,
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
@@ -874,8 +4124,12 @@
     ],
     "sourceId": "es-mir-arrests",
     "caveats": [
+      "es-mossos-solved",
       "es-arrests-events",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -884,11 +4138,12 @@
     "year": 2025,
     "basis": "nationality",
     "group": "europe",
+    "parent": "foreign",
     "numerator": {
       "count": 12102,
       "total": 95936,
       "unit": "events",
-      "unknownShare": null,
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
@@ -903,8 +4158,869 @@
     ],
     "sourceId": "es-mir-arrests",
     "caveats": [
+      "es-mossos-solved",
       "es-arrests-events",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "oceania",
+    "parent": "foreign",
+    "numerator": {
+      "count": 138,
+      "total": 95936,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0002,
+        "count": 1227,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "other",
+    "parent": "foreign",
+    "numerator": {
+      "count": 96,
+      "total": 95936,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0,
+        "count": 138,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "hom",
+    "numerator": {
+      "count": 20,
+      "total": 38,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8196,
+        "count": 4884822,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7496,
+        "count": 4467308,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "hom",
+    "numerator": {
+      "count": 18,
+      "total": 38,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1804,
+        "count": 1075119,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2504,
+        "count": 1492633,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "rob",
+    "numerator": {
+      "count": 889,
+      "total": 3382,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8196,
+        "count": 4884822,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7496,
+        "count": 4467308,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "rob",
+    "numerator": {
+      "count": 2493,
+      "total": 3382,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1804,
+        "count": 1075119,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2504,
+        "count": 1492633,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "bur",
+    "numerator": {
+      "count": 231,
+      "total": 757,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8196,
+        "count": 4884822,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7496,
+        "count": 4467308,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "bur",
+    "numerator": {
+      "count": 526,
+      "total": 757,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1804,
+        "count": 1075119,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2504,
+        "count": 1492633,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "the",
+    "numerator": {
+      "count": 11037,
+      "total": 30562,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8196,
+        "count": 4884822,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7496,
+        "count": 4467308,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "the",
+    "numerator": {
+      "count": 19525,
+      "total": 30562,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1804,
+        "count": 1075119,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2504,
+        "count": 1492633,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "veh",
+    "numerator": {
+      "count": 478,
+      "total": 829,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8196,
+        "count": 4884822,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7496,
+        "count": 4467308,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "veh",
+    "numerator": {
+      "count": 351,
+      "total": 829,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1804,
+        "count": 1075119,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2504,
+        "count": 1492633,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "asl",
+    "numerator": {
+      "count": 4215,
+      "total": 7490,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8196,
+        "count": 4884822,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7496,
+        "count": 4467308,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "asl",
+    "numerator": {
+      "count": 3275,
+      "total": 7490,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1804,
+        "count": 1075119,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2504,
+        "count": 1492633,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-mossos-solved",
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2016,
+    "basis": "nationality",
+    "group": "nationals",
+    "numerator": {
+      "count": 26831,
+      "total": 44226,
+      "unit": "offences",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8887,
+        "count": 4863568,
+        "total": 5472926,
+        "year": 2016,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.8454,
+        "count": 4627074,
+        "total": 5472926,
+        "year": 2016,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2016,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+      "count": 17395,
+      "total": 44226,
+      "unit": "offences",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1113,
+        "count": 609358,
+        "total": 5472926,
+        "year": 2016,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.1546,
+        "count": 845852,
+        "total": 5472926,
+        "year": 2016,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2016,
+    "basis": "nationality",
+    "group": "africa",
+    "parent": "foreign",
+    "numerator": {
+      "count": 5165,
+      "total": 44226,
+      "unit": "offences",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0275,
+        "count": 150250,
+        "total": 5472926,
+        "year": 2016,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2016,
+    "basis": "nationality",
+    "group": "americas",
+    "parent": "foreign",
+    "numerator": {
+      "count": 5014,
+      "total": 44226,
+      "unit": "offences",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0312,
+        "count": 170646,
+        "total": 5472926,
+        "year": 2016,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2016,
+    "basis": "nationality",
+    "group": "asia",
+    "parent": "foreign",
+    "numerator": {
+      "count": 1135,
+      "total": 44226,
+      "unit": "offences",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0189,
+        "count": 103215,
+        "total": 5472926,
+        "year": 2016,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2016,
+    "basis": "nationality",
+    "group": "europe",
+    "parent": "foreign",
+    "numerator": {
+      "count": 6075,
+      "total": 44226,
+      "unit": "offences",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0337,
+        "count": 184639,
+        "total": 5472926,
+        "year": 2016,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2016,
+    "basis": "nationality",
+    "group": "oceania",
+    "parent": "foreign",
+    "numerator": {
+      "count": 6,
+      "total": 44226,
+      "unit": "offences",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0001,
+        "count": 563,
+        "total": 5472926,
+        "year": 2016,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2016,
+    "basis": "nationality",
+    "group": "nationals",
+    "numerator": {
+      "count": 19780,
+      "total": 30993,
+      "unit": "people",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8887,
+        "count": 4863568,
+        "total": 5472926,
+        "year": 2016,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.8454,
+        "count": 4627074,
+        "total": 5472926,
+        "year": 2016,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -942,28 +5058,112 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2016,
+    "year": 2017,
+    "basis": "nationality",
+    "group": "nationals",
+    "numerator": {
+      "count": 29501,
+      "total": 48501,
+      "unit": "offences",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8857,
+        "count": 4877712,
+        "total": 5507412,
+        "year": 2017,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.8399,
+        "count": 4625789,
+        "total": 5507412,
+        "year": 2017,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2017,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+      "count": 19000,
+      "total": 48501,
+      "unit": "offences",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1143,
+        "count": 629700,
+        "total": 5507412,
+        "year": 2017,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.1601,
+        "count": 881623,
+        "total": 5507412,
+        "year": 2017,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2017,
     "basis": "nationality",
     "group": "africa",
+    "parent": "foreign",
     "numerator": {
-      "count": 5165,
-      "total": 44226,
-      "unit": "events",
-      "unknownShare": 0.1374,
+      "count": 5505,
+      "total": 48501,
+      "unit": "offences",
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.0275,
-        "count": 150250,
-        "total": 5472926,
-        "year": 2016,
+        "share": 0.027,
+        "count": 148830,
+        "total": 5507412,
+        "year": 2017,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -971,28 +5171,32 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2016,
+    "year": 2017,
     "basis": "nationality",
     "group": "americas",
+    "parent": "foreign",
     "numerator": {
-      "count": 5014,
-      "total": 44226,
-      "unit": "events",
-      "unknownShare": 0.1374,
+      "count": 5391,
+      "total": 48501,
+      "unit": "offences",
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.0312,
-        "count": 170646,
-        "total": 5472926,
-        "year": 2016,
+        "share": 0.0322,
+        "count": 177350,
+        "total": 5507412,
+        "year": 2017,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -1000,28 +5204,32 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2016,
+    "year": 2017,
     "basis": "nationality",
     "group": "asia",
+    "parent": "foreign",
     "numerator": {
-      "count": 1135,
-      "total": 44226,
-      "unit": "events",
-      "unknownShare": 0.1374,
+      "count": 1168,
+      "total": 48501,
+      "unit": "offences",
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.0189,
-        "count": 103215,
-        "total": 5472926,
-        "year": 2016,
+        "share": 0.0198,
+        "count": 109190,
+        "total": 5507412,
+        "year": 2017,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -1029,6 +5237,115 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2017,
+    "basis": "nationality",
+    "group": "europe",
+    "parent": "foreign",
+    "numerator": {
+      "count": 6927,
+      "total": 48501,
+      "unit": "offences",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0352,
+        "count": 193676,
+        "total": 5507412,
+        "year": 2017,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2017,
+    "basis": "nationality",
+    "group": "oceania",
+    "parent": "foreign",
+    "numerator": {
+      "count": 9,
+      "total": 48501,
+      "unit": "offences",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0001,
+        "count": 603,
+        "total": 5507412,
+        "year": 2017,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2017,
+    "basis": "nationality",
+    "group": "nationals",
+    "numerator": {
+      "count": 21287,
+      "total": 32481,
+      "unit": "people",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8857,
+        "count": 4877712,
+        "total": 5507412,
+        "year": 2017,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.8399,
+        "count": 4625789,
+        "total": 5507412,
+        "year": 2017,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -1066,28 +5383,112 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2017,
+    "year": 2018,
+    "basis": "nationality",
+    "group": "nationals",
+    "numerator": {
+      "count": 28536,
+      "total": 49976,
+      "unit": "offences",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8781,
+        "count": 4878832,
+        "total": 5556273,
+        "year": 2018,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.8318,
+        "count": 4621904,
+        "total": 5556273,
+        "year": 2018,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2018,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+      "count": 21440,
+      "total": 49976,
+      "unit": "offences",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1219,
+        "count": 677441,
+        "total": 5556273,
+        "year": 2018,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.1682,
+        "count": 934369,
+        "total": 5556273,
+        "year": 2018,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2018,
     "basis": "nationality",
     "group": "africa",
+    "parent": "foreign",
     "numerator": {
-      "count": 5505,
-      "total": 48501,
-      "unit": "events",
-      "unknownShare": 0.1428,
+      "count": 5716,
+      "total": 49976,
+      "unit": "offences",
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.027,
-        "count": 148830,
-        "total": 5507412,
-        "year": 2017,
+        "share": 0.0277,
+        "count": 153662,
+        "total": 5556273,
+        "year": 2018,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -1095,28 +5496,32 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2017,
+    "year": 2018,
     "basis": "nationality",
     "group": "americas",
+    "parent": "foreign",
     "numerator": {
-      "count": 5391,
-      "total": 48501,
-      "unit": "events",
-      "unknownShare": 0.1428,
+      "count": 5841,
+      "total": 49976,
+      "unit": "offences",
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.0322,
-        "count": 177350,
-        "total": 5507412,
-        "year": 2017,
+        "share": 0.0357,
+        "count": 198162,
+        "total": 5556273,
+        "year": 2018,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -1124,28 +5529,32 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2017,
+    "year": 2018,
     "basis": "nationality",
     "group": "asia",
+    "parent": "foreign",
     "numerator": {
-      "count": 1168,
-      "total": 48501,
-      "unit": "events",
-      "unknownShare": 0.1428,
+      "count": 1169,
+      "total": 49976,
+      "unit": "offences",
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.0198,
-        "count": 109190,
-        "total": 5507412,
-        "year": 2017,
+        "share": 0.0214,
+        "count": 119043,
+        "total": 5556273,
+        "year": 2018,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -1153,6 +5562,115 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2018,
+    "basis": "nationality",
+    "group": "europe",
+    "parent": "foreign",
+    "numerator": {
+      "count": 8711,
+      "total": 49976,
+      "unit": "offences",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0371,
+        "count": 205865,
+        "total": 5556273,
+        "year": 2018,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2018,
+    "basis": "nationality",
+    "group": "oceania",
+    "parent": "foreign",
+    "numerator": {
+      "count": 3,
+      "total": 49976,
+      "unit": "offences",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0001,
+        "count": 647,
+        "total": 5556273,
+        "year": 2018,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2018,
+    "basis": "nationality",
+    "group": "nationals",
+    "numerator": {
+      "count": 20120,
+      "total": 31757,
+      "unit": "people",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8781,
+        "count": 4878832,
+        "total": 5556273,
+        "year": 2018,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.8318,
+        "count": 4621904,
+        "total": 5556273,
+        "year": 2018,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -1190,28 +5708,112 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2018,
+    "year": 2019,
+    "basis": "nationality",
+    "group": "nationals",
+    "numerator": {
+      "count": 28102,
+      "total": 53536,
+      "unit": "offences",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8664,
+        "count": 4871585,
+        "total": 5622704,
+        "year": 2019,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.8196,
+        "count": 4608397,
+        "total": 5622704,
+        "year": 2019,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2019,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+      "count": 25434,
+      "total": 53536,
+      "unit": "offences",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1336,
+        "count": 751119,
+        "total": 5622704,
+        "year": 2019,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.1804,
+        "count": 1014307,
+        "total": 5622704,
+        "year": 2019,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2019,
     "basis": "nationality",
     "group": "africa",
+    "parent": "foreign",
     "numerator": {
-      "count": 5716,
-      "total": 49976,
-      "unit": "events",
-      "unknownShare": 0.1743,
+      "count": 6981,
+      "total": 53536,
+      "unit": "offences",
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.0277,
-        "count": 153662,
-        "total": 5556273,
-        "year": 2018,
+        "share": 0.0291,
+        "count": 163607,
+        "total": 5622704,
+        "year": 2019,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -1219,28 +5821,32 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2018,
+    "year": 2019,
     "basis": "nationality",
     "group": "americas",
+    "parent": "foreign",
     "numerator": {
-      "count": 5841,
-      "total": 49976,
-      "unit": "events",
-      "unknownShare": 0.1743,
+      "count": 7029,
+      "total": 53536,
+      "unit": "offences",
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.0357,
-        "count": 198162,
-        "total": 5556273,
-        "year": 2018,
+        "share": 0.0406,
+        "count": 228148,
+        "total": 5622704,
+        "year": 2019,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -1248,28 +5854,32 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2018,
+    "year": 2019,
     "basis": "nationality",
     "group": "asia",
+    "parent": "foreign",
     "numerator": {
-      "count": 1169,
-      "total": 49976,
-      "unit": "events",
-      "unknownShare": 0.1743,
+      "count": 1122,
+      "total": 53536,
+      "unit": "offences",
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.0214,
-        "count": 119043,
-        "total": 5556273,
-        "year": 2018,
+        "share": 0.0238,
+        "count": 134006,
+        "total": 5622704,
+        "year": 2019,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -1277,6 +5887,115 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2019,
+    "basis": "nationality",
+    "group": "europe",
+    "parent": "foreign",
+    "numerator": {
+      "count": 10293,
+      "total": 53536,
+      "unit": "offences",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0399,
+        "count": 224568,
+        "total": 5622704,
+        "year": 2019,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2019,
+    "basis": "nationality",
+    "group": "oceania",
+    "parent": "foreign",
+    "numerator": {
+      "count": 9,
+      "total": 53536,
+      "unit": "offences",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0001,
+        "count": 704,
+        "total": 5622704,
+        "year": 2019,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2019,
+    "basis": "nationality",
+    "group": "nationals",
+    "numerator": {
+      "count": 19571,
+      "total": 33150,
+      "unit": "people",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8664,
+        "count": 4871585,
+        "total": 5622704,
+        "year": 2019,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.8196,
+        "count": 4608397,
+        "total": 5622704,
+        "year": 2019,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -1314,28 +6033,112 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2019,
+    "year": 2020,
+    "basis": "nationality",
+    "group": "nationals",
+    "numerator": {
+      "count": 21150,
+      "total": 39085,
+      "unit": "offences",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8554,
+        "count": 4867385,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.8074,
+        "count": 4594218,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2020,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+      "count": 17935,
+      "total": 39085,
+      "unit": "offences",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1446,
+        "count": 822986,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.1926,
+        "count": 1096153,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2020,
     "basis": "nationality",
     "group": "africa",
+    "parent": "foreign",
     "numerator": {
-      "count": 6981,
-      "total": 53536,
-      "unit": "events",
-      "unknownShare": 0.1923,
+      "count": 5587,
+      "total": 39085,
+      "unit": "offences",
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.0291,
-        "count": 163607,
-        "total": 5622704,
-        "year": 2019,
+        "share": 0.0309,
+        "count": 175834,
+        "total": 5690371,
+        "year": 2020,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -1343,28 +6146,32 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2019,
+    "year": 2020,
     "basis": "nationality",
     "group": "americas",
+    "parent": "foreign",
     "numerator": {
-      "count": 7029,
-      "total": 53536,
-      "unit": "events",
-      "unknownShare": 0.1923,
+      "count": 5932,
+      "total": 39085,
+      "unit": "offences",
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.0406,
-        "count": 228148,
-        "total": 5622704,
-        "year": 2019,
+        "share": 0.0459,
+        "count": 261324,
+        "total": 5690371,
+        "year": 2020,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -1372,28 +6179,32 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2019,
+    "year": 2020,
     "basis": "nationality",
     "group": "asia",
+    "parent": "foreign",
     "numerator": {
-      "count": 1122,
-      "total": 53536,
-      "unit": "events",
-      "unknownShare": 0.1923,
+      "count": 913,
+      "total": 39085,
+      "unit": "offences",
+      "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.0238,
-        "count": 134006,
-        "total": 5622704,
-        "year": 2019,
+        "share": 0.0258,
+        "count": 146840,
+        "total": 5690371,
+        "year": 2020,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -1401,6 +6212,115 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2020,
+    "basis": "nationality",
+    "group": "europe",
+    "parent": "foreign",
+    "numerator": {
+      "count": 5500,
+      "total": 39085,
+      "unit": "offences",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0418,
+        "count": 238134,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2020,
+    "basis": "nationality",
+    "group": "oceania",
+    "parent": "foreign",
+    "numerator": {
+      "count": 3,
+      "total": 39085,
+      "unit": "offences",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0001,
+        "count": 760,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2020,
+    "basis": "nationality",
+    "group": "nationals",
+    "numerator": {
+      "count": 14850,
+      "total": 25751,
+      "unit": "people",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8554,
+        "count": 4867385,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.8074,
+        "count": 4594218,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -1438,28 +6358,112 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2020,
+    "year": 2021,
+    "basis": "nationality",
+    "group": "nationals",
+    "numerator": {
+      "count": 28771,
+      "total": 48812,
+      "unit": "offences",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8501,
+        "count": 4847689,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7993,
+        "count": 4557972,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2021,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+      "count": 20041,
+      "total": 48812,
+      "unit": "offences",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1499,
+        "count": 854573,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2007,
+        "count": 1144290,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2021,
     "basis": "nationality",
     "group": "africa",
+    "parent": "foreign",
     "numerator": {
-      "count": 5587,
-      "total": 39085,
-      "unit": "events",
+      "count": 7229,
+      "total": 48812,
+      "unit": "offences",
       "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.0309,
-        "count": 175834,
-        "total": 5690371,
-        "year": 2020,
+        "share": 0.0315,
+        "count": 179776,
+        "total": 5702262,
+        "year": 2021,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -1467,28 +6471,32 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2020,
+    "year": 2021,
     "basis": "nationality",
     "group": "americas",
+    "parent": "foreign",
     "numerator": {
-      "count": 5932,
-      "total": 39085,
-      "unit": "events",
+      "count": 6897,
+      "total": 48812,
+      "unit": "offences",
       "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.0459,
-        "count": 261324,
-        "total": 5690371,
-        "year": 2020,
+        "share": 0.0478,
+        "count": 272608,
+        "total": 5702262,
+        "year": 2021,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -1496,28 +6504,32 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2020,
+    "year": 2021,
     "basis": "nationality",
     "group": "asia",
+    "parent": "foreign",
     "numerator": {
-      "count": 913,
-      "total": 39085,
-      "unit": "events",
+      "count": 1105,
+      "total": 48812,
+      "unit": "offences",
       "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.0258,
-        "count": 146840,
-        "total": 5690371,
-        "year": 2020,
+        "share": 0.0268,
+        "count": 152541,
+        "total": 5702262,
+        "year": 2021,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -1525,46 +6537,115 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2020,
+    "year": 2021,
     "basis": "nationality",
-    "group": "eu",
+    "group": "europe",
+    "parent": "foreign",
     "numerator": {
-      "count": 3289,
-      "total": 39085,
-      "unit": "events",
+      "count": 4810,
+      "total": 48812,
+      "unit": "offences",
       "unknownShare": 0,
       "includesNonResidents": true
     },
-    "denominators": [],
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0436,
+        "count": 248743,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
     "sourceId": "es-ine-convictions",
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2020,
+    "year": 2021,
     "basis": "nationality",
-    "group": "rest-of-europe",
+    "group": "oceania",
+    "parent": "foreign",
     "numerator": {
-      "count": 2211,
-      "total": 39085,
-      "unit": "events",
+      "count": 0,
+      "total": 48812,
+      "unit": "offences",
       "unknownShare": 0,
       "includesNonResidents": true
     },
-    "denominators": [],
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0001,
+        "count": 801,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
     "sourceId": "es-ine-convictions",
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2021,
+    "basis": "nationality",
+    "group": "nationals",
+    "numerator": {
+      "count": 19510,
+      "total": 31860,
+      "unit": "people",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8501,
+        "count": 4847689,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7993,
+        "count": 4557972,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -1602,28 +6683,112 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2021,
+    "year": 2022,
+    "basis": "nationality",
+    "group": "nationals",
+    "numerator": {
+      "count": 30237,
+      "total": 52174,
+      "unit": "offences",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8499,
+        "count": 4844199,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7949,
+        "count": 4530498,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2022,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+      "count": 21937,
+      "total": 52174,
+      "unit": "offences",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1501,
+        "count": 855403,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2051,
+        "count": 1169104,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2022,
     "basis": "nationality",
     "group": "africa",
+    "parent": "foreign",
     "numerator": {
-      "count": 7229,
-      "total": 48812,
-      "unit": "events",
+      "count": 8298,
+      "total": 52174,
+      "unit": "offences",
       "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.0315,
-        "count": 179776,
-        "total": 5702262,
-        "year": 2021,
+        "share": 0.0307,
+        "count": 174849,
+        "total": 5699602,
+        "year": 2022,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -1631,28 +6796,32 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2021,
+    "year": 2022,
     "basis": "nationality",
     "group": "americas",
+    "parent": "foreign",
     "numerator": {
-      "count": 6897,
-      "total": 48812,
-      "unit": "events",
+      "count": 7681,
+      "total": 52174,
+      "unit": "offences",
       "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.0478,
-        "count": 272608,
-        "total": 5702262,
-        "year": 2021,
+        "share": 0.0486,
+        "count": 277081,
+        "total": 5699602,
+        "year": 2022,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -1660,28 +6829,32 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2021,
+    "year": 2022,
     "basis": "nationality",
     "group": "asia",
+    "parent": "foreign",
     "numerator": {
-      "count": 1105,
-      "total": 48812,
-      "unit": "events",
+      "count": 1055,
+      "total": 52174,
+      "unit": "offences",
       "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.0268,
-        "count": 152541,
-        "total": 5702262,
-        "year": 2021,
+        "share": 0.0265,
+        "count": 151113,
+        "total": 5699602,
+        "year": 2022,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -1689,28 +6862,32 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2021,
+    "year": 2022,
     "basis": "nationality",
-    "group": "eu",
+    "group": "europe",
+    "parent": "foreign",
     "numerator": {
-      "count": 2996,
-      "total": 48812,
-      "unit": "events",
+      "count": 4901,
+      "total": 52174,
+      "unit": "offences",
       "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.032,
-        "count": 182469,
-        "total": 5702262,
-        "year": 2021,
+        "share": 0.0441,
+        "count": 251473,
+        "total": 5699602,
+        "year": 2022,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -1718,28 +6895,32 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2021,
+    "year": 2022,
     "basis": "nationality",
-    "group": "rest-of-europe",
+    "group": "oceania",
+    "parent": "foreign",
     "numerator": {
-      "count": 1814,
-      "total": 48812,
-      "unit": "events",
+      "count": 2,
+      "total": 52174,
+      "unit": "offences",
       "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.0116,
-        "count": 66274,
-        "total": 5702262,
-        "year": 2021,
+        "share": 0.0001,
+        "count": 776,
+        "total": 5699602,
+        "year": 2022,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -1747,6 +6928,49 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2022,
+    "basis": "nationality",
+    "group": "nationals",
+    "numerator": {
+      "count": 21978,
+      "total": 36340,
+      "unit": "people",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8499,
+        "count": 4844199,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7949,
+        "count": 4530498,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -1784,28 +7008,112 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2022,
+    "year": 2023,
+    "basis": "nationality",
+    "group": "nationals",
+    "numerator": {
+      "count": 28729,
+      "total": 51974,
+      "unit": "offences",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.836,
+        "count": 4846649,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7773,
+        "count": 4506158,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2023,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+      "count": 23245,
+      "total": 51974,
+      "unit": "offences",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.164,
+        "count": 950707,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2227,
+        "count": 1291198,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2023,
     "basis": "nationality",
     "group": "africa",
+    "parent": "foreign",
     "numerator": {
-      "count": 8298,
-      "total": 52174,
-      "unit": "events",
+      "count": 9290,
+      "total": 51974,
+      "unit": "offences",
       "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.0307,
-        "count": 174849,
-        "total": 5699602,
-        "year": 2022,
+        "share": 0.0311,
+        "count": 180174,
+        "total": 5797356,
+        "year": 2023,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -1813,28 +7121,32 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2022,
+    "year": 2023,
     "basis": "nationality",
     "group": "americas",
+    "parent": "foreign",
     "numerator": {
-      "count": 7681,
-      "total": 52174,
-      "unit": "events",
+      "count": 7842,
+      "total": 51974,
+      "unit": "offences",
       "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.0486,
-        "count": 277081,
-        "total": 5699602,
-        "year": 2022,
+        "share": 0.0573,
+        "count": 332112,
+        "total": 5797356,
+        "year": 2023,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -1842,28 +7154,32 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2022,
+    "year": 2023,
     "basis": "nationality",
     "group": "asia",
+    "parent": "foreign",
     "numerator": {
-      "count": 1055,
-      "total": 52174,
-      "unit": "events",
+      "count": 1109,
+      "total": 51974,
+      "unit": "offences",
       "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.0265,
-        "count": 151113,
-        "total": 5699602,
-        "year": 2022,
+        "share": 0.0274,
+        "count": 158911,
+        "total": 5797356,
+        "year": 2023,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -1871,28 +7187,32 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2022,
+    "year": 2023,
     "basis": "nationality",
-    "group": "eu",
+    "group": "europe",
+    "parent": "foreign",
     "numerator": {
-      "count": 3143,
-      "total": 52174,
-      "unit": "events",
+      "count": 5000,
+      "total": 51974,
+      "unit": "offences",
       "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.0324,
-        "count": 184653,
-        "total": 5699602,
-        "year": 2022,
+        "share": 0.048,
+        "count": 278504,
+        "total": 5797356,
+        "year": 2023,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -1900,28 +7220,32 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2022,
+    "year": 2023,
     "basis": "nationality",
-    "group": "rest-of-europe",
+    "group": "oceania",
+    "parent": "foreign",
     "numerator": {
-      "count": 1758,
-      "total": 52174,
-      "unit": "events",
+      "count": 4,
+      "total": 51974,
+      "unit": "offences",
       "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.0117,
-        "count": 66820,
-        "total": 5699602,
-        "year": 2022,
+        "share": 0.0002,
+        "count": 883,
+        "total": 5797356,
+        "year": 2023,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -1929,6 +7253,49 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2023,
+    "basis": "nationality",
+    "group": "nationals",
+    "numerator": {
+      "count": 19679,
+      "total": 34140,
+      "unit": "people",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.836,
+        "count": 4846649,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7773,
+        "count": 4506158,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -1966,28 +7333,112 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2023,
+    "year": 2024,
+    "basis": "nationality",
+    "group": "nationals",
+    "numerator": {
+      "count": 30029,
+      "total": 55947,
+      "unit": "offences",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8272,
+        "count": 4861738,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7632,
+        "count": 4485870,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2024,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+      "count": 25918,
+      "total": 55947,
+      "unit": "offences",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1728,
+        "count": 1015934,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2368,
+        "count": 1391802,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2024,
     "basis": "nationality",
     "group": "africa",
+    "parent": "foreign",
     "numerator": {
-      "count": 9290,
-      "total": 51974,
-      "unit": "events",
+      "count": 10594,
+      "total": 55947,
+      "unit": "offences",
       "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.0311,
-        "count": 180174,
-        "total": 5797356,
-        "year": 2023,
+        "share": 0.0315,
+        "count": 184985,
+        "total": 5877672,
+        "year": 2024,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -1995,28 +7446,32 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2023,
+    "year": 2024,
     "basis": "nationality",
     "group": "americas",
+    "parent": "foreign",
     "numerator": {
-      "count": 7842,
-      "total": 51974,
-      "unit": "events",
+      "count": 8540,
+      "total": 55947,
+      "unit": "offences",
       "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.0573,
-        "count": 332112,
-        "total": 5797356,
-        "year": 2023,
+        "share": 0.0626,
+        "count": 368181,
+        "total": 5877672,
+        "year": 2024,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -2024,28 +7479,32 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2023,
+    "year": 2024,
     "basis": "nationality",
     "group": "asia",
+    "parent": "foreign",
     "numerator": {
-      "count": 1109,
-      "total": 51974,
-      "unit": "events",
+      "count": 1125,
+      "total": 55947,
+      "unit": "offences",
       "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.0274,
-        "count": 158911,
-        "total": 5797356,
-        "year": 2023,
+        "share": 0.0284,
+        "count": 167144,
+        "total": 5877672,
+        "year": 2024,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -2053,28 +7512,32 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2023,
+    "year": 2024,
     "basis": "nationality",
-    "group": "eu",
+    "group": "europe",
+    "parent": "foreign",
     "numerator": {
-      "count": 3031,
-      "total": 51974,
-      "unit": "events",
+      "count": 5656,
+      "total": 55947,
+      "unit": "offences",
       "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.034,
-        "count": 197054,
-        "total": 5797356,
-        "year": 2023,
+        "share": 0.0501,
+        "count": 294454,
+        "total": 5877672,
+        "year": 2024,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -2082,28 +7545,32 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2023,
+    "year": 2024,
     "basis": "nationality",
-    "group": "rest-of-europe",
+    "group": "oceania",
+    "parent": "foreign",
     "numerator": {
-      "count": 1969,
-      "total": 51974,
-      "unit": "events",
+      "count": 3,
+      "total": 55947,
+      "unit": "offences",
       "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.014,
-        "count": 81450,
-        "total": 5797356,
-        "year": 2023,
+        "share": 0.0002,
+        "count": 1052,
+        "total": 5877672,
+        "year": 2024,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -2111,6 +7578,49 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2024,
+    "basis": "nationality",
+    "group": "nationals",
+    "numerator": {
+      "count": 20017,
+      "total": 35131,
+      "unit": "people",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8272,
+        "count": 4861738,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7632,
+        "count": 4485870,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -2148,28 +7658,112 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2024,
+    "year": 2025,
+    "basis": "nationality",
+    "group": "nationals",
+    "numerator": {
+      "count": 29742,
+      "total": 55771,
+      "unit": "offences",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8196,
+        "count": 4884822,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7496,
+        "count": 4467308,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+      "count": 26029,
+      "total": 55771,
+      "unit": "offences",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1804,
+        "count": 1075119,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2504,
+        "count": 1492633,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2025,
     "basis": "nationality",
     "group": "africa",
+    "parent": "foreign",
     "numerator": {
-      "count": 10594,
-      "total": 55947,
-      "unit": "events",
+      "count": 10837,
+      "total": 55771,
+      "unit": "offences",
       "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.0315,
-        "count": 184985,
-        "total": 5877672,
-        "year": 2024,
+        "share": 0.0326,
+        "count": 194534,
+        "total": 5959941,
+        "year": 2025,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -2177,28 +7771,32 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2024,
+    "year": 2025,
     "basis": "nationality",
     "group": "americas",
+    "parent": "foreign",
     "numerator": {
-      "count": 8540,
-      "total": 55947,
-      "unit": "events",
+      "count": 8645,
+      "total": 55771,
+      "unit": "offences",
       "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.0626,
-        "count": 368181,
-        "total": 5877672,
-        "year": 2024,
+        "share": 0.0658,
+        "count": 392276,
+        "total": 5959941,
+        "year": 2025,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -2206,28 +7804,32 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2024,
+    "year": 2025,
     "basis": "nationality",
     "group": "asia",
+    "parent": "foreign",
     "numerator": {
-      "count": 1125,
-      "total": 55947,
-      "unit": "events",
+      "count": 1129,
+      "total": 55771,
+      "unit": "offences",
       "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.0284,
-        "count": 167144,
-        "total": 5877672,
-        "year": 2024,
+        "share": 0.0307,
+        "count": 182909,
+        "total": 5959941,
+        "year": 2025,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -2235,28 +7837,32 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2024,
+    "year": 2025,
     "basis": "nationality",
-    "group": "eu",
+    "group": "europe",
+    "parent": "foreign",
     "numerator": {
-      "count": 3431,
-      "total": 55947,
-      "unit": "events",
+      "count": 5413,
+      "total": 55771,
+      "unit": "offences",
       "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.0351,
-        "count": 206156,
-        "total": 5877672,
-        "year": 2024,
+        "share": 0.051,
+        "count": 304035,
+        "total": 5959941,
+        "year": 2025,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -2264,28 +7870,32 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
   {
     "stage": "convictions",
-    "year": 2024,
+    "year": 2025,
     "basis": "nationality",
-    "group": "rest-of-europe",
+    "group": "oceania",
+    "parent": "foreign",
     "numerator": {
-      "count": 2225,
-      "total": 55947,
-      "unit": "events",
+      "count": 5,
+      "total": 55771,
+      "unit": "offences",
       "unknownShare": 0,
       "includesNonResidents": true
     },
     "denominators": [
       {
         "basis": "nationality",
-        "share": 0.015,
-        "count": 88298,
-        "total": 5877672,
-        "year": 2024,
+        "share": 0.0002,
+        "count": 1227,
+        "total": 5959941,
+        "year": 2025,
         "sourceId": "es-ine-ecp"
       }
     ],
@@ -2293,6 +7903,49 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "nationals",
+    "numerator": {
+      "count": 20020,
+      "total": 35526,
+      "unit": "people",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.8196,
+        "count": 4884822,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.7496,
+        "count": 4467308,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   },
@@ -2330,151 +7983,9 @@
     "caveats": [
       "es-convictions-court",
       "es-who-non-residents",
-      "who-not-adjusted"
-    ]
-  },
-  {
-    "stage": "convictions",
-    "year": 2025,
-    "basis": "nationality",
-    "group": "africa",
-    "numerator": {
-      "count": 10837,
-      "total": 55771,
-      "unit": "events",
-      "unknownShare": 0,
-      "includesNonResidents": true
-    },
-    "denominators": [
-      {
-        "basis": "nationality",
-        "share": 0.0326,
-        "count": 194534,
-        "total": 5959941,
-        "year": 2025,
-        "sourceId": "es-ine-ecp"
-      }
-    ],
-    "sourceId": "es-ine-convictions",
-    "caveats": [
-      "es-convictions-court",
-      "es-who-non-residents",
-      "who-not-adjusted"
-    ]
-  },
-  {
-    "stage": "convictions",
-    "year": 2025,
-    "basis": "nationality",
-    "group": "americas",
-    "numerator": {
-      "count": 8645,
-      "total": 55771,
-      "unit": "events",
-      "unknownShare": 0,
-      "includesNonResidents": true
-    },
-    "denominators": [
-      {
-        "basis": "nationality",
-        "share": 0.0658,
-        "count": 392276,
-        "total": 5959941,
-        "year": 2025,
-        "sourceId": "es-ine-ecp"
-      }
-    ],
-    "sourceId": "es-ine-convictions",
-    "caveats": [
-      "es-convictions-court",
-      "es-who-non-residents",
-      "who-not-adjusted"
-    ]
-  },
-  {
-    "stage": "convictions",
-    "year": 2025,
-    "basis": "nationality",
-    "group": "asia",
-    "numerator": {
-      "count": 1129,
-      "total": 55771,
-      "unit": "events",
-      "unknownShare": 0,
-      "includesNonResidents": true
-    },
-    "denominators": [
-      {
-        "basis": "nationality",
-        "share": 0.0307,
-        "count": 182909,
-        "total": 5959941,
-        "year": 2025,
-        "sourceId": "es-ine-ecp"
-      }
-    ],
-    "sourceId": "es-ine-convictions",
-    "caveats": [
-      "es-convictions-court",
-      "es-who-non-residents",
-      "who-not-adjusted"
-    ]
-  },
-  {
-    "stage": "convictions",
-    "year": 2025,
-    "basis": "nationality",
-    "group": "eu",
-    "numerator": {
-      "count": 3578,
-      "total": 55771,
-      "unit": "events",
-      "unknownShare": 0,
-      "includesNonResidents": true
-    },
-    "denominators": [
-      {
-        "basis": "nationality",
-        "share": 0.0361,
-        "count": 215073,
-        "total": 5959941,
-        "year": 2025,
-        "sourceId": "es-ine-ecp"
-      }
-    ],
-    "sourceId": "es-ine-convictions",
-    "caveats": [
-      "es-convictions-court",
-      "es-who-non-residents",
-      "who-not-adjusted"
-    ]
-  },
-  {
-    "stage": "convictions",
-    "year": 2025,
-    "basis": "nationality",
-    "group": "rest-of-europe",
-    "numerator": {
-      "count": 1835,
-      "total": 55771,
-      "unit": "events",
-      "unknownShare": 0,
-      "includesNonResidents": true
-    },
-    "denominators": [
-      {
-        "basis": "nationality",
-        "share": 0.0149,
-        "count": 88962,
-        "total": 5959941,
-        "year": 2025,
-        "sourceId": "es-ine-ecp"
-      }
-    ],
-    "sourceId": "es-ine-convictions",
-    "caveats": [
-      "es-convictions-court",
-      "es-who-non-residents",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
     ]
   }
