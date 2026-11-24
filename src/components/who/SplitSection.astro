@@ -55,10 +55,12 @@ const panels = plan.splits.map((sp) => {
   const foreign = sp.factors.find((f) => f.group === "foreign");
   const bases = foreign ? [...new Map(foreign.denominators.map((d) => [d.basis, d])).values()] : [];
   bases.sort((a, b) => Number(b.basis === sp.basis) - Number(a.basis === sp.basis));
+  // Shares are of the records with a known basis, as in the bars and rows; the caption says so when some have none.
+  const known = m.unknownShare > 0;
   const summary = local && bases.length > 1
-    ? t.summaryBases(sp.basis, pct(1 - local.share), stageOf[lang][sp.stage], measureName, bases.map((d) => ({ share: pct(d.share), basis: d.basis })))
+    ? t.summaryBases(sp.basis, pct(1 - local.share), stageOf[lang][sp.stage], measureName, bases.map((d) => ({ share: pct(d.share), basis: d.basis })), known)
     : local
-    ? t.summary(sp.basis, pct(1 - local.share), stageOf[lang][sp.stage], measureName, local.resident !== null ? pct(1 - local.resident) : null)
+    ? t.summary(sp.basis, pct(1 - local.share), stageOf[lang][sp.stage], measureName, local.resident !== null ? pct(1 - local.resident) : null, known)
     : `${stageNames[lang][sp.stage]}, ${sp.year}.`;
 
   let insight: { text: string; link?: { href: string; label: string } } | null = null;

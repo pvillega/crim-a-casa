@@ -15,9 +15,11 @@ type WhoStrings = {
   allOffences: string;
   figTitle: (stage: string, measure: string | null, place: string, year: number) => string;
   /** "Foreign nationals are 53.2% of arrests for theft and 18.7% of residents." */
-  summary: (basis: Basis, share: string, stageOf: string, measure: string | null, residents: string | null) => string;
+  summary: (basis: Basis, share: string, stageOf: string, measure: string | null, residents: string | null, known?: boolean) => string;
   /** "Foreign nationals are 28.4% of arrests; they are 23.3% of residents by nationality, or 40.6% by country of birth." */
-  summaryBases: (basis: Basis, share: string, stageOf: string, measure: string | null, residents: { share: string; basis: Basis }[]) => string;
+  summaryBases: (basis: Basis, share: string, stageOf: string, measure: string | null, residents: { share: string; basis: Basis }[], known?: boolean) => string;
+  /** After the stage, where some records have no basis recorded: "with a known nationality". */
+  known: Record<Basis, string>;
   notSeparated: (share: string) => string;
   swiss: (share: string) => string;
   swissLink: string;
@@ -39,6 +41,12 @@ type WhoStrings = {
 
 const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
+const KNOWN: Record<Locale, Record<Basis, string>> = {
+  ca: { nationality: "amb la nacionalitat coneguda", residence: "amb la residència coneguda", birth: "amb el país de naixement conegut", background: "amb l'origen conegut" },
+  es: { nationality: "con la nacionalidad conocida", residence: "con la residencia conocida", birth: "con el país de nacimiento conocido", background: "con el origen conocido" },
+  en: { nationality: "with a known nationality", residence: "with a known residence status", birth: "with a known country of birth", background: "with a known background" },
+};
+
 export const who: Record<Locale, WhoStrings> = {
   ca: {
     title: (place) => `Qui es compta: ${place}`,
@@ -49,12 +57,13 @@ export const who: Record<Locale, WhoStrings> = {
     offence: "Delicte",
     allOffences: "Tots",
     figTitle: (stage, measure, place, year) => `${stage}${measure ? ` per ${lower(measure)}` : ""} · ${place}, ${year}`,
-    summary: (basis, share, stageOf, measure, residents) =>
-      `${{ nationality: "Els estrangers són", residence: "Els estrangers són", birth: "Les persones nascudes a l'estranger són", background: "Les persones d'origen migratori són" }[basis]} el ${share} ${stageOf}${measure ? ` per ${lower(measure)}` : ""}${residents ? ` i el ${residents} dels residents` : ""}.`,
-    summaryBases: (basis, share, stageOf, measure, residents) => {
+    known: KNOWN.ca,
+    summary: (basis, share, stageOf, measure, residents, known) =>
+      `${{ nationality: "Els estrangers són", residence: "Els estrangers són", birth: "Les persones nascudes a l'estranger són", background: "Les persones d'origen migratori són" }[basis]} el ${share} ${stageOf}${measure ? ` per ${lower(measure)}` : ""}${known ? ` ${KNOWN.ca[basis]}` : ""}${residents ? ` i el ${residents} dels residents` : ""}.`,
+    summaryBases: (basis, share, stageOf, measure, residents, known) => {
       const by = { nationality: "per nacionalitat", residence: "per residència", birth: "per país de naixement", background: "per origen" };
       const [first, ...rest] = residents;
-      return `${{ nationality: "Els estrangers són", residence: "Els estrangers són", birth: "Les persones nascudes a l'estranger són", background: "Les persones d'origen migratori són" }[basis]} el ${share} ${stageOf}${measure ? ` per ${lower(measure)}` : ""}; són el ${first.share} dels residents ${by[first.basis]}${rest.map((r) => `, o el ${r.share} ${by[r.basis]}`).join("")}.`;
+      return `${{ nationality: "Els estrangers són", residence: "Els estrangers són", birth: "Les persones nascudes a l'estranger són", background: "Les persones d'origen migratori són" }[basis]} el ${share} ${stageOf}${measure ? ` per ${lower(measure)}` : ""}${known ? ` ${KNOWN.ca[basis]}` : ""}; són el ${first.share} dels residents ${by[first.basis]}${rest.map((r) => `, o el ${r.share} ${by[r.basis]}`).join("")}.`;
     },
     notSeparated: (share) => `La font només registra la nacionalitat, així que aquest ${share} barreja residents, turistes i persones no empadronades.`,
     swiss: (share) => `A Suïssa, on es compten per separat, el ${share} de totes les persones investigades no hi resideixen.`,
@@ -87,12 +96,13 @@ export const who: Record<Locale, WhoStrings> = {
     offence: "Delito",
     allOffences: "Todos",
     figTitle: (stage, measure, place, year) => `${stage}${measure ? ` por ${lower(measure)}` : ""} · ${place}, ${year}`,
-    summary: (basis, share, stageOf, measure, residents) =>
-      `${{ nationality: "Los extranjeros son", residence: "Los extranjeros son", birth: "Las personas nacidas en el extranjero son", background: "Las personas de origen migratorio son" }[basis]} el ${share} ${stageOf}${measure ? ` por ${lower(measure)}` : ""}${residents ? ` y el ${residents} de los residentes` : ""}.`,
-    summaryBases: (basis, share, stageOf, measure, residents) => {
+    known: KNOWN.es,
+    summary: (basis, share, stageOf, measure, residents, known) =>
+      `${{ nationality: "Los extranjeros son", residence: "Los extranjeros son", birth: "Las personas nacidas en el extranjero son", background: "Las personas de origen migratorio son" }[basis]} el ${share} ${stageOf}${measure ? ` por ${lower(measure)}` : ""}${known ? ` ${KNOWN.es[basis]}` : ""}${residents ? ` y el ${residents} de los residentes` : ""}.`,
+    summaryBases: (basis, share, stageOf, measure, residents, known) => {
       const by = { nationality: "por nacionalidad", residence: "por residencia", birth: "por país de nacimiento", background: "por origen" };
       const [first, ...rest] = residents;
-      return `${{ nationality: "Los extranjeros son", residence: "Los extranjeros son", birth: "Las personas nacidas en el extranjero son", background: "Las personas de origen migratorio son" }[basis]} el ${share} ${stageOf}${measure ? ` por ${lower(measure)}` : ""}; son el ${first.share} de los residentes ${by[first.basis]}${rest.map((r) => `, o el ${r.share} ${by[r.basis]}`).join("")}.`;
+      return `${{ nationality: "Los extranjeros son", residence: "Los extranjeros son", birth: "Las personas nacidas en el extranjero son", background: "Las personas de origen migratorio son" }[basis]} el ${share} ${stageOf}${measure ? ` por ${lower(measure)}` : ""}${known ? ` ${KNOWN.es[basis]}` : ""}; son el ${first.share} de los residentes ${by[first.basis]}${rest.map((r) => `, o el ${r.share} ${by[r.basis]}`).join("")}.`;
     },
     notSeparated: (share) => `La fuente solo registra la nacionalidad, así que este ${share} mezcla residentes, turistas y personas no empadronadas.`,
     swiss: (share) => `En Suiza, donde se cuentan por separado, el ${share} de todas las personas investigadas no residen allí.`,
@@ -125,12 +135,13 @@ export const who: Record<Locale, WhoStrings> = {
     offence: "Offence",
     allOffences: "All",
     figTitle: (stage, measure, place, year) => `${stage}${measure ? ` for ${lower(measure)}` : ""} · ${place}, ${year}`,
-    summary: (basis, share, stageOf, measure, residents) =>
-      `${{ nationality: "Foreign nationals are", residence: "Foreign nationals are", birth: "People born abroad are", background: "People with a migration background are" }[basis]} ${share} ${stageOf}${measure ? ` for ${lower(measure)}` : ""}${residents ? ` and ${residents} of residents` : ""}.`,
-    summaryBases: (basis, share, stageOf, measure, residents) => {
+    known: KNOWN.en,
+    summary: (basis, share, stageOf, measure, residents, known) =>
+      `${{ nationality: "Foreign nationals are", residence: "Foreign nationals are", birth: "People born abroad are", background: "People with a migration background are" }[basis]} ${share} ${stageOf}${measure ? ` for ${lower(measure)}` : ""}${known ? ` ${KNOWN.en[basis]}` : ""}${residents ? ` and ${residents} of residents` : ""}.`,
+    summaryBases: (basis, share, stageOf, measure, residents, known) => {
       const by = { nationality: "by nationality", residence: "by residence", birth: "by country of birth", background: "by background" };
       const [first, ...rest] = residents;
-      return `${{ nationality: "Foreign nationals are", residence: "Foreign nationals are", birth: "People born abroad are", background: "People with a migration background are" }[basis]} ${share} ${stageOf}${measure ? ` for ${lower(measure)}` : ""}; they are ${first.share} of residents ${by[first.basis]}${rest.map((r) => `, or ${r.share} ${by[r.basis]}`).join("")}.`;
+      return `${{ nationality: "Foreign nationals are", residence: "Foreign nationals are", birth: "People born abroad are", background: "People with a migration background are" }[basis]} ${share} ${stageOf}${measure ? ` for ${lower(measure)}` : ""}${known ? ` ${KNOWN.en[basis]}` : ""}; they are ${first.share} of residents ${by[first.basis]}${rest.map((r) => `, or ${r.share} ${by[r.basis]}`).join("")}.`;
     },
     notSeparated: (share) => `The source records nationality only, so this ${share} mixes residents, tourists and people not registered as residents.`,
     swiss: (share) => `In Switzerland, where they are counted separately, ${share} of all suspects do not live there.`,
