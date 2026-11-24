@@ -131,6 +131,8 @@ test("duel maps share one scale, never mix sources, and credit their licences", 
   assert.equal(bcn.input.max, vie.input.max);
   assert.equal(bcn.input.plane?.value, rates[1]);
   assert.equal(vie.credit, "© OpenStreetMap contributors");
+  const zh = duelShare(data, "en", "es-barcelona", "ch-zurich", "rob")!;
+  assert.equal(zh.card.maps![1].credit, "Federal Office of Topography swisstopo");
   assert.match(bcn.credit!, /Ajuntament de Barcelona.*CC BY 4\.0/);
   // Catalonia's provinces have Balance figures like the duel, so they keep their own rates.
   const l = duelShare(data, "en", CAT, "gb-greater-london", "bur")!;
