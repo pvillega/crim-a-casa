@@ -137,6 +137,22 @@ write("san_antonio_sapd_offenses_by_year_nibrs.csv", ["year", "nibrs_crime_again
                  "f36bb931-8fb4-481c-83d9-a3589108bb20/download/pubsafedash_offenses.csv",
                  lambda r: (r["Report_Date"][:4], r["NIBRS_Crime_Against"], r["NIBRS_Group"], r["NIBRS_Code_Name"])))
 
+# --- San Diego: SDPD NIBRS offenses, yearly CSVs (one row per countable offense, 2020 on) ----
+rows = []
+for y in range(2020, 2027):
+    rows += csv_counts(f"https://seshat.datasd.org/police_nibrs/pd_nibrs_{y}_datasd.csv",
+                       lambda r: (r["year"], r["crime_against"], r["ibr_offense"], r["ibr_offense_description"],
+                                  r["violent_crime"], r["property_crime"]))
+write("san_diego_sdpd_nibrs_offenses_by_year.csv",
+      ["year", "crime_against", "ibr_offense", "ibr_offense_description", "fbi_violent", "fbi_property", "offenses"], rows)
+
+# --- Dallas: DPD Police Incidents (one row per offense and victim; sex offenses withheld) ----
+write("dallas_dpd_incidents_by_year_nibrs.csv",
+      ["year", "nibrs_crimeagainst", "nibrs_code", "nibrs_crime", "rows"],
+      socrata_table("", "www.dallasopendata.com", "qv6i-rri7",
+                    [("year", "year1"), ("nibrs_crimeagainst", "nibrs_crimeagainst"), ("nibrs_code", "nibrs_code"),
+                     ("nibrs_crime", "nibrs_crime")], "year1 >= '2014'"))
+
 # --- Real-Time Crime Index: standardized monthly FBI Part I counts -----------------
 keep = {"New York City,NY", "Chicago,IL", "Los Angeles,CA", "Houston,TX", "Philadelphia,PA", "San Francisco,CA",
         "Phoenix,AZ", "San Antonio,TX", "San Diego,CA", "Dallas,TX", "Full Sample,Nationwide", "Agencies of 1M+,Nationwide"}
