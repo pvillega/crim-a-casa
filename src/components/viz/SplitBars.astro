@@ -225,6 +225,11 @@ const ariaBar = (label: string, rows: SplitRow[], pick: (r: SplitRow) => number)
     .split:has(> .rows) {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
+    /* The rows run longer than the bars; the bars stay in view beside them. */
+    .split:has(> .rows) > .bars {
+      position: sticky;
+      top: 12px;
+    }
     .tags,
     .split > cc-lift {
       grid-column: 1 / -1;
@@ -373,6 +378,7 @@ const ariaBar = (label: string, rows: SplitRow[], pick: (r: SplitRow) => number)
   }
   .none p {
     margin: 0;
+    max-width: var(--measure);
     color: var(--dim);
     font-size: var(--fs-2);
   }
