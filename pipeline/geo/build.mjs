@@ -193,7 +193,12 @@ const only = (features, id) => features.filter((f) => f.properties.id === id);
 // Each map lists its areas (parts, or the region itself), optional town points, and the attribution sources it uses.
 const maps = {
   "es-catalonia": { areas: provinces, towns, sources: ["icgc"] },
-  "es-barcelona-province": { areas: only(provinces, "es-barcelona-province"), sources: ["icgc"] },
+  ...Object.fromEntries(
+    Object.entries(provinceIds).map(([code, id]) => [
+      id,
+      { areas: only(provinces, id), towns: towns.filter((t) => t.properties.ine.startsWith(code)), sources: ["icgc"] },
+    ]),
+  ),
   "es-barcelona": { areas: districts, sources: ["bcn"] },
   "gb-greater-london": { areas: boroughs.map(strip), sources: ["ons"] },
   "gb-outer-london": { areas: outer.map(strip), sources: ["ons"] },

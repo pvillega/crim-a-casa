@@ -16,6 +16,7 @@ import {
   observationsFromCounts,
   padron,
   lastYear,
+  townAssault,
   years,
   type BalancePlace,
 } from "./recorded.ts";
@@ -36,7 +37,7 @@ function region(r: Omit<Region, "population" | "featureId">, population: Map<num
   populationOf.set(r.id, population);
 }
 
-// Home regions. Every home region has a map (WP5 draws Barcelona province as an outline with its towns).
+// Home regions. Every home region has a map.
 region(
   {
     id: "es-catalonia",
@@ -58,18 +59,19 @@ const provinces = [
   { code: "25", key: "lleida", name: "Lleida" },
   { code: "43", key: "tarragona", name: "Tarragona" },
 ];
+// Every province is a home region with its own map (outline and town columns), so each has a Region page.
+// Only Barcelona has a size tier: the others have no region of their size abroad to pair with.
 for (const p of provinces) {
-  const home = p.key === "barcelona";
   region(
     {
       id: `es-${p.key}-province`,
-      tier: home ? "M" : "none",
-      role: home ? "home" : "part",
+      tier: p.key === "barcelona" ? "M" : "none",
+      role: "home",
       parent: "es-catalonia",
       country: "ES",
       name: { ca: `Província de ${p.name}`, es: `Provincia de ${p.name}`, en: `${p.name} province` },
       slug: { ca: `provincia-de-${p.key}`, es: `provincia-de-${p.key}`, en: `${p.key}-province` },
-      map: home ? "es-barcelona-province" : null,
+      map: `es-${p.key}-province`,
     },
     popSeries(p.code),
     "es-ine-padron",
@@ -250,6 +252,20 @@ expected.push(
   ["Barcelona province robberies recorded 2025", observations.get("es-barcelona-province")!.find((o) => o.family === "es-balance" && o.measure === "rob" && o.period.year === 2025)!.count, 22034],
   ["Foreign residents 2025: Catalonia less the four provinces", foreignResidents("es-catalonia") - provinceIds.reduce((s, id) => s + foreignResidents(id), 0), 0],
 );
+// The breaks in the Catalan municipal assault series (see townAssault in recorded.ts).
+const assault = (id: string) =>
+  observations.get(id)!.filter((o) => o.family === "es-balance" && o.measure === "asl" && [2016, 2017, 2019, 2020].includes(o.period.year)).map((o) => [o.period.year, o.count, o.flags.join()]);
+expected.push(
+  ["Barcelona city assault with breaks", assault("es-barcelona"), [[2016, 17, ""], [2017, 3650, "series-break"], [2019, 729, "series-break"], [2020, 483, ""]]],
+  ["Badalona assault with breaks", assault("es-badalona"), [[2016, 1, ""], [2017, 395, "series-break"], [2019, 107, "series-break"], [2020, 89, ""]]],
+);
+// From the last break on, a province's towns never add up to more assaults than the province.
+for (const p of provinces)
+  for (const year of years.filter((y) => y >= townAssault.breaks.at(-1)!)) {
+    const count = (id: string) => observations.get(id)?.find((o) => o.family === "es-balance" && o.measure === "asl" && o.period.year === year)?.count ?? 0;
+    const towns = municipalities.filter((m) => m.code.startsWith(p.code)).reduce((s, m) => s + count(municipalityId.get(m.code)!), 0);
+    if (towns > count(`es-${p.key}-province`)) throw new Error(`${p.name} ${year}: towns record ${towns} assaults, the province ${count(`es-${p.key}-province`)}`);
+  }
 for (const [what, got, want] of expected)
   if (JSON.stringify(got) !== JSON.stringify(want)) throw new Error(`${what}: got ${JSON.stringify(got)}, design says ${JSON.stringify(want)}`);
 console.log("design figures reproduce");

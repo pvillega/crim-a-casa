@@ -592,8 +592,12 @@
     "sourceId": "es-mir-balance",
     "family": "es-balance",
     "provisional": false,
-    "flags": [],
-    "caveats": []
+    "flags": [
+      "series-break"
+    ],
+    "caveats": [
+      "es-balance-town-assault-break"
+    ]
   },
   {
     "measure": "asl",

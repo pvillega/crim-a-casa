@@ -1,7 +1,7 @@
 {
   "id": "es-girona-province",
   "tier": "none",
-  "role": "part",
+  "role": "home",
   "parent": "es-catalonia",
   "country": "ES",
   "name": {
@@ -14,7 +14,7 @@
     "es": "provincia-de-girona",
     "en": "girona-province"
   },
-  "map": null,
+  "map": "es-girona-province",
   "population": [
     {
       "year": 2016,

@@ -23,6 +23,17 @@ const balanceLabels: [MeasureId, RegExp][] = [
 ];
 const measureOf = (label: string) => balanceLabels.find(([, re]) => re.test(label))?.[0];
 
+/**
+ * Assault in the Catalan municipal rows of the Balance is on three bases. The 2016 figures miss almost every case
+ * (Barcelona city 17, Barcelona province 2,101); the 2017 and 2018 figures count more than the province that holds
+ * them (Barcelona city 3,650 in 2017, the province 2,796); from 2019 the towns fit inside their province. The
+ * Ministry restated 2019 on the current basis in its 2022 file (Barcelona city 729, not 3,292) and 2020 in its 2021
+ * file, but never 2016 to 2018. No other offence, no provincial or regional row and no town outside Catalonia shows
+ * this. `breaks` are the first years of each new basis, and every year up to the last break carries the caveat; `restated`
+ * maps a year to the file that restated it.
+ */
+export const townAssault = { breaks: [2017, 2019], restated: { 2019: 2022 } as Record<number, number> };
+
 /** A place in the Balance: which file level, and how its geography cell is matched. */
 export type BalancePlace = { id: string; level: "ccaa" | "provincias" | "municipios"; match: (geo: string) => boolean };
 
@@ -52,8 +63,10 @@ function readBalance(places: BalancePlace[]): { counts: Counts; provisional: (ke
           if (!place.match(geo)) continue;
           const key = `${place.id}:${measure}:${year}`;
           const prev = fromFile.get(key);
-          // Prefer the file of year + 1 (consolidated); otherwise the latest file that has the year.
-          if (prev !== undefined && (prev === year + 1 || fileYear > year + 1)) continue;
+          // Prefer the file of year + 1 (consolidated); otherwise the latest file that has the year. A restatement
+          // onto a later basis replaces a figure the series already has.
+          const restatement = prev !== undefined && level === "municipios" && measure === "asl" && fileYear === townAssault.restated[year];
+          if (prev !== undefined && !restatement && (prev === year + 1 || fileYear > year + 1)) continue;
           fromFile.set(key, fileYear);
           const byMeasure = counts.get(place.id)!;
           if (!byMeasure.has(measure)) byMeasure.set(measure, new Map());
@@ -101,11 +114,18 @@ export function balanceObservations(places: BalancePlace[], population: (id: str
   for (const place of places) {
     result.set(
       place.id,
-      observationsFromCounts(counts.get(place.id)!, population(place.id), { sourceId: "es-mir-balance", family: "es-balance" }, (measure, year) =>
-        provisional(`${place.id}:${measure}:${year}`)
-          ? { provisional: true, flags: [], caveats: ["es-balance-provisional"] }
-          : { provisional: false, flags: [], caveats: [] },
-      ),
+      observationsFromCounts(counts.get(place.id)!, population(place.id), { sourceId: "es-mir-balance", family: "es-balance" }, (measure, year) => {
+        const isProvisional = provisional(`${place.id}:${measure}:${year}`);
+        const town = place.level === "municipios" && measure === "asl";
+        return {
+          provisional: isProvisional,
+          flags: town && townAssault.breaks.includes(year) ? ["series-break"] : [],
+          caveats: [
+            ...(isProvisional ? ["es-balance-provisional"] : []),
+            ...(town && year <= townAssault.breaks.at(-1)! ? ["es-balance-town-assault-break"] : []),
+          ],
+        };
+      }),
     );
   }
   return result;

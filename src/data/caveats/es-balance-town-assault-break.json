@@ -1,0 +1,14 @@
+{
+  "severity": "strong",
+  "short": {
+    "ca": "Les lesions dels municipis catalans canvien de base: el 2016 hi falten gairebé tots els casos i el 2017–2018 en sumen massa.",
+    "es": "Las lesiones de los municipios catalanes cambian de base: en 2016 faltan casi todos los casos y en 2017–2018 suman de más.",
+    "en": "Assault counts for Catalan towns change basis: 2016 misses almost every case and 2017–2018 count too many."
+  },
+  "long": {
+    "ca": "Al Balanç del Ministeri de l'Interior, les lesions dels municipis catalans tenen tres bases diferents. Les xifres del 2016 deixen fora gairebé tots els casos (Barcelona ciutat 17, davant de 2.101 a la província). Les del 2017 i el 2018 sumen més que la província que les conté (Barcelona ciutat 3.650 el 2017, la província 2.796). Des del 2019 els municipis caben dins de la seva província: el Ministeri va refer el 2019 amb aquesta base al Balanç del 2022 (Barcelona ciutat 729 en lloc de 3.292). El Ministeri no ha publicat cap nota sobre el canvi. No afecta les altres infraccions, les xifres de Catalunya i de les províncies ni els municipis de fora de Catalunya. Els gràfics tallen la línia el 2017 i el 2019 i no donen cap variació a través d'aquests anys.",
+    "es": "En el Balance del Ministerio del Interior, las lesiones de los municipios catalanes tienen tres bases distintas. Las cifras de 2016 dejan fuera casi todos los casos (Barcelona ciudad 17, frente a 2.101 en la provincia). Las de 2017 y 2018 suman más que la provincia que las contiene (Barcelona ciudad 3.650 en 2017, la provincia 2.796). Desde 2019 los municipios caben dentro de su provincia: el Ministerio rehízo 2019 con esta base en el Balance de 2022 (Barcelona ciudad 729 en lugar de 3.292). El Ministerio no ha publicado ninguna nota sobre el cambio. No afecta a las demás infracciones, a las cifras de Cataluña y de las provincias ni a los municipios de fuera de Cataluña. Los gráficos cortan la línea en 2017 y 2019 y no dan ninguna variación a través de esos años.",
+    "en": "In the Ministry of the Interior's Balance, assault counts for Catalan towns are on three different bases. The 2016 figures leave out almost every case (Barcelona city 17, against 2,101 in the province). The 2017 and 2018 figures add up to more than the province that contains them (Barcelona city 3,650 in 2017, the province 2,796). From 2019 the towns fit inside their province: the Ministry restated 2019 on this basis in its 2022 Balance (Barcelona city 729 instead of 3,292). The Ministry has published no note on the change. Other offences, the figures for Catalonia and its provinces, and towns outside Catalonia are not affected. Charts break the line at 2017 and 2019 and give no change across those years."
+  },
+  "link": "https://estadisticasdecriminalidad.ses.mir.es/publico/portalestadistico/balances"
+}

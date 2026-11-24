@@ -1,7 +1,7 @@
 {
   "id": "es-lleida-province",
   "tier": "none",
-  "role": "part",
+  "role": "home",
   "parent": "es-catalonia",
   "country": "ES",
   "name": {
@@ -14,7 +14,7 @@
     "es": "provincia-de-lleida",
     "en": "lleida-province"
   },
-  "map": null,
+  "map": "es-lleida-province",
   "population": [
     {
       "year": 2016,

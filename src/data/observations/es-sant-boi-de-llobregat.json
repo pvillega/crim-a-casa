@@ -833,7 +833,9 @@
     "family": "es-balance",
     "provisional": false,
     "flags": [],
-    "caveats": []
+    "caveats": [
+      "es-balance-town-assault-break"
+    ]
   },
   {
     "measure": "asl",
@@ -848,8 +850,12 @@
     "sourceId": "es-mir-balance",
     "family": "es-balance",
     "provisional": false,
-    "flags": [],
-    "caveats": []
+    "flags": [
+      "series-break"
+    ],
+    "caveats": [
+      "es-balance-town-assault-break"
+    ]
   },
   {
     "measure": "asl",
@@ -865,7 +871,9 @@
     "family": "es-balance",
     "provisional": false,
     "flags": [],
-    "caveats": []
+    "caveats": [
+      "es-balance-town-assault-break"
+    ]
   },
   {
     "measure": "asl",
@@ -874,14 +882,18 @@
       "kind": "calendar",
       "end": "2019-12-31"
     },
-    "count": 136,
+    "count": 29,
     "population": 83605,
-    "rate": 162.67,
+    "rate": 34.69,
     "sourceId": "es-mir-balance",
     "family": "es-balance",
     "provisional": false,
-    "flags": [],
-    "caveats": []
+    "flags": [
+      "series-break"
+    ],
+    "caveats": [
+      "es-balance-town-assault-break"
+    ]
   },
   {
     "measure": "asl",

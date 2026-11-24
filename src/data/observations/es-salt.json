@@ -673,7 +673,9 @@
     "family": "es-balance",
     "provisional": false,
     "flags": [],
-    "caveats": []
+    "caveats": [
+      "es-balance-town-assault-break"
+    ]
   },
   {
     "measure": "asl",
@@ -682,14 +684,18 @@
       "kind": "calendar",
       "end": "2019-12-31"
     },
-    "count": 59,
+    "count": 15,
     "population": 31362,
-    "rate": 188.13,
+    "rate": 47.83,
     "sourceId": "es-mir-balance",
     "family": "es-balance",
     "provisional": false,
-    "flags": [],
-    "caveats": []
+    "flags": [
+      "series-break"
+    ],
+    "caveats": [
+      "es-balance-town-assault-break"
+    ]
   },
   {
     "measure": "asl",
