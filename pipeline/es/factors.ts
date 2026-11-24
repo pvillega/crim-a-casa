@@ -1,7 +1,7 @@
 // Who pages: the split of Spanish nationals and foreign nationals at each justice stage, on the
-// nationality basis, for Catalonia and Barcelona province. Arrests (Ministry of the Interior), convictions
-// (INE) and prison (Idescat), against residents by nationality (INE Estadística Continua de Población;
-// Idescat for single countries in Catalonia) and by country of birth.
+// nationality basis, for Catalonia and its four provinces. Arrests (Ministry of the Interior), convictions
+// (INE) and prison (Idescat, Catalonia only), against residents by nationality (INE Estadística Continua
+// de Población; Idescat for single countries) and by country of birth.
 //
 // A split is the entries sharing stage, year, basis, measure and unit. `nationals` and `foreign` add up
 // to the total less the unknown share; continents have parent `foreign`, countries their continent.
@@ -12,7 +12,17 @@ const firstYear = 2016;
 const share = (n: number, total: number) => round(n / total, 4);
 type Denominator = Factor["denominators"][number];
 type Numerator = NonNullable<Factor["numerator"]>;
-type Place = "es-catalonia" | "es-barcelona-province";
+// Each place's codes: INE geography label, Ministry geography label, Idescat file key.
+const places = {
+  "es-catalonia": { ine: "09 Cataluña", mir: "CATALUÑA", idescat: "catalunya" },
+  "es-barcelona-province": { ine: "08 Barcelona", mir: "Barcelona", idescat: "barcelona" },
+  "es-girona-province": { ine: "17 Girona", mir: "Girona", idescat: "girona" },
+  "es-lleida-province": { ine: "25 Lleida", mir: "Lleida", idescat: "lleida" },
+  "es-tarragona-province": { ine: "43 Tarragona", mir: "Tarragona", idescat: "tarragona" },
+} as const;
+type Place = keyof typeof places;
+const placeIds = Object.keys(places) as Place[];
+const isProvince = (place: Place) => place !== "es-catalonia";
 
 const continents = ["africa", "americas", "asia", "europe", "oceania", "other"] as const;
 type Continent = (typeof continents)[number];
@@ -37,11 +47,8 @@ type Pop = { total: number; byNationality: Map<string, number>; bornAbroad: numb
 
 /** Residents on 1 January by nationality group and country of birth, per place and year. */
 function residents(): Map<Place, Map<number, Pop>> {
-  const out = new Map<Place, Map<number, Pop>>([
-    ["es-catalonia", new Map()],
-    ["es-barcelona-province", new Map()],
-  ]);
-  const geoOf = (g: string): Place | null => (g === "09 Cataluña" ? "es-catalonia" : g === "08 Barcelona" ? "es-barcelona-province" : null);
+  const out = new Map<Place, Map<number, Pop>>(placeIds.map((p) => [p, new Map()]));
+  const geoOf = (g: string): Place | null => placeIds.find((p) => places[p].ine === g) ?? null;
   const at = (place: Place, year: number) => {
     const byYear = out.get(place)!;
     if (!byYear.has(year)) byYear.set(year, { total: 0, byNationality: new Map(), bornAbroad: null, bornInSpain: null });
@@ -78,11 +85,14 @@ function residents(): Map<Place, Map<number, Pop>> {
   return out;
 }
 
-/** Foreign residents of Catalonia by country (Idescat, 1 January), keyed by Idescat's Catalan name. */
-function idescatCountries(year: number): Map<string, number> | null {
+/**
+ * Foreign residents by country (Idescat, 1 January), keyed by Idescat's Catalan name. Idescat publishes
+ * no provincial figures for 2024, so those years have no file.
+ */
+function idescatCountries(place: Place, year: number): Map<string, number> | null {
   let text: string;
   try {
-    text = readRaw(`population_nationality/idescat_poblacio_estrangera_per_pais_catalunya_${year}.csv`, "latin1");
+    text = readRaw(`population_nationality/idescat_poblacio_estrangera_per_pais_${places[place].idescat}_${year}.csv`, "latin1");
   } catch {
     return null;
   }
@@ -213,8 +223,8 @@ const allOffences = "TOTAL INFRACCIONES PENALES";
  * enter these series only in 2020, so earlier years are left out.
  */
 function arrests(place: Place, pops: Map<number, Pop>): Factor[] {
-  const [geo, all, foreign, byNat] =
-    place === "es-catalonia" ? ["CATALUÑA", "03001", "03005", "03007"] : ["Barcelona", "03002", "03006", "03008"];
+  const geo = places[place].mir;
+  const [all, foreign, byNat] = isProvince(place) ? ["03002", "03006", "03008"] : ["03001", "03005", "03007"];
   const labels = new Map<string, MeasureId | "all">([[allOffences, "all"], ...arrestMeasures.map(([m, l]) => [l, m] as [string, MeasureId])]);
   const totals = new Map<string, number>(); // `${measure}:${year}`
   const foreigners = new Map<string, number>();
@@ -230,8 +240,7 @@ function arrests(place: Place, pops: Map<number, Pop>): Factor[] {
   const countryOf = new Map(mirCountries.map((c) => [c[0], c[1]]));
   for (const [g, label, sex, year, value] of semicolonRows(`mir_series/${byNat}.csv.gz`)) {
     if (g !== geo || sex !== "Ambos sexos") continue;
-    // Single countries only for Catalonia, where Idescat publishes residents by country.
-    const group = mirContinents[label] ?? (place === "es-catalonia" ? countryOf.get(label.replace(/^\d\.\d{2}\.-/, "")) : undefined);
+    const group = mirContinents[label] ?? countryOf.get(label.replace(/^\d\.\d{2}\.-/, ""));
     const n = int(value);
     if (!group || n === null) continue;
     const y = Number(year);
@@ -254,7 +263,7 @@ function arrests(place: Place, pops: Map<number, Pop>): Factor[] {
       const byGroup = groups.get(year)!;
       const continentSum = continents.reduce((s, c) => s + (byGroup.get(c) ?? 0), 0);
       if (continentSum !== foreign) throw new Error(`${place} ${year}: continents ${continentSum} != foreign ${foreign}`);
-      const countries = place === "es-catalonia" ? idescatCountries(year) : null;
+      const countries = idescatCountries(place, year);
       for (const [group, count] of byGroup) {
         const country = mirCountries.find((c) => c[1] === group);
         const countryCount = country ? countries?.get(country[3]) : undefined;
@@ -269,7 +278,7 @@ function arrests(place: Place, pops: Map<number, Pop>): Factor[] {
 /** Adults convicted (INE), by place of conviction: people by nationality, and offences by continent. */
 function convictions(place: Place, pops: Map<number, Pop>): Factor[] {
   const list: Factor[] = [];
-  const [peopleFile, geo] = place === "es-catalonia" ? ["t25704", "09 Cataluña"] : ["t25708", "08 Barcelona"];
+  const [peopleFile, geo] = [isProvince(place) ? "t25708" : "t25704", places[place].ine];
   const people = new Map<number, Record<string, number>>();
   for (const [g, sex, nat, year, value] of semicolonRows(`ine_condenados/ine_cona_conm_${peopleFile}.csv`)) {
     if (g !== geo || sex !== "Total" || int(value) === null) continue;
@@ -285,7 +294,7 @@ function convictions(place: Place, pops: Map<number, Pop>): Factor[] {
   }
 
   // Offences by nationality group, by province; Catalonia is the sum of its four provinces.
-  const provinces = place === "es-catalonia" ? ["08 Barcelona", "17 Girona", "25 Lleida", "43 Tarragona"] : ["08 Barcelona"];
+  const provinces: string[] = isProvince(place) ? [geo] : placeIds.filter(isProvince).map((p) => places[p].ine);
   const offences = new Map<number, Map<string, number>>();
   for (const [g, nat, year, value] of semicolonRows("ine_condenados/ine_cona_conm_t76641.csv")) {
     const n = int(value);
@@ -383,12 +392,13 @@ const sorted = (list: Factor[]) =>
       (b.numerator?.count ?? 0) - (a.numerator?.count ?? 0),
   );
 
-export function buildFactors(): Map<Place, Factor[]> {
+export function buildFactors(): Map<string, Factor[]> {
   const pops = residents();
-  const cat = pops.get("es-catalonia")!;
-  const prov = pops.get("es-barcelona-province")!;
-  return new Map<Place, Factor[]>([
-    ["es-catalonia", sorted([...arrests("es-catalonia", cat), ...convictions("es-catalonia", cat), ...prison(cat)])],
-    ["es-barcelona-province", sorted([...arrests("es-barcelona-province", prov), ...convictions("es-barcelona-province", prov)])],
-  ]);
+  return new Map<string, Factor[]>(
+    placeIds.map((place) => {
+      const pop = pops.get(place)!;
+      const list = [...arrests(place, pop), ...convictions(place, pop), ...(isProvince(place) ? [] : prison(pop))];
+      return [place, sorted(list)];
+    }),
+  );
 }

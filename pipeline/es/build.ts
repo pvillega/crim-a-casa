@@ -230,6 +230,26 @@ const expected: [string, unknown, unknown][] = [
   ["Violent robbery arrests 2025: foreign, total", [arrests2025("foreign", "rob"), entry("arrests", 2025, "foreign", "events", "rob").numerator!.total], [2949, 4118]],
   ["Mossos solved share 2025, overall and theft", [solved.all, solved.theft], [34, 23]],
 ];
+// The split on the map: each province's arrests for robbery and for all offences, foreign of total.
+const provinceIds = provinces.map((p) => `es-${p.key}-province`);
+const foreignOf = (id: string, measure?: string) => {
+  const f = factors.get(id)!.find((x) => x.stage === "arrests" && x.year === 2025 && x.group === "foreign" && (x as { measure?: string }).measure === measure)!;
+  return [f.numerator!.count, f.numerator!.total];
+};
+const top3 = factors
+  .get("es-barcelona-province")!
+  .filter((x) => x.stage === "arrests" && x.year === 2025 && /^[a-z]{2}$/.test(x.group) && !(x as { measure?: string }).measure)
+  .sort((a, b) => b.numerator!.count - a.numerator!.count)
+  .slice(0, 3)
+  .map((x) => [x.group, x.numerator!.count]);
+const foreignResidents = (id: string) => factors.get(id)!.find((x) => x.stage === "arrests" && x.year === 2025 && x.group === "foreign")!.denominators[0].count!;
+expected.push(
+  ["Province robbery arrests 2025, foreign of total", provinceIds.map((id) => foreignOf(id, "rob")), [[2493, 3382], [230, 355], [89, 129], [137, 252]]],
+  ["Province arrests 2025, foreign of total", provinceIds.map((id) => foreignOf(id)), [[53370, 95936], [7788, 14433], [2869, 6529], [5130, 13001]]],
+  ["Barcelona province top three countries 2025", top3, [["ma", 12332], ["dz", 6497], ["ro", 4392]]],
+  ["Barcelona province robberies recorded 2025", observations.get("es-barcelona-province")!.find((o) => o.family === "es-balance" && o.measure === "rob" && o.period.year === 2025)!.count, 22034],
+  ["Foreign residents 2025: Catalonia less the four provinces", foreignResidents("es-catalonia") - provinceIds.reduce((s, id) => s + foreignResidents(id), 0), 0],
+);
 for (const [what, got, want] of expected)
   if (JSON.stringify(got) !== JSON.stringify(want)) throw new Error(`${what}: got ${JSON.stringify(got)}, design says ${JSON.stringify(want)}`);
 console.log("design figures reproduce");
