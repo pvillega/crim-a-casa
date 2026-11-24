@@ -190,6 +190,13 @@ const initialPanel = !panels && m0 && defaultSel ? panelsFor(m0.id as MeasureId)
 // The key under the banded map: the groups its columns use, and the dashed outline when some area has no split.
 const keyGroups = [...new Set(atlasMeasures.flatMap((m) => Object.values(m.s).flatMap((s) => s.b.map(([g]) => g))))];
 const someDashed = atlasMeasures.some((m) => parts.some((p, i) => m.v[i] != null && !m.s[p]));
+// Areas whose nationality figures all come from a larger area: no source publishes them at this level.
+const noOwnSplit = parts.filter((p) => {
+  const ss = shown.map(({ m }) => splits.get(m.id)!.get(p)).filter((x) => x?.split.recorded);
+  return ss.length > 0 && ss.every((x) => x!.region !== p);
+});
+// Town columns are hidden while the split is on; say why when none of them has a split of its own.
+const townsHidden = chipState === "on" && towns.length > 0 && towns.every((tw) => !measures.some((m) => mapSplit(tw, m.id, factors, regionList)?.region === tw));
 const keyLabel = (g: string) => (g === "unknown" ? t.notRecorded : groupLabel(lang, g as Parameters<typeof groupLabel>[1]));
 
 const sources = [...new Set(shown.flatMap(({ p }) => p.used.map((o) => o.sourceId)))];
@@ -264,6 +271,8 @@ const title = R.name[lang];
               <ComparePicker lang={lang} region={id} vs={null} measure={m0?.id as MeasureId} track={shown.map(({ m }) => m.id)} />
               <Map3D map={R.map} items={items0} towers={towers0} max={max0} tone={tone} texts={texts0} labels={parts.length > 1 ? 4 : 1} lang={lang} />
             </div>
+            {noOwnSplit.length > 0 && <p class="dim note area-note">{t.noAreaSplit(noOwnSplit.length, parts.length, t.split)}</p>}
+            {townsHidden && <p class="dim note area-note">{t.noTownSplit(t.split)}</p>}
             <div class="key" data-key hidden>
               {keyGroups.map((g) => (
                 <span class="sw">
@@ -510,6 +519,12 @@ const title = R.name[lang];
   .note {
     margin: 0;
     font-size: var(--fs-1);
+  }
+  .area-note {
+    margin-top: 6px;
+    padding-inline-start: 8px;
+    border-inline-start: 2px dashed var(--line-strong);
+    text-wrap: pretty;
   }
   .key {
     display: flex;

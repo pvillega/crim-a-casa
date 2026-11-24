@@ -27,6 +27,10 @@ export interface RegionStrings {
   /** The key under the banded map. */
   key: string;
   dashed: string;
+  /** Under the map, when some areas have no nationality split of their own: n of all, and the split chip's label. */
+  noAreaSplit: (n: number, all: number, split: string) => string;
+  /** The same for the town columns, which the split hides. */
+  noTownSplit: (split: string) => string;
   foreign: string;
   loading: string;
   failed: string;
@@ -67,6 +71,9 @@ export const region: L<RegionStrings> = {
     noFiguresNote: "No tenim dades de nacionalitat de les detencions per a aquest mapa.",
     key: "Alçada: fets registrats · Color: detencions per nacionalitat",
     dashed: "Contorns discontinus: sense dades de nacionalitat en aquest nivell",
+    noAreaSplit: (n, all, split) =>
+      `Cap font publica les detencions per nacionalitat d'àrees tan petites, així que ${n === all ? "aquestes columnes no tenen" : `${n} de les ${all} columnes no tenen`} colors a «${split}». Si en tries una, veuràs les xifres de la zona més petita que les publica.`,
+    noTownSplit: (split) => `Cap font publica les detencions per nacionalitat de cada municipi, així que a «${split}» les seves columnes no es mostren.`,
     foreign: "estrangers",
     loading: "Carregant…",
     failed: "No s'ha pogut carregar. Torna-ho a provar.",
@@ -102,6 +109,9 @@ export const region: L<RegionStrings> = {
     noFiguresNote: "No tenemos datos de nacionalidad de las detenciones para este mapa.",
     key: "Altura: hechos registrados · Color: detenciones por nacionalidad",
     dashed: "Contornos discontinuos: sin datos de nacionalidad en este nivel",
+    noAreaSplit: (n, all, split) =>
+      `Ninguna fuente publica las detenciones por nacionalidad de zonas tan pequeñas, así que ${n === all ? "estas columnas no llevan" : `${n} de las ${all} columnas no llevan`} colores en «${split}». Si eliges una, verás las cifras de la zona más pequeña que las publica.`,
+    noTownSplit: (split) => `Ninguna fuente publica las detenciones por nacionalidad de cada municipio, así que en «${split}» sus columnas no se muestran.`,
     foreign: "extranjeros",
     loading: "Cargando…",
     failed: "No se ha podido cargar. Vuelve a intentarlo.",
@@ -137,6 +147,9 @@ export const region: L<RegionStrings> = {
     noFiguresNote: "There are no figures on the nationality of arrests for this map.",
     key: "Height: recorded crime · Colour: arrests by nationality",
     dashed: "Dashed outlines: no nationality figures at this level",
+    noAreaSplit: (n, all, split) =>
+      `No source publishes arrests by nationality for areas this small, so ${n === all ? "these columns have" : `${n} of the ${all} columns have`} no colours under "${split}". Select one to see the figures for the smallest area that publishes them.`,
+    noTownSplit: (split) => `No source publishes arrests by nationality for individual towns, so their columns are hidden under "${split}".`,
     foreign: "foreign nationals",
     loading: "Loading…",
     failed: "Could not load. Please try again.",
