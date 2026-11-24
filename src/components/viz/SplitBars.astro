@@ -1,0 +1,379 @@
+---
+// The Who page's split: who was counted at one justice stage and who lives in the region, as two aligned
+// 100% bars with the same groups, order and colours, then one row per group with both shares and the ratio.
+// Countries sit one level below their continent in a native <details>, so the chart needs no JavaScript.
+// variant="table" renders the same rows as a table for the Figure's table slot.
+import { path, type Locale } from "../../i18n";
+import { bases, counted, groupLabel, groups, separation, stages } from "../../i18n/common";
+import { split as s, viz } from "../../i18n/viz";
+import { formatNumber, formatRatio, formatShare } from "../../lib/format";
+import { splitComparison, type SplitFactor, type SplitRow } from "./logic";
+
+interface Props {
+  /** One split: the factor entries sharing stage, year, basis, measure and unit. */
+  factors: SplitFactor[];
+  lang: Locale;
+  /** Place name for the bar captions, such as "Catalonia". */
+  place?: string;
+  /** A group whose children start expanded, such as "africa". */
+  open?: string;
+  variant?: "chart" | "table";
+}
+
+const { factors, lang, place, open, variant = "chart" } = Astro.props;
+const t = s[lang];
+const m = splitComparison(factors);
+const method = path("method", lang);
+
+const nameOf = (r: SplitRow) => (r.remainder ? (r.depth >= 2 ? t.otherCountries : groups[lang].other) : groupLabel(lang, r.group));
+// A share that rounds to 0.0% but is not zero reads "<0.1%", so a tiny group never looks empty.
+const pct = (v: number) => (v > 0 && v < 0.0005 ? `<${formatShare(lang, 0.001)}` : formatShare(lang, v));
+const ratioText = (r: SplitRow) => (r.ratio !== null ? formatRatio(lang, r.ratio) : r.why === "none" ? "" : "–");
+const swatch = (r: SplitRow) => (r.colour ? `background:${r.colour}` : undefined);
+
+let model = null as null | {
+  stageName: string;
+  where: string;
+  word: string;
+  all: SplitRow[];
+  residentSegs: SplitRow[];
+  foreignLabel: string;
+  dash: boolean;
+  hatch: boolean;
+};
+if (m.recorded) {
+  const all: SplitRow[] = [];
+  const walk = (rows: SplitRow[]) => rows.forEach((r) => (all.push(r), walk(r.children)));
+  walk(m.rows);
+  const stageName = stages[lang][m.stage];
+  model = {
+    stageName,
+    where: place ? ` · ${place}` : "",
+    word: stageName.toLowerCase(),
+    all,
+    residentSegs: m.segments.filter((r) => r.resident !== null),
+    foreignLabel: t.foreignSide[m.basis],
+    dash: all.some((r) => r.ratio === null && r.why !== "none"),
+    hatch: m.segments.some((r) => r.colour === null),
+  };
+}
+const ariaBar = (label: string, rows: SplitRow[], pick: (r: SplitRow) => number) =>
+  `${label}: ${rows.map((r) => `${nameOf(r)} ${pct(pick(r))}`).join(", ")}`;
+---
+
+{
+  !m.recorded && (
+    <div class="none">
+      <b>{separation[lang]["not-recorded"]}</b>
+      <p>
+        {t.notRecordedText} <a href={`${method}#${m.sourceId}`}>{viz[lang].method}</a>
+      </p>
+    </div>
+  )
+}
+
+{
+  m.recorded && model && variant === "table" && (
+    <table class="split-table">
+      <thead>
+        <tr>
+          <th>{t.group}</th>
+          <th class="num">{t.count}</th>
+          <th class="num">{model.stageName}</th>
+          <th class="num">{t.residents}</th>
+          <th class="num">{t.ratio}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {model.all.map((r) => (
+          <tr class:list={{ top: r.depth === 0 }}>
+            <td style={`padding-inline-start:${0.6 + r.depth * 1.2}em`}>{nameOf(r)}</td>
+            <td class="num">{formatNumber(lang, r.count)}</td>
+            <td class="num">{pct(r.share)}</td>
+            <td class="num">{r.resident === null ? t.none : pct(r.resident)}</td>
+            <td class="num">{ratioText(r)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+{
+  m.recorded && model && variant === "chart" && (
+    <div class="split">
+      <ul class="tags" role="list">
+        <li class="tag">{t.basisTag(bases[lang][m.basis])}</li>
+        <li class="tag">{counted[lang][m.unit]}</li>
+        <li class:list={["tag", { warn: m.separation === "not-separated" }]}>{separation[lang][m.separation]}</li>
+      </ul>
+
+      <div class="bars">
+        <div>
+          <p class="lbl">
+            {model.stageName}, {m.year}{model.where} · {formatNumber(lang, Math.round(m.known))}
+          </p>
+          <div class="stack" role="img" aria-label={ariaBar(model.stageName, m.segments, (r) => r.share)}>
+            {m.segments.map((r) => (
+              <i class:list={{ nores: !r.colour }} style={`flex:${r.share};${swatch(r) ?? ""}`} />
+            ))}
+          </div>
+          {m.local && (
+            <p class="ends" aria-hidden="true">
+              <span><b class="num">{pct(m.local.share)}</b> {groups[lang].nationals}</span>
+              <span>{model.foreignLabel} <b class="num">{pct(1 - m.local.share)}</b></span>
+            </p>
+          )}
+        </div>
+        {model.residentSegs.length > 0 && (
+          <div>
+            <p class="lbl">
+              {t.residents}{m.residentYear ? `, ${m.residentYear}` : ""}{model.where}
+              {m.residentTotal ? ` · ${formatNumber(lang, m.residentTotal)} ${t.people}` : ""}
+            </p>
+            <div class="stack" role="img" aria-label={ariaBar(t.residents, model.residentSegs, (r) => r.resident!)}>
+              {model.residentSegs.map((r) => (
+                <i style={`flex:${r.resident};${swatch(r) ?? ""}`} />
+              ))}
+            </div>
+            {m.local && m.local.resident !== null && (
+              <p class="ends" aria-hidden="true">
+                <span><b class="num">{pct(m.local.resident)}</b> {groups[lang].nationals}</span>
+                <span>{model.foreignLabel} <b class="num">{pct(1 - m.local.resident)}</b></span>
+              </p>
+            )}
+          </div>
+        )}
+      </div>
+
+      <div class="rows" role="table" aria-label={`${model.stageName}, ${m.year}`}>
+        <div class="r hd" role="row">
+          <span role="columnheader">{t.group}</span>
+          <span class="n" role="columnheader">{model.stageName}</span>
+          <span class="n" role="columnheader">{t.residents}</span>
+          <span class="n" role="columnheader">{t.ratio}</span>
+        </div>
+        {m.rows.map((top) => (
+          <>
+            <div class:list={["r", "d0"]} role="row">
+              <span class="nm" role="cell">{!top.children.length && <i class:list={["sw", { nores: !top.colour }]} style={swatch(top)} />}{nameOf(top)}</span>
+              <span class="n" role="cell">{pct(top.share)}</span>
+              <span class="n" role="cell">{top.resident === null ? t.none : pct(top.resident)}</span>
+              <span class="n" role="cell">{ratioText(top)}</span>
+            </div>
+            {top.children.map((c) =>
+              c.children.length ? (
+                <details class="kid" open={open === c.group}>
+                  <summary class="r d1" role="row">
+                    <span class="nm" role="cell"><i class="sw" style={swatch(c)} />{nameOf(c)}<i class="chev" aria-hidden="true" /></span>
+                    <span class="n" role="cell">{pct(c.share)}</span>
+                    <span class="n" role="cell">{c.resident === null ? t.none : pct(c.resident)}</span>
+                    <span class="n" role="cell">{ratioText(c)}</span>
+                  </summary>
+                  {c.children.map((k) => (
+                    <div class="r d2" role="row">
+                      <span class="nm" role="cell">{nameOf(k)}</span>
+                      <span class="n" role="cell">{pct(k.share)}</span>
+                      <span class="n" role="cell">{k.resident === null ? t.none : pct(k.resident)}</span>
+                      <span class="n" role="cell">{ratioText(k)}</span>
+                    </div>
+                  ))}
+                </details>
+              ) : (
+                <div class="r d1" role="row">
+                  <span class="nm" role="cell"><i class:list={["sw", { nores: !c.colour }]} style={swatch(c)} />{nameOf(c)}</span>
+                  <span class="n" role="cell">{pct(c.share)}</span>
+                  <span class="n" role="cell">{c.resident === null ? t.none : pct(c.resident)}</span>
+                  <span class="n" role="cell">{ratioText(c)}</span>
+                </div>
+              ),
+            )}
+          </>
+        ))}
+      </div>
+
+      <p class="notes">
+        {t.ratioNote(model.word)}
+        {model.dash && ` ${t.dashNote}`}
+        {model.hatch && ` ${t.hatchNote}`}
+        {m.unknownShare > 0 && ` ${t.unknownNote(pct(m.unknownShare))}`}
+      </p>
+    </div>
+  )
+}
+
+<style>
+  .split {
+    display: grid;
+    gap: 12px;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 2px 10px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--line-strong);
+    font-size: var(--fs-1);
+    line-height: 1.2;
+  }
+  .tag.warn {
+    border-style: dashed;
+    border-color: var(--dim);
+  }
+  .bars {
+    display: grid;
+    gap: 12px;
+  }
+  .lbl {
+    margin: 0 0 4px;
+    color: var(--dim);
+    font-size: var(--fs-1);
+  }
+  .stack {
+    display: flex;
+    gap: 1px;
+    height: 30px;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--ink);
+  }
+  .stack i {
+    display: block;
+    min-width: 2px;
+    transition: flex-grow var(--glide) ease-out;
+  }
+  .nores {
+    background: repeating-linear-gradient(135deg, rgb(234 240 255 / 0.5) 0 2px, transparent 2px 6px);
+    box-shadow: inset 0 0 0 1px var(--dim);
+  }
+  .ends {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 3px 0 0;
+    font-size: var(--fs-1);
+  }
+  .ends b {
+    font-size: var(--fs-2);
+  }
+  .ends span:last-child {
+    text-align: end;
+  }
+
+  .rows {
+    display: grid;
+    font-size: var(--fs-2);
+  }
+  .r {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 5.6em 5.6em 3.8em;
+    gap: 6px;
+    align-items: center;
+    min-height: 32px;
+    padding: 2px 0;
+    border-top: 1px solid var(--line);
+  }
+  .r.hd {
+    min-height: 20px;
+    align-items: end;
+    border-top: 0;
+    color: var(--dim);
+    font-size: var(--fs-1);
+    line-height: 1.2;
+  }
+  /* Long stage names ("Detencions") wrap instead of running into the next column. */
+  .r.hd span {
+    hyphens: auto;
+  }
+  .n {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+  .d0 {
+    font-weight: 600;
+  }
+  .nm {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    overflow-wrap: anywhere;
+  }
+  .d1 .nm {
+    padding-inline-start: 1.3em;
+  }
+  .d2 .nm {
+    padding-inline-start: 3.1em;
+    color: var(--dim);
+  }
+  .sw {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+  }
+  summary.r {
+    list-style: none;
+    cursor: pointer;
+    min-height: var(--target);
+  }
+  summary.r::-webkit-details-marker {
+    display: none;
+  }
+  .chev {
+    flex: none;
+    width: 0;
+    height: 0;
+    border: 4px solid transparent;
+    border-inline-start-color: var(--dim);
+    transition: transform var(--glide);
+    transform-origin: 25% 50%;
+  }
+  details[open] > summary .chev {
+    transform: rotate(90deg);
+  }
+  .notes {
+    margin: 0;
+    color: var(--dim);
+    font-size: var(--fs-1);
+    line-height: 1.45;
+  }
+
+  .none {
+    display: grid;
+    gap: 6px;
+    padding: 14px;
+    border: 1px dashed var(--dim);
+    border-radius: var(--radius);
+  }
+  .none p {
+    margin: 0;
+    color: var(--dim);
+    font-size: var(--fs-2);
+  }
+
+  .split-table {
+    width: 100%;
+  }
+  .split-table tr.top td {
+    font-weight: 600;
+  }
+
+  @media (max-width: 480px) {
+    .r {
+      grid-template-columns: minmax(0, 1fr) 5.6em 5.6em 3.4em;
+      font-size: var(--fs-1);
+    }
+    .d2 .nm {
+      padding-inline-start: 2.2em;
+    }
+  }
+</style>

@@ -1,7 +1,15 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Caveat, Factor } from "../../lib/types.ts";
-import { pickCaveats, rankItems, shareAxisMax, shareComparison, sparkSegments } from "./logic.ts";
+import {
+  pickCaveats,
+  rankItems,
+  shareAxisMax,
+  shareComparison,
+  sparkSegments,
+  splitComparison,
+  type SplitFactor,
+} from "./logic.ts";
 
 const cav = (severity: Caveat["severity"], tag: string): Caveat => ({
   severity,
@@ -76,4 +84,114 @@ test("the Who ratio uses the chosen resident basis and marks a mixed basis", () 
 test("the share axis leaves room above the largest share and never passes 100%", () => {
   assert.equal(shareAxisMax([0.532, 0.187]), 0.7);
   assert.equal(shareAxisMax([0.95]), 1);
+});
+
+// ---------- splitComparison ----------
+
+const RES = 8124126;
+const sf = (group: string, count: number, parent: string | null, residents: number | null, extra: Partial<SplitFactor> = {}): SplitFactor => ({
+  stage: "arrests",
+  year: 2025,
+  basis: "nationality",
+  group,
+  ...(parent ? { parent } : {}),
+  numerator: { count, total: 129899, unit: "events", unknownShare: null, includesNonResidents: true },
+  denominators:
+    residents === null ? [] : [{ basis: "nationality", share: residents / RES, count: residents, total: RES, year: 2025, sourceId: "es-ine-ecp" }],
+  sourceId: "es-mir-arrests",
+  caveats: [],
+  ...extra,
+});
+
+// Catalonia 2025 arrests from the design, with three African countries.
+const catalonia = [
+  sf("nationals", 60742, null, 6601307),
+  sf("foreign", 69157, null, 1522819),
+  sf("africa", 29439, "foreign", 353807),
+  sf("americas", 20239, "foreign", 499146),
+  sf("europe", 15956, "foreign", 454624),
+  sf("asia", 3233, "foreign", 213505),
+  sf("other", 290, "foreign", 1737),
+  sf("ma", 18332, "africa", 252843),
+  sf("dz", 7268, "africa", 13691),
+  sf("gq", 12, "africa", 5000),
+];
+
+test("the split puts continents in the bar, countries one level deeper, and the rest as a derived remainder", () => {
+  const s = splitComparison(catalonia);
+  assert.ok(s.recorded);
+  assert.deepEqual(s.rows.map((r) => r.group), ["nationals", "foreign"]);
+  assert.deepEqual(s.segments.map((r) => r.group), ["nationals", "africa", "americas", "europe", "asia", "other"]);
+  assert.ok(Math.abs(s.segments.reduce((t, r) => t + r.share, 0) - 1) < 1e-9);
+  const africa = s.rows[1].children[0];
+  assert.deepEqual(africa.children.map((c) => [c.group, c.count]), [["ma", 18332], ["dz", 7268], ["gq", 12], ["other", 29439 - 18332 - 7268 - 12]]);
+  const rest = africa.children[3];
+  assert.equal(rest.remainder, true);
+  assert.equal(rest.ratio, null);
+  assert.ok(Math.abs(rest.resident! - (353807 - 252843 - 13691 - 5000) / RES) < 1e-12);
+  // Foreign nationals: 53.2% of arrests against 18.7% of residents.
+  assert.ok(Math.abs(s.rows[1].ratio! - 69157 / 129899 / (1522819 / RES)) < 1e-9);
+  assert.equal(s.separation, "not-separated");
+});
+
+test("a ratio needs 20 cases and a group of at least 0.5% of residents", () => {
+  const s = splitComparison(catalonia);
+  assert.ok(s.recorded);
+  const [ma, dz, gq] = s.rows[1].children[0].children;
+  assert.ok(Math.abs(ma.ratio! - 18332 / 129899 / (252843 / RES)) < 1e-9);
+  assert.equal(dz.ratio, null); // 5.6% of arrests, 0.17% of residents
+  assert.equal(dz.why, "small");
+  assert.equal(gq.ratio, null);
+  assert.equal(gq.why, "few");
+  // Exactly at both limits gives a ratio.
+  const edge = splitComparison([sf("nationals", 129879, null, RES - 40621), sf("foreign", 20, null, 40621)]);
+  assert.ok(edge.recorded && edge.rows[1].ratio !== null && 40621 / RES >= 0.005);
+});
+
+test("non-residents have no resident population: hatched, no ratio, and the split counts as separated", () => {
+  const total = 92147;
+  const ch = (g: string, c: number, res: number | null) =>
+    sf(g, c, null, null, {
+      basis: "residence",
+      numerator: { count: c, total, unit: "people", unknownShare: 0, includesNonResidents: true },
+      denominators: res === null ? [] : [{ basis: "residence", share: res, count: null, total: null, year: 2024, sourceId: "ch-bfs" }],
+    });
+  const s = splitComparison([ch("non-residents", 18215, null), ch("asylum", 5386, 0.0068), ch("nationals", 38821, 0.725), ch("foreign-residents", 29725, 0.268)]);
+  assert.ok(s.recorded);
+  assert.deepEqual(s.segments.map((r) => r.group), ["nationals", "foreign-residents", "asylum", "non-residents"]);
+  const nonres = s.segments[3];
+  assert.equal(nonres.colour, null);
+  assert.equal(nonres.why, "none");
+  assert.equal(s.separation, "separated");
+});
+
+test("shares leave out the unknown share, and nationals are derived when the source gives only the foreign part", () => {
+  const london = sf("foreign", 35672, null, 0.233 * RES, {
+    numerator: { count: 35672, total: 125770, unit: "events", unknownShare: 0.1069, includesNonResidents: true },
+  });
+  const s = splitComparison([london]);
+  assert.ok(s.recorded);
+  const known = 125770 * (1 - 0.1069);
+  assert.equal(s.rows[0].group, "nationals");
+  assert.equal(s.rows[0].derived, true);
+  assert.ok(Math.abs(s.rows[1].share - 35672 / known) < 1e-9); // 31.8% of arrests with a recorded nationality
+  assert.ok(Math.abs(s.local!.resident! - 0.767) < 1e-9);
+
+  // London 2024 as published: the rounded unknown share leaves the two groups 5 arrests over total × (1 − unknown).
+  const unk = { total: 125770, unit: "events" as const, unknownShare: 0.1069, includesNonResidents: true };
+  const both = splitComparison([
+    sf("nationals", 76658, null, 0.767 * RES, { numerator: { count: 76658, ...unk } }),
+    sf("foreign", 35672, null, 0.233 * RES, { numerator: { count: 35672, ...unk } }),
+  ]);
+  assert.ok(both.recorded);
+  assert.equal(both.known, 76658 + 35672);
+  assert.ok(Math.abs(both.segments.reduce((t, r) => t + r.share, 0) - 1) < 1e-12);
+});
+
+test("a split without numerators is not recorded, and mixed splits or overfull children are refused", () => {
+  const us = sf("non-citizen", 0, null, null, { numerator: null, sourceId: "us-nypd-arrests" });
+  assert.deepEqual(splitComparison([us]), { recorded: false, sourceId: "us-nypd-arrests", caveats: [] });
+  assert.throws(() => splitComparison([catalonia[0], { ...catalonia[1], year: 2024 }]));
+  assert.throws(() => splitComparison([sf("foreign", 100, null, 1), sf("africa", 101, "foreign", 1)]));
+  assert.throws(() => splitComparison([sf("africa", 10, "foreign", 1)]));
 });

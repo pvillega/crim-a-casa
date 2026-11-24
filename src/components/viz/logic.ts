@@ -1,6 +1,6 @@
 // Pure rules behind the viz components, kept apart from Astro so `node --test` can check them.
 import type { Locale } from "../../i18n.ts";
-import type { Basis, Caveat, Factor } from "../../lib/types.ts";
+import type { Basis, Caveat, Factor, Group } from "../../lib/types.ts";
 
 const severityRank: Record<Caveat["severity"], number> = { strong: 0, warn: 1, info: 2 };
 
@@ -92,4 +92,205 @@ export function sparkSegments(
   });
   if (run.length) paths.push(run.join(" "));
   return { paths, xy, max };
+}
+
+// ---------- Local and foreign split (design revision 4) ----------
+
+/** A ratio needs at least this many cases in the group... */
+export const SPLIT_MIN_CASES = 20;
+/** ...and a group of at least this share of residents; below it a ratio mostly shows who is registered. */
+export const SPLIT_MIN_RESIDENT_SHARE = 0.005;
+
+/** One entry of a split; the schema carries `parent` and `measure`. */
+export type SplitFactor = Factor;
+
+export interface SplitRow {
+  group: Group;
+  depth: number;
+  count: number;
+  /** Share of the cases with a known group at this stage. */
+  share: number;
+  /** Share of residents on the same basis, or null when no resident population matches (hatched). */
+  resident: number | null;
+  ratio: number | null;
+  /** Why there is no ratio: no resident population, too few cases, a group too small, or a mixed remainder. */
+  why: "" | "none" | "few" | "small" | "mixed";
+  /** Derived, not in the source: nationals as total less the rest, or the remainder of a parent's children. */
+  derived: boolean;
+  /** The remainder of a parent's children ("Other countries"). */
+  remainder: boolean;
+  /** CSS colour of the group's segment; null means hatched. */
+  colour: string | null;
+  children: SplitRow[];
+}
+
+/** The values of the shared separation tag (src/i18n/common.ts `separation`). */
+export type Separation = "separated" | "not-separated" | "residents-only";
+
+export type SplitResult =
+  | { recorded: false; sourceId: string; caveats: string[] }
+  | {
+      recorded: true;
+      stage: Factor["stage"];
+      year: number;
+      basis: Basis;
+      measure: string | null;
+      unit: NonNullable<Factor["numerator"]>["unit"];
+      total: number;
+      /** Cases with a known group: total less the unknown share. Shares are of this. */
+      known: number;
+      unknownShare: number;
+      residentYear: number | null;
+      residentTotal: number | null;
+      rows: SplitRow[];
+      /** Segments of the stage bar: top-level groups, with a group's children in its place. */
+      segments: SplitRow[];
+      /** The part of the bars that is the local group (nationals or native background), at the stage and among residents. */
+      local: { share: number; resident: number | null } | null;
+      separation: Separation;
+      sourceIds: string[];
+      caveats: string[];
+    };
+
+const LOCAL_GROUPS = ["nationals", "native-background"];
+const ORDER = [
+  "nationals", "native-background", "foreign",
+  "africa", "americas", "europe", "asia", "oceania",
+  "foreign-residents", "asylum", "protected", "illegal-stay", "other-legal-stay",
+  "first-generation", "second-generation", "non-residents", "other",
+];
+// The parts of the foreign group take the palette in a fixed order per basis.
+const PALETTES = [
+  ["africa", "americas", "europe", "asia"],
+  ["foreign-residents", "asylum"],
+  ["protected", "illegal-stay", "other-legal-stay"],
+  ["first-generation", "second-generation"],
+];
+const FALLBACK = ["#56B4E9", "#2FBF8F", "#F0E442", "#D78BC0"];
+
+function colourOf(group: string, resident: number | null, remainder: boolean): string | null {
+  if (resident === null && !remainder) return null;
+  if (LOCAL_GROUPS.includes(group)) return "var(--group-nationals, #C9D4F0)";
+  if (group === "foreign") return "var(--group-foreign, #9B8CFF)";
+  for (const p of PALETTES) {
+    const i = p.indexOf(group);
+    if (i >= 0) return `var(--group-${i + 1}, ${FALLBACK[i]})`;
+  }
+  return "var(--group-other, #7C8AAE)";
+}
+
+const rank = (g: string) => (ORDER.includes(g) ? ORDER.indexOf(g) : ORDER.length);
+
+/**
+ * Turns one split (factor entries sharing stage, year, basis, measure and unit) into rows and bar segments.
+ * Top-level groups add up to the known total; when nationals are missing they are derived as the rest.
+ * A child row is a share of the same total as its parent, and the children's remainder becomes an "other" row.
+ */
+export function splitComparison(factors: readonly SplitFactor[]): SplitResult {
+  if (factors.length === 0) throw new Error("splitComparison: empty split");
+  const first = factors[0];
+  const recorded = factors.filter((f) => f.numerator);
+  if (recorded.length === 0) {
+    return { recorded: false, sourceId: first.sourceId, caveats: [...new Set(factors.flatMap((f) => f.caveats))] };
+  }
+  const key = (f: SplitFactor) =>
+    [f.stage, f.year, f.basis, f.measure ?? "", f.numerator?.unit, f.numerator?.total].join("|");
+  if (recorded.some((f) => key(f) !== key(recorded[0])) || recorded.length !== factors.length) {
+    throw new Error(`splitComparison: entries of ${first.sourceId} ${first.year} are not one split`);
+  }
+  const n0 = recorded[0].numerator!;
+  const total = n0.total;
+  const unknownShare = Math.max(0, ...recorded.map((f) => f.numerator!.unknownShare ?? 0));
+  // Top-level groups add up to the known total within 0.1% (the unknown share is rounded). When they do, shares
+  // are of their sum, so the bar adds up to exactly 100%; when they fall short, the rest is derived below.
+  const published = recorded.filter((f) => !f.parent).reduce((sum, f) => sum + f.numerator!.count, 0);
+  const expected = total * (1 - unknownShare);
+  if (published > expected * 1.001 + 0.5) {
+    throw new Error(`splitComparison: top-level groups of ${first.sourceId} ${first.year} exceed the total`);
+  }
+  const known = published >= expected * 0.999 ? published : expected;
+  const residentOf = (f: SplitFactor) => f.denominators.find((d) => d.basis === f.basis) ?? null;
+
+  const row = (group: Group, depth: number, count: number, resident: number | null, derived = false, remainder = false): SplitRow => {
+    const share = count / known;
+    const why: SplitRow["why"] = remainder
+      ? "mixed"
+      : resident === null
+        ? "none"
+        : count < SPLIT_MIN_CASES
+          ? "few"
+          : resident < SPLIT_MIN_RESIDENT_SHARE
+            ? "small"
+            : "";
+    return {
+      group, depth, count, share, resident, why, derived, remainder,
+      ratio: why === "" ? share / resident! : null,
+      colour: colourOf(group, resident, remainder),
+      children: [],
+    };
+  };
+
+  const groups = new Set(recorded.map((f) => f.group));
+  if (groups.size !== recorded.length) throw new Error(`splitComparison: duplicate group in ${first.sourceId} ${first.year}`);
+  const build = (parent: string | null, depth: number): SplitRow[] =>
+    recorded
+      .filter((f) => (f.parent ?? null) === parent)
+      .sort((a, b) => rank(a.group) - rank(b.group) || b.numerator!.count - a.numerator!.count)
+      .map((f) => {
+        const r = row(f.group, depth, f.numerator!.count, residentOf(f)?.share ?? null);
+        r.children = build(f.group, depth + 1);
+        const rest = r.count - r.children.reduce((s, c) => s + c.count, 0);
+        if (r.children.length && rest < 0) throw new Error(`splitComparison: children of ${f.group} exceed it`);
+        if (r.children.length && rest > 0) {
+          const res = r.resident !== null && r.children.every((c) => c.resident !== null)
+            ? Math.max(0, r.resident - r.children.reduce((s, c) => s + c.resident!, 0))
+            : null;
+          r.children.push(row("other", depth + 1, rest, res, true, true));
+        }
+        return r;
+      });
+  for (const f of recorded) {
+    if (f.parent && !groups.has(f.parent)) throw new Error(`splitComparison: ${f.group} names missing parent ${f.parent}`);
+  }
+
+  const rows = build(null, 0);
+  const topSum = rows.reduce((s, r) => s + r.count, 0);
+  // Sources that publish only the foreign part: nationals are the rest of the known total.
+  if (!rows.some((r) => LOCAL_GROUPS.includes(r.group)) && first.basis !== "background" && known - topSum >= 0.5) {
+    const res = rows.every((r) => r.resident !== null) ? 1 - rows.reduce((s, r) => s + r.resident!, 0) : null;
+    rows.unshift(row("nationals", 0, Math.round(known - topSum), res, true));
+  }
+  // Only the top level and the level below go in the bars; countries stay in the rows.
+  const segments = rows.flatMap((r) => (r.children.length ? r.children : [r]));
+  const localRow = rows.find((r) => LOCAL_GROUPS.includes(r.group));
+  const dens = recorded.map(residentOf).filter((d) => d !== null);
+  const residentTotal = dens.find((d) => d.total !== null)?.total ?? null;
+
+  const has = (g: string[]) => recorded.some((f) => g.includes(f.group));
+  const separation: Separation =
+    first.basis === "background" || recorded.every((f) => f.numerator!.includesNonResidents === false)
+      ? "residents-only"
+      : first.basis === "residence" || has(["non-residents"])
+        ? "separated"
+        : "not-separated";
+
+  return {
+    recorded: true,
+    stage: first.stage,
+    year: first.year,
+    basis: first.basis,
+    measure: first.measure ?? null,
+    unit: n0.unit,
+    total,
+    known,
+    unknownShare,
+    residentYear: dens[0]?.year ?? null,
+    residentTotal,
+    rows,
+    segments,
+    local: localRow ? { share: localRow.share, resident: localRow.resident } : null,
+    separation,
+    sourceIds: [...new Set(recorded.flatMap((f) => [f.sourceId, ...f.denominators.map((d) => d.sourceId)]))],
+    caveats: [...new Set(recorded.flatMap((f) => f.caveats))],
+  };
 }

@@ -70,3 +70,72 @@ export const viz = {
     trend: (series: string) => `Trend: ${series}`,
   },
 } satisfies Record<Locale, Record<string, unknown>>;
+
+// The local and foreign split. Group names, "counted" and separation labels are shared: src/i18n/common.ts.
+type SplitStrings = {
+  otherCountries: string;
+  foreignSide: Record<"nationality" | "residence" | "birth" | "background", string>;
+  group: string;
+  count: string;
+  residents: string;
+  ratio: string;
+  basisTag: (basis: string) => string;
+  none: string;
+  people: string;
+  ratioNote: (word: string) => string;
+  dashNote: string;
+  hatchNote: string;
+  unknownNote: (share: string) => string;
+  notRecordedText: string;
+};
+
+export const split: Record<Locale, SplitStrings> = {
+  ca: {
+    otherCountries: "Altres països",
+    foreignSide: { nationality: "Estrangers", residence: "Estrangers", birth: "Nascuts a l'estranger", background: "Origen migratori" },
+    group: "Grup",
+    count: "Casos",
+    residents: "Residents",
+    ratio: "Ràtio",
+    basisTag: (basis) => `Base: ${basis.toLowerCase()}`,
+    none: "cap",
+    people: "persones",
+    ratioNote: (word) => `Ràtio: proporció de ${word} ÷ proporció de residents.`,
+    dashNote: "– Sense ràtio: menys de 20 casos, o un grup per sota del 0,5% dels residents, on la ràtio mostraria sobretot qui està empadronat i qui no.",
+    hatchNote: "Ratllat: no hi ha població resident amb què comparar.",
+    unknownNote: (share) => `El ${share} no té el grup registrat i no es compta.`,
+    notRecordedText: "Aquesta font no registra la nacionalitat, el país de naixement ni la situació de residència. El lloc no mostra cap divisió i no la substitueix per la raça.",
+  },
+  es: {
+    otherCountries: "Otros países",
+    foreignSide: { nationality: "Extranjeros", residence: "Extranjeros", birth: "Nacidos en el extranjero", background: "Origen migratorio" },
+    group: "Grupo",
+    count: "Casos",
+    residents: "Residentes",
+    ratio: "Ratio",
+    basisTag: (basis) => `Base: ${basis.toLowerCase()}`,
+    none: "ninguno",
+    people: "personas",
+    ratioNote: (word) => `Ratio: proporción de ${word} ÷ proporción de residentes.`,
+    dashNote: "– Sin ratio: menos de 20 casos, o un grupo por debajo del 0,5% de los residentes, donde la ratio mostraría sobre todo quién está empadronado y quién no.",
+    hatchNote: "Rayado: no hay población residente con la que comparar.",
+    unknownNote: (share) => `El ${share} no tiene el grupo registrado y no se cuenta.`,
+    notRecordedText: "Esta fuente no registra la nacionalidad, el país de nacimiento ni la situación de residencia. El sitio no muestra ninguna división y no la sustituye por la raza.",
+  },
+  en: {
+    otherCountries: "Other countries",
+    foreignSide: { nationality: "Foreign nationals", residence: "Foreign nationals", birth: "Born abroad", background: "Migration background" },
+    group: "Group",
+    count: "Cases",
+    residents: "Residents",
+    ratio: "Ratio",
+    basisTag: (basis) => `Basis: ${basis.toLowerCase()}`,
+    none: "none",
+    people: "people",
+    ratioNote: (word) => `Ratio: share of ${word} ÷ share of residents.`,
+    dashNote: "– No ratio: fewer than 20 cases, or a group under 0.5% of residents, where a ratio would mostly show who is and is not registered.",
+    hatchNote: "Hatched: no resident population to compare with.",
+    unknownNote: (share) => `${share} have no recorded group and are left out.`,
+    notRecordedText: "This source records no nationality, country of birth or residence status. The site shows no split and does not put race in its place.",
+  },
+};
