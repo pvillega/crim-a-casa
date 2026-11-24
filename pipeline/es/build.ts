@@ -3,6 +3,8 @@
 // Run: node pipeline/es/build.ts
 import { existsSync, readFileSync } from "node:fs";
 import type { Observation, Region } from "../../src/lib/types.ts";
+import type { Locale } from "../../src/i18n.ts";
+import { formatShare } from "../../src/lib/format.ts";
 import { buildFactors } from "./factors.ts";
 import { kebab, writeJson } from "./lib.ts";
 import {
@@ -192,17 +194,19 @@ for (const [id, list] of factors) writeJson(`factors/${id}.json`, list);
 
 // The Who split counts people, not crimes: this caveat carries how many recorded offences were solved.
 const solved = mossosSolved(lastYear);
+// Whole percentages, written as the site writes them ("34 %" in Catalan and Spanish, "34%" in English).
+const percent = (lang: Locale, n: number) => formatShare(lang, n / 100, 0);
 writeJson("caveats/es-mossos-solved.json", {
   severity: "strong",
   short: {
-    ca: `Els Mossos van resoldre el ${solved.all}% dels fets coneguts el ${lastYear}: la resta no té cap persona identificada.`,
-    es: `Los Mossos resolvieron el ${solved.all}% de los hechos conocidos en ${lastYear}: el resto no tiene ninguna persona identificada.`,
-    en: `The Mossos solved ${solved.all}% of recorded offences in ${lastYear}; the rest have no identified suspect.`,
+    ca: `Els Mossos van resoldre el ${percent("ca", solved.all)} dels fets coneguts el ${lastYear}: la resta no té cap persona identificada.`,
+    es: `Los Mossos resolvieron el ${percent("es", solved.all)} de los hechos conocidos en ${lastYear}: el resto no tiene ninguna persona identificada.`,
+    en: `The Mossos solved ${percent("en", solved.all)} of recorded offences in ${lastYear}; the rest have no identified suspect.`,
   },
   long: {
-    ca: `Aquesta divisió compta persones detingudes o investigades, no delictes. La majoria de fets registrats no tenen cap sospitós identificat: el ${lastYear} els Mossos d'Esquadra en van resoldre el ${solved.all}%, i el ${solved.theft}% dels furts.`,
-    es: `Esta división cuenta personas detenidas o investigadas, no delitos. La mayoría de hechos registrados no tienen ningún sospechoso identificado: en ${lastYear} los Mossos d'Esquadra resolvieron el ${solved.all}%, y el ${solved.theft}% de los hurtos.`,
-    en: `This split counts people arrested or investigated, not crimes. Most recorded offences have no identified suspect: in ${lastYear} the Mossos d'Esquadra solved ${solved.all}% of them, and ${solved.theft}% of thefts.`,
+    ca: `Aquesta divisió compta persones detingudes o investigades, no delictes. La majoria de fets registrats no tenen cap sospitós identificat: el ${lastYear} els Mossos d'Esquadra en van resoldre el ${percent("ca", solved.all)}, i el ${percent("ca", solved.theft)} dels furts.`,
+    es: `Esta división cuenta personas detenidas o investigadas, no delitos. La mayoría de hechos registrados no tienen ningún sospechoso identificado: en ${lastYear} los Mossos d'Esquadra resolvieron el ${percent("es", solved.all)}, y el ${percent("es", solved.theft)} de los hurtos.`,
+    en: `This split counts people arrested or investigated, not crimes. Most recorded offences have no identified suspect: in ${lastYear} the Mossos d'Esquadra solved ${percent("en", solved.all)} of them, and ${percent("en", solved.theft)} of thefts.`,
   },
   link: null,
 });

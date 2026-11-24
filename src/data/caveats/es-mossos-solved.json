@@ -1,13 +1,13 @@
 {
   "severity": "strong",
   "short": {
-    "ca": "Els Mossos van resoldre el 34% dels fets coneguts el 2025: la resta no té cap persona identificada.",
-    "es": "Los Mossos resolvieron el 34% de los hechos conocidos en 2025: el resto no tiene ninguna persona identificada.",
+    "ca": "Els Mossos van resoldre el 34 % dels fets coneguts el 2025: la resta no té cap persona identificada.",
+    "es": "Los Mossos resolvieron el 34 % de los hechos conocidos en 2025: el resto no tiene ninguna persona identificada.",
     "en": "The Mossos solved 34% of recorded offences in 2025; the rest have no identified suspect."
   },
   "long": {
-    "ca": "Aquesta divisió compta persones detingudes o investigades, no delictes. La majoria de fets registrats no tenen cap sospitós identificat: el 2025 els Mossos d'Esquadra en van resoldre el 34%, i el 23% dels furts.",
-    "es": "Esta división cuenta personas detenidas o investigadas, no delitos. La mayoría de hechos registrados no tienen ningún sospechoso identificado: en 2025 los Mossos d'Esquadra resolvieron el 34%, y el 23% de los hurtos.",
+    "ca": "Aquesta divisió compta persones detingudes o investigades, no delictes. La majoria de fets registrats no tenen cap sospitós identificat: el 2025 els Mossos d'Esquadra en van resoldre el 34 %, i el 23 % dels furts.",
+    "es": "Esta división cuenta personas detenidas o investigadas, no delitos. La mayoría de hechos registrados no tienen ningún sospechoso identificado: en 2025 los Mossos d'Esquadra resolvieron el 34 %, y el 23 % de los hurtos.",
     "en": "This split counts people arrested or investigated, not crimes. Most recorded offences have no identified suspect: in 2025 the Mossos d'Esquadra solved 34% of them, and 23% of thefts."
   },
   "link": null
