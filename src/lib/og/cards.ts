@@ -12,7 +12,7 @@ import { duel, type Duel } from "../compare.ts";
 import { formatRate, formatShare } from "../format.ts";
 import type { Caveat, CountUnit, Factor, GroupId, Measure, MeasureId, Observation, Pair, Region, Source } from "../types.ts";
 import type { Card, Chip, LegendItem, Row, SplitBar, SplitColour } from "./svg.ts";
-import { cardMaps } from "./maps.ts";
+import { cardMaps, mapCredit, pairLayout } from "./maps.ts";
 import { allPairs, catalanRegions } from "../pairs.ts";
 
 export interface OgData {
@@ -74,6 +74,17 @@ function duelOf(data: OgData, home: string, twin: string, measure: MeasureId): D
   return duel(side(data, home), side(data, twin), measure);
 }
 
+/** The comparison stage of a duel, as the page draws it: both maps on the stage's scale rule, overlapping, and two columns. */
+function duelStage(data: OgData, d: Duel, names: { a: string; b: string }, lang: Locale): Card extends infer C ? (C extends { stage?: infer S } ? S : never) : never {
+  const mapA = data.regions.get(d.a.id)?.map;
+  const mapB = data.regions.get(d.b.id)?.map;
+  const layout = mapA && mapB ? pairLayout(mapA, mapB) : null;
+  if (!layout) return undefined as never;
+  const side = (name: string, s: Duel["a"]) => ({ name, figure: `${s.small ? "≈" : ""}${formatRate(lang, s.rate)}`, value: s.rate, small: s.small });
+  const credits = [...new Set([mapA!, mapB!].flatMap((m) => mapCredit(m) ?? []))];
+  return { input: { layout, home: side(names.a, d.a), twin: side(names.b, d.b), outline: d.grade === "C" }, credits } as never;
+}
+
 /** One duel: verdict and both rates on one scale. Null when the two regions share no year. */
 export function duelShare(data: OgData, lang: Locale, home: string, twin: string, measureId: MeasureId): Share | null {
   const d = duelOf(data, home, twin, measureId);
@@ -100,13 +111,7 @@ export function duelShare(data: OgData, lang: Locale, home: string, twin: string
     note: topCaveat(data, d.caveats, lang),
     chips: [{ grade: d.grade, text: grades[lang][d.grade].meaning }, ...stageChips(data, d.a.observation.sourceId, lang)],
     url: HOST + path("duel", lang, { a: A.slug, b: B.slug, measure: m.slug }),
-    maps: cardMaps(
-      [
-        { regionMap: A.map, label: names.a, tone: "home", rate: d.a.rate, value: rate(d.a) },
-        { regionMap: B.map, label: names.b, tone: "twin", rate: d.b.rate, value: rate(d.b) },
-      ],
-      d.grade === "C",
-    ),
+    stage: duelStage(data, d, names, lang),
   };
   const text = `${m.name[lang]}, ${years}. ${verdict}. ${names.a} ${rate(d.a)} vs ${names.b} ${rate(d.b)} ${unit}.`;
   return { image: `/og/${lang}/compare/${home}-vs-${twin}/${measureId}.png`, text, card };

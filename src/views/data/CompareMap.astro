@@ -1,0 +1,190 @@
+---
+// The comparison stage: both regions flat and translucent on one km scale, partly overlapping, with one pillar per
+// region in the shared area (heights compare the two rates). A strip over the stage holds the "Compare with"
+// dropdown (slot "picker"), so it can never cover a pillar. Build-time SVG only: nothing to select or rotate.
+// OpenStreetMap and swisstopo credits stay printed under it; the others go to the figure's Sources popup.
+import type { Locale } from "../../i18n";
+import type { Duel } from "../../lib/compare";
+import { formatRate } from "../../lib/format";
+import { mapCredits } from "../../lib/map3d/maps";
+import { FRAME } from "../../lib/map3d/project";
+import { labelStyle } from "../../lib/map3d/svg";
+import { pairLayout } from "../../lib/og/maps";
+import { loadOgData } from "../../lib/og/load";
+import { stageSvg } from "./compareLayout";
+
+interface Props {
+  duel: Duel;
+  lang: Locale;
+  /** The caption sentence, as the stage's accessible name. */
+  caption: string;
+}
+
+const { duel: d, lang, caption } = Astro.props;
+const data = await loadOgData();
+const A = data.regions.get(d.a.id)!;
+const B = data.regions.get(d.b.id)!;
+const layout = A.map && B.map ? pairLayout(A.map, B.map) : null;
+const side = (name: string, s: Duel["a"]) => ({ name, figure: `${s.small ? "≈" : ""}${formatRate(lang, s.rate)}`, value: s.rate, small: s.small });
+const stage = layout
+  ? stageSvg(
+      {
+        layout,
+        home: side(A.name[lang], d.a),
+        twin: side(B.name[lang], d.b),
+        outline: d.grade === "C",
+      },
+      FRAME,
+      `cm-${d.a.id}-${d.b.id}`,
+    )
+  : null;
+const credits = [...new Map([A.map, B.map].flatMap((m) => (m ? mapCredits(m, lang) : [])).map((c) => [c.id, c])).values()];
+const shown = credits.filter((c) => c.visible);
+const scaleWord = new Intl.NumberFormat(lang);
+---
+
+<div class="cm">
+  <div class="cm-strip"><slot name="picker" /></div>
+  {
+    stage && (
+      <div class="cm-stage" role="group" aria-label={caption}>
+        <Fragment set:html={stage.svg} />
+        {stage.labels.map((l) => (
+          <span class:list={["cm-label", l.tone]} style={`${labelStyle(l.x, l.y, 0, stage.view)};--x:${((l.x / FRAME.width) * 100).toFixed(1)}cqw`}>
+            <span>{l.name}</span>
+            <b>{l.figure}</b>
+          </span>
+        ))}
+        {stage.scales.map((sc) => (
+          <div class:list={["cm-scale", sc.tone]} style={`--bar:${((sc.px / FRAME.width) * 100).toFixed(1)}cqw`} aria-hidden="true">
+            <i />
+            <span>{scaleWord.format(sc.km)} km</span>
+          </div>
+        ))}
+      </div>
+    )
+  }
+  {
+    shown.length > 0 && (
+      <p class="cm-credit">
+        {shown.map((c, i) => (
+          <>
+            {i > 0 && " · "}
+            <a href={c.url} rel="noopener">
+              {c.line}
+            </a>
+          </>
+        ))}
+      </p>
+    )
+  }
+  {[A.map, B.map].some(Boolean) && <cc-lift data-maps={[A.map, B.map].filter(Boolean).join(" ")} />}
+</div>
+
+<style>
+  .cm {
+    container-type: inline-size;
+  }
+  /* The dropdown's strip: the stage's own background, no border under it. */
+  .cm-strip {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    min-height: 48px;
+    padding: 2px 8px 0;
+    border: 1px solid var(--line);
+    border-bottom: 0;
+    border-radius: var(--radius) var(--radius) 0 0;
+    background: var(--ink);
+  }
+  .cm-strip > :global(*) {
+    max-width: 62%;
+  }
+  .cm-stage {
+    position: relative;
+    aspect-ratio: 640 / 400;
+    border: 1px solid var(--line);
+    border-top: 0;
+    border-radius: 0 0 var(--radius) var(--radius);
+    background: radial-gradient(120% 90% at 50% 100%, #111c36 0%, var(--ink) 70%);
+    overflow: hidden;
+  }
+  .cm-stage :global(svg) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  /* The name over the figure, in the region's colour with a dark halo. Home's right edge is 4 px past its column's
+     centre line and twin's left edge 4 px before its own, so they open away from each other; each slides inward
+     only as far as it would otherwise leave the stage (--x is its anchor across the stage). */
+  .cm-label {
+    position: absolute;
+    display: grid;
+    justify-items: end;
+    color: var(--home);
+    line-height: 1.1;
+    white-space: nowrap;
+    pointer-events: none;
+    text-shadow: 0 0 3px #070b14, 0 0 3px #070b14, 0 0 6px #070b14;
+    transform: translate(max(calc(-100% + 4px), calc(4px - var(--x))), calc(-100% - 8px));
+  }
+  .cm-label span {
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .cm-label b {
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .cm-label.twin {
+    justify-items: start;
+    color: var(--twin);
+    transform: translate(min(-4px, calc(100cqw - var(--x) - 100% - 4px)), calc(-100% - 8px));
+  }
+  @container (max-width: 420px) {
+    .cm-label b {
+      font-size: 17px;
+    }
+  }
+  .cm-scale {
+    position: absolute;
+    left: 10px;
+    bottom: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: var(--fs-1);
+    color: var(--dim);
+  }
+  .cm-scale.home {
+    color: var(--home);
+  }
+  .cm-scale.twin {
+    left: auto;
+    right: 10px;
+    align-items: flex-end;
+    color: var(--twin);
+  }
+  .cm-scale.home i,
+  .cm-scale.twin i {
+    border-color: currentColor;
+  }
+  .cm-scale i {
+    display: block;
+    width: var(--bar);
+    height: 5px;
+    border: 1px solid var(--dim);
+    border-top: 0;
+  }
+  .cm-credit {
+    margin: 4px 0 0;
+    font-size: var(--fs-1);
+    color: var(--dim);
+  }
+  .cm-credit a {
+    color: inherit;
+  }
+</style>

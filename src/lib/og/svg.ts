@@ -6,6 +6,7 @@ import { fitSize, fontFiles, textWidth, wrap } from "./font.ts";
 import { encodeIndexedPng } from "./png.ts";
 import { fitView, FRAME, project } from "../map3d/project.ts";
 import { loadPlanar, type CardMap } from "./maps.ts";
+import { stageSvg, svgLabels, type StageInput } from "../../views/data/compareLayout.ts";
 
 export const WIDTH = 1200;
 export const HEIGHT = 630;
@@ -87,6 +88,8 @@ interface Frame {
   url: string;
   /** Static 3D maps in a panel at the right (duel: both sides; region: its parts). */
   maps?: CardMap[];
+  /** The comparison stage in the same panel: both outlines overlapping and the two pillars, as on the page. */
+  stage?: { input: StageInput; credits: string[] };
 }
 export type Card = Frame &
   (
@@ -156,9 +159,10 @@ function bars(card: Extract<Card, { kind: "bars" }>): string {
   let size = 64;
   let lines: string[] = [];
   // With maps, shrink the headline to keep it on one line, so the map panel below it keeps its full height.
-  for (size of card.maps ? [64, 56, 48, 44, 40] : [64, 56, 48]) {
+  const panel = !!(card.maps || card.stage);
+  for (size of panel ? [64, 56, 48, 44, 40] : [64, 56, 48]) {
     lines = wrap(card.headline, INNER, size, 700, 9);
-    if (lines.length <= (card.maps ? 1 : 2)) break;
+    if (lines.length <= (panel ? 1 : 2)) break;
   }
   lines = wrap(card.headline, INNER, size, 700, 2);
   const lineH = Math.round(size * 1.12);
@@ -170,7 +174,7 @@ function bars(card: Extract<Card, { kind: "bars" }>): string {
   }
   y += 50 - lineH;
   const top = y;
-  const W = card.maps ? COL : INNER;
+  const W = panel ? COL : INNER;
   const R = P + W;
   for (const bar of card.bars) {
     const fill = colour(bar.tone);
@@ -187,6 +191,29 @@ function bars(card: Extract<Card, { kind: "bars" }>): string {
   }
   if (card.unit) svg += text(R, y - 20, card.unit, fitSize(card.unit, W, 20, 14), { fill: C.dim, anchor: "end" });
   if (card.maps) svg += mapsPanel(card.maps, top - 24, 508);
+  if (card.stage) svg += stagePanel(card.stage, top - 24, 508);
+  return svg;
+}
+
+/** The comparison stage in the right panel, with its labels drawn in and the licence credits below. */
+function stagePanel(st: NonNullable<Extract<Card, { kind: "bars" }>["stage"]>, top: number, bottom: number): string {
+  const creditW = WIDTH - P - MAPS_X;
+  const creditLines = st.credits.flatMap((c) => wrap(c, creditW, 11, 400, 2));
+  const h = Math.round(bottom - top - (creditLines.length ? creditLines.length * 13 + 6 : 0));
+  const w = Math.round(WIDTH - P - MAPS_X);
+  const stage = stageSvg(st.input, { width: w, height: h }, "og");
+  let svg = stage.svg.replace("<svg ", `<svg x="${n(MAPS_X)}" y="${n(top)}" `).replace("</svg>", `${svgLabels(stage.labels, 1.2)}</svg>`);
+  // The scale bars: one grey bar bottom left, or home's (amber, left) and twin's (cyan, right) when one is enlarged.
+  for (const sc of stage.scales) {
+    const right = sc.tone === "twin";
+    const fill = sc.tone ? colour(sc.tone) : C.dim;
+    const x0 = right ? MAPS_X + w - 8 - sc.px : MAPS_X + 8;
+    const y = top + h - 22;
+    svg += `<path d="M${n(x0)} ${n(y - 4)}V${n(y)}H${n(x0 + sc.px)}V${n(y - 4)}" fill="none" stroke="${fill}" stroke-width="1.5"/>`;
+    svg += text(right ? x0 + sc.px : x0, y + 14, `${sc.km} km`, 11, { fill, anchor: right ? "end" : undefined });
+  }
+  for (const [i, line] of creditLines.entries())
+    svg += text(WIDTH - P, bottom - 6 - (creditLines.length - 1 - i) * 13, line, 11, { fill: C.dim, anchor: "end" });
   return svg;
 }
 

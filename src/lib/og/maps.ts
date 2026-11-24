@@ -2,11 +2,13 @@
 // column per region whose height is its rate. This module picks the data; svg.ts draws the panel.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import type { Topology } from "topojson-specification";
+import { merge, mesh } from "topojson-client";
+import type { GeometryObject, Topology } from "topojson-specification";
 import { planarize, type MapItem, type PlanarMap, type SceneInput, type TowerItem } from "../map3d/project.ts";
 import { MIN_EVENTS, type Duel } from "../compare.ts";
 import type { MeasureId, Observation } from "../types.ts";
 import type { OgData } from "./cards.ts";
+import { compareLayout, type CompareLayout } from "../../views/data/compareLayout.ts";
 
 export interface CardMap {
   mapId: string;
@@ -46,6 +48,58 @@ export function loadPlanar(mapId: string): PlanarMap | null {
     }
   }
   return planar.get(mapId)!;
+}
+
+const outlines = new Map<string, number[][] | null>();
+const borders = new Map<string, number[][]>();
+/**
+ * A map's silhouette for the comparison stage: the union of its areas (no towns), in km on a local
+ * equirectangular projection like planarize's, as flat rings. Null when the map has no geometry.
+ */
+export function loadOutline(mapId: string): number[][] | null {
+  if (!outlines.has(mapId)) {
+    try {
+      const topo = JSON.parse(readFileSync(resolve(`src/data/geo/${mapId}.topo.json`), "utf8")) as Topology;
+      const geoms: GeometryObject[] = [];
+      const walk = (o: GeometryObject): void => {
+        if (o.type === "GeometryCollection") for (const g of o.geometries) walk(g as GeometryObject);
+        else if (o.type === "Polygon" || o.type === "MultiPolygon") geoms.push(o);
+      };
+      for (const o of Object.values(topo.objects)) walk(o as GeometryObject);
+      const polys = merge(topo, geoms as Parameters<typeof merge>[1]).coordinates;
+      let lon0 = Infinity, lon1 = -Infinity, lat0 = Infinity, lat1 = -Infinity;
+      for (const p of polys) for (const c of p[0]) (lon0 = Math.min(lon0, c[0])), (lon1 = Math.max(lon1, c[0])), (lat0 = Math.min(lat0, c[1])), (lat1 = Math.max(lat1, c[1]));
+      const lonC = (lon0 + lon1) / 2, latC = (lat0 + lat1) / 2;
+      const kx = 111.32 * Math.cos((latC * Math.PI) / 180);
+      const km = (line: number[][]) => line.flatMap((c) => [(c[0] - lonC) * kx, (c[1] - latC) * 110.574]);
+      outlines.set(mapId, polys.flatMap((p) => p.map(km)));
+      // The borders between its areas, as open lines in the same km frame.
+      borders.set(
+        mapId,
+        Object.values(topo.objects).flatMap((o) => mesh(topo, o as Parameters<typeof mesh>[1], (a, b) => a !== b).coordinates.map(km)),
+      );
+    } catch {
+      outlines.set(mapId, null);
+    }
+  }
+  return outlines.get(mapId)!;
+}
+
+/** The borders between a map's areas, in loadOutline's km frame (empty for a map with one area). */
+export function loadBorders(mapId: string): number[][] {
+  loadOutline(mapId);
+  return borders.get(mapId) ?? [];
+}
+
+const layouts = new Map<string, CompareLayout | null>();
+/** The comparison stage's layout for two maps, computed once per build: the page and its share cards share it. */
+export function pairLayout(mapA: string, mapB: string): CompareLayout | null {
+  const key = `${mapA}|${mapB}`;
+  if (!layouts.has(key)) {
+    const a = loadOutline(mapA), b = loadOutline(mapB);
+    layouts.set(key, a && b ? compareLayout(a, b, loadBorders(mapA), loadBorders(mapB)) : null);
+  }
+  return layouts.get(key)!;
 }
 
 export function mapCredit(mapId: string): string | undefined {

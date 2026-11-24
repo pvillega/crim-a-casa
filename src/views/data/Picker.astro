@@ -188,10 +188,19 @@ const Name = heading ? "h1" : "b";
   }
   /* Over the map's top-right corner. */
   .pick[data-look="float"] {
-    width: min(250px, 55%);
+    width: min(300px, 62%);
   }
   .pick[data-look="float"] summary {
     background: rgba(14, 22, 38, 0.92);
+  }
+  /* Name and residents on one line, cut with an ellipsis when they do not fit. */
+  .pick[data-look="float"] .cur {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .pick[data-look="float"] .name {
+    overflow-wrap: normal;
   }
   .pick[data-look="float"] .menu {
     inset-inline: auto 0;

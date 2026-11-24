@@ -1,10 +1,11 @@
 ---
 // The Data tab with two regions: the two dropdowns, the measure chips and "Summary", the grade and the verdict,
-// the two 3D maps on one height and colour scale with each other's level as a plane, the figures of each side
+// both regions flat and translucent on one km scale, partly overlapping, with a pillar per region in the shared
+// area (the comparison stage, src/views/data/CompareMap.astro), the figures of each side
 // with its "Who was arrested" link, then one row of links: Data, Sources, How to read this and Share. No bands
 // on comparison maps.
 import Base from "../layouts/Base.astro";
-import Map3D from "../components/map3d/Map3D.astro";
+import CompareMap from "./data/CompareMap.astro";
 import Figure from "../components/viz/Figure.astro";
 import Verdict from "../components/viz/Verdict.astro";
 import RegionPicker from "./data/RegionPicker.astro";
@@ -18,7 +19,7 @@ import { csvHref } from "../i18n/method";
 import { duel as compare } from "../lib/compare";
 import { formatNumber, formatRate } from "../lib/format";
 import { duelShare, pairMeasures } from "../lib/og/cards";
-import { duelMaps } from "../lib/og/maps";
+import { duelMaps, pairLayout } from "../lib/og/maps";
 import { loadOgData } from "../lib/og/load";
 import type { MeasureId } from "../lib/types";
 
@@ -47,13 +48,12 @@ const when = d.pooled ? viz[lang].pooled(d.years[0], d.years[1]) : String(d.year
 // Measures this pair is compared on, as chips that link to their own pages.
 const chips = pairMeasures(data, home, twin).map(({ m: x }) => ({ id: x.id, name: x.name[lang], href: path("duel", lang, { ...params, measure: x.slug }) }));
 
-// Both maps on one scale; grade C draws outlines and no plane, as the verdict is withheld.
+// Each side's map figures, for the Data table's part and town rows; the stage itself draws outlines and pillars.
 const maps = duelMaps(data, d, measure, names) ?? [];
 const outline = d.grade === "C";
-const rate = (s: typeof d.a) => `${s.small ? "≈" : ""}${formatRate(lang, s.rate)}`;
 const sides = [
-  { R: A, s: d.a, other: { R: B, s: d.b }, map: maps[0] },
-  { R: B, s: d.b, other: { R: A, s: d.a }, map: maps[1] },
+  { R: A, s: d.a, map: maps[0] },
+  { R: B, s: d.b, map: maps[1] },
 ];
 
 // Table rows: each side's figure, then its parts or towns when the map draws them with their own figures.
@@ -76,6 +76,10 @@ const tableRows = sides.flatMap(({ R, s, map }) => {
   ];
 });
 const sources = [...new Set([d.a.observation.sourceId, d.b.observation.sourceId])];
+// The stage enlarges the smaller region past true scale when the two differ more than 3×; say so.
+const layout = A.map && B.map ? pairLayout(A.map, B.map) : null;
+const enlarged = layout?.enlarged ? { name: layout.enlarged.side === "home" ? names.a : names.b, factor: layout.enlarged.factor } : null;
+const caption = t.mapsSummary(line, names.a, names.b, !enlarged, !outline);
 ---
 
 <Base
@@ -99,44 +103,20 @@ const sources = [...new Set([d.a.observation.sourceId, d.b.observation.sourceId]
 
     <Figure
       title={t.mapsTitle(m.name[lang])}
-      summary={t.mapsSummary(line, names.a, names.b)}
+      summary={caption}
       sources={sources}
       caveats={d.caveats}
       share={{ url, text: share.text, image: share.image }}
       lang={lang}
     >
-      <div class="dt-stage">
-      <ComparePicker lang={lang} region={home} vs={twin} measure={measure} />
-      <div class="dl-maps" data-duel-maps>
-        {
-          sides.map(({ R, s, other, map }) => (
-            <div class="dl-side">
-              <p class:list={["dl-cap", R.id === home ? "dl-home" : "dl-twin"]}>
-                <i class="dl-dot" aria-hidden="true" />
-                {R.name[lang]} <b class="num">{rate(s)}</b>
-              </p>
-              {map && (
-                <Map3D
-                  map={map.mapId}
-                  items={map.input.items}
-                  towers={map.input.towers}
-                  max={map.input.max}
-                  tone={map.tone}
-                  mode={outline ? "outline" : "solid"}
-                  plane={outline ? null : { value: other.s.rate, label: `${other.R.name[lang]} ${rate(other.s)}`, tone: other.R.id === home ? "home" : "twin" }}
-                  labels={map.input.items.length + (map.input.towers?.length ?? 0) > 1 ? 2 : 0}
-                  lang={lang}
-                  sync={`duel-${home}-${twin}`}
-                />
-              )}
-            </div>
-          ))
-        }
-      </div>
-      </div>
+      <CompareMap duel={d} lang={lang} caption={caption}>
+        <ComparePicker slot="picker" lang={lang} region={home} vs={twin} measure={measure} inline />
+      </CompareMap>
       <CompareStats duel={d} lang={lang} />
       <Fragment slot="notes">
-        {!outline && <p>{t.planeHelp}</p>}
+        <p>{t.pillarsHelp}</p>
+        {enlarged && <p>{t.enlarged(enlarged.name, formatNumber(lang, enlarged.factor, 1))}</p>}
+        {outline && <p>{t.noPillars}</p>}
         {outline && d.caveats.length === 0 && <p>{t.notGraded}</p>}
       </Fragment>
       <Fragment slot="table">
@@ -168,6 +148,7 @@ const sources = [...new Set([d.a.observation.sourceId, d.b.observation.sourceId]
 <style is:global>
   .dl-duel {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
     padding-block: 12px 32px;
   }
