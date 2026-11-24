@@ -42,8 +42,8 @@ const tabs = [
   .sections {
     display: flex;
     gap: 2px;
-    margin: 0 -16px;
-    padding: 0 8px;
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 0 calc(var(--gutter) - 8px);
     border-bottom: 1px solid var(--line);
   }
   a,

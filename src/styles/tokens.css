@@ -35,6 +35,12 @@
   --fs-4: 26px;
   --fs-5: 34px;
 
+  /* Page frame. The shell (header, main, footer) is fluid up to --page-max, with a gutter that grows with
+     the window; charts, maps and tables take the full width. Running text stops at --measure. */
+  --page-max: 90rem;
+  --gutter: clamp(16px, 3vw, 40px);
+  --measure: 70ch;
+
   --radius: 10px;
   --radius-lg: 12px;
   --radius-pill: 999px;

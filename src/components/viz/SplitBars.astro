@@ -217,7 +217,18 @@ const ariaBar = (label: string, rows: SplitRow[], pick: (r: SplitRow) => number)
 <style>
   .split {
     display: grid;
-    gap: 12px;
+    align-items: start;
+    gap: 12px 32px;
+  }
+  /* In a wide figure the bars and the rows sit side by side; tags and notes span both. */
+  @container figure (min-width: 54rem) {
+    .split:has(> .rows) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .tags,
+    .split > cc-lift {
+      grid-column: 1 / -1;
+    }
   }
   .tags {
     display: flex;
