@@ -1,0 +1,14 @@
+{
+  "severity": "warn",
+  "short": {
+    "ca": "Les dades alemanyes no inclouen els habitants per nacionalitat d'aquesta zona: no hi ha proporció d'habitants.",
+    "es": "Los datos alemanes no incluyen los habitantes por nacionalidad de esta zona: no hay proporción de habitantes.",
+    "en": "The German figures come without residents by nationality for this area, so there is no share of residents."
+  },
+  "long": {
+    "ca": "El total deixa fora els delictes que només pot cometre un estranger (lleis de residència, asil i lliure circulació).",
+    "es": "El total deja fuera los delitos que solo puede cometer un extranjero (leyes de residencia, asilo y libre circulación).",
+    "en": "The total leaves out offences only a foreigner can commit (residence, asylum and free-movement law)."
+  },
+  "link": null
+}

@@ -1,0 +1,14 @@
+{
+  "severity": "warn",
+  "short": {
+    "ca": "Base: origen migratori, no nacionalitat. Només residents registrats als Països Baixos.",
+    "es": "Base: origen migratorio, no nacionalidad. Solo residentes registrados en los Países Bajos.",
+    "en": "Basis: migration background, not nationality. Registered residents of the Netherlands only."
+  },
+  "long": {
+    "ca": "Primera generació: nascuts fora. Segona generació: nascuts al país amb almenys un progenitor nascut fora. Les taxes per 10.000 habitants de cada grup les publica el CBS; la proporció d'habitants es dedueix d'aquestes taxes.",
+    "es": "Primera generación: nacidos fuera. Segunda generación: nacidos en el país con al menos un progenitor nacido fuera. Las tasas por 10.000 habitantes de cada grupo las publica el CBS; la proporción de habitantes se deduce de esas tasas.",
+    "en": "First generation: born abroad. Second generation: born in the Netherlands with at least one parent born abroad. CBS publishes the rates per 10,000 residents of each group; the share of residents is derived from them."
+  },
+  "link": null
+}

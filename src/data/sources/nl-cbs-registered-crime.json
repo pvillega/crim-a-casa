@@ -1,0 +1,10 @@
+{
+  "publisher": "Statistics Netherlands (CBS)",
+  "title": "Registered crime by type of offence and region",
+  "url": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/83648NED/table",
+  "licence": "CC BY 4.0",
+  "attribution": "Source: CBS",
+  "fetched": "2026-11-23",
+  "family": "nl-cbs",
+  "stage": "recorded"
+}

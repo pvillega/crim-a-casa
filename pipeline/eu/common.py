@@ -111,11 +111,33 @@ LEG_STAT = {"arrests": "PER_SUSP", "convictions": "PER_CNV"}
 SRC_MIGR = "eurostat-migr-pop1ctz"
 
 
-def ctz_factors(geo, stages=("arrests", "convictions")):
-    """Foreign citizens among suspects or convicted persons (crim_just_ctz), latest year with a denominator.
+def denominator(basis, count, total, year, source):
+    return {"basis": basis, "share": round(count / total, 4), "count": count, "total": total, "year": year, "sourceId": source}
 
-    The denominator is the foreign share of residents on 1 January of the same year (migr_pop1ctz).
-    Eurostat's own P_HTHAB rates divide by the whole population, so they are not used.
+
+def factor(stage, year, basis, group, count, total, unit, source, caveats, denominators=(), parent=None, measure=None,
+           unknown=0, non_residents=True, rates=None):
+    """One factor entry. Entries with the same stage, year, basis, measure and unit form one split (one total)."""
+    f = {"stage": stage, "year": year, "basis": basis, "group": group}
+    if parent:
+        f["parent"] = parent
+    if measure:
+        f["measure"] = measure
+    f["numerator"] = {"count": count, "total": total, "unit": unit, "unknownShare": round(unknown / total, 4),
+                      "includesNonResidents": non_residents}
+    f["denominators"] = list(denominators)
+    if rates:
+        f["rates"] = rates
+    f["sourceId"] = source
+    f["caveats"] = list(caveats)
+    return f
+
+
+def ctz_factors(geo, stages=("arrests", "convictions")):
+    """Nationals and foreign citizens among suspects or convicted persons (crim_just_ctz), latest year with residents.
+
+    Residents by citizenship on 1 January of the same year (migr_pop1ctz). Eurostat's own P_HTHAB rates divide
+    by the whole population, so they are not used.
     """
     just, migr = table("crim_just_ctz"), table("migr_pop1ctz_totals")
     pop = lambda c: migr.get(("A", c, "TOTAL", "NR", "T", geo), {})
@@ -123,36 +145,20 @@ def ctz_factors(geo, stages=("arrests", "convictions")):
     for stage in stages:
         get = lambda c: just.get(("A", LEG_STAT[stage], c, "NR", geo), {})
         tot, nat, fgn = get("TOTAL"), get("NAT"), get("FOR")
-        years = [y for y in tot if y in nat and y in fgn and all(y in pop(c) for c in ("TOTAL", "EU27_2020_FOR", "NEU27_2020_FOR"))]
+        years = [y for y in tot if y in nat and y in fgn and all(y in pop(c) for c in ("TOTAL", "NAT", "EU27_2020_FOR", "NEU27_2020_FOR"))]
         if not years:
             continue
         y = max(years)
-        total, foreign = int(tot[y][0]), int(fgn[y][0])
+        total, nationals, foreign = int(tot[y][0]), int(nat[y][0]), int(fgn[y][0])
         residents = int(pop("TOTAL")[y][0])
-        foreign_res = sum(int(pop(c)[y][0]) for c in ("EU27_2020_FOR", "NEU27_2020_FOR", "STLS") if y in pop(c))
-        out.append({
-            "stage": stage,
-            "year": y,
-            "basis": "nationality",
-            "group": "foreign",
-            "numerator": {
-                "count": foreign,
-                "total": total,
-                "unit": "people",
-                "unknownShare": round(max(0, total - foreign - int(nat[y][0])) / total, 4),
-                "includesNonResidents": True,
-            },
-            "denominators": [{
-                "basis": "nationality",
-                "share": round(foreign_res / residents, 4),
-                "count": foreign_res,
-                "total": residents,
-                "year": y,
-                "sourceId": SRC_MIGR,
-            }],
-            "sourceId": SRC_CTZ[stage],
-            "caveats": ["eurostat-justice-counting", "who-not-adjusted"],
-        })
+        res_nat = int(pop("NAT")[y][0])
+        res_for = sum(int(pop(c)[y][0]) for c in ("EU27_2020_FOR", "NEU27_2020_FOR", "STLS") if y in pop(c))
+        unknown = max(0, total - nationals - foreign)
+        caveats = ["eurostat-justice-counting", "who-not-adjusted"]
+        out.append(factor(stage, y, "nationality", "nationals", nationals, total, "people", SRC_CTZ[stage], caveats,
+                          [denominator("nationality", res_nat, residents, y, SRC_MIGR)], unknown=unknown))
+        out.append(factor(stage, y, "nationality", "foreign", foreign, total, "people", SRC_CTZ[stage], caveats,
+                          [denominator("nationality", res_for, residents, y, SRC_MIGR)], unknown=unknown))
     return out
 
 

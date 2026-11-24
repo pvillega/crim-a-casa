@@ -1,0 +1,342 @@
+[
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "residence",
+    "group": "nationals",
+    "numerator": {
+      "count": 449,
+      "total": 945,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "residence",
+        "share": 0.8358,
+        "count": 62705,
+        "total": 75022,
+        "year": 2024,
+        "sourceId": "ch-bfs-statpop"
+      }
+    ],
+    "sourceId": "ch-bfs-pks-accused",
+    "caveats": [
+      "who-split-not-crimes",
+      "who-naturalised-count-as-nationals",
+      "ch-pks-residence-groups"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "residence",
+    "group": "foreign-residents",
+    "numerator": {
+      "count": 194,
+      "total": 945,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "residence",
+        "share": 0.1484,
+        "count": 11131,
+        "total": 75022,
+        "year": 2024,
+        "sourceId": "ch-bfs-statpop"
+      }
+    ],
+    "sourceId": "ch-bfs-pks-accused",
+    "caveats": [
+      "who-split-not-crimes",
+      "who-naturalised-count-as-nationals",
+      "ch-pks-residence-groups"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "residence",
+    "group": "asylum",
+    "numerator": {
+      "count": 41,
+      "total": 945,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "residence",
+        "share": 0.0158,
+        "count": 1186,
+        "total": 75022,
+        "year": 2024,
+        "sourceId": "ch-bfs-statpop"
+      }
+    ],
+    "sourceId": "ch-bfs-pks-accused",
+    "caveats": [
+      "who-split-not-crimes",
+      "who-naturalised-count-as-nationals",
+      "ch-pks-residence-groups"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "residence",
+    "group": "non-residents",
+    "numerator": {
+      "count": 261,
+      "total": 945,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [],
+    "sourceId": "ch-bfs-pks-accused",
+    "caveats": [
+      "who-split-not-crimes",
+      "who-naturalised-count-as-nationals",
+      "ch-pks-residence-groups",
+      "who-no-resident-population"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "residence",
+    "group": "nationals",
+    "measure": "bur",
+    "numerator": {
+      "count": 11,
+      "total": 60,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "residence",
+        "share": 0.8358,
+        "count": 62705,
+        "total": 75022,
+        "year": 2024,
+        "sourceId": "ch-bfs-statpop"
+      }
+    ],
+    "sourceId": "ch-bfs-pks-accused",
+    "caveats": [
+      "who-split-not-crimes",
+      "who-naturalised-count-as-nationals",
+      "ch-pks-residence-groups",
+      "ch-pks-offence-rows"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "residence",
+    "group": "foreign-residents",
+    "measure": "bur",
+    "numerator": {
+      "count": 1,
+      "total": 60,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "residence",
+        "share": 0.1484,
+        "count": 11131,
+        "total": 75022,
+        "year": 2024,
+        "sourceId": "ch-bfs-statpop"
+      }
+    ],
+    "sourceId": "ch-bfs-pks-accused",
+    "caveats": [
+      "who-split-not-crimes",
+      "who-naturalised-count-as-nationals",
+      "ch-pks-residence-groups",
+      "ch-pks-offence-rows"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "residence",
+    "group": "asylum",
+    "measure": "bur",
+    "numerator": {
+      "count": 3,
+      "total": 60,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "residence",
+        "share": 0.0158,
+        "count": 1186,
+        "total": 75022,
+        "year": 2024,
+        "sourceId": "ch-bfs-statpop"
+      }
+    ],
+    "sourceId": "ch-bfs-pks-accused",
+    "caveats": [
+      "who-split-not-crimes",
+      "who-naturalised-count-as-nationals",
+      "ch-pks-residence-groups",
+      "ch-pks-offence-rows"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "residence",
+    "group": "non-residents",
+    "measure": "bur",
+    "numerator": {
+      "count": 45,
+      "total": 60,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [],
+    "sourceId": "ch-bfs-pks-accused",
+    "caveats": [
+      "who-split-not-crimes",
+      "who-naturalised-count-as-nationals",
+      "ch-pks-residence-groups",
+      "ch-pks-offence-rows",
+      "who-no-resident-population"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "residence",
+    "group": "nationals",
+    "measure": "asl",
+    "numerator": {
+      "count": 71,
+      "total": 127,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "residence",
+        "share": 0.8358,
+        "count": 62705,
+        "total": 75022,
+        "year": 2024,
+        "sourceId": "ch-bfs-statpop"
+      }
+    ],
+    "sourceId": "ch-bfs-pks-accused",
+    "caveats": [
+      "who-split-not-crimes",
+      "who-naturalised-count-as-nationals",
+      "ch-pks-residence-groups",
+      "ch-pks-offence-rows"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "residence",
+    "group": "foreign-residents",
+    "measure": "asl",
+    "numerator": {
+      "count": 37,
+      "total": 127,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "residence",
+        "share": 0.1484,
+        "count": 11131,
+        "total": 75022,
+        "year": 2024,
+        "sourceId": "ch-bfs-statpop"
+      }
+    ],
+    "sourceId": "ch-bfs-pks-accused",
+    "caveats": [
+      "who-split-not-crimes",
+      "who-naturalised-count-as-nationals",
+      "ch-pks-residence-groups",
+      "ch-pks-offence-rows"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "residence",
+    "group": "asylum",
+    "measure": "asl",
+    "numerator": {
+      "count": 8,
+      "total": 127,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "residence",
+        "share": 0.0158,
+        "count": 1186,
+        "total": 75022,
+        "year": 2024,
+        "sourceId": "ch-bfs-statpop"
+      }
+    ],
+    "sourceId": "ch-bfs-pks-accused",
+    "caveats": [
+      "who-split-not-crimes",
+      "who-naturalised-count-as-nationals",
+      "ch-pks-residence-groups",
+      "ch-pks-offence-rows"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "residence",
+    "group": "non-residents",
+    "measure": "asl",
+    "numerator": {
+      "count": 11,
+      "total": 127,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [],
+    "sourceId": "ch-bfs-pks-accused",
+    "caveats": [
+      "who-split-not-crimes",
+      "who-naturalised-count-as-nationals",
+      "ch-pks-residence-groups",
+      "ch-pks-offence-rows",
+      "who-no-resident-population"
+    ]
+  }
+]

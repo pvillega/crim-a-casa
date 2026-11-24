@@ -1,0 +1,14 @@
+{
+  "severity": "warn",
+  "short": {
+    "ca": "França compta víctimes en homicidis, lesions i furts, i vehicles en robatoris de vehicles.",
+    "es": "Francia cuenta víctimas en homicidios, lesiones y hurtos, y vehículos en robos de vehículos.",
+    "en": "France counts victims for homicide, assault and theft, and vehicles for vehicle theft."
+  },
+  "long": {
+    "ca": "El robatori suma els robatoris amb arma i sense. Les lesions són les de fora de la família.",
+    "es": "El robo suma los robos con arma y sin ella. Las lesiones son las de fuera de la familia.",
+    "en": "Robbery adds armed and unarmed violent theft. Assault is physical violence outside the family."
+  },
+  "link": null
+}

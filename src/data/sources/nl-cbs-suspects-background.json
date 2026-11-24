@@ -1,0 +1,10 @@
+{
+  "publisher": "Statistics Netherlands (CBS)",
+  "title": "Registered suspects by migration background",
+  "url": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85658NED/table",
+  "licence": "CC BY 4.0",
+  "attribution": "Source: CBS",
+  "fetched": "2026-11-23",
+  "family": "nl-cbs-suspects",
+  "stage": "arrests"
+}

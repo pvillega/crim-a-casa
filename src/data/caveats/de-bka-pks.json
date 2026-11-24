@@ -1,0 +1,14 @@
+{
+  "severity": "info",
+  "short": {
+    "ca": "Dades de la policia alemanya: homicidi només consumat, lesions simples, robatori en habitatges.",
+    "es": "Datos de la policía alemana: homicidio solo consumado, lesiones simples, robo en viviendas.",
+    "en": "German police figures: completed homicide only, simple assault, and burglary of homes."
+  },
+  "long": {
+    "ca": "Les taxes fan servir la població del cens del 2022 que publica la Bundeskriminalamt. El robatori de vehicles són els cotxes.",
+    "es": "Las tasas usan la población del censo de 2022 que publica la Bundeskriminalamt. El robo de vehículos son los coches.",
+    "en": "Rates use the Census 2022 based population the Bundeskriminalamt publishes. Vehicle theft means cars."
+  },
+  "link": null
+}

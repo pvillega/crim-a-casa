@@ -15,15 +15,18 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "eu"))
 from common import (  # noqa: E402
-    FIRST_YEAR, ROOT, caveat, ctz_factors, eurostat_observations, eurostat_populations, observation, population,
-    read_csv, region, slugify, sort_obs, source, write,
+    FIRST_YEAR, ROOT, caveat, ctz_factors, denominator, eurostat_observations, eurostat_populations, factor, observation,
+    population, read_csv, region, slugify, sort_obs, source, write,
 )
+from xlsx import read_sheets  # noqa: E402
 
 BFS = ROOT / "data/switzerland/bfs"
 FAMILY = "ch-pks"
 SRC_OFFENCES = "ch-bfs-pks-offences"
 SRC_ACCUSED = "ch-bfs-pks-accused"
 SRC_STATPOP = "ch-bfs-statpop"
+SRC_ACCUSED_NAT = "ch-bfs-pks-accused-nationality"
+SRC_STATPOP_NAT = "ch-bfs-statpop-nationality"
 BFS_LICENCE = "Free use including commercial, with source attribution (FSO terms of use)"
 BFS_ATTRIBUTION = "Source: FSO/BFS"
 
@@ -66,11 +69,6 @@ GROUPS = {
     "Total Beschuldigte aus der Asylbevölkerung": "asylum",
     "Total übrige ausländische Beschuldigte": "other",
 }
-# Permits of the permanent resident population that the PKS counts as the asylum population (N, F) or, since 2022,
-# as people in need of protection (S); they are left out of the residents-only denominator.
-ASYLUM_PERMITS = ("Asylsuchender (N)", "Vorläufig Aufgenommener (F)", "Schutzbedürftiger (S)")
-
-
 def canton_key(name):
     return name.split(" / ")[0]
 
@@ -86,17 +84,19 @@ def years_table(path, keys):
     years = [int(h) for h in header[keys:]]
     out = {}
     for r in rows[1:]:
-        out[tuple(r[:keys])] = {y: int(v) for y, v in zip(years, r[keys:]) if v.strip().isdigit()}
+        # "X" marks a count the BFS suppresses for confidentiality; it is kept as None, never read as zero.
+        out[tuple(r[:keys])] = {y: int(v) if v.strip().isdigit() else None for y, v in zip(years, r[keys:])
+                                if v.strip().isdigit() or v.strip() == "X"}
     return out
 
 
 def statpop():
-    """Permanent resident population on 31 December: {(canton, permit): {year: int}}."""
+    """Population on 31 December: {(canton, permit, permanent or not): {year: int}}."""
     out = {}
     for r in read_csv(BFS / "statpop_population_by_canton_permit_type_2010-2025.csv")[1:]:
-        if r[2] != "Ständige Wohnbevölkerung" or r[4] != "Geschlecht - Total" or r[5] != "Altersklasse - Total":
+        if r[4] != "Geschlecht - Total" or r[5] != "Altersklasse - Total":
             continue
-        out.setdefault((r[1], r[3]), {})[int(r[0])] = int(r[6])
+        out.setdefault((r[1], r[3], r[2]), {})[int(r[0])] = int(r[6])
     return out
 
 
@@ -106,56 +106,129 @@ def pks_observations(offences, pop, canton):
     for label, measure in PKS_MEASURES.items():
         counts = offences[(label, canton, "Ausführungsgrad - Total", "Aufklärungsgrad - Total")]
         for year, count in counts.items():
-            residents = pop[(canton, "Anwesenheitsbewilligung - Total")].get(year - 1)
-            if year < FIRST_YEAR or not residents:
+            residents = pop[(canton, "Anwesenheitsbewilligung - Total", "Ständige Wohnbevölkerung")].get(year - 1)
+            if year < FIRST_YEAR or not residents or count is None:
                 continue
             obs.append(observation(measure, year, count, residents, count / residents * PER[measure], SRC_OFFENCES, FAMILY))
     return obs
 
 
-def residence_factor(accused, pop, canton):
-    """Foreign accused persons (all foreign groups) against foreign residents, with a residents-only adjustment."""
-    year = max(accused[("Straftat - Total", canton, "Total alle Beschuldigte", "Geschlecht - Total", "Altersklasse - Total")])
-    n = {g: accused[("Straftat - Total", canton, label, "Geschlecht - Total", "Altersklasse - Total")][year]
-         for label, g in GROUPS.items()}
-    assert n["all"] == n["swiss"] + n["resident"] + n["asylum"] + n["other"], (canton, n)
-    p = lambda permit: pop[(canton, permit)][year - 1]
-    residents, swiss = p("Anwesenheitsbewilligung - Total"), p("Schweizer")
-    foreign = residents - swiss
-    settled_foreign = foreign - sum(p(x) for x in ASYLUM_PERMITS)
-    return {
-        "stage": "arrests",
-        "year": year,
-        "basis": "nationality",
-        "group": "foreign",
-        "numerator": {
-            "count": n["all"] - n["swiss"],
-            "total": n["all"],
-            "unit": "people",
-            "unknownShare": 0,
-            "includesNonResidents": True,
-        },
-        "denominators": [{
-            "basis": "nationality",
-            "share": round(foreign / residents, 4),
-            "count": foreign,
-            "total": residents,
-            "year": year - 1,
-            "sourceId": SRC_STATPOP,
-        }],
-        # Residents only: Swiss and permanent foreign resident accused, against the same two groups of residents.
-        "adjusted": {
-            "kind": "residents-only",
-            "share": round(n["resident"] / (n["swiss"] + n["resident"]), 4),
-            "denominatorShare": round(settled_foreign / (swiss + settled_foreign), 4),
-            "sourceId": SRC_STATPOP,
-        },
-        "sourceId": SRC_ACCUSED,
-        "caveats": ["ch-pks-residence-groups"],
-    }
+# PKS accused-person rows used for each core measure. Theft and vehicle theft have no row that matches: the PKS splits
+# Art. 139 into sub-rows that cannot be summed for people, and Fahrzeugdiebstahl includes bicycles.
+ACCUSED_ROWS = {
+    None: "Straftat - Total",
+    "hom": "Tötungsdelikte (Art. 111 - 113/116)",
+    "rob": "Raub (Art. 140)",
+    "bur": "Einbruchdiebstahl (Art. 139)",
+    "asl": "Einfache Körperverletzung (Art. 123)",
+}
+# BFS definitions (PKS annual report, section on residence status): the permanent foreign resident population is
+# permits B, C and Ci (with diplomats and international officials); the asylum population is permits F, N and S
+# whatever the length of stay; permit L and everyone without a permit are "other foreigners" (no resident population).
+FOREIGN_RESIDENT_PERMITS = ("Aufenthalter (B)", "Niedergelassener (C)", "Aufenthalter mit Erwerbstätigkeit (Ci)",
+                            "Diplomat, internationaler Funktionär mit diplomatischer Immunität",
+                            "Internationaler Funktionär ohne diplomatische Immunität")
+ASYLUM_PERMITS = ("Asylsuchender (N)", "Vorläufig Aufgenommener (F)", "Schutzbedürftiger (S)")
+SHARED = ["who-split-not-crimes", "who-naturalised-count-as-nationals"]
+RESIDENCE_GROUPS = {"swiss": "nationals", "resident": "foreign-residents", "asylum": "asylum", "other": "non-residents"}
+
+
+def residence_split(accused, pop, canton):
+    """Accused people by PKS residence group, for all offences and each core measure, against residents by permit
+    on 31 December of the year before. Non-residents have no resident population, so no denominator."""
+    p = lambda permit, year, kind="Ständige Wohnbevölkerung": pop.get((canton, permit, kind), {}).get(year, 0)
+    out = []
+    for measure, label in ACCUSED_ROWS.items():
+        rows = {g: accused[(label, canton, lab, "Geschlecht - Total", "Altersklasse - Total")] for lab, g in GROUPS.items()}
+        year = max(rows["all"])
+        n = {g: r.get(year, 0) for g, r in rows.items()}
+        if None in n.values() or n["all"] == 0:
+            continue  # a suppressed or empty split cannot be shown
+        assert n["all"] == n["swiss"] + n["resident"] + n["asylum"] + n["other"], (canton, label, n)
+        y0 = year - 1
+        res = {
+            "swiss": p("Schweizer", y0),
+            "resident": sum(p(x, y0) for x in FOREIGN_RESIDENT_PERMITS),
+            "asylum": sum(p(x, y0) + p(x, y0, "Nichtständige Wohnbevölkerung") for x in ASYLUM_PERMITS),
+        }
+        res_total = sum(res.values())
+        for g, group in RESIDENCE_GROUPS.items():
+            dens = [denominator("residence", res[g], res_total, y0, SRC_STATPOP)] if g in res else []
+            out.append(factor("arrests", year, "residence", group, n[g], n["all"], "people", SRC_ACCUSED,
+                              SHARED + ["ch-pks-residence-groups"] + (["ch-pks-offence-rows"] if measure else [])
+                              + ([] if dens else ["who-no-resident-population"]),
+                              dens, measure=measure, non_residents=True))
+    return out
+
+
+# PKS nationality names (sheet "Ständige Wohnbevölkerung") -> ISO 3166 alpha-2, lower case; XK is Kosovo.
+ISO = {
+    "Belgien": "be", "Bulgarien": "bg", "Deutschland": "de", "Frankreich": "fr", "Vereinigtes Königreich": "gb",
+    "Griechenland": "gr", "Italien": "it", "Niederlande": "nl", "Österreich": "at", "Polen": "pl", "Portugal": "pt",
+    "Rumänien": "ro", "Spanien": "es", "Türkiye": "tr", "Ungarn": "hu", "Slowakei": "sk", "Tschechien": "cz",
+    "Serbien": "rs", "Kroatien": "hr", "Slowenien": "si", "Bosnien und Herzegowina": "ba", "Nordmazedonien": "mk",
+    "Kosovo": "xk", "Russland": "ru", "Ukraine": "ua", "Algerien": "dz", "Kamerun": "cm", "Kongo (Kinshasa)": "cd",
+    "Marokko": "ma", "Somalia": "so", "Tunesien": "tn", "Eritrea": "er", "Brasilien": "br",
+    "Dominikanische Republik": "do", "Afghanistan": "af", "Sri Lanka": "lk", "China": "cn", "Irak": "iq",
+    "Iran": "ir", "Syrien": "sy",
+}
+# STATPOP lists nationalities in continent blocks; each block starts at this column (BFS order: Türkiye is in Europe).
+CONTINENT_STARTS = [("Albanien", "europe"), ("Äquatorialguinea", "africa"), ("Argentinien", "americas"),
+                    ("Afghanistan", "asia"), ("Australien", "oceania"), ("Staatenlos", None)]
+
+
+def nationality_split(year=2025):
+    """Switzerland: Swiss and permanent foreign resident accused, with the foreign part by continent and country,
+    against permanent residents by nationality on 31 December of the year before."""
+    rows = read_sheets(BFS / "pks_accused_stgb_by_title_residence_status_nationality_2009-2025.xlsx", [str(year)])[str(year)]
+    accused, section = {}, None
+    for r in rows:
+        if r and r[0]:
+            section = r[0]
+        if section and section.startswith("Ständige Wohnbevölkerung") and len(r) > 2 and r[1]:
+            accused[r[1]] = int(r[2])
+    pop_rows = read_csv(BFS / "statpop_permanent_population_switzerland_by_nationality_detail_2010-2025.csv")
+    header = pop_rows[0]
+    residents = dict(zip(header, next(r for r in pop_rows[1:] if r[0] == str(year - 1))))
+    residents = {k: int(v) for k, v in residents.items() if v.isdigit()}
+    continent_of, current = {}, None
+    starts = dict(CONTINENT_STARTS)
+    for name in header[header.index("Albanien"):]:
+        current = starts.get(name, current) if name in starts else current
+        continent_of[name] = current
+    assert continent_of["Türkiye"] == "europe" and continent_of["Eritrea"] == "africa" and continent_of["Brasilien"] == "americas"
+
+    total, swiss, foreign = accused["Total"], accused["Schweiz"], accused["Total Ausländer/innen"]
+    assert total == swiss + foreign
+    countries = {n: c for n, c in accused.items() if n in ISO}
+    assert set(countries) | {"Total", "Schweiz", "Total Ausländer/innen", "übrige Nationalitäten"} == set(accused), set(accused) - set(ISO)
+    assert sum(countries.values()) + accused["übrige Nationalitäten"] == foreign
+    res_total, res_swiss = residents["Staatsangehörigkeit - Total"], residents["Schweiz"]
+    res_foreign = res_total - res_swiss
+    den = lambda count: [denominator("nationality", count, res_total, year - 1, SRC_STATPOP_NAT)]
+    caveats = SHARED + ["ch-pks-nationality-residents"]
+    f = lambda group, count, res, parent=None: factor("arrests", year, "nationality", group, count, total, "people",
+                                                       SRC_ACCUSED_NAT, caveats, den(res), parent=parent, non_residents=False)
+    out = [f("nationals", swiss, res_swiss), f("foreign", foreign, res_foreign)]
+    for continent in ("africa", "americas", "europe", "asia"):
+        names = [n for n in countries if continent_of[n] == continent]
+        out.append(f(continent, sum(countries[n] for n in names), sum(residents[n] for n in names), "foreign"))
+        for n in sorted(names, key=lambda n: -countries[n]):
+            out.append(f(ISO[n], countries[n], residents[n], continent))
+    listed = sum(residents[n] for n in countries)
+    out.append(f("other", accused["übrige Nationalitäten"], res_foreign - listed, "foreign"))
+    return out
 
 
 SOURCES = {
+    SRC_ACCUSED_NAT: source("Federal Statistical Office (FSO/BFS)",
+                            "Police crime statistics (PKS): accused persons by residence status and nationality",
+                            "https://www.bfs.admin.ch/bfs/en/home/statistics/crime-criminal-justice/police/accused.html",
+                            BFS_LICENCE, BFS_ATTRIBUTION, "ch-pks-accused", "arrests"),
+    SRC_STATPOP_NAT: source("Federal Statistical Office (FSO/BFS)",
+                            "STATPOP: permanent resident population by nationality",
+                            "https://www.pxweb.bfs.admin.ch/pxweb/en/px-x-0103010000_101/",
+                            BFS_LICENCE, BFS_ATTRIBUTION, "ch-statpop", "population"),
     SRC_OFFENCES: source("Federal Statistical Office (FSO/BFS)",
                          "Police crime statistics (PKS): offences under the Criminal Code by canton",
                          "https://www.pxweb.bfs.admin.ch/pxweb/en/px-x-1903020100_101/",
@@ -173,16 +246,42 @@ CAVEATS = {
     "ch-pks-residence-groups": caveat(
         "warn",
         {
-            "ca": "Inclou turistes, treballadors transfronterers i persones sense residència, que no consten entre els habitants.",
-            "es": "Incluye turistas, trabajadores transfronterizos y personas sin residencia, que no constan entre los habitantes.",
-            "en": "Includes tourists, cross-border commuters and people without residence, who are not counted among residents.",
+            "ca": "La policia suïssa separa residents, població d'asil (permisos F, N i S) i estrangers no residents.",
+            "es": "La policía suiza separa residentes, población de asilo (permisos F, N y S) y extranjeros no residentes.",
+            "en": "Swiss police separate residents, the asylum population (permits F, N and S) and foreigners who are not resident.",
         },
         {
-            "ca": "La policia suïssa classifica cada persona investigada en un grup de residència: suïssos, estrangers residents, població d'asil i altres estrangers. La xifra ajustada només compara suïssos i estrangers residents amb els mateixos grups d'habitants.",
-            "es": "La policía suiza clasifica a cada persona investigada en un grupo de residencia: suizos, extranjeros residentes, población de asilo y otros extranjeros. La cifra ajustada solo compara suizos y extranjeros residentes con los mismos grupos de habitantes.",
-            "en": "Swiss police classify every accused person by residence group: Swiss, foreign permanent residents, asylum population and other foreigners. The adjusted figure compares only Swiss and foreign permanent residents with the same groups of residents.",
+            "ca": "Cada persona investigada es compta una vegada l'any. Els estrangers residents tenen permís B, C o Ci (inclosos diplomàtics). La població d'asil són els permisos F, N i S, sigui quina sigui la durada de l'estada. La resta (permís L, transfronterers, turistes, persones sense estada legal o d'estatus desconegut) no té cap població resident equivalent. Els habitants són els del 31 de desembre de l'any anterior.",
+            "es": "Cada persona investigada se cuenta una vez al año. Los extranjeros residentes tienen permiso B, C o Ci (incluidos diplomáticos). La población de asilo son los permisos F, N y S, sea cual sea la duración de la estancia. El resto (permiso L, transfronterizos, turistas, personas sin estancia legal o de estatus desconocido) no tiene una población residente equivalente. Los habitantes son los del 31 de diciembre del año anterior.",
+            "en": "Each accused person is counted once a year. Foreign residents hold a B, C or Ci permit (diplomats included). The asylum population is permits F, N and S, whatever the length of stay. The rest (permit L, cross-border commuters, tourists, people without legal stay or with unknown status) has no matching resident population. Residents are those on 31 December of the year before.",
         },
         "https://www.bfs.admin.ch/bfs/en/home/statistics/crime-criminal-justice/police.html",
+    ),
+    "ch-pks-offence-rows": caveat(
+        "info",
+        {
+            "ca": "Homicidi inclou temptatives; robatori en domicili inclou tots els edificis; lesions són les lesions simples.",
+            "es": "Homicidio incluye tentativas; robo en domicilio incluye todos los edificios; lesiones son las lesiones simples.",
+            "en": "Homicide includes attempts, burglary covers every kind of building, and assault is simple bodily harm.",
+        },
+        {
+            "ca": "L'estadística suïssa de persones investigades no té un total de furts ni de robatoris de vehicles que es pugui fer servir: els furts es divideixen en subtipus que no es poden sumar per persones, i el robatori de vehicles inclou les bicicletes. Per això aquestes dues mesures no tenen divisió.",
+            "es": "La estadística suiza de personas investigadas no tiene un total de hurtos ni de robos de vehículos utilizable: los hurtos se dividen en subtipos que no se pueden sumar por personas, y el robo de vehículos incluye las bicicletas. Por eso estas dos medidas no tienen división.",
+            "en": "The Swiss accused-person statistics have no usable total for theft or vehicle theft: theft is split into sub-types that cannot be summed for people, and vehicle theft includes bicycles. Those two measures have no split.",
+        },
+    ),
+    "ch-pks-nationality-residents": caveat(
+        "warn",
+        {
+            "ca": "Només residents: investigats amb permís B, C o Ci, davant de tots els habitants de cada nacionalitat.",
+            "es": "Solo residentes: investigados con permiso B, C o Ci, frente a todos los habitantes de cada nacionalidad.",
+            "en": "Residents only: accused people with a B, C or Ci permit, against all residents of each nationality.",
+        },
+        {
+            "ca": "Els habitants per nacionalitat inclouen persones amb permís F, N o S que fa més de 12 mesos que hi viuen, mentre que la policia les compta com a població d'asil. Per a nacionalitats amb molts refugiats (Ucraïna, Afganistan, Eritrea, Síria) la proporció d'habitants és, doncs, una mica massa alta. Els països que no surten a la taula de la policia formen el grup «altres».",
+            "es": "Los habitantes por nacionalidad incluyen personas con permiso F, N o S que llevan más de 12 meses en el país, mientras que la policía las cuenta como población de asilo. Para nacionalidades con muchos refugiados (Ucrania, Afganistán, Eritrea, Siria) la proporción de habitantes es, por tanto, algo alta. Los países que no salen en la tabla de la policía forman el grupo «otros».",
+            "en": "Residents by nationality include people with an F, N or S permit who have lived in Switzerland for over 12 months, whom the police count as the asylum population. For nationalities with many refugees (Ukraine, Afghanistan, Eritrea, Syria) the share of residents is therefore slightly too high. Countries the police table does not list form the \"other\" group.",
+        },
     ),
 }
 
@@ -200,7 +299,8 @@ def main():
         "ch-switzerland", "L", "twin", None, "CH", ("Suïssa", "Suiza", "Switzerland"),
         eurostat_populations("CH"), map="ch-switzerland"))
     write("observations/ch-switzerland.json", sort_obs(eurostat_observations("CH") + pks_observations(offences, pop, "Schweiz")))
-    write("factors/ch-switzerland.json", [residence_factor(accused, pop, "Schweiz")] + ctz_factors("CH", ("convictions",)))
+    swiss_split = residence_split(accused, pop, "Schweiz")
+    write("factors/ch-switzerland.json", swiss_split + nationality_split() + ctz_factors("CH", ("convictions",)))
 
     cantons = sorted({k[1] for k in offences if k[1] != "Schweiz"})
     assert len(cantons) == 26 and {canton_key(c) for c in cantons} == set(CANTONS), cantons
@@ -208,22 +308,27 @@ def main():
         nuts, names = CANTONS[canton_key(name)]
         rid = canton_id(name)
         # The Eurostat 1 January population must equal STATPOP on 31 December of the year before (checks the NUTS mapping).
-        assert population(nuts, 2025) == pop[(name, "Anwesenheitsbewilligung - Total")][2024], name
+        assert population(nuts, 2025) == pop[(name, "Anwesenheitsbewilligung - Total", "Ständige Wohnbevölkerung")][2024], name
         if rid == "ch-zurich":
             # The canton is also the Barcelona-city-sized twin (1.6M); the city of Zurich alone has 0.44M.
             r = region(rid, "S", "twin", "ch-switzerland", "CH",
                        ("Cantó de Zuric", "Cantón de Zúrich", "Canton of Zurich"), eurostat_populations(nuts),
                        map=rid, slugs=("canto-de-zuric", "canton-de-zurich", "zurich-canton"))
-            write("factors/ch-zurich.json", [residence_factor(accused, pop, name)])
         else:
             r = region(rid, "none", "part", "ch-switzerland", "CH", names, eurostat_populations(nuts))
+        write(f"factors/{rid}.json", residence_split(accused, pop, name))
         write(f"regions/{rid}.json", r)
         write(f"observations/{rid}.json", sort_obs(eurostat_observations(nuts) + pks_observations(offences, pop, name)))
 
-    # Figures from the source catalogue: 5.9 accused per 1,000 Swiss residents and 12.0 per 1,000 foreign residents in 2025.
-    f = residence_factor(accused, pop, "Schweiz")
-    swiss_rate = (f["numerator"]["total"] - f["numerator"]["count"]) / (f["denominators"][0]["total"] - f["denominators"][0]["count"]) * 1000
-    assert round(swiss_rate, 1) == 5.9, swiss_rate
+    # Figures in the design (Who page): non-residents are 19.8% of accused in 2025; all foreign nationals are 2.1 times
+    # their share of residents, foreign residents alone 1.2 times.
+    top = {f["group"]: f for f in swiss_split if "measure" not in f}
+    share = lambda g: top[g]["numerator"]["count"] / top[g]["numerator"]["total"]
+    res = lambda g: top[g]["denominators"][0]["share"]
+    assert round(share("non-residents"), 3) == 0.198
+    foreign_res = 1 - res("nationals")
+    assert round((1 - share("nationals")) / foreign_res, 1) == 2.1
+    assert round(share("foreign-residents") / res("foreign-residents"), 1) == 1.2
     print("ch: wrote Switzerland and", len(cantons), "cantons")
 
 

@@ -1,0 +1,101 @@
+[
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "background",
+    "group": "native-background",
+    "numerator": {
+      "count": 59460,
+      "total": 139960,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": false
+    },
+    "denominators": [
+      {
+        "basis": "background",
+        "share": 0.6458,
+        "count": null,
+        "total": null,
+        "year": 2025,
+        "sourceId": "nl-cbs-suspects-background"
+      }
+    ],
+    "rates": {
+      "group": 50.0,
+      "rest": 123.4,
+      "per": 10000
+    },
+    "sourceId": "nl-cbs-suspects-background",
+    "caveats": [
+      "who-split-not-crimes",
+      "nl-cbs-background"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "background",
+    "group": "first-generation",
+    "numerator": {
+      "count": 50130,
+      "total": 139960,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": false
+    },
+    "denominators": [
+      {
+        "basis": "background",
+        "share": 0.2617,
+        "count": null,
+        "total": null,
+        "year": 2025,
+        "sourceId": "nl-cbs-suspects-background"
+      }
+    ],
+    "rates": {
+      "group": 104.0,
+      "rest": 66.1,
+      "per": 10000
+    },
+    "sourceId": "nl-cbs-suspects-background",
+    "caveats": [
+      "who-split-not-crimes",
+      "nl-cbs-background"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "background",
+    "group": "second-generation",
+    "numerator": {
+      "count": 30370,
+      "total": 139960,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": false
+    },
+    "denominators": [
+      {
+        "basis": "background",
+        "share": 0.0925,
+        "count": null,
+        "total": null,
+        "year": 2025,
+        "sourceId": "nl-cbs-suspects-background"
+      }
+    ],
+    "rates": {
+      "group": 178.3,
+      "rest": 65.6,
+      "per": 10000
+    },
+    "sourceId": "nl-cbs-suspects-background",
+    "caveats": [
+      "who-split-not-crimes",
+      "nl-cbs-background"
+    ]
+  }
+]

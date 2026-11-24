@@ -49,11 +49,19 @@ Every twin's `map` is its own id (WP5 geometry). Populations are Eurostat's 1 Ja
 - Eurostat, 2015 to 2024, for hom, rob, bur, the, veh, asl. Eurostat letter flags become `series-break` (b) and `estimated` (e); `p` sets `provisional`.
 - `ch-pks`, 2015 to 2025, for Switzerland and every canton: robbery (Art. 140) and all Criminal Code offences (`tot`). Rates use residents on 31 December of the year before, as the BFS does, which equals Eurostat's 1 January population. Other PKS articles are left out because they do not match the measures: burglary (Einbruchdiebstahl) covers every kind of premises, vehicle theft (Fahrzeugdiebstahl) includes bicycles, and homicide (Tötungsdelikte) includes attempts.
 
-## Factors (Who pages)
+## National sources beside Eurostat (`pipeline/eu/national.py`)
 
-- `ch-switzerland`, `ch-zurich`: PKS accused persons 2025 (stage `arrests`), all foreign groups against foreign residents, plus a residents-only adjustment: foreign permanent residents among Swiss and resident accused, against the same two groups of residents (permits N, F and S left out, because the PKS counts them as the asylum population). `ch-switzerland` also has Eurostat convictions by citizenship.
-- `at-austria`, `cz-czechia`, `hu-hungary`, `pt-portugal`: Eurostat `crim_just_ctz` suspects and convicted persons by citizenship, with the foreign share of residents from `migr_pop1ctz` for the same year. Eurostat's own `P_HTHAB` rates divide by the whole population and are not used. Sweden and France publish no citizenship split there; Italy has suspects only, without a matching denominator year.
+- `de-munich`: Bundeskriminalamt city table for 2025 (family `de-pks`): all offences, robbery, home burglary, car theft, simple assault and completed homicide.
+- `fr-auvergne-rhone-alpes`: SSMSI regional file, 2016 to 2025 (family `fr-ssmsi`). It counts victims for homicide, assault and theft, and vehicles for vehicle theft (caveat `fr-ssmsi-units`).
+- `nl-netherlands` (context, no tier): Eurostat rows plus CBS registered crime (`tot`, family `nl-cbs`).
+- `de-bavaria` (context, no tier): Eurostat rows for DE2. It exists for its Who split.
 
-## Not covered
+These families have no rows in `comparability.json`, so against other families they are grade C. Duels with European twins still use Eurostat on both sides.
 
-No `nl-*`, `de-*` Länder or French département files: the Netherlands has no twin, and the CBS, BKA and SSMSI files in `data/eu/` are not used yet.
+## Who splits (factors)
+
+- **Switzerland and every canton** (`ch-*`, basis `residence`): accused people as `nationals`, `foreign-residents`, `asylum` and `non-residents`, for all offences and for homicide, robbery, burglary and assault, against residents by permit on 31 December of the year before. The groups follow the BFS definition: foreign residents hold permits B, C or Ci (diplomats and international officials included); the asylum population is permits F, N **and S**, whatever the length of stay (non-permanent F, N and S residents are added to the denominator); permit L and everyone without a permit are non-residents, with no denominator. There is no split for theft or vehicle theft (caveat `ch-pks-offence-rows`). Splits with a suppressed cell (BFS "X") are left out. In 2025, non-residents were 19.8% of accused; all foreign nationals were 2.1× their share of residents, and foreign residents alone 1.2×.
+- **Switzerland, nationality**: accused with a B, C or Ci permit as `nationals` and `foreign`, then continents, then the 41 countries the BFS lists (ISO codes, Kosovo `xk`), with `other` for the rest, against permanent residents by nationality. Residents only on both sides. Switzerland also has Eurostat convictions by citizenship.
+- **German cities and states**: `de-munich` has nationals and foreign suspects for all offences and each core measure. `de-bavaria` has the foreign part split by reason for stay: `non-residents`, `illegal-stay`, `asylum` (with tolerated stay), `protected` and `other-legal-stay`. Totals leave out offences only foreigners can commit (key 890000). The BKA files have no residents by nationality, so these splits have no denominators.
+- **Other European twins**: `at-austria`, `cz-czechia`, `hu-hungary`, `pt-portugal` have Eurostat suspects and convicted persons as `nationals` and `foreign`, with residents by citizenship for the same year. Sweden, France and Italy publish no usable citizenship split there.
+- **Netherlands** (basis `background`): CBS suspects 2025 as `native-background`, `first-generation` and `second-generation`, with the published rate per 10,000 of each group and the rate of everyone else. The shares of residents are derived from those rates.

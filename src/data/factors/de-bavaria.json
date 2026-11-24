@@ -1,0 +1,154 @@
+[
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "nationals",
+    "numerator": {
+      "count": 148616,
+      "total": 254760,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [],
+    "sourceId": "de-bka-pks-states",
+    "caveats": [
+      "who-split-not-crimes",
+      "who-naturalised-count-as-nationals",
+      "de-bka-reason-for-stay",
+      "de-bka-no-resident-split"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+      "count": 106144,
+      "total": 254760,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [],
+    "sourceId": "de-bka-pks-states",
+    "caveats": [
+      "who-split-not-crimes",
+      "who-naturalised-count-as-nationals",
+      "de-bka-reason-for-stay",
+      "de-bka-no-resident-split"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "non-residents",
+    "parent": "foreign",
+    "numerator": {
+      "count": 776,
+      "total": 254760,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [],
+    "sourceId": "de-bka-pks-states",
+    "caveats": [
+      "who-split-not-crimes",
+      "who-naturalised-count-as-nationals",
+      "de-bka-reason-for-stay",
+      "de-bka-no-resident-split"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "illegal-stay",
+    "parent": "foreign",
+    "numerator": {
+      "count": 2643,
+      "total": 254760,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [],
+    "sourceId": "de-bka-pks-states",
+    "caveats": [
+      "who-split-not-crimes",
+      "who-naturalised-count-as-nationals",
+      "de-bka-reason-for-stay",
+      "de-bka-no-resident-split"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "asylum",
+    "parent": "foreign",
+    "numerator": {
+      "count": 16525,
+      "total": 254760,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [],
+    "sourceId": "de-bka-pks-states",
+    "caveats": [
+      "who-split-not-crimes",
+      "who-naturalised-count-as-nationals",
+      "de-bka-reason-for-stay",
+      "de-bka-no-resident-split"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "protected",
+    "parent": "foreign",
+    "numerator": {
+      "count": 7338,
+      "total": 254760,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [],
+    "sourceId": "de-bka-pks-states",
+    "caveats": [
+      "who-split-not-crimes",
+      "who-naturalised-count-as-nationals",
+      "de-bka-reason-for-stay",
+      "de-bka-no-resident-split"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "other-legal-stay",
+    "parent": "foreign",
+    "numerator": {
+      "count": 78862,
+      "total": 254760,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [],
+    "sourceId": "de-bka-pks-states",
+    "caveats": [
+      "who-split-not-crimes",
+      "who-naturalised-count-as-nationals",
+      "de-bka-reason-for-stay",
+      "de-bka-no-resident-split"
+    ]
+  }
+]

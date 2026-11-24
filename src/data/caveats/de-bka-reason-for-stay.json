@@ -1,0 +1,14 @@
+{
+  "severity": "info",
+  "short": {
+    "ca": "La policia alemanya anota el motiu d'estada; la tolerància (Duldung) es compta amb els sol·licitants d'asil.",
+    "es": "La policía alemana anota el motivo de estancia; la tolerancia (Duldung) se cuenta con los solicitantes de asilo.",
+    "en": "German police record the reason for stay; tolerated stay (Duldung) is counted with asylum seekers."
+  },
+  "long": {
+    "ca": "Sense estada a Alemanya: turistes, viatgers i transfronterers. Estada il·legal: persones sense permís. Altres estades legals: treballadors, estudiants, familiars i ciutadans de la UE.",
+    "es": "Sin estancia en Alemania: turistas, viajeros y transfronterizos. Estancia ilegal: personas sin permiso. Otras estancias legales: trabajadores, estudiantes, familiares y ciudadanos de la UE.",
+    "en": "No stay in Germany: tourists, travellers and cross-border commuters. Illegal stay: people without a permit. Other legal stay: workers, students, family members and EU citizens."
+  },
+  "link": null
+}

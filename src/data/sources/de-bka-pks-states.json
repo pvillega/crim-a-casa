@@ -1,0 +1,10 @@
+{
+  "publisher": "Bundeskriminalamt",
+  "title": "Police crime statistics (PKS) 2025: non-German suspects by reason for stay",
+  "url": "https://www.bka.de/DE/AktuelleInformationen/StatistikenLagebilder/PolizeilicheKriminalstatistik/pks_node.html",
+  "licence": "Free use with source attribution",
+  "attribution": "Quelle: Bundeskriminalamt, PKS 2025",
+  "fetched": "2026-11-23",
+  "family": "de-pks-suspects",
+  "stage": "arrests"
+}

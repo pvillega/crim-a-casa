@@ -1,0 +1,10 @@
+{
+  "publisher": "Federal Statistical Office (FSO/BFS)",
+  "title": "Police crime statistics (PKS): accused persons by residence status and nationality",
+  "url": "https://www.bfs.admin.ch/bfs/en/home/statistics/crime-criminal-justice/police/accused.html",
+  "licence": "Free use including commercial, with source attribution (FSO terms of use)",
+  "attribution": "Source: FSO/BFS",
+  "fetched": "2026-11-23",
+  "family": "ch-pks-accused",
+  "stage": "arrests"
+}

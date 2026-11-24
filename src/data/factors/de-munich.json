@@ -1,0 +1,308 @@
+[
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "nationals",
+    "numerator": {
+      "count": 19666,
+      "total": 41191,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [],
+    "sourceId": "de-bka-pks-cities",
+    "caveats": [
+      "who-split-not-crimes",
+      "who-naturalised-count-as-nationals",
+      "who-visitors-not-separated",
+      "de-bka-no-resident-split"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+      "count": 21525,
+      "total": 41191,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [],
+    "sourceId": "de-bka-pks-cities",
+    "caveats": [
+      "who-split-not-crimes",
+      "who-naturalised-count-as-nationals",
+      "who-visitors-not-separated",
+      "de-bka-no-resident-split"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "hom",
+    "numerator": {
+      "count": 11,
+      "total": 36,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [],
+    "sourceId": "de-bka-pks-cities",
+    "caveats": [
+      "who-split-not-crimes",
+      "who-naturalised-count-as-nationals",
+      "who-visitors-not-separated",
+      "de-bka-no-resident-split"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "hom",
+    "numerator": {
+      "count": 25,
+      "total": 36,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [],
+    "sourceId": "de-bka-pks-cities",
+    "caveats": [
+      "who-split-not-crimes",
+      "who-naturalised-count-as-nationals",
+      "who-visitors-not-separated",
+      "de-bka-no-resident-split"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "rob",
+    "numerator": {
+      "count": 294,
+      "total": 666,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [],
+    "sourceId": "de-bka-pks-cities",
+    "caveats": [
+      "who-split-not-crimes",
+      "who-naturalised-count-as-nationals",
+      "who-visitors-not-separated",
+      "de-bka-no-resident-split"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "rob",
+    "numerator": {
+      "count": 372,
+      "total": 666,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [],
+    "sourceId": "de-bka-pks-cities",
+    "caveats": [
+      "who-split-not-crimes",
+      "who-naturalised-count-as-nationals",
+      "who-visitors-not-separated",
+      "de-bka-no-resident-split"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "bur",
+    "numerator": {
+      "count": 40,
+      "total": 127,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [],
+    "sourceId": "de-bka-pks-cities",
+    "caveats": [
+      "who-split-not-crimes",
+      "who-naturalised-count-as-nationals",
+      "who-visitors-not-separated",
+      "de-bka-no-resident-split"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "bur",
+    "numerator": {
+      "count": 87,
+      "total": 127,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [],
+    "sourceId": "de-bka-pks-cities",
+    "caveats": [
+      "who-split-not-crimes",
+      "who-naturalised-count-as-nationals",
+      "who-visitors-not-separated",
+      "de-bka-no-resident-split"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "the",
+    "numerator": {
+      "count": 3503,
+      "total": 8545,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [],
+    "sourceId": "de-bka-pks-cities",
+    "caveats": [
+      "who-split-not-crimes",
+      "who-naturalised-count-as-nationals",
+      "who-visitors-not-separated",
+      "de-bka-no-resident-split"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "the",
+    "numerator": {
+      "count": 5042,
+      "total": 8545,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [],
+    "sourceId": "de-bka-pks-cities",
+    "caveats": [
+      "who-split-not-crimes",
+      "who-naturalised-count-as-nationals",
+      "who-visitors-not-separated",
+      "de-bka-no-resident-split"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "veh",
+    "numerator": {
+      "count": 62,
+      "total": 116,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [],
+    "sourceId": "de-bka-pks-cities",
+    "caveats": [
+      "who-split-not-crimes",
+      "who-naturalised-count-as-nationals",
+      "who-visitors-not-separated",
+      "de-bka-no-resident-split"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "veh",
+    "numerator": {
+      "count": 54,
+      "total": 116,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [],
+    "sourceId": "de-bka-pks-cities",
+    "caveats": [
+      "who-split-not-crimes",
+      "who-naturalised-count-as-nationals",
+      "who-visitors-not-separated",
+      "de-bka-no-resident-split"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "nationals",
+    "measure": "asl",
+    "numerator": {
+      "count": 3125,
+      "total": 6633,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [],
+    "sourceId": "de-bka-pks-cities",
+    "caveats": [
+      "who-split-not-crimes",
+      "who-naturalised-count-as-nationals",
+      "who-visitors-not-separated",
+      "de-bka-no-resident-split"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "foreign",
+    "measure": "asl",
+    "numerator": {
+      "count": 3508,
+      "total": 6633,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [],
+    "sourceId": "de-bka-pks-cities",
+    "caveats": [
+      "who-split-not-crimes",
+      "who-naturalised-count-as-nationals",
+      "who-visitors-not-separated",
+      "de-bka-no-resident-split"
+    ]
+  }
+]

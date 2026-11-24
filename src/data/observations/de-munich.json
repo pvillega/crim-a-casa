@@ -2,6 +2,24 @@
   {
     "measure": "hom",
     "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 6,
+    "population": 1505005,
+    "rate": 0.4,
+    "sourceId": "de-bka-pks-cities",
+    "family": "de-pks",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "de-bka-pks"
+    ]
+  },
+  {
+    "measure": "hom",
+    "period": {
       "year": 2015,
       "kind": "calendar",
       "end": "2015-12-31"
@@ -114,6 +132,24 @@
   {
     "measure": "rob",
     "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 645,
+    "population": 1505005,
+    "rate": 42.86,
+    "sourceId": "de-bka-pks-cities",
+    "family": "de-pks",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "de-bka-pks"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
       "year": 2015,
       "kind": "calendar",
       "end": "2015-12-31"
@@ -222,6 +258,24 @@
     "provisional": false,
     "flags": [],
     "caveats": []
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 815,
+    "population": 1505005,
+    "rate": 54.15,
+    "sourceId": "de-bka-pks-cities",
+    "family": "de-pks",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "de-bka-pks"
+    ]
   },
   {
     "measure": "bur",
@@ -450,6 +504,24 @@
   {
     "measure": "veh",
     "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 186,
+    "population": 1505005,
+    "rate": 12.36,
+    "sourceId": "de-bka-pks-cities",
+    "family": "de-pks",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "de-bka-pks"
+    ]
+  },
+  {
+    "measure": "veh",
+    "period": {
       "year": 2016,
       "kind": "calendar",
       "end": "2016-12-31"
@@ -542,6 +614,24 @@
     "provisional": false,
     "flags": [],
     "caveats": []
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 8459,
+    "population": 1505005,
+    "rate": 562.06,
+    "sourceId": "de-bka-pks-cities",
+    "family": "de-pks",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "de-bka-pks"
+    ]
   },
   {
     "measure": "asl",
@@ -654,5 +744,23 @@
     "provisional": false,
     "flags": [],
     "caveats": []
+  },
+  {
+    "measure": "tot",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 91219,
+    "population": 1505005,
+    "rate": 60.61,
+    "sourceId": "de-bka-pks-cities",
+    "family": "de-pks",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "de-bka-pks"
+    ]
   }
 ]

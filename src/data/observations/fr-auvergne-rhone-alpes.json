@@ -144,6 +144,186 @@
     "caveats": []
   },
   {
+    "measure": "hom",
+    "period": {
+      "year": 2016,
+      "kind": "calendar",
+      "end": "2016-12-31"
+    },
+    "count": 87,
+    "population": 7916889,
+    "rate": 1.1,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2017,
+      "kind": "calendar",
+      "end": "2017-12-31"
+    },
+    "count": 88,
+    "population": 7948287,
+    "rate": 1.11,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2018,
+      "kind": "calendar",
+      "end": "2018-12-31"
+    },
+    "count": 82,
+    "population": 7994459,
+    "rate": 1.03,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2019,
+      "kind": "calendar",
+      "end": "2019-12-31"
+    },
+    "count": 90,
+    "population": 8042936,
+    "rate": 1.12,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 79,
+    "population": 8078652,
+    "rate": 0.98,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 64,
+    "population": 8114361,
+    "rate": 0.79,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 79,
+    "population": 8163884,
+    "rate": 0.97,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 84,
+    "population": 8205557,
+    "rate": 1.02,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 113,
+    "population": 8205557,
+    "rate": 1.38,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 89,
+    "population": 8205557,
+    "rate": 1.08,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
     "measure": "rob",
     "period": {
       "year": 2016,
@@ -286,6 +466,186 @@
     "provisional": false,
     "flags": [],
     "caveats": []
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2016,
+      "kind": "calendar",
+      "end": "2016-12-31"
+    },
+    "count": 8154,
+    "population": 7916889,
+    "rate": 103.0,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2017,
+      "kind": "calendar",
+      "end": "2017-12-31"
+    },
+    "count": 7878,
+    "population": 7948287,
+    "rate": 99.12,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2018,
+      "kind": "calendar",
+      "end": "2018-12-31"
+    },
+    "count": 7441,
+    "population": 7994459,
+    "rate": 93.08,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2019,
+      "kind": "calendar",
+      "end": "2019-12-31"
+    },
+    "count": 7105,
+    "population": 8042936,
+    "rate": 88.34,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 6327,
+    "population": 8078652,
+    "rate": 78.32,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 7093,
+    "population": 8114361,
+    "rate": 87.41,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 6909,
+    "population": 8163884,
+    "rate": 84.63,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 6297,
+    "population": 8205557,
+    "rate": 76.74,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 6560,
+    "population": 8205557,
+    "rate": 79.95,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 8827,
+    "population": 8205557,
+    "rate": 107.57,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
   },
   {
     "measure": "bur",
@@ -432,6 +792,186 @@
     "caveats": []
   },
   {
+    "measure": "bur",
+    "period": {
+      "year": 2016,
+      "kind": "calendar",
+      "end": "2016-12-31"
+    },
+    "count": 36008,
+    "population": 7916889,
+    "rate": 454.83,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2017,
+      "kind": "calendar",
+      "end": "2017-12-31"
+    },
+    "count": 36691,
+    "population": 7948287,
+    "rate": 461.62,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2018,
+      "kind": "calendar",
+      "end": "2018-12-31"
+    },
+    "count": 32682,
+    "population": 7994459,
+    "rate": 408.81,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2019,
+      "kind": "calendar",
+      "end": "2019-12-31"
+    },
+    "count": 33119,
+    "population": 8042936,
+    "rate": 411.78,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 25320,
+    "population": 8078652,
+    "rate": 313.42,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 27222,
+    "population": 8114361,
+    "rate": 335.48,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 30597,
+    "population": 8163884,
+    "rate": 374.78,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 28622,
+    "population": 8205557,
+    "rate": 348.81,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 31571,
+    "population": 8205557,
+    "rate": 384.75,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 29939,
+    "population": 8205557,
+    "rate": 364.86,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
     "measure": "the",
     "period": {
       "year": 2016,
@@ -574,6 +1114,186 @@
     "provisional": false,
     "flags": [],
     "caveats": []
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2016,
+      "kind": "calendar",
+      "end": "2016-12-31"
+    },
+    "count": 76869,
+    "population": 7916889,
+    "rate": 970.95,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2017,
+      "kind": "calendar",
+      "end": "2017-12-31"
+    },
+    "count": 79433,
+    "population": 7948287,
+    "rate": 999.37,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2018,
+      "kind": "calendar",
+      "end": "2018-12-31"
+    },
+    "count": 80311,
+    "population": 7994459,
+    "rate": 1004.58,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2019,
+      "kind": "calendar",
+      "end": "2019-12-31"
+    },
+    "count": 79291,
+    "population": 8042936,
+    "rate": 985.85,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 62709,
+    "population": 8078652,
+    "rate": 776.23,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 71197,
+    "population": 8114361,
+    "rate": 877.42,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 77878,
+    "population": 8163884,
+    "rate": 953.93,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 74907,
+    "population": 8205557,
+    "rate": 912.88,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 72450,
+    "population": 8205557,
+    "rate": 882.94,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 78147,
+    "population": 8205557,
+    "rate": 952.37,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
   },
   {
     "measure": "veh",
@@ -720,6 +1440,186 @@
     "caveats": []
   },
   {
+    "measure": "veh",
+    "period": {
+      "year": 2016,
+      "kind": "calendar",
+      "end": "2016-12-31"
+    },
+    "count": 19556,
+    "population": 7916889,
+    "rate": 247.02,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2017,
+      "kind": "calendar",
+      "end": "2017-12-31"
+    },
+    "count": 18314,
+    "population": 7948287,
+    "rate": 230.41,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2018,
+      "kind": "calendar",
+      "end": "2018-12-31"
+    },
+    "count": 16664,
+    "population": 7994459,
+    "rate": 208.44,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2019,
+      "kind": "calendar",
+      "end": "2019-12-31"
+    },
+    "count": 16556,
+    "population": 8042936,
+    "rate": 205.85,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 13829,
+    "population": 8078652,
+    "rate": 171.18,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 14385,
+    "population": 8114361,
+    "rate": 177.28,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 15987,
+    "population": 8163884,
+    "rate": 195.83,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 18035,
+    "population": 8205557,
+    "rate": 219.79,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 18349,
+    "population": 8205557,
+    "rate": 223.62,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 17056,
+    "population": 8205557,
+    "rate": 207.86,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
     "measure": "asl",
     "period": {
       "year": 2023,
@@ -750,5 +1650,185 @@
     "provisional": false,
     "flags": [],
     "caveats": []
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2016,
+      "kind": "calendar",
+      "end": "2016-12-31"
+    },
+    "count": 17878,
+    "population": 7916889,
+    "rate": 225.82,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2017,
+      "kind": "calendar",
+      "end": "2017-12-31"
+    },
+    "count": 18724,
+    "population": 7948287,
+    "rate": 235.57,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2018,
+      "kind": "calendar",
+      "end": "2018-12-31"
+    },
+    "count": 20413,
+    "population": 7994459,
+    "rate": 255.34,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2019,
+      "kind": "calendar",
+      "end": "2019-12-31"
+    },
+    "count": 20532,
+    "population": 8042936,
+    "rate": 255.28,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 18780,
+    "population": 8078652,
+    "rate": 232.46,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 21575,
+    "population": 8114361,
+    "rate": 265.89,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 23167,
+    "population": 8163884,
+    "rate": 283.77,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 23436,
+    "population": 8205557,
+    "rate": 285.61,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 23358,
+    "population": 8205557,
+    "rate": 284.66,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 24332,
+    "population": 8205557,
+    "rate": 296.53,
+    "sourceId": "fr-ssmsi-regions",
+    "family": "fr-ssmsi",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "fr-ssmsi-units"
+    ]
   }
 ]

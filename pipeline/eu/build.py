@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import national  # noqa: E402
 from common import (  # noqa: E402
     CAVEAT_THEFT_ES, EUROSTAT_FAMILY, SRC_CTZ, SRC_GEN_REG, SRC_MIGR, SRC_OFF_CAT, SRC_POP,
     caveat, ctz_factors, eurostat_observations, eurostat_populations, region, source, write,
@@ -137,6 +138,8 @@ def main():
         write(f"observations/{rid}.json", obs)
         if rid in CTZ:
             write(f"factors/{rid}.json", ctz_factors(CTZ[rid]))
+
+    national.build()
 
     # Hand-off for WP1: Eurostat rows for the Spanish regions crim_gen_reg covers. Barcelona city has none.
     spain = {

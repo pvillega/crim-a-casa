@@ -1,0 +1,10 @@
+{
+  "publisher": "Ministère de l'Intérieur, SSMSI",
+  "title": "Crime recorded by the police and gendarmerie, by region",
+  "url": "https://www.data.gouv.fr/datasets/bases-statistiques-communale-departementale-et-regionale-de-la-delinquance-enregistree-par-la-police-et-la-gendarmerie-nationales",
+  "licence": "Licence Ouverte / Open Licence 2.0",
+  "attribution": "Source: SSMSI, Ministère de l'Intérieur",
+  "fetched": "2026-11-23",
+  "family": "fr-ssmsi",
+  "stage": "recorded"
+}
