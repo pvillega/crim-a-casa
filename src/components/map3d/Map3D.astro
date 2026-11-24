@@ -56,18 +56,19 @@ const bar = scaleBar(view, map);
 const uid = `${mapId}-${Math.random().toString(36).slice(2, 7)}`;
 const svg = renderSvg(map, scene, view, uid);
 const payload: Payload = { map: mapId, url, input, texts, labelCount: labels, yaw, selected, lang };
-const sorted = [...valued].sort((a, b) => b.value - a.value);
 ---
 
 <cc-map3d data-sync={sync} data-tone={tone} data-mode={mode}>
   <div class="cc-stage" tabindex="0" role="group" aria-label={t.rotate}>
     <Fragment set:html={svg} />
     {
-      placed.map((l) => (
-        <span class:list={["cc-label", { sel: l.id === selected }]} data-id={l.id} style={labelStyle(l.x, l.y, l.stem, view)} hidden={!l.shown}>
-          {texts[l.id]}
-        </span>
-      ))
+      placed
+        .filter((l) => l.shown)
+        .map((l) => (
+          <span class:list={["cc-label", { sel: l.id === selected }]} data-id={l.id} style={labelStyle(l.x, l.y, l.stem, view)}>
+            {texts[l.id]}
+          </span>
+        ))
     }
     {planeAt && scene.plane && <span class="cc-plane-label" data-tone={scene.plane.tone} style={labelStyle(planeAt.x, planeAt.y, 0, view)}>{scene.plane.label}</span>}
     <div class="cc-scale" style={`--bar:${((bar.px / FRAME.width) * 100).toFixed(1)}cqw`} aria-hidden="true">
@@ -86,20 +87,9 @@ const sorted = [...valued].sort((a, b) => b.value - a.value);
       ))
     }
   </p>
-  <details class="cc-areas-wrap">
+  <details class="cc-areas-wrap" hidden>
     <summary>{t.areas}</summary>
-    <ul class="cc-areas">
-      {
-        sorted.map((i) => (
-          <li>
-            <button type="button" data-id={i.featureId} aria-pressed={i.featureId === selected ? "true" : "false"}>
-              {texts[i.featureId]}
-              {i.small && <span class="visually-hidden"> ({t.few})</span>}
-            </button>
-          </li>
-        ))
-      }
-    </ul>
+    <ul class="cc-areas"></ul>
   </details>
   <script type="application/json" set:html={JSON.stringify(payload).replace(/</g, "\\u003c")} />
 </cc-map3d>
@@ -140,7 +130,8 @@ const sorted = [...valued].sort((a, b) => b.value - a.value);
   cc-map3d.is-live .cc-stage :global(svg) {
     visibility: hidden;
   }
-  .cc-label,
+  /* Labels and area buttons are also created in the browser (dom.ts), so these rules are global. */
+  cc-map3d :global(.cc-label),
   .cc-plane-label {
     position: absolute;
     transform: translate(-50%, -50%);
@@ -153,7 +144,7 @@ const sorted = [...valued].sort((a, b) => b.value - a.value);
     white-space: nowrap;
     pointer-events: none;
   }
-  .cc-label::after {
+  cc-map3d :global(.cc-label::after) {
     content: "";
     position: absolute;
     left: 50%;
@@ -161,7 +152,7 @@ const sorted = [...valued].sort((a, b) => b.value - a.value);
     height: var(--stem, 0);
     border-left: 1px solid rgba(234, 240, 255, 0.7);
   }
-  .cc-label.sel {
+  cc-map3d :global(.cc-label.sel) {
     border-color: #fff;
   }
   .cc-plane-label {
@@ -207,7 +198,7 @@ const sorted = [...valued].sort((a, b) => b.value - a.value);
     border-radius: 3px;
     background: linear-gradient(90deg, var(--ramp-1), var(--ramp-2), var(--ramp-3), var(--ramp-4), var(--ramp-5));
   }
-  cc-map3d[data-mode="outline"] .cc-label {
+  cc-map3d[data-mode="outline"] :global(.cc-label) {
     border-style: dashed;
   }
   .cc-credit {
@@ -235,12 +226,12 @@ const sorted = [...valued].sort((a, b) => b.value - a.value);
     flex-wrap: wrap;
     gap: 6px;
   }
-  .cc-areas button {
+  .cc-areas :global(button) {
     padding: 0 12px;
     border-radius: var(--radius-pill);
     font-size: var(--fs-2);
   }
-  .cc-areas button[aria-pressed="true"] {
+  .cc-areas :global(button[aria-pressed="true"]) {
     background: var(--text);
     color: var(--ink);
   }

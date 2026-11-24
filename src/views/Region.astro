@@ -479,24 +479,7 @@ const title = home ? "crimacasa" : R.name[lang];
         const max = Math.max(0, ...items.map((i) => i.value), ...towers.map((i) => i.value));
         const texts: Record<string, string> = {};
         for (const i of [...items, ...towers]) texts[i.featureId] = labelText(model.lang, info.get(i.featureId)!.name, i.value, i.small, split ? (m.s[i.featureId]?.f ?? null) : null, i.featureId === sel);
-        // The map moves and hides its labels but neither writes their text nor creates them: area labels in
-        // banded mode (areas are flat under town columns otherwise) are cloned here, and town labels hidden.
-        const stage = $(".cc-stage");
-        const spans = new Map([...this.querySelectorAll<HTMLElement>(".cc-label")].map((el) => [el.dataset.id!, el]));
-        const shownIds = new Set([...items, ...(split ? [] : towers)].map((i) => i.featureId));
-        for (const [fid, text] of Object.entries(texts)) {
-          let el = spans.get(fid);
-          if (!el && stage && spans.size) {
-            el = [...spans.values()][0].cloneNode() as HTMLElement;
-            el.dataset.id = fid;
-            stage.append(el);
-            spans.set(fid, el);
-          }
-          if (el) el.textContent = text;
-        }
-        for (const [fid, el] of spans) if (!shownIds.has(fid)) el.hidden = true;
         map?.update({ input: { items, towers, max, tone: model.tone, mode: "solid", plane: null, columns: split ? "centres" : "areas" }, texts });
-        for (const b of this.querySelectorAll<HTMLButtonElement>(".cc-areas button[data-id]")) if (texts[b.dataset.id!]) b.firstChild!.textContent = texts[b.dataset.id!];
         const legend = $(".cc-legend");
         // The ramp key does not apply to banded columns (display: flex beats the hidden attribute).
         if (legend) legend.style.display = split ? "none" : "";

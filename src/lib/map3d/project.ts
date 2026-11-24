@@ -414,38 +414,78 @@ export function hexRing(x: number, y: number, r: number): Ring {
 export const towerRadius = (map: PlanarMap, population: number) => map.radius * (0.007 + 0.000035 * Math.sqrt(population));
 
 /**
- * Douglas-Peucker on a closed ring: drops vertices closer than `tol` to the simplified outline. buildScene
- * uses about 0.75 px at the default frame, so both renderers draw the same lighter outline.
+ * Simplifies every ring of a map so that a border two areas share stays one line: vertices where the set of
+ * rings meeting changes are fixed, and each run between fixed vertices is simplified once, with the same
+ * result whichever ring walks it. Shared walls then match exactly, so svg.ts can drop the walls a front
+ * neighbour hides, and the live scene has no slivers between areas. Integer coordinates keep it exact.
  */
-export function simplifyRing(r: Ring, tol: number): Ring {
-  const n = r.length / 2;
-  if (n <= 8) return r;
-  // Split at vertex 0 and the vertex farthest from it, then simplify each half.
-  let far = 1, best = -1;
-  for (let i = 1; i < n; i++) {
-    const d = Math.hypot(r[2 * i] - r[0], r[2 * i + 1] - r[1]);
-    if (d > best) { best = d; far = i; }
-  }
-  const keep = new Uint8Array(n + 1);
-  keep[0] = keep[far] = keep[n] = 1;
-  const at = (i: number) => (i % n) * 2;
-  const stack = [[0, far], [far, n]];
-  while (stack.length) {
-    const [a, b] = stack.pop()!;
-    const ax = r[at(a)], ay = r[at(a) + 1], dx = r[at(b)] - ax, dy = r[at(b) + 1] - ay, len = Math.hypot(dx, dy) || 1;
-    let idx = -1, max = tol;
-    for (let i = a + 1; i < b; i++) {
-      const d = Math.abs((r[at(i)] - ax) * dy - (r[at(i) + 1] - ay) * dx) / len;
-      if (d > max) { max = d; idx = i; }
+export function simplifyParts(map: PlanarMap, tol: number): Polygon[][] {
+  const key = (x: number, y: number) => `${x},${y}`;
+  const rings: Ring[] = map.parts.flatMap((p) => p.polygons.flat());
+  const owners = new Map<string, number[]>();
+  rings.forEach((r, ri) => {
+    for (let i = 0; i < r.length; i += 2) {
+      const k = key(r[i], r[i + 1]);
+      const o = owners.get(k);
+      if (!o) owners.set(k, [ri]);
+      else if (o[o.length - 1] !== ri) o.push(ri);
     }
-    if (idx > 0) { keep[idx] = 1; stack.push([a, idx], [idx, b]); }
-  }
-  const out: Ring = [];
-  for (let i = 0; i < n; i++) if (keep[i]) out.push(r[2 * i], r[2 * i + 1]);
-  return out.length >= 6 ? out : r;
+  });
+  const sig = (r: Ring, i: number) => owners.get(key(r[2 * i], r[2 * i + 1]))!.join(" ");
+  // Lexicographic order on (x, y): breaks ties the same way in both directions.
+  const before = (r: Ring, i: number, j: number) => r[2 * i] < r[2 * j] || (r[2 * i] === r[2 * j] && r[2 * i + 1] < r[2 * j + 1]);
+  const out = rings.map((r) => {
+    const n = r.length / 2;
+    if (n <= 8) return r;
+    const fixed: number[] = [];
+    for (let i = 0; i < n; i++) {
+      const s = sig(r, i);
+      if (s.includes(" ") && (s.split(" ").length > 2 || s !== sig(r, (i + n - 1) % n) || s !== sig(r, (i + 1) % n))) fixed.push(i);
+    }
+    if (fixed.length < 2) {
+      // An island, or a ring shared whole (an enclave): split at its lowest vertex and the vertex farthest from it.
+      let lo = 0;
+      for (let i = 1; i < n; i++) if (before(r, i, lo)) lo = i;
+      let far = lo === 0 ? 1 : 0, best = -1;
+      for (let i = 0; i < n; i++) {
+        const d = (r[2 * i] - r[2 * lo]) ** 2 + (r[2 * i + 1] - r[2 * lo + 1]) ** 2;
+        if (d > best || (d === best && before(r, i, far))) { best = d; far = i; }
+      }
+      for (const f of [lo, far]) if (!fixed.includes(f)) fixed.push(f);
+      fixed.sort((a, b) => a - b);
+    }
+    const keep = new Uint8Array(n);
+    for (const f of fixed) keep[f] = 1;
+    const t2 = tol * tol;
+    for (let f = 0; f < fixed.length; f++) {
+      const a0 = fixed[f], b0 = fixed[(f + 1) % fixed.length] + (f + 1 === fixed.length ? n : 0);
+      const stack = [[a0, b0]];
+      while (stack.length) {
+        const [a, b] = stack.pop()!;
+        const ia = a % n, ib = b % n;
+        const ax = r[2 * ia], ay = r[2 * ia + 1], dx = r[2 * ib] - ax, dy = r[2 * ib + 1] - ay, len2 = dx * dx + dy * dy || 1;
+        let idx = -1, max = 0;
+        for (let i = a + 1; i < b; i++) {
+          const m = i % n, c = (r[2 * m] - ax) * dy - (r[2 * m + 1] - ay) * dx;
+          const d = c * c;
+          if (d > max || (d === max && idx >= 0 && before(r, m, idx % n))) { max = d; idx = i; }
+        }
+        if (idx > 0 && max > t2 * len2) { keep[idx % n] = 1; stack.push([a, idx], [idx, b]); }
+      }
+    }
+    const s: Ring = [];
+    for (let i = 0; i < n; i++) if (keep[i]) s.push(r[2 * i], r[2 * i + 1]);
+    return s.length >= 6 ? s : r;
+  });
+  let at = 0;
+  return map.parts.map((p) => p.polygons.map((poly) => poly.map(() => out[at++])));
 }
 
+const simplified = new WeakMap<PlanarMap, Polygon[][]>();
+
 export function buildScene(map: PlanarMap, input: SceneInput): Scene {
+  let shapes = simplified.get(map);
+  if (!shapes) simplified.set(map, (shapes = simplifyParts(map, map.radius / 160)));
   const centres = input.columns === "centres";
   // Town columns are hidden while the area columns carry the split.
   const towers = centres ? [] : (input.towers ?? []);
@@ -456,14 +496,14 @@ export function buildScene(map: PlanarMap, input: SceneInput): Scene {
   const base = topHeight(map) * 0.015;
   const prisms: Prism[] = [];
 
-  for (const part of map.parts) {
+  map.parts.forEach((part, pi) => {
     const item = byId.get(part.id);
     const largest = part.polygons.reduce((a, b) => (Math.abs(signedArea(b[0])) > Math.abs(signedArea(a[0])) ? b : a));
     const kind = !item ? "empty" : towers.length || centres ? "base" : "part";
     prisms.push({
       id: part.id,
       kind,
-      polygons: part.polygons.map((poly) => poly.map((r) => simplifyRing(r, map.radius / 250))),
+      polygons: shapes[pi],
       h: kind === "part" ? heightOf(map, item!.value, max) : kind === "base" ? base : 0,
       color: item && !outline && !centres ? rampColor(item.value / (max || 1)) : null,
       small: !!item?.small && !centres,
@@ -488,7 +528,7 @@ export function buildScene(map: PlanarMap, input: SceneInput): Scene {
         dashed: !banded,
       });
     }
-  }
+  });
   const points = new Map(map.points.map((p) => [p.id, p]));
   for (const t of towers) {
     const p = points.get(t.featureId);

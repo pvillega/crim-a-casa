@@ -3,8 +3,9 @@
 //
 // Events (bubbling): "cc-select" with detail { id }. Method: update({ input, texts }) for a new measure;
 // heights glide for 260 ms. Maps with the same data-sync value rotate together (the two maps of a duel).
-import type { Payload } from "../../lib/map3d/dom.ts";
+import { renderAreaList, type Payload } from "../../lib/map3d/dom.ts";
 import type { LiveMap } from "../../lib/map3d/live.ts";
+import { strings } from "./strings.ts";
 
 const STEP = Math.PI / 12;
 let uids = 0;
@@ -35,6 +36,7 @@ class CcMap3d extends HTMLElement {
     if (this.payload) return;
     this.payload = JSON.parse(this.querySelector("script[type='application/json']")!.textContent!);
     const stage = this.querySelector<HTMLElement>(".cc-stage")!;
+    this.renderAreas();
 
     // Horizontal drag rotates; vertical drag scrolls the page (touch-action: pan-y in CSS). A tap selects.
     let down: { x: number; yaw: number; moved: boolean } | null = null;
@@ -124,9 +126,14 @@ class CcMap3d extends HTMLElement {
     this.dispatchEvent(new CustomEvent("cc-select", { bubbles: true, detail: { id } }));
   }
 
-  /** New data for the same map, such as another measure. Label elements for new areas must already exist. */
+  private renderAreas() {
+    renderAreaList(this, this.payload, strings[this.payload.lang as keyof typeof strings].few);
+  }
+
+  /** New data for the same map, such as another measure: heights, labels and the area list follow it. */
   update(next: Pick<Payload, "input" | "texts">) {
     this.payload = { ...this.payload, ...next };
+    this.renderAreas();
     if (this.live) this.live.update(this.payload);
     else this.redrawStatic();
   }
