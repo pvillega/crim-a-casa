@@ -1,0 +1,31 @@
+{
+  "id": "cz-czechia",
+  "tier": "L",
+  "role": "twin",
+  "parent": null,
+  "country": "CZ",
+  "name": {
+    "ca": "Txèquia",
+    "es": "Chequia",
+    "en": "Czechia"
+  },
+  "slug": {
+    "ca": "txequia",
+    "es": "chequia",
+    "en": "czechia"
+  },
+  "population": [
+    {
+      "year": 2024,
+      "value": 10900555,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    },
+    {
+      "year": 2025,
+      "value": 10909500,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    }
+  ],
+  "map": "cz-czechia",
+  "featureId": "cz-czechia"
+}

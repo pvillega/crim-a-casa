@@ -1,0 +1,31 @@
+{
+  "id": "hu-budapest",
+  "tier": "S",
+  "role": "twin",
+  "parent": null,
+  "country": "HU",
+  "name": {
+    "ca": "Budapest",
+    "es": "Budapest",
+    "en": "Budapest"
+  },
+  "slug": {
+    "ca": "budapest",
+    "es": "budapest",
+    "en": "budapest"
+  },
+  "population": [
+    {
+      "year": 2024,
+      "value": 1686222,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    },
+    {
+      "year": 2025,
+      "value": 1685209,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    }
+  ],
+  "map": "hu-budapest",
+  "featureId": "hu-budapest"
+}

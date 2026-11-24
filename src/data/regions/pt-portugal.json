@@ -1,0 +1,31 @@
+{
+  "id": "pt-portugal",
+  "tier": "L",
+  "role": "twin",
+  "parent": null,
+  "country": "PT",
+  "name": {
+    "ca": "Portugal",
+    "es": "Portugal",
+    "en": "Portugal"
+  },
+  "slug": {
+    "ca": "portugal",
+    "es": "portugal",
+    "en": "portugal"
+  },
+  "population": [
+    {
+      "year": 2024,
+      "value": 11204347,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    },
+    {
+      "year": 2025,
+      "value": 11387222,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    }
+  ],
+  "map": "pt-portugal",
+  "featureId": "pt-portugal"
+}

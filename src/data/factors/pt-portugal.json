@@ -1,0 +1,30 @@
+[
+  {
+    "stage": "convictions",
+    "year": 2024,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+      "count": 6938,
+      "total": 42796,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1205,
+        "count": 1350141,
+        "total": 11204347,
+        "year": 2024,
+        "sourceId": "eurostat-migr-pop1ctz"
+      }
+    ],
+    "sourceId": "eurostat-crim-just-ctz-convicted",
+    "caveats": [
+      "eurostat-justice-counting",
+      "who-not-adjusted"
+    ]
+  }
+]

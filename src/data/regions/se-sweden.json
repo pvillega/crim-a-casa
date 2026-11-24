@@ -1,0 +1,31 @@
+{
+  "id": "se-sweden",
+  "tier": "L",
+  "role": "twin",
+  "parent": null,
+  "country": "SE",
+  "name": {
+    "ca": "Suècia",
+    "es": "Suecia",
+    "en": "Sweden"
+  },
+  "slug": {
+    "ca": "suecia",
+    "es": "suecia",
+    "en": "sweden"
+  },
+  "population": [
+    {
+      "year": 2024,
+      "value": 10551707,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    },
+    {
+      "year": 2025,
+      "value": 10587710,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    }
+  ],
+  "map": "se-sweden",
+  "featureId": "se-sweden"
+}

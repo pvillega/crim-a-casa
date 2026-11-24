@@ -1,0 +1,31 @@
+{
+  "id": "ch-bern",
+  "tier": "none",
+  "role": "part",
+  "parent": "ch-switzerland",
+  "country": "CH",
+  "name": {
+    "ca": "Berna",
+    "es": "Berna",
+    "en": "Bern"
+  },
+  "slug": {
+    "ca": "berna",
+    "es": "berna",
+    "en": "bern"
+  },
+  "population": [
+    {
+      "year": 2024,
+      "value": 1063533,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    },
+    {
+      "year": 2025,
+      "value": 1071216,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    }
+  ],
+  "map": null,
+  "featureId": "ch-bern"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "ch-zurich",
+  "tier": "S",
+  "role": "twin",
+  "parent": "ch-switzerland",
+  "country": "CH",
+  "name": {
+    "ca": "Cantó de Zuric",
+    "es": "Cantón de Zúrich",
+    "en": "Canton of Zurich"
+  },
+  "slug": {
+    "ca": "canto-de-zuric",
+    "es": "canton-de-zurich",
+    "en": "zurich-canton"
+  },
+  "population": [
+    {
+      "year": 2024,
+      "value": 1605508,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    },
+    {
+      "year": 2025,
+      "value": 1620020,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    }
+  ],
+  "map": "ch-zurich",
+  "featureId": "ch-zurich"
+}

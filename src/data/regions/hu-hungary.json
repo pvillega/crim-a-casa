@@ -1,0 +1,31 @@
+{
+  "id": "hu-hungary",
+  "tier": "L",
+  "role": "twin",
+  "parent": null,
+  "country": "HU",
+  "name": {
+    "ca": "Hongria",
+    "es": "Hungría",
+    "en": "Hungary"
+  },
+  "slug": {
+    "ca": "hongria",
+    "es": "hungria",
+    "en": "hungary"
+  },
+  "population": [
+    {
+      "year": 2024,
+      "value": 9584627,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    },
+    {
+      "year": 2025,
+      "value": 9539502,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    }
+  ],
+  "map": "hu-hungary",
+  "featureId": "hu-hungary"
+}

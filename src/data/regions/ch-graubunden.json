@@ -1,0 +1,31 @@
+{
+  "id": "ch-graubunden",
+  "tier": "none",
+  "role": "part",
+  "parent": "ch-switzerland",
+  "country": "CH",
+  "name": {
+    "ca": "Grisons",
+    "es": "Grisones",
+    "en": "Graubünden"
+  },
+  "slug": {
+    "ca": "grisons",
+    "es": "grisones",
+    "en": "graubunden"
+  },
+  "population": [
+    {
+      "year": 2024,
+      "value": 204888,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    },
+    {
+      "year": 2025,
+      "value": 206138,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    }
+  ],
+  "map": null,
+  "featureId": "ch-graubunden"
+}

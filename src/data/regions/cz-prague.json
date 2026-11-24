@@ -1,0 +1,31 @@
+{
+  "id": "cz-prague",
+  "tier": "S",
+  "role": "twin",
+  "parent": null,
+  "country": "CZ",
+  "name": {
+    "ca": "Praga",
+    "es": "Praga",
+    "en": "Prague"
+  },
+  "slug": {
+    "ca": "praga",
+    "es": "praga",
+    "en": "prague"
+  },
+  "population": [
+    {
+      "year": 2024,
+      "value": 1384732,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    },
+    {
+      "year": 2025,
+      "value": 1397880,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    }
+  ],
+  "map": "cz-prague",
+  "featureId": "cz-prague"
+}

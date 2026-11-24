@@ -1,0 +1,31 @@
+{
+  "id": "at-austria",
+  "tier": "L",
+  "role": "twin",
+  "parent": null,
+  "country": "AT",
+  "name": {
+    "ca": "Àustria",
+    "es": "Austria",
+    "en": "Austria"
+  },
+  "slug": {
+    "ca": "austria",
+    "es": "austria",
+    "en": "austria"
+  },
+  "population": [
+    {
+      "year": 2024,
+      "value": 9158750,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    },
+    {
+      "year": 2025,
+      "value": 9197213,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    }
+  ],
+  "map": "at-austria",
+  "featureId": "at-austria"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "ch-neuchatel",
+  "tier": "none",
+  "role": "part",
+  "parent": "ch-switzerland",
+  "country": "CH",
+  "name": {
+    "ca": "Neuchâtel",
+    "es": "Neuchâtel",
+    "en": "Neuchâtel"
+  },
+  "slug": {
+    "ca": "neuchatel",
+    "es": "neuchatel",
+    "en": "neuchatel"
+  },
+  "population": [
+    {
+      "year": 2024,
+      "value": 178291,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    },
+    {
+      "year": 2025,
+      "value": 179518,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    }
+  ],
+  "map": null,
+  "featureId": "ch-neuchatel"
+}

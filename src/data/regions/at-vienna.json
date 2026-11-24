@@ -1,0 +1,31 @@
+{
+  "id": "at-vienna",
+  "tier": "S",
+  "role": "twin",
+  "parent": null,
+  "country": "AT",
+  "name": {
+    "ca": "Viena",
+    "es": "Viena",
+    "en": "Vienna"
+  },
+  "slug": {
+    "ca": "viena",
+    "es": "viena",
+    "en": "vienna"
+  },
+  "population": [
+    {
+      "year": 2024,
+      "value": 2005760,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    },
+    {
+      "year": 2025,
+      "value": 2028289,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    }
+  ],
+  "map": "at-vienna",
+  "featureId": "at-vienna"
+}

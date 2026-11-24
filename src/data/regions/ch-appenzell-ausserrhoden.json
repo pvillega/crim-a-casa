@@ -1,0 +1,31 @@
+{
+  "id": "ch-appenzell-ausserrhoden",
+  "tier": "none",
+  "role": "part",
+  "parent": "ch-switzerland",
+  "country": "CH",
+  "name": {
+    "ca": "Appenzell Rodes Exteriors",
+    "es": "Appenzell Rodas Exteriores",
+    "en": "Appenzell Ausserrhoden"
+  },
+  "slug": {
+    "ca": "appenzell-rodes-exteriors",
+    "es": "appenzell-rodas-exteriores",
+    "en": "appenzell-ausserrhoden"
+  },
+  "population": [
+    {
+      "year": 2024,
+      "value": 56495,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    },
+    {
+      "year": 2025,
+      "value": 56705,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    }
+  ],
+  "map": null,
+  "featureId": "ch-appenzell-ausserrhoden"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "ch-schaffhausen",
+  "tier": "none",
+  "role": "part",
+  "parent": "ch-switzerland",
+  "country": "CH",
+  "name": {
+    "ca": "Schaffhausen",
+    "es": "Schaffhausen",
+    "en": "Schaffhausen"
+  },
+  "slug": {
+    "ca": "schaffhausen",
+    "es": "schaffhausen",
+    "en": "schaffhausen"
+  },
+  "population": [
+    {
+      "year": 2024,
+      "value": 87111,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    },
+    {
+      "year": 2025,
+      "value": 88667,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    }
+  ],
+  "map": null,
+  "featureId": "ch-schaffhausen"
+}

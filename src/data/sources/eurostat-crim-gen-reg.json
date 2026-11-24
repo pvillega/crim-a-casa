@@ -1,0 +1,10 @@
+{
+  "publisher": "Eurostat",
+  "title": "Recorded offences by offence category and NUTS 3 region (crim_gen_reg)",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/crim_gen_reg/default/table",
+  "licence": "Free reuse with attribution (Eurostat copyright notice)",
+  "attribution": "Source: Eurostat",
+  "fetched": "2026-11-23",
+  "family": "eurostat",
+  "stage": "recorded"
+}

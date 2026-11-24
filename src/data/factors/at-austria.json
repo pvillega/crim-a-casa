@@ -1,0 +1,58 @@
+[
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+      "count": 156951,
+      "total": 335777,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1949,
+        "count": 1784881,
+        "total": 9158750,
+        "year": 2024,
+        "sourceId": "eurostat-migr-pop1ctz"
+      }
+    ],
+    "sourceId": "eurostat-crim-just-ctz-suspects",
+    "caveats": [
+      "eurostat-justice-counting",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2024,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+      "count": 11738,
+      "total": 25445,
+      "unit": "people",
+      "unknownShare": 0.0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1949,
+        "count": 1784881,
+        "total": 9158750,
+        "year": 2024,
+        "sourceId": "eurostat-migr-pop1ctz"
+      }
+    ],
+    "sourceId": "eurostat-crim-just-ctz-convicted",
+    "caveats": [
+      "eurostat-justice-counting",
+      "who-not-adjusted"
+    ]
+  }
+]

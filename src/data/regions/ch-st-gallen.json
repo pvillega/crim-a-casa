@@ -1,0 +1,31 @@
+{
+  "id": "ch-st-gallen",
+  "tier": "none",
+  "role": "part",
+  "parent": "ch-switzerland",
+  "country": "CH",
+  "name": {
+    "ca": "Sankt Gallen",
+    "es": "San Galo",
+    "en": "St. Gallen"
+  },
+  "slug": {
+    "ca": "sankt-gallen",
+    "es": "san-galo",
+    "en": "st-gallen"
+  },
+  "population": [
+    {
+      "year": 2024,
+      "value": 535114,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    },
+    {
+      "year": 2025,
+      "value": 540036,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    }
+  ],
+  "map": null,
+  "featureId": "ch-st-gallen"
+}

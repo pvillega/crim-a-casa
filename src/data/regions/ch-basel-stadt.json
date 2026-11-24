@@ -1,0 +1,31 @@
+{
+  "id": "ch-basel-stadt",
+  "tier": "none",
+  "role": "part",
+  "parent": "ch-switzerland",
+  "country": "CH",
+  "name": {
+    "ca": "Basilea-Ciutat",
+    "es": "Basilea-Ciudad",
+    "en": "Basel-Stadt"
+  },
+  "slug": {
+    "ca": "basilea-ciutat",
+    "es": "basilea-ciudad",
+    "en": "basel-stadt"
+  },
+  "population": [
+    {
+      "year": 2024,
+      "value": 200031,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    },
+    {
+      "year": 2025,
+      "value": 201384,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    }
+  ],
+  "map": null,
+  "featureId": "ch-basel-stadt"
+}

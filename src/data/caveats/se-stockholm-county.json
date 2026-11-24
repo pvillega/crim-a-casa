@@ -1,0 +1,14 @@
+{
+  "severity": "warn",
+  "short": {
+    "ca": "Les xifres són del comtat d'Estocolm (2,5 milions d'habitants), no només del municipi.",
+    "es": "Las cifras son de la provincia de Estocolmo (2,5 millones de habitantes), no solo del municipio.",
+    "en": "Figures cover Stockholm County (2.5 million residents), not the city of Stockholm alone."
+  },
+  "long": {
+    "ca": "Eurostat publica els delictes per regions NUTS 3; la més petita que conté Estocolm és el comtat (SE110). El municipi té 1,0 milions d'habitants. Eurostat no publica homicidis per a aquesta regió.",
+    "es": "Eurostat publica los delitos por regiones NUTS 3; la más pequeña que contiene Estocolmo es la provincia (SE110). El municipio tiene 1,0 millones de habitantes. Eurostat no publica homicidios para esta región.",
+    "en": "Eurostat publishes offences by NUTS 3 region, and the smallest one containing Stockholm is the county (SE110). The municipality has 1.0 million residents. Eurostat publishes no homicide figure for this region."
+  },
+  "link": null
+}

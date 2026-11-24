@@ -1,0 +1,10 @@
+{
+  "publisher": "Federal Statistical Office (FSO/BFS)",
+  "title": "Police crime statistics (PKS): accused persons by canton and residence group",
+  "url": "https://www.pxweb.bfs.admin.ch/pxweb/en/px-x-1903020100_102/",
+  "licence": "Free use including commercial, with source attribution (FSO terms of use)",
+  "attribution": "Source: FSO/BFS",
+  "fetched": "2026-11-23",
+  "family": "ch-pks-accused",
+  "stage": "arrests"
+}

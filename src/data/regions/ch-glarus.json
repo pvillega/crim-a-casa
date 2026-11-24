@@ -1,0 +1,31 @@
+{
+  "id": "ch-glarus",
+  "tier": "none",
+  "role": "part",
+  "parent": "ch-switzerland",
+  "country": "CH",
+  "name": {
+    "ca": "Glarus",
+    "es": "Glaris",
+    "en": "Glarus"
+  },
+  "slug": {
+    "ca": "glarus",
+    "es": "glaris",
+    "en": "glarus"
+  },
+  "population": [
+    {
+      "year": 2024,
+      "value": 42056,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    },
+    {
+      "year": 2025,
+      "value": 42371,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    }
+  ],
+  "map": null,
+  "featureId": "ch-glarus"
+}

@@ -1,0 +1,10 @@
+{
+  "publisher": "Eurostat",
+  "title": "Suspects by citizenship (crim_just_ctz)",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/crim_just_ctz/default/table",
+  "licence": "Free reuse with attribution (Eurostat copyright notice)",
+  "attribution": "Source: Eurostat",
+  "fetched": "2026-11-23",
+  "family": "eurostat-justice",
+  "stage": "arrests"
+}

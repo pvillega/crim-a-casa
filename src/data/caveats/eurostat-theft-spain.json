@@ -1,0 +1,14 @@
+{
+  "severity": "strong",
+  "short": {
+    "ca": "La xifra de furts d'Eurostat per a Espanya deixa fora els furts lleus: no es pot comparar.",
+    "es": "La cifra de hurtos de Eurostat para España deja fuera los hurtos leves: no se puede comparar.",
+    "en": "Eurostat's theft figure for Spain leaves out minor thefts, so it cannot be compared."
+  },
+  "long": {
+    "ca": "El 2024 Eurostat compta 78.980 furts a Catalunya, i el Balanç de Criminalitat del Ministeri de l'Interior en compta 168.501. La conversió espanyola a les categories internacionals (ICCS) sembla deixar fora els delictes lleus de furt. Per això les comparacions de furts amb aquesta xifra tenen grau C.",
+    "es": "En 2024 Eurostat cuenta 78.980 hurtos en Cataluña y el Balance de Criminalidad del Ministerio del Interior cuenta 168.501. La conversión española a las categorías internacionales (ICCS) parece dejar fuera los delitos leves de hurto. Por eso las comparaciones de hurtos con esta cifra tienen grado C.",
+    "en": "For 2024 Eurostat counts 78,980 thefts in Catalonia, against 168,501 in the Ministry of the Interior's Balance. Spain's mapping to the international categories (ICCS) appears to leave out minor thefts (delitos leves), so theft comparisons that use this figure are graded C."
+  },
+  "link": null
+}

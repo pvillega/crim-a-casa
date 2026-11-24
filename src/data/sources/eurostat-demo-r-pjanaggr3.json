@@ -1,0 +1,10 @@
+{
+  "publisher": "Eurostat",
+  "title": "Population on 1 January by broad age group, sex and NUTS 3 region (demo_r_pjanaggr3)",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjanaggr3/default/table",
+  "licence": "Free reuse with attribution (Eurostat copyright notice)",
+  "attribution": "Source: Eurostat",
+  "fetched": "2026-11-23",
+  "family": "eurostat-demo",
+  "stage": "population"
+}

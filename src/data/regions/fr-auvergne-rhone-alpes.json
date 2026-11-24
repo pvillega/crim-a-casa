@@ -1,0 +1,31 @@
+{
+  "id": "fr-auvergne-rhone-alpes",
+  "tier": "L",
+  "role": "twin",
+  "parent": null,
+  "country": "FR",
+  "name": {
+    "ca": "Alvèrnia-Roine-Alps",
+    "es": "Auvernia-Ródano-Alpes",
+    "en": "Auvergne-Rhône-Alpes"
+  },
+  "slug": {
+    "ca": "alvernia-roine-alps",
+    "es": "auvernia-rodano-alpes",
+    "en": "auvergne-rhone-alpes"
+  },
+  "population": [
+    {
+      "year": 2024,
+      "value": 8238335,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    },
+    {
+      "year": 2025,
+      "value": 8270088,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    }
+  ],
+  "map": "fr-auvergne-rhone-alpes",
+  "featureId": "fr-auvergne-rhone-alpes"
+}

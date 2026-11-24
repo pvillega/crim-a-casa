@@ -1,0 +1,31 @@
+{
+  "id": "ch-ticino",
+  "tier": "none",
+  "role": "part",
+  "parent": "ch-switzerland",
+  "country": "CH",
+  "name": {
+    "ca": "Ticino",
+    "es": "Tesino",
+    "en": "Ticino"
+  },
+  "slug": {
+    "ca": "ticino",
+    "es": "tesino",
+    "en": "ticino"
+  },
+  "population": [
+    {
+      "year": 2024,
+      "value": 357720,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    },
+    {
+      "year": 2025,
+      "value": 358903,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    }
+  ],
+  "map": null,
+  "featureId": "ch-ticino"
+}

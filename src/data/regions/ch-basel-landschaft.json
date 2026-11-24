@@ -1,0 +1,31 @@
+{
+  "id": "ch-basel-landschaft",
+  "tier": "none",
+  "role": "part",
+  "parent": "ch-switzerland",
+  "country": "CH",
+  "name": {
+    "ca": "Basilea-Camp",
+    "es": "Basilea-Campiña",
+    "en": "Basel-Landschaft"
+  },
+  "slug": {
+    "ca": "basilea-camp",
+    "es": "basilea-campina",
+    "en": "basel-landschaft"
+  },
+  "population": [
+    {
+      "year": 2024,
+      "value": 298837,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    },
+    {
+      "year": 2025,
+      "value": 301323,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    }
+  ],
+  "map": null,
+  "featureId": "ch-basel-landschaft"
+}

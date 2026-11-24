@@ -1,0 +1,14 @@
+{
+  "severity": "warn",
+  "short": {
+    "ca": "Inclou turistes, treballadors transfronterers i persones sense residència, que no consten entre els habitants.",
+    "es": "Incluye turistas, trabajadores transfronterizos y personas sin residencia, que no constan entre los habitantes.",
+    "en": "Includes tourists, cross-border commuters and people without residence, who are not counted among residents."
+  },
+  "long": {
+    "ca": "La policia suïssa classifica cada persona investigada en un grup de residència: suïssos, estrangers residents, població d'asil i altres estrangers. La xifra ajustada només compara suïssos i estrangers residents amb els mateixos grups d'habitants.",
+    "es": "La policía suiza clasifica a cada persona investigada en un grupo de residencia: suizos, extranjeros residentes, población de asilo y otros extranjeros. La cifra ajustada solo compara suizos y extranjeros residentes con los mismos grupos de habitantes.",
+    "en": "Swiss police classify every accused person by residence group: Swiss, foreign permanent residents, asylum population and other foreigners. The adjusted figure compares only Swiss and foreign permanent residents with the same groups of residents."
+  },
+  "link": "https://www.bfs.admin.ch/bfs/en/home/statistics/crime-criminal-justice/police.html"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "it-milan",
+  "tier": "S",
+  "role": "twin",
+  "parent": null,
+  "country": "IT",
+  "name": {
+    "ca": "Milà (ciutat metropolitana)",
+    "es": "Milán (ciudad metropolitana)",
+    "en": "Milan (metropolitan city)"
+  },
+  "slug": {
+    "ca": "mila",
+    "es": "milan",
+    "en": "milan"
+  },
+  "population": [
+    {
+      "year": 2024,
+      "value": 3245459,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    },
+    {
+      "year": 2025,
+      "value": 3246455,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    }
+  ],
+  "map": "it-milan",
+  "featureId": "it-milan"
+}

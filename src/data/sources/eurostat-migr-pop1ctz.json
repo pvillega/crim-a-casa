@@ -1,0 +1,10 @@
+{
+  "publisher": "Eurostat",
+  "title": "Population on 1 January by citizenship (migr_pop1ctz)",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/migr_pop1ctz/default/table",
+  "licence": "Free reuse with attribution (Eurostat copyright notice)",
+  "attribution": "Source: Eurostat",
+  "fetched": "2026-11-23",
+  "family": "eurostat-demo",
+  "stage": "population"
+}

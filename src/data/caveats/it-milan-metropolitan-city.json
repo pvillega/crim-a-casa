@@ -1,0 +1,14 @@
+{
+  "severity": "warn",
+  "short": {
+    "ca": "Les xifres són de la Ciutat Metropolitana de Milà (3,2 milions d'habitants), no només del municipi.",
+    "es": "Las cifras son de la Ciudad Metropolitana de Milán (3,2 millones de habitantes), no solo del municipio.",
+    "en": "Figures cover the Metropolitan City of Milan (3.2 million residents), not the city of Milan alone."
+  },
+  "long": {
+    "ca": "Eurostat publica els delictes per regions NUTS 3; la més petita que conté Milà és la Ciutat Metropolitana (ITC4C). El municipi té 1,4 milions d'habitants.",
+    "es": "Eurostat publica los delitos por regiones NUTS 3; la más pequeña que contiene Milán es la Ciudad Metropolitana (ITC4C). El municipio tiene 1,4 millones de habitantes.",
+    "en": "Eurostat publishes offences by NUTS 3 region, and the smallest one containing Milan is the Metropolitan City (ITC4C). The city itself has 1.4 million residents."
+  },
+  "link": null
+}

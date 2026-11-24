@@ -1,0 +1,14 @@
+{
+  "severity": "warn",
+  "short": {
+    "ca": "Cada país compta els sospitosos i condemnats a la seva manera (per cas o per persona), així que no es comparen entre països.",
+    "es": "Cada país cuenta sospechosos y condenados a su manera (por caso o por persona), así que no se comparan entre países.",
+    "en": "Each country counts suspects and convictions its own way (per case or per person), so they are not compared across countries."
+  },
+  "long": {
+    "ca": "Eurostat recull les xifres que envia cada país sense harmonitzar-les. La proporció d'estrangers dins d'un mateix país sí que és coherent.",
+    "es": "Eurostat recoge las cifras que envía cada país sin armonizarlas. La proporción de extranjeros dentro de un mismo país sí es coherente.",
+    "en": "Eurostat collects what each country sends without harmonising it. The foreign share within one country is consistent; the levels across countries are not."
+  },
+  "link": "https://ec.europa.eu/eurostat/cache/metadata/en/crim_just_esms.htm"
+}
