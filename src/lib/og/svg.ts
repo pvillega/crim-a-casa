@@ -4,11 +4,17 @@ import { Resvg } from "@resvg/resvg-js";
 import type { Grade } from "../types.ts";
 import { fitSize, fontFiles, textWidth, wrap } from "./font.ts";
 import { encodeIndexedPng } from "./png.ts";
+import { buildScene, fitView } from "../map3d/project.ts";
+import { renderSvg } from "../map3d/svg.ts";
+import { loadPlanar, type CardMap } from "./maps.ts";
 
 export const WIDTH = 1200;
 export const HEIGHT = 630;
 const P = 56; // outer margin
 const INNER = WIDTH - 2 * P;
+/** Width of the text column when the card carries maps; the maps fill the rest. */
+const COL = 540;
+const MAPS_X = P + COL + 24;
 
 // The design tokens of src/styles/tokens.css.
 const C = {
@@ -80,6 +86,8 @@ interface Frame {
   note?: string;
   /** The page address without https://, bottom right. */
   url: string;
+  /** Static 3D maps in a panel at the right (duel: both sides; region: its parts). */
+  maps?: CardMap[];
 }
 export type Card = Frame &
   (
@@ -161,20 +169,48 @@ function bars(card: Extract<Card, { kind: "bars" }>): string {
     y += lineH;
   }
   y += 50 - lineH;
+  const top = y;
+  const W = card.maps ? COL : INNER;
+  const R = P + W;
   for (const bar of card.bars) {
     const fill = colour(bar.tone);
-    const len = card.max > 0 ? Math.max(bar.amount > 0 ? 4 : 0, (bar.amount / card.max) * INNER) : 0;
+    const len = card.max > 0 ? Math.max(bar.amount > 0 ? 4 : 0, (bar.amount / card.max) * W) : 0;
     const valueSize = 30;
     const valueW = textWidth(bar.value, valueSize, 700);
-    svg += text(P, y, bar.label, fitSize(bar.label, INNER - valueW - 24, 26, 16), { fill });
-    svg += text(WIDTH - P, y, bar.value, valueSize, { weight: 700, fill, anchor: "end" });
-    svg += `<rect x="${P}" y="${y + 16}" width="${INNER}" height="30" rx="6" fill="${C.panel}"/>`;
+    svg += text(P, y, bar.label, fitSize(bar.label, W - valueW - 24, 26, 16), { fill });
+    svg += text(R, y, bar.value, valueSize, { weight: 700, fill, anchor: "end" });
+    svg += `<rect x="${P}" y="${y + 16}" width="${W}" height="30" rx="6" fill="${C.panel}"/>`;
     svg += card.outline
       ? `<rect x="${P + 1}" y="${y + 17}" width="${n(Math.max(len - 2, 2))}" height="28" rx="6" fill="none" stroke="${fill}" stroke-width="2" stroke-dasharray="8 6"/>`
       : `<rect x="${P}" y="${y + 16}" width="${n(len)}" height="30" rx="6" fill="${fill}"/>`;
     y += 92;
   }
-  if (card.unit) svg += text(WIDTH - P, y - 20, card.unit, 20, { fill: C.dim, anchor: "end" });
+  if (card.unit) svg += text(R, y - 20, card.unit, fitSize(card.unit, W, 20, 14), { fill: C.dim, anchor: "end" });
+  if (card.maps) svg += mapsPanel(card.maps, top - 24, 508);
+  return svg;
+}
+
+/**
+ * The maps side by side in the right panel, from `top` to `bottom`: each with its name in its tone above it,
+ * and below them the licence credits the geometry asks for (OpenStreetMap's ODbL).
+ */
+function mapsPanel(maps: CardMap[], top: number, bottom: number): string {
+  const credits = [...new Set(maps.flatMap((m) => (m.credit ? [m.credit] : [])))];
+  const gap = 16;
+  const w = (WIDTH - P - MAPS_X - gap * (maps.length - 1)) / maps.length;
+  const mapTop = top + 22;
+  const h = bottom - mapTop - (credits.length ? 20 : 0);
+  let svg = "";
+  for (const [i, m] of maps.entries()) {
+    const planar = loadPlanar(m.mapId);
+    if (!planar) continue;
+    const x = MAPS_X + i * (w + gap);
+    svg += text(x + w / 2, top + 12, m.label, fitSize(m.label, w, 18, 12, 700), { weight: 700, fill: colour(m.tone), anchor: "middle" });
+    const view = fitView(planar, { width: Math.round(w), height: Math.round(h) }, -0.3);
+    const map = renderSvg(planar, buildScene(planar, m.input), view, `og${i}`);
+    svg += map.replace("<svg ", `<svg x="${n(x)}" y="${n(mapTop)}" `);
+  }
+  if (credits.length) svg += text(WIDTH - P, bottom - 4, credits.join(" · "), fitSize(credits.join(" · "), WIDTH - P - MAPS_X, 14, 10), { fill: C.dim, anchor: "end" });
   return svg;
 }
 
@@ -209,12 +245,14 @@ function rows(card: Extract<Card, { kind: "rows" }>): string {
   }
   const top = y + 30;
   const bottom = card.note ? 500 : 536;
+  const W = card.maps ? COL : INNER;
+  const R = P + W;
   const rowH = Math.min(62, (bottom - top) / Math.max(card.rows.length, 1));
   const size = Math.min(26, Math.floor(rowH * 0.5));
   for (const [i, row] of card.rows.entries()) {
     const rowTop = top + i * rowH;
     const base = rowTop + rowH / 2 + size * 0.36;
-    svg += `<rect x="${P}" y="${n(rowTop)}" width="${INNER}" height="1" fill="${C.line}"/>`;
+    svg += `<rect x="${P}" y="${n(rowTop)}" width="${W}" height="1" fill="${C.line}"/>`;
     let x = P;
     if (row.grade) {
       const b = Math.min(32, rowH - 10);
@@ -225,9 +263,10 @@ function rows(card: Extract<Card, { kind: "rows" }>): string {
     }
     const labelW = textWidth(row.label, size);
     svg += text(x, base, row.label, size, { fill: C.dim });
-    const room = WIDTH - P - (x + labelW + 32);
-    svg += text(WIDTH - P, base, row.value, fitSize(row.value, room, size, 14, 700), { weight: 700, fill: colour(row.tone), anchor: "end" });
+    const room = R - (x + labelW + 32);
+    svg += text(R, base, row.value, fitSize(row.value, room, size, 14, 700), { weight: 700, fill: colour(row.tone), anchor: "end" });
   }
+  if (card.maps) svg += mapsPanel(card.maps, top, bottom + 8);
   return svg;
 }
 

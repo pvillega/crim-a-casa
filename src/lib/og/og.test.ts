@@ -119,6 +119,24 @@ test("Who cards show the split down to continent level, on the same basis, with 
   assert.ok(ch.card.kind === "split" && ch.card.legend.some((l) => l.hatched && l.text === "Foreign non-residents 19.8%"));
 });
 
+test("duel maps share one scale, never mix sources, and credit OpenStreetMap", () => {
+  const data = seed();
+  // Barcelona's districts only have Mossos figures, so against Vienna (another source) every district
+  // takes the city's own duel rate: one level, no breakdown from a second source.
+  const v = duelShare(data, "en", "es-barcelona", "at-vienna", "rob")!;
+  const [bcn, vie] = v.card.maps!;
+  const rates = v.card.kind === "bars" ? v.card.bars.map((b) => b.amount) : [];
+  assert.equal(bcn.input.items.length, 10);
+  assert.ok(bcn.input.items.every((i) => i.value === rates[0]));
+  assert.equal(bcn.input.max, vie.input.max);
+  assert.equal(bcn.input.plane?.value, rates[1]);
+  assert.equal(vie.credit, "© OpenStreetMap contributors");
+  assert.equal(bcn.credit, undefined);
+  // Catalonia's provinces have Balance figures like the duel, so they keep their own rates.
+  const l = duelShare(data, "en", CAT, "gb-greater-london", "bur")!;
+  assert.ok(new Set(l.card.maps![0].input.items.map((i) => i.value)).size > 1);
+});
+
 test("every share text fits a post with its link, and every image stays under 60 KB at 1200×630", () => {
   const shares = allShares(seed());
   assert.ok(shares.length > 0);
