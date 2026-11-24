@@ -1,6 +1,6 @@
 // Pure rules behind the viz components, kept apart from Astro so `node --test` can check them.
 import type { Locale } from "../../i18n.ts";
-import type { Basis, Caveat, Factor, Group } from "../../lib/types.ts";
+import type { Basis, Caveat, Factor, Group, MeasureId } from "../../lib/types.ts";
 
 const severityRank: Record<Caveat["severity"], number> = { strong: 0, warn: 1, info: 2 };
 
@@ -293,4 +293,103 @@ export function splitComparison(factors: readonly SplitFactor[]): SplitResult {
     sourceIds: [...new Set(recorded.flatMap((f) => [f.sourceId, ...f.denominators.map((d) => d.sourceId)]))],
     caveats: [...new Set(recorded.flatMap((f) => f.caveats))],
   };
+}
+
+// ---------- The split on the 3D map (design revision 5) ----------
+
+/** One band of a map column, bottom first. `unknown` is the arrests with no group recorded. */
+export interface MapBand {
+  group: Group | "unknown";
+  share: number;
+  /** No resident population matches the group (non-residents): hatched, not coloured. */
+  noResidents: boolean;
+}
+
+export interface MapSplit {
+  /** The area and measure the map asked for. */
+  requested: { region: string; measure: MeasureId };
+  /** The region and measure the split belongs to; they differ from the request after a fallback. */
+  region: string;
+  measure: MeasureId | null;
+  year: number;
+  /** The entries of the split, for SplitBars. */
+  factors: Factor[];
+  split: SplitResult;
+  /** Empty when the split is not recorded. Shares add up to 1. */
+  bands: MapBand[];
+  /** The three largest countries of the region's all-offences split, or null when the source has no countries. */
+  top: { year: number; items: { group: Group; count: number; share: number }[] } | null;
+}
+
+// Bands prefer the basis that separates the most: residence groups, then nationality.
+const BASIS_PREFERENCE: Basis[] = ["residence", "nationality", "background", "birth"];
+
+/** The latest police-stage split of one region for one measure (null: all offences), or null when there is none. */
+function policeSplit(factors: readonly Factor[], measure: MeasureId | null): Factor[] | null {
+  const candidates = factors.filter((f) => f.stage === "arrests" && (f.measure ?? null) === measure);
+  if (candidates.length === 0) return null;
+  const year = Math.max(...candidates.map((f) => f.year));
+  const ofYear = candidates.filter((f) => f.year === year);
+  const basis = BASIS_PREFERENCE.find((b) => ofYear.some((f) => f.basis === b))!;
+  const ofBasis = ofYear.filter((f) => f.basis === basis);
+  const unit = ofBasis.find((f) => f.numerator)?.numerator!.unit;
+  return ofBasis.filter((f) => (f.numerator?.unit ?? unit) === unit);
+}
+
+/**
+ * The split a map column shows for one area and measure: the police-stage split for the measure, else for all
+ * offences, else the same search one region up the `parent` chain. Returns null when no region on the way has one.
+ */
+export function mapSplit(
+  regionId: string,
+  measure: MeasureId,
+  factors: Readonly<Record<string, readonly Factor[]>>,
+  regions: readonly { id: string; parent: string | null }[],
+): MapSplit | null {
+  const parentOf = new Map(regions.map((r) => [r.id, r.parent]));
+  const seen = new Set<string>();
+  for (let id: string | null | undefined = regionId; id && !seen.has(id); id = parentOf.get(id)) {
+    seen.add(id);
+    const own = factors[id] ?? [];
+    const exact = policeSplit(own, measure);
+    const entries = exact ?? policeSplit(own, null);
+    if (!entries) continue;
+    const split = splitComparison(entries);
+    const bands: MapBand[] = [];
+    if (split.recorded) {
+      const knownShare = split.known / split.total;
+      for (const r of split.rows) bands.push({ group: r.group, share: r.share * knownShare, noResidents: r.resident === null });
+      if (1 - knownShare > 1e-9) bands.push({ group: "unknown", share: 1 - knownShare, noResidents: false });
+    }
+    return {
+      requested: { region: regionId, measure },
+      region: id,
+      measure: exact ? measure : null,
+      year: entries[0].year,
+      factors: entries,
+      split,
+      bands,
+      top: topCountries(own),
+    };
+  }
+  return null;
+}
+
+/** The three largest country entries of a region's latest all-offences police split that names countries. */
+function topCountries(factors: readonly Factor[]): MapSplit["top"] {
+  const withCountries = factors.filter(
+    (f) => f.stage === "arrests" && !f.measure && f.numerator && /^[a-z]{2}$/.test(f.group),
+  );
+  if (withCountries.length === 0) return null;
+  const year = Math.max(...withCountries.map((f) => f.year));
+  const basis = BASIS_PREFERENCE.find((b) => withCountries.some((f) => f.year === year && f.basis === b))!;
+  const entries = factors.filter((f) => f.stage === "arrests" && !f.measure && f.year === year && f.basis === basis);
+  const split = splitComparison(entries);
+  if (!split.recorded) return null;
+  const items = entries
+    .filter((f) => /^[a-z]{2}$/.test(f.group))
+    .sort((a, b) => b.numerator!.count - a.numerator!.count)
+    .slice(0, 3)
+    .map((f) => ({ group: f.group, count: f.numerator!.count, share: f.numerator!.count / split.known }));
+  return { year, items };
 }

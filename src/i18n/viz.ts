@@ -139,3 +139,51 @@ export const split: Record<Locale, SplitStrings> = {
     notRecordedText: "This source records no nationality, country of birth or residence status. The site shows no split and does not put race in its place.",
   },
 };
+
+// The panel under the map for the selected area (SplitPanel).
+type PanelStrings = {
+  notCrimes: string;
+  noSplitHere: (area: string, used: string) => string;
+  allOffences: (measure: string) => string;
+  recordedVsArrests: (place: string, recorded: string, measure: string, year: number, arrests: string) => string;
+  topTitle: (year: number) => string;
+  groupsTitle: string;
+  ofArrests: string;
+  who: (place: string) => string;
+};
+
+export const panel: Record<Locale, PanelStrings> = {
+  ca: {
+    notCrimes: "Proporció de detencions, no de delictes",
+    noSplitHere: (area, used) => `${area} no té divisió per nacionalitat; es mostra ${used}.`,
+    allOffences: (measure) => `No hi ha divisió per a ${measure.toLowerCase()}: es mostren tots els delictes.`,
+    recordedVsArrests: (place, recorded, measure, year, arrests) =>
+      `${place} va registrar ${recorded} fets de ${measure.toLowerCase()} el ${year} i va fer ${arrests} detencions per aquests fets.`,
+    topTitle: (year) => `Nacionalitats estrangeres més freqüents · tots els delictes, ${year}`,
+    groupsTitle: "Grups",
+    ofArrests: "de les detencions",
+    who: (place) => `Qui va ser detingut a ${place}`,
+  },
+  es: {
+    notCrimes: "Proporción de detenciones, no de delitos",
+    noSplitHere: (area, used) => `${area} no tiene división por nacionalidad; se muestra ${used}.`,
+    allOffences: (measure) => `No hay división para ${measure.toLowerCase()}: se muestran todos los delitos.`,
+    recordedVsArrests: (place, recorded, measure, year, arrests) =>
+      `${place} registró ${recorded} hechos de ${measure.toLowerCase()} en ${year} e hizo ${arrests} detenciones por ellos.`,
+    topTitle: (year) => `Nacionalidades extranjeras más frecuentes · todos los delitos, ${year}`,
+    groupsTitle: "Grupos",
+    ofArrests: "de las detenciones",
+    who: (place) => `Quién fue detenido en ${place}`,
+  },
+  en: {
+    notCrimes: "Share of arrests, not of crimes",
+    noSplitHere: (area, used) => `${area} has no split by nationality; this is ${used}.`,
+    allOffences: (measure) => `No split for ${measure.toLowerCase()}: this is all offences.`,
+    recordedVsArrests: (place, recorded, measure, year, arrests) =>
+      `${place} recorded ${recorded} offences of ${measure.toLowerCase()} in ${year} and made ${arrests} arrests for them.`,
+    topTitle: (year) => `Largest foreign nationalities · all offences, ${year}`,
+    groupsTitle: "Groups",
+    ofArrests: "of arrests",
+    who: (place) => `Who was arrested in ${place}`,
+  },
+};

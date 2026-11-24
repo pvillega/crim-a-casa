@@ -6,6 +6,7 @@ import {
   rankItems,
   shareAxisMax,
   shareComparison,
+  mapSplit,
   sparkSegments,
   splitComparison,
   type SplitFactor,
@@ -194,4 +195,76 @@ test("a split without numerators is not recorded, and mixed splits or overfull c
   assert.throws(() => splitComparison([catalonia[0], { ...catalonia[1], year: 2024 }]));
   assert.throws(() => splitComparison([sf("foreign", 100, null, 1), sf("africa", 101, "foreign", 1)]));
   assert.throws(() => splitComparison([sf("africa", 10, "foreign", 1)]));
+});
+
+// ---------- mapSplit ----------
+
+const rob = (group: string, count: number, residents: number, extra: Partial<SplitFactor> = {}) =>
+  sf(group, count, null, residents, {
+    measure: "rob",
+    numerator: { count, total: 3382, unit: "events", unknownShare: null, includesNonResidents: true },
+    ...extra,
+  });
+const province = [
+  ...catalonia,
+  rob("nationals", 889, 6601307),
+  rob("foreign", 2493, 1522819),
+  // An older year must not win over 2025.
+  rob("foreign", 2000, 1522819, { year: 2024, numerator: { count: 2000, total: 3000, unit: "events", unknownShare: null, includesNonResidents: true } }),
+  rob("nationals", 1000, 6601307, { year: 2024, numerator: { count: 1000, total: 3000, unit: "events", unknownShare: null, includesNonResidents: true } }),
+];
+const regions = [
+  { id: "es-catalonia", parent: null },
+  { id: "es-barcelona-province", parent: "es-catalonia" },
+  { id: "es-barcelona", parent: "es-barcelona-province" },
+  { id: "es-ciutat-vella", parent: "es-barcelona" },
+];
+
+test("the map uses the latest police split for the measure, with bands bottom first and the top three countries of all offences", () => {
+  const m = mapSplit("es-barcelona-province", "rob", { "es-barcelona-province": province }, regions);
+  assert.ok(m && m.split.recorded);
+  assert.equal(m.region, "es-barcelona-province");
+  assert.equal(m.measure, "rob");
+  assert.equal(m.year, 2025);
+  assert.deepEqual(m.bands.map((b) => b.group), ["nationals", "foreign"]);
+  assert.ok(Math.abs(m.bands[1].share - 2493 / 3382) < 1e-12);
+  // Countries come from the all-offences split and are shares of all its arrests.
+  assert.deepEqual(m.top?.items.map((i) => [i.group, i.count]), [["ma", 18332], ["dz", 7268], ["gq", 12]]);
+  assert.ok(Math.abs(m.top!.items[0].share - 18332 / 129899) < 1e-12);
+  // Convictions never feed the map.
+  const convictions = province.map((f) => ({ ...f, stage: "convictions" as const }));
+  assert.equal(mapSplit("es-barcelona-province", "rob", { "es-barcelona-province": convictions }, regions), null);
+});
+
+test("without a split for the measure the map falls back to all offences, then walks up the parents", () => {
+  const all = mapSplit("es-barcelona-province", "the", { "es-barcelona-province": province }, regions);
+  assert.equal(all?.measure, null);
+  assert.equal(all?.region, "es-barcelona-province");
+  const up = mapSplit("es-ciutat-vella", "rob", { "es-barcelona-province": province }, regions);
+  assert.equal(up?.region, "es-barcelona-province");
+  assert.equal(up?.measure, "rob");
+  assert.equal(mapSplit("es-ciutat-vella", "rob", {}, regions), null);
+});
+
+test("residence groups win over nationality for the bands, non-residents are flagged, and unknowns get a band", () => {
+  const ch = (g: string, n: number, res: number | null) =>
+    sf(g, n, null, null, {
+      basis: "residence",
+      numerator: { count: n, total: 1000, unit: "people", unknownShare: 0.1, includesNonResidents: true },
+      denominators: res === null ? [] : [{ basis: "residence", share: res, count: null, total: null, year: 2024, sourceId: "ch-bfs" }],
+    });
+  const nat = sf("foreign", 500, null, 0.27 * RES, { numerator: { count: 500, total: 1000, unit: "people", unknownShare: 0, includesNonResidents: true } });
+  const m = mapSplit("ch-zurich", "rob", { "ch-zurich": [nat, ch("nationals", 400, 0.7), ch("foreign-residents", 300, 0.29), ch("non-residents", 200, null)] }, []);
+  assert.ok(m && m.split.recorded);
+  assert.deepEqual(m.bands.map((b) => [b.group, b.noResidents]), [["nationals", false], ["foreign-residents", false], ["non-residents", true], ["unknown", false]]);
+  assert.ok(Math.abs(m.bands.reduce((t, b) => t + b.share, 0) - 1) < 1e-12);
+  assert.ok(Math.abs(m.bands[3].share - 0.1) < 1e-12);
+  assert.equal(m.top, null);
+});
+
+test("a region whose source records no nationality returns a split that is not recorded", () => {
+  const us = sf("non-citizen", 0, null, null, { numerator: null, sourceId: "us-nypd-arrests" });
+  const m = mapSplit("us-new-york-city", "rob", { "us-new-york-city": [us] }, []);
+  assert.equal(m?.split.recorded, false);
+  assert.deepEqual(m?.bands, []);
 });

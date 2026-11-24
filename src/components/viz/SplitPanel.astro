@@ -1,0 +1,150 @@
+---
+// The panel under a Home or Region map for the selected area: the Who page's two bars and tags for the split
+// mapSplit() chose, what that split is if it fell back, recorded offences set against arrests, the three largest
+// foreign nationalities (or the groups when the source has no countries), and the link to the Who page.
+import { getEntry } from "astro:content";
+import type { Locale } from "../../i18n";
+import { groupLabel } from "../../i18n/common";
+import { panel } from "../../i18n/viz";
+import { formatNumber, formatShare } from "../../lib/format";
+import type { MapSplit } from "./logic";
+import SplitBars from "./SplitBars.astro";
+
+interface Props {
+  /** The result of mapSplit() for the selected area and measure. */
+  split: MapSplit;
+  /** Recorded offences behind the column: the requested area, measure and the split's year. */
+  recorded?: number;
+  lang: Locale;
+  /** The Who page of the split's region, with the measure in the fragment. */
+  whoHref?: string;
+}
+
+const { split, recorded, lang, whoHref } = Astro.props;
+const t = panel[lang];
+const name = async (id: string) => {
+  const r = await getEntry("regions", id);
+  if (!r) throw new Error(`SplitPanel: unknown region ${id}`);
+  return r.data.name[lang];
+};
+const [area, place, measure] = await Promise.all([
+  name(split.requested.region),
+  name(split.region),
+  getEntry("measures", split.requested.measure),
+]);
+if (!measure) throw new Error(`SplitPanel: unknown measure ${split.requested.measure}`);
+const measureName = measure.data.name[lang];
+const s = split.split;
+const fellBackRegion = split.region !== split.requested.region;
+const fellBackMeasure = split.measure === null;
+// The sentence only holds when column and bands are the same area and offence.
+const sentence =
+  s.recorded && recorded !== undefined && !fellBackRegion && !fellBackMeasure
+    ? t.recordedVsArrests(place, formatNumber(lang, recorded), measureName, split.year, formatNumber(lang, s.total))
+    : null;
+const groupsList = s.recorded ? s.rows.filter((r) => !["nationals", "native-background"].includes(r.group)) : [];
+---
+
+<section class="panel" aria-label={`${area} · ${measureName}`}>
+  <h3 class="title">{area} <span>· {measureName}</span></h3>
+  {
+    s.recorded && (fellBackRegion || fellBackMeasure) && (
+      <p class="fallback">
+        {fellBackRegion && t.noSplitHere(area, place)} {fellBackMeasure && t.allOffences(measureName)}
+      </p>
+    )
+  }
+  <SplitBars factors={split.factors} lang={lang} place={place} variant="bars" lead={t.notCrimes} />
+  {sentence && <p class="sentence">{sentence}</p>}
+  {
+    s.recorded && split.top && split.top.items.length > 0 && (
+      <div class="list">
+        <h4>{t.topTitle(split.top.year)}</h4>
+        <ol>
+          {split.top.items.map((i) => (
+            <li>
+              <span>{groupLabel(lang, i.group)}</span>
+              <b class="num">{formatNumber(lang, i.count)}</b>
+              <span class="num dim">{formatShare(lang, i.share)} {t.ofArrests}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    )
+  }
+  {
+    s.recorded && !split.top && groupsList.length > 1 && (
+      <div class="list">
+        <h4>{t.groupsTitle}</h4>
+        <ol>
+          {groupsList.map((r) => (
+            <li>
+              <span>{groupLabel(lang, r.group)}</span>
+              <b class="num">{formatNumber(lang, r.count)}</b>
+              <span class="num dim">{formatShare(lang, r.share)} {t.ofArrests}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    )
+  }
+  {s.recorded && whoHref && <a class="who" href={whoHref}>{t.who(place)} →</a>}
+</section>
+
+<style>
+  .panel {
+    display: grid;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--panel);
+  }
+  .title {
+    margin: 0;
+    font-size: var(--fs-3);
+  }
+  .title span {
+    color: var(--dim);
+    font-weight: 400;
+  }
+  .fallback,
+  .sentence {
+    margin: 0;
+    font-size: var(--fs-2);
+  }
+  .fallback {
+    color: var(--dim);
+  }
+  .list h4 {
+    margin: 0 0 4px;
+    color: var(--dim);
+    font-size: var(--fs-1);
+    font-weight: 600;
+  }
+  .list ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 2px;
+    font-size: var(--fs-2);
+  }
+  .list li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 9em;
+    gap: 10px;
+    align-items: baseline;
+  }
+  .list .dim {
+    color: var(--dim);
+    font-size: var(--fs-1);
+    text-align: end;
+  }
+  .who {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    width: fit-content;
+  }
+</style>

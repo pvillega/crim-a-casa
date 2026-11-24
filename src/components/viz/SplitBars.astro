@@ -17,10 +17,13 @@ interface Props {
   place?: string;
   /** A group whose children start expanded, such as "africa". */
   open?: string;
-  variant?: "chart" | "table";
+  /** chart: tags, bars and rows; bars: tags and bars only (the map panel); table: the rows as a table. */
+  variant?: "chart" | "bars" | "table";
+  /** An extra tag shown first, such as the map panel's "Share of arrests, not of crimes". */
+  lead?: string;
 }
 
-const { factors, lang, place, open, variant = "chart" } = Astro.props;
+const { factors, lang, place, open, variant = "chart", lead } = Astro.props;
 const t = s[lang];
 const m = splitComparison(factors);
 const method = path("method", lang);
@@ -100,9 +103,10 @@ const ariaBar = (label: string, rows: SplitRow[], pick: (r: SplitRow) => number)
 }
 
 {
-  m.recorded && model && variant === "chart" && (
+  m.recorded && model && variant !== "table" && (
     <div class="split">
       <ul class="tags" role="list">
+        {lead && <li class="tag warn">{lead}</li>}
         <li class="tag">{t.basisTag(bases[lang][m.basis])}</li>
         <li class="tag">{counted[lang][m.unit]}</li>
         <li class:list={["tag", { warn: m.separation === "not-separated" }]}>{separation[lang][m.separation]}</li>
@@ -146,6 +150,7 @@ const ariaBar = (label: string, rows: SplitRow[], pick: (r: SplitRow) => number)
         )}
       </div>
 
+      {variant === "chart" && (
       <div class="rows" role="table" aria-label={`${model.stageName}, ${m.year}`}>
         <div class="r hd" role="row">
           <span role="columnheader">{t.group}</span>
@@ -192,12 +197,16 @@ const ariaBar = (label: string, rows: SplitRow[], pick: (r: SplitRow) => number)
         ))}
       </div>
 
-      <p class="notes">
-        {t.ratioNote(model.word)}
-        {model.dash && ` ${t.dashNote}`}
-        {model.hatch && ` ${t.hatchNote}`}
-        {m.unknownShare > 0 && ` ${t.unknownNote(pct(m.unknownShare))}`}
-      </p>
+      )}
+      {variant === "chart" && (
+        <p class="notes">
+          {t.ratioNote(model.word)}
+          {model.dash && ` ${t.dashNote}`}
+          {model.hatch && ` ${t.hatchNote}`}
+          {m.unknownShare > 0 && ` ${t.unknownNote(pct(m.unknownShare))}`}
+        </p>
+      )}
+      {variant === "bars" && m.unknownShare > 0 && <p class="notes">{t.unknownNote(pct(m.unknownShare))}</p>}
     </div>
   )
 }
