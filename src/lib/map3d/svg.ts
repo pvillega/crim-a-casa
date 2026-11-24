@@ -1,0 +1,139 @@
+// Static renderer: draws a scene to an SVG string at build time with the painter's algorithm.
+// This is what loads first, what readers without JavaScript or WebGL see, and what share images embed.
+// Uses only project.ts, so it matches the live three.js scene (live.ts) at the same yaw.
+import {
+  css,
+  facesViewer,
+  floor,
+  NO_DATA,
+  OUTLINE,
+  project,
+  shade,
+  TONE,
+  type PlanarMap,
+  type Prism,
+  type Ring,
+  type RGB,
+  type Scene,
+  type View,
+} from "./project.ts";
+
+const r1 = (v: number) => Math.round(v * 10) / 10;
+const pt = (p: number[]) => `${r1(p[0])} ${r1(p[1])}`;
+const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+const dim = (c: RGB, m: number): RGB => c.map((v) => Math.round(v * m)) as RGB;
+
+/** Depth of a prism for sorting: its label anchor on the ground; larger is farther. */
+export const prismDepth = (v: View, p: Prism) => project(v, p.anchor[0], p.anchor[1], 0)[2];
+
+/** Far to near, bases before towers. */
+export function drawOrder(scene: Scene, v: View): Prism[] {
+  return [...scene.prisms].sort((a, b) => a.layer - b.layer || prismDepth(v, b) - prismDepth(v, a));
+}
+
+export function edgeColor(scene: Scene, p: Prism): string {
+  if (p.id === scene.selected) return "#ffffff";
+  if (scene.outline) return css(OUTLINE, 0.8);
+  if (p.kind === "empty") return css(OUTLINE, 0.35);
+  return css(TONE[scene.tone], p.kind === "base" ? 0.55 : 0.85);
+}
+
+/** A closed path through screen points, rounded to whole pixels, with relative moves to keep it short. */
+export function pathOf(points: number[][]): string {
+  let d = "", px = 0, py = 0;
+  for (const p of points) {
+    const x = Math.round(p[0]), y = Math.round(p[1]);
+    if (d && x === px && y === py) continue;
+    d += d ? `l${x - px} ${y - py}` : `M${x} ${y}`;
+    px = x; py = y;
+  }
+  return d + "z";
+}
+
+/** Walls and top of a prism between heights z0 and z1, as SVG path elements. */
+function prismSvg(scene: Scene, v: View, p: Prism, z0: number, z1: number, uid: string): string {
+  const base = p.color ?? NO_DATA;
+  const strips: { d: number; s: number; path: string }[] = [];
+  let top = "";
+  for (const poly of p.polygons) {
+    for (const r of poly as Ring[]) {
+      const n = r.length / 2;
+      const at = (i: number, z: number) => project(v, r[2 * (i % n)], r[2 * (i % n) + 1], z);
+      top += pathOf(Array.from({ length: n }, (_, i) => at(i, z1)));
+      if (z1 - z0 < 0.01) continue;
+      // Each visible edge gets a shade; runs of neighbouring edges with the same shade become one strip.
+      const shades = Array.from({ length: n }, (_, i) => {
+        const j = (i + 1) % n, ax = r[2 * i], ay = r[2 * i + 1], bx = r[2 * j], by = r[2 * j + 1];
+        return facesViewer(v, ax, ay, bx, by) ? shade(by - ay, ax - bx, 0) : -1;
+      });
+      let first = shades.findIndex((sh, i) => sh >= 0 && shades[(i + n - 1) % n] !== sh);
+      if (first < 0 && shades[0] >= 0) first = 0; // every edge visible with one shade
+      if (first < 0) continue;
+      for (let k = 0; k < n; ) {
+        const i = (first + k) % n, sh = shades[i];
+        if (sh < 0) { k++; continue; }
+        let len = 1;
+        while (k + len < n && shades[(i + len) % n] === sh) len++;
+        const upper = Array.from({ length: len + 1 }, (_, m) => at(i + m, z1));
+        const lower = Array.from({ length: len + 1 }, (_, m) => at(i + len - m, z0));
+        const depth = lower.reduce((a, q) => a + q[2], 0) / lower.length;
+        strips.push({ d: depth, s: sh, path: pathOf([...upper, ...lower]) });
+        k += len;
+      }
+    }
+  }
+  // Far strips first; consecutive strips with the same shade share one element.
+  strips.sort((a, b) => b.d - a.d);
+  let out = "";
+  for (let i = 0; i < strips.length; ) {
+    let d = "";
+    const s = strips[i].s;
+    for (; i < strips.length && strips[i].s === s; i++) d += strips[i].path;
+    const c = css(dim(base, s));
+    out += scene.outline ? `<path d="${d}" fill="${css(OUTLINE, 0.05)}"/>` : `<path d="${d}" fill="${c}" stroke="${c}"/>`;
+  }
+  const edge = edgeColor(scene, p);
+  const rule = p.polygons.some((poly) => poly.length > 1) ? ` fill-rule="evenodd"` : "";
+  if (scene.outline) {
+    out += `<path d="${top}" fill="${css(OUTLINE, 0.1)}"${rule} stroke="${edge}" stroke-width="1" stroke-dasharray="3 3"/>`;
+  } else {
+    out += `<path d="${top}" fill="${css(base)}"${rule} stroke="${edge}" stroke-width="${p.id === scene.selected ? 1.8 : 0.8}"/>`;
+    if (p.small) out += `<path d="${top}" fill="url(#cc-hatch-${uid})"${rule} stroke="none"/>`;
+  }
+  return `<g data-id="${esc(p.id)}">${out}</g>`;
+}
+
+/**
+ * Inline style for an HTML label centred at (x, y) in a frame. Percentages and container units keep the
+ * build-time position right when the map is drawn at another width, and let live.ts reuse the same markup.
+ */
+export function labelStyle(x: number, y: number, stem: number, v: View): string {
+  return `left:${r1((x / v.frame.width) * 100)}%;top:${r1((y / v.frame.height) * 100)}%;--stem:${r1((stem / v.frame.width) * 100)}cqw`;
+}
+
+/**
+ * The whole map as an `<svg>` element sized to the view's frame. `uid` keeps pattern ids unique
+ * when a page has several maps.
+ */
+export function renderSvg(map: PlanarMap, scene: Scene, v: View, uid: string): string {
+  const { width: W, height: H } = v.frame;
+  const fl = floor(map);
+  const c = project(v, map.center[0], map.center[1], 0);
+  const grid = fl.grid.map((s) => `M${pt(project(v, s[0], s[1], 0))}L${pt(project(v, s[2], s[3], 0))}`).join("");
+  const rx = r1(fl.radius * v.k), ry = r1(fl.radius * v.k * 0.5);
+  let body =
+    `<defs><pattern id="cc-hatch-${uid}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">` +
+    `<path d="M0 0V6" stroke="rgba(7,11,20,.6)" stroke-width="1.6"/></pattern></defs>` +
+    `<ellipse cx="${r1(c[0])}" cy="${r1(c[1])}" rx="${rx}" ry="${ry}" fill="rgba(17,28,54,.55)" stroke="rgba(120,150,230,.35)"/>` +
+    `<path d="${grid}" stroke="rgba(120,150,230,.13)" fill="none"/>`;
+  const order = drawOrder(scene, v);
+  for (const p of order) body += prismSvg(scene, v, p, 0, p.h, uid);
+  if (scene.plane) {
+    const { z, ring, tone } = scene.plane;
+    const d = pathOf(Array.from({ length: ring.length / 2 }, (_, i) => project(v, ring[2 * i], ring[2 * i + 1], z)));
+    body += `<path class="plane" d="${d}" fill="${css(TONE[tone], 0.1)}" stroke="${css(TONE[tone])}" stroke-width="1.2" stroke-dasharray="5 4"/>`;
+    // The parts that rise through the plane are drawn again above it.
+    for (const p of order) if (p.h > z + 0.01 && p.kind !== "empty") body += prismSvg(scene, v, p, z, p.h, uid);
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" stroke-width=".6" stroke-linejoin="round" aria-hidden="true" focusable="false">${body}</svg>`;
+}
