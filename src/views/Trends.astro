@@ -1,0 +1,381 @@
+---
+// Trends and surprises for one region: how each offence moved since the first year, and the comparisons in
+// which each side is higher on something. Chosen with the Region dropdown; Catalonia's page is the tab itself.
+import Base from "../layouts/Base.astro";
+import Figure from "../components/viz/Figure.astro";
+import ShareSheet from "../components/share/ShareSheet.astro";
+import FlipCard from "../components/trends/FlipCard.astro";
+import RegionPicker from "../components/trends/RegionPicker.astro";
+import TrendChart from "../components/trends/TrendChart.astro";
+import { CATALONIA, trendsHref, trendsRegions } from "../components/trends/paths";
+import { breakYears, change, pickFamily, seriesOf } from "../components/trends/series";
+import { path, type Locale } from "../i18n";
+import { csvHref } from "../i18n/method";
+import { formatChange, trends as strings } from "../i18n/trends";
+import { formatRate } from "../lib/format";
+import { flips, shortList } from "../lib/flips";
+import { regionShare } from "../lib/og/cards";
+import { loadOgData } from "../lib/og/load";
+import { allPairs, catalanRegions, optionsFor } from "../lib/pairs";
+import { scorecardPaths } from "./DuelRoutes";
+
+interface Props {
+  lang: Locale;
+  id: string;
+}
+
+const { lang, id } = Astro.props;
+const t = strings[lang];
+const data = await loadOgData();
+const R = data.regions.get(id)!;
+const name = R.name[lang];
+const isCatalan = (catalanRegions as readonly string[]).includes(id);
+const ref = isCatalan && id !== CATALONIA ? CATALONIA : null;
+const own = data.observations.get(id) ?? [];
+const cat = data.observations.get(CATALONIA) ?? [];
+
+// ---------- Evolution ----------
+const rows = data.measures
+  .map((m) => {
+    const refFamily = ref ? pickFamily(cat, m.id) : null;
+    const family = pickFamily(own, m.id, refFamily ? [refFamily] : []);
+    if (!family) return null;
+    const points = seriesOf(own, m.id, family);
+    if (points.length < 2) return null;
+    // Catalonia is drawn only from the same statistic.
+    const reference = ref ? seriesOf(cat, m.id, family) : [];
+    return { m, points, reference, change: change(points), breaks: breakYears(points), last: points.at(-1)! };
+  })
+  .filter((r) => !!r);
+const used = rows.flatMap((r) => [...r.points, ...r.reference].map((p) => p.observation));
+const allYears = used.map((o) => o.period.year);
+const years: [number, number] = [Math.min(...allYears), Math.max(...allYears)];
+const provisional = used.filter((o) => o.provisional).map((o) => o.period.year);
+const movers = rows.filter((r) => r.m.core && r.change != null).sort((a, b) => a.change! - b.change!);
+const fall = movers[0]?.change! < 0 ? movers[0] : null;
+const rise = movers.at(-1)?.change! > 0 ? movers.at(-1) : null;
+const rate = (p: { value: number; small: boolean }) => `${p.small ? "≈" : ""}${formatRate(lang, p.value)}`;
+const sinceText = (r: (typeof rows)[number]) =>
+  r.breaks.length ? t.breaks(r.breaks.join(", ")) : r.change == null ? "–" : t.since(formatChange(lang, r.change), r.points[0].year);
+const anySmall = rows.some((r) => r.points.some((p) => p.small));
+const anyBreak = rows.some((r) => r.breaks.length);
+
+// ---------- Results that flip ----------
+const mine = flips(data, allPairs(data.pairs)).filter((f) => f.home === id || f.twin === id);
+const { shown, rest } = shortList(mine);
+const scorecards = new Set((await scorecardPaths(lang)).map((p) => `${p.props.home}|${p.props.twin}`));
+const card = (f: (typeof mine)[number]) => {
+  const A = data.regions.get(f.home)!;
+  const B = data.regions.get(f.twin)!;
+  return {
+    flip: f,
+    names: { a: A.name[lang], b: B.name[lang] },
+    href: scorecards.has(`${f.home}|${f.twin}`) ? path("scorecard", lang, { a: A.slug, b: B.slug }) : null,
+  };
+};
+
+// ---------- Page ----------
+const built = new Map((await trendsRegions()).map((r) => [r.id, r.data]));
+const options = optionsFor(id, data.pairs)
+  .region.filter((r) => built.has(r))
+  .map((r) => ({ id: r, name: built.get(r)!.name[lang], href: trendsHref(lang, r, built.get(r)!.slug) }));
+const pageUrl = trendsHref(lang, id, R.slug);
+const share = regionShare(data, lang, id);
+const sources = [...new Set(used.map((o) => o.sourceId))];
+const caveats = [...new Set(used.flatMap((o) => o.caveats))];
+---
+
+<Base
+  lang={lang}
+  page={id === CATALONIA ? "trends" : "trendsRegion"}
+  params={id === CATALONIA ? undefined : { region: R.slug }}
+  title={t.title(name)}
+  description={share?.text}
+  image={share?.image}
+  imageAlt={share?.text}
+>
+  <h1 class="visually-hidden">{t.heading(name)}</h1>
+  <div class="top">
+    <RegionPicker label={t.region} current={id} options={options} />
+    <nav class="jump" aria-label={t.onPage}>
+      <a class="chip" href="#evolucio">{t.evo}</a>
+      <a class="chip" href="#capgiren">{t.flips}</a>
+    </nav>
+  </div>
+
+  <section id="evolucio" class="sec">
+    {
+      rows.length > 0 && (
+        <Figure title={t.evoTitle(name, years[0], years[1])} summary={t.evoSummary(name)} sources={sources} caveats={caveats} csvHref={csvHref(id)} lang={lang} stage="recorded">
+          {(fall || rise) && (
+            <p class="movers">
+              {fall && (
+                <span>
+                  {t.fall} <b>{fall.m.name[lang]} {formatChange(lang, fall.change!)}</b>
+                </span>
+              )}
+              {rise && (
+                <span>
+                  {t.rise} <b>{rise.m.name[lang]} {formatChange(lang, rise.change!)}</b>
+                </span>
+              )}
+            </p>
+          )}
+          <ul class="grid">
+            {rows.map((r) => (
+              <li>
+                <span class="nm">{r.m.name[lang]}</span>
+                <span class="v num">
+                  {rate(r.last)} <small>{sinceText(r)}</small>
+                </span>
+                <span class="unit">{r.m.unitLabel[lang]}</span>
+                <TrendChart points={r.points} reference={r.reference} years={years} lang={lang} />
+              </li>
+            ))}
+          </ul>
+          <p class="key">
+            <span><i class="k-own" aria-hidden="true" />{name}</span>
+            {ref && <span><i class="k-ref" aria-hidden="true" />{data.regions.get(ref)!.name[lang]}</span>}
+            {anyBreak && <span>{t.key.breakLine}</span>}
+            {provisional.length > 0 && <span>{t.key.provisional}</span>}
+            {anySmall && <span>{t.key.few}</span>}
+          </p>
+
+          <table slot="table" class="trends-table">
+            <thead>
+              <tr>
+                <th scope="col">{t.year}</th>
+                {rows.map((r) => <th class="num" scope="col">{r.m.name[lang]}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {Array.from({ length: years[1] - years[0] + 1 }, (_, i) => years[0] + i).map((y) => (
+                <tr>
+                  <th scope="row">{y}</th>
+                  {rows.map((r) => {
+                    const p = r.points.find((q) => q.year === y);
+                    return <td class="num">{p ? rate(p) : "–"}</td>;
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div slot="table-narrow">
+            <table class="trends-table">
+              <thead>
+                <tr>
+                  <th scope="col">{t.offence}</th>
+                  <th class="num" scope="col">{years[0]}</th>
+                  <th class="num" scope="col">{years[1]}</th>
+                  <th class="num" scope="col">{t.change}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((r) => {
+                  const first = r.points.find((p) => p.year === years[0]);
+                  const last = r.points.find((p) => p.year === years[1]);
+                  return (
+                    <tr>
+                      <th scope="row">{r.m.name[lang]}</th>
+                      <td class="num">{first ? rate(first) : "–"}</td>
+                      <td class="num">{last ? rate(last) : "–"}</td>
+                      <td class="num">{r.change != null && first && last ? formatChange(lang, r.change) : "–"}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+            <p class="dim csv-note">{t.csv}</p>
+          </div>
+          {t.how(years[0], years[1], provisional.length ? Math.max(...provisional) : null).map((p) => <p slot="notes">{p}</p>)}
+        </Figure>
+      )
+    }
+  </section>
+
+  <section id="capgiren" class="sec" aria-labelledby="capgiren-h">
+    <h2 id="capgiren-h">{t.flipsTitle(name)}</h2>
+    <p class="dim lead">{t.flipSummary}</p>
+    {
+      mine.length ? (
+        <div class="flips">
+          {shown.map((f) => (
+            <FlipCard {...card(f)} lang={lang} />
+          ))}
+        </div>
+      ) : (
+        <p class="dim">{t.noFlip(name)}</p>
+      )
+    }
+    {
+      rest.length > 0 && (
+        <details class="more">
+          <summary class="chip">{t.all(mine.length)}</summary>
+          <div class="flips">
+            {rest.map((f) => (
+              <FlipCard {...card(f)} lang={lang} />
+            ))}
+          </div>
+        </details>
+      )
+    }
+    <p class="dim other">
+      {t.other} <a href={path("who", lang, { region: R.slug })}>{t.otherLink(name)}</a>
+    </p>
+  </section>
+
+  {share && <ShareSheet url={pageUrl} text={share.text} image={share.image} lang={lang} />}
+</Base>
+
+<style>
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 8px;
+    margin: 12px 0 16px;
+  }
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    padding: 0 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    color: var(--dim);
+    font-size: var(--fs-2);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .sec {
+    margin: 0 0 24px;
+    scroll-margin-top: 12px;
+  }
+  #capgiren {
+    display: grid;
+    gap: 8px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  #capgiren h2 {
+    margin: 0;
+  }
+  .lead,
+  .other {
+    margin: 0;
+    font-size: var(--fs-1);
+  }
+  .movers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    margin: 0 0 10px;
+    color: var(--dim);
+    font-size: var(--fs-1);
+  }
+  .movers b {
+    margin-left: 5px;
+    color: var(--text);
+    font-size: var(--fs-2);
+  }
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 14px;
+  }
+  .grid li {
+    display: grid;
+    grid-template-rows: auto auto auto 1fr;
+    align-items: end;
+    gap: 1px;
+    min-width: 0;
+  }
+  .nm {
+    font-size: var(--fs-1);
+    color: var(--dim);
+  }
+  .v {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 6px;
+    font-family: var(--font-display);
+    font-size: var(--fs-3);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .v small,
+  .unit {
+    font-family: var(--font-body);
+    font-size: var(--fs-1);
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--dim);
+  }
+  .unit {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+    margin: 10px 0 0;
+    color: var(--dim);
+    font-size: var(--fs-1);
+  }
+  .key i {
+    display: inline-block;
+    width: 14px;
+    height: 0;
+    margin-right: 5px;
+    border-top: 2px solid var(--home);
+    vertical-align: middle;
+  }
+  .key .k-ref {
+    border-top: 2px dashed var(--dim);
+  }
+  .trends-table {
+    width: 100%;
+    font-size: var(--fs-1);
+  }
+  .trends-table th[scope="row"] {
+    font-weight: 400;
+    text-align: start;
+  }
+  .csv-note {
+    margin: 6px 0 0;
+    font-size: var(--fs-1);
+  }
+  .flips {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 8px;
+  }
+  .more > summary {
+    list-style: none;
+    width: fit-content;
+  }
+  .more > summary::-webkit-details-marker {
+    display: none;
+  }
+  .more[open] > summary {
+    display: none;
+  }
+  .other a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+  }
+</style>

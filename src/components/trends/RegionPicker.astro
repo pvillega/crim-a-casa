@@ -1,0 +1,132 @@
+---
+// The Region dropdown of the Trends tab: a native disclosure holding one link per region's Trends page, so it
+// works without JavaScript and every choice has its own address. The script only closes it on Escape or a
+// click outside.
+interface Props {
+  label: string;
+  current: string;
+  options: { id: string; name: string; href: string }[];
+}
+
+const { label, current, options } = Astro.props;
+const name = options.find((o) => o.id === current)?.name ?? current;
+---
+
+<cc-picker class="picker">
+  <details>
+    <summary>
+      <small>{label}</small>
+      <b>{name}</b>
+    </summary>
+    <ul class="menu">
+      {
+        options.map((o) => (
+          <li>
+            <a href={o.href} aria-current={o.id === current ? "page" : undefined}>
+              {o.name}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </details>
+</cc-picker>
+
+<script>
+  class CcPicker extends HTMLElement {
+    connectedCallback() {
+      const d = this.querySelector("details")!;
+      document.addEventListener("click", (e) => {
+        if (d.open && !this.contains(e.target as Node)) d.open = false;
+      });
+      this.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && d.open) {
+          d.open = false;
+          d.querySelector("summary")!.focus();
+        }
+      });
+    }
+  }
+  if (!customElements.get("cc-picker")) customElements.define("cc-picker", CcPicker);
+</script>
+
+<style>
+  .picker {
+    display: block;
+    position: relative;
+    flex: 1 1 200px;
+    max-width: 280px;
+  }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    display: grid;
+    min-height: var(--target);
+    padding: 5px 34px 5px 12px;
+    border: 1px solid var(--home);
+    border-radius: var(--radius);
+    background: var(--panel);
+    line-height: 1.25;
+    position: relative;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: "";
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid var(--dim);
+    border-bottom: 2px solid var(--dim);
+    transform: translateY(-70%) rotate(45deg);
+  }
+  details[open] summary::after {
+    transform: translateY(-20%) rotate(225deg);
+  }
+  summary small {
+    color: var(--dim);
+    font-size: var(--fs-1);
+  }
+  summary b {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .menu {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 4px);
+    z-index: 3;
+    margin: 0;
+    padding: 4px;
+    list-style: none;
+    display: grid;
+    background: var(--panel);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
+    max-height: 330px;
+    overflow: auto;
+  }
+  .menu a {
+    display: flex;
+    align-items: center;
+    min-height: var(--target);
+    padding: 2px 8px;
+    border-radius: 6px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .menu a[aria-current="page"] {
+    background: rgba(234, 240, 255, 0.1);
+    font-weight: 600;
+  }
+  @media (hover: hover) {
+    .menu a:hover {
+      background: rgba(234, 240, 255, 0.14);
+    }
+  }
+</style>

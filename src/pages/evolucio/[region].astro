@@ -1,0 +1,9 @@
+---
+import type { GetStaticPaths } from "astro";
+import Trends from "../../views/Trends.astro";
+import { trendsPaths } from "../../components/trends/paths";
+
+export const getStaticPaths = (() => trendsPaths("ca")) satisfies GetStaticPaths;
+---
+
+<Trends lang="ca" id={Astro.props.id} />

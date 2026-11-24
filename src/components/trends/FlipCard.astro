@@ -1,0 +1,136 @@
+---
+// One pair that flips: the heading row is one 44 px link to the pair's scorecard (plain text while the pair
+// has no page), and each column lists what is higher on that side, with the ratio and the grade.
+import type { Locale } from "../../i18n";
+import { grades } from "../../i18n/common";
+import { viz } from "../../i18n/viz";
+import { formatRatio } from "../../lib/format";
+import type { Flip } from "../../lib/flips";
+
+interface Props {
+  flip: Flip;
+  names: { a: string; b: string };
+  href: string | null;
+  lang: Locale;
+}
+
+const { flip, names, href, lang } = Astro.props;
+const col = (s: "a" | "b") => flip.rows.filter((r) => r.side === s).sort((p, q) => q.ratio - p.ratio);
+---
+
+<article class="flip">
+  <h3>
+    {
+      href ? (
+        <a href={href}>
+          {names.a} <small>vs</small> {names.b}
+        </a>
+      ) : (
+        <span>
+          {names.a} <small>vs</small> {names.b}
+        </span>
+      )
+    }
+  </h3>
+  <div class="cols">
+    {
+      (["a", "b"] as const).map((s) => (
+        <ul>
+          <li class="hd">
+            <i class={s === "a" ? "home" : "twin"} aria-hidden="true" />
+            {names[s]}
+          </li>
+          {col(s).map((r) => (
+            <li>
+              <span>{r.measure.name[lang]}</span>
+              <b class="num">
+                {formatRatio(lang, r.ratio)} <sup title={grades[lang][r.duel.grade].meaning}>
+                  <span class="visually-hidden">{viz[lang].grade}</span> {r.duel.grade}
+                </sup>
+              </b>
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+</article>
+
+<style>
+  .flip {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    padding: 0 12px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--panel);
+  }
+  h3 {
+    margin: 0;
+    font-size: var(--fs-2);
+    font-weight: 600;
+  }
+  h3 a,
+  h3 span {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 5px;
+    min-height: 44px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  h3 small {
+    color: var(--dim);
+    font-weight: 400;
+  }
+  @media (hover: hover) {
+    h3 a:hover {
+      color: var(--twin);
+    }
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2px;
+    align-content: start;
+    font-size: var(--fs-1);
+  }
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+    color: var(--dim);
+  }
+  li b {
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .hd {
+    justify-content: flex-start;
+    align-items: center;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .hd i {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+  }
+  .hd .home {
+    background: var(--home);
+  }
+  .hd .twin {
+    background: var(--twin);
+  }
+</style>
