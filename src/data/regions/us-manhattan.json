@@ -46,6 +46,6 @@
       "sourceId": "us-census-vintage-2025"
     }
   ],
-  "map": null,
+  "map": "us-manhattan",
   "featureId": "us-manhattan"
 }

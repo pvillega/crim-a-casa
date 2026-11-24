@@ -294,7 +294,8 @@ for rid, r in REGIONS.items():
         "name": r["name"],
         "slug": r["slug"],
         "population": [{"year": y, "value": population[rid][y], "sourceId": "us-census-vintage-2025"} for y in YEARS],
-        "map": rid if rid == "us-new-york-city" else None,
+        # Every twin has a map (New York City's draws the boroughs; the others are one-feature outlines).
+        "map": rid if r["role"] == "twin" else None,
         "featureId": rid,
     })
 
