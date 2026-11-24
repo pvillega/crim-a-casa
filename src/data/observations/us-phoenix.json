@@ -1,0 +1,612 @@
+[
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 187,
+    "population": 1612458,
+    "rate": 11.6,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 198,
+    "population": 1624582,
+    "rate": 12.2,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 217,
+    "population": 1640910,
+    "rate": 13.2,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 191,
+    "population": 1648671,
+    "rate": 11.6,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 146,
+    "population": 1662324,
+    "rate": 8.8,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 128,
+    "population": 1665481,
+    "rate": 7.7,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": true,
+    "flags": [],
+    "caveats": [
+      "us-rtci-provisional"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 3278,
+    "population": 1612458,
+    "rate": 203.3,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 3183,
+    "population": 1624582,
+    "rate": 195.9,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 3207,
+    "population": 1640910,
+    "rate": 195.4,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 2803,
+    "population": 1648671,
+    "rate": 170.0,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 3020,
+    "population": 1662324,
+    "rate": 181.7,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 2411,
+    "population": 1665481,
+    "rate": 144.8,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": true,
+    "flags": [],
+    "caveats": [
+      "us-rtci-provisional"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 7406,
+    "population": 1612458,
+    "rate": 459.3,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-burglary-all-buildings"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 6289,
+    "population": 1624582,
+    "rate": 387.1,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-burglary-all-buildings"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 6266,
+    "population": 1640910,
+    "rate": 381.9,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-burglary-all-buildings"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 5690,
+    "population": 1648671,
+    "rate": 345.1,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-burglary-all-buildings"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 5274,
+    "population": 1662324,
+    "rate": 317.3,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-burglary-all-buildings"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 4497,
+    "population": 1665481,
+    "rate": 270.0,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": true,
+    "flags": [],
+    "caveats": [
+      "us-burglary-all-buildings",
+      "us-rtci-provisional"
+    ]
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 36254,
+    "population": 1612458,
+    "rate": 2248.4,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 36668,
+    "population": 1624582,
+    "rate": 2257.1,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 33631,
+    "population": 1640910,
+    "rate": 2049.5,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 26195,
+    "population": 1648671,
+    "rate": 1588.9,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 26308,
+    "population": 1662324,
+    "rate": 1582.6,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 23939,
+    "population": 1665481,
+    "rate": 1437.4,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": true,
+    "flags": [],
+    "caveats": [
+      "us-rtci-provisional"
+    ]
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 7429,
+    "population": 1612458,
+    "rate": 460.7,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 7900,
+    "population": 1624582,
+    "rate": 486.3,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 7633,
+    "population": 1640910,
+    "rate": 465.2,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 9364,
+    "population": 1648671,
+    "rate": 568.0,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 7084,
+    "population": 1662324,
+    "rate": 426.2,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 5938,
+    "population": 1665481,
+    "rate": 356.5,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": true,
+    "flags": [],
+    "caveats": [
+      "us-rtci-provisional"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 9113,
+    "population": 1612458,
+    "rate": 565.2,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-assault-aggravated"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 8657,
+    "population": 1624582,
+    "rate": 532.9,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-assault-aggravated"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 8986,
+    "population": 1640910,
+    "rate": 547.6,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-assault-aggravated"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 8950,
+    "population": 1648671,
+    "rate": 542.9,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-assault-aggravated"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 9068,
+    "population": 1662324,
+    "rate": 545.5,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-assault-aggravated"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 8165,
+    "population": 1665481,
+    "rate": 490.2,
+    "sourceId": "us-rtci",
+    "family": "us-rtci",
+    "provisional": true,
+    "flags": [],
+    "caveats": [
+      "us-assault-aggravated",
+      "us-rtci-provisional"
+    ]
+  }
+]

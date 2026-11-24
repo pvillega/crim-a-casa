@@ -1,0 +1,51 @@
+{
+  "id": "us-staten-island",
+  "tier": "none",
+  "role": "part",
+  "parent": "us-new-york-city",
+  "country": "US",
+  "name": {
+    "ca": "Staten Island",
+    "es": "Staten Island",
+    "en": "Staten Island"
+  },
+  "slug": {
+    "ca": "staten-island",
+    "es": "staten-island",
+    "en": "staten-island"
+  },
+  "population": [
+    {
+      "year": 2020,
+      "value": 495122,
+      "sourceId": "us-census-vintage-2025"
+    },
+    {
+      "year": 2021,
+      "value": 494101,
+      "sourceId": "us-census-vintage-2025"
+    },
+    {
+      "year": 2022,
+      "value": 492579,
+      "sourceId": "us-census-vintage-2025"
+    },
+    {
+      "year": 2023,
+      "value": 495182,
+      "sourceId": "us-census-vintage-2025"
+    },
+    {
+      "year": 2024,
+      "value": 499572,
+      "sourceId": "us-census-vintage-2025"
+    },
+    {
+      "year": 2025,
+      "value": 501290,
+      "sourceId": "us-census-vintage-2025"
+    }
+  ],
+  "map": null,
+  "featureId": "us-staten-island"
+}

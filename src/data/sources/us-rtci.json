@@ -1,0 +1,10 @@
+{
+  "publisher": "AH Datalytics",
+  "title": "Real-Time Crime Index, monthly FBI Part I counts by city",
+  "url": "https://github.com/AH-Datalytics/rtci",
+  "licence": "Public data, free to use with attribution",
+  "attribution": "Real-Time Crime Index (AH Datalytics)",
+  "fetched": "2026-11-23",
+  "family": "us-rtci",
+  "stage": "recorded"
+}

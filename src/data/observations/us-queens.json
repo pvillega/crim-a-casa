@@ -1,0 +1,770 @@
+[
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 78,
+    "population": 2385541,
+    "rate": 3.3,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date"
+    ]
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 83,
+    "population": 2328520,
+    "rate": 3.6,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date"
+    ]
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 78,
+    "population": 2291363,
+    "rate": 3.4,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date"
+    ]
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 48,
+    "population": 2314747,
+    "rate": 2.1,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date"
+    ]
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 56,
+    "population": 2367034,
+    "rate": 2.4,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date"
+    ]
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 60,
+    "population": 2358182,
+    "rate": 2.5,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 2568,
+    "population": 2385541,
+    "rate": 107.6,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 2468,
+    "population": 2328520,
+    "rate": 106.0,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 3323,
+    "population": 2291363,
+    "rate": 145.0,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 3439,
+    "population": 2314747,
+    "rate": 148.6,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 3530,
+    "population": 2367034,
+    "rate": 149.1,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 2912,
+    "population": 2358182,
+    "rate": 123.5,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 3244,
+    "population": 2385541,
+    "rate": 136.0,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date",
+      "us-burglary-all-buildings"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 2778,
+    "population": 2328520,
+    "rate": 119.3,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date",
+      "us-burglary-all-buildings"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 3321,
+    "population": 2291363,
+    "rate": 144.9,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date",
+      "us-burglary-all-buildings"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 3134,
+    "population": 2314747,
+    "rate": 135.4,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date",
+      "us-burglary-all-buildings"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 3126,
+    "population": 2367034,
+    "rate": 132.1,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date",
+      "us-burglary-all-buildings"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 2966,
+    "population": 2358182,
+    "rate": 125.8,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date",
+      "us-burglary-all-buildings"
+    ]
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 25058,
+    "population": 2385541,
+    "rate": 1050.4,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date"
+    ]
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 28618,
+    "population": 2328520,
+    "rate": 1229.0,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date"
+    ]
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 36130,
+    "population": 2291363,
+    "rate": 1576.8,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date"
+    ]
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 35227,
+    "population": 2314747,
+    "rate": 1521.9,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date"
+    ]
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 34995,
+    "population": 2367034,
+    "rate": 1478.4,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date"
+    ]
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 32943,
+    "population": 2358182,
+    "rate": 1397.0,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date"
+    ]
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 2491,
+    "population": 2385541,
+    "rate": 104.4,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date"
+    ]
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 2569,
+    "population": 2328520,
+    "rate": 110.3,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date"
+    ]
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 3615,
+    "population": 2291363,
+    "rate": 157.8,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date"
+    ]
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 4529,
+    "population": 2314747,
+    "rate": 195.7,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date"
+    ]
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 4537,
+    "population": 2367034,
+    "rate": 191.7,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date"
+    ]
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 4504,
+    "population": 2358182,
+    "rate": 191.0,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 4299,
+    "population": 2385541,
+    "rate": 180.2,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date",
+      "us-assault-aggravated"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 4530,
+    "population": 2328520,
+    "rate": 194.5,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date",
+      "us-assault-aggravated"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 5160,
+    "population": 2291363,
+    "rate": 225.2,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date",
+      "us-assault-aggravated"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 5747,
+    "population": 2314747,
+    "rate": 248.3,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date",
+      "us-assault-aggravated"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 6404,
+    "population": 2367034,
+    "rate": 270.5,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date",
+      "us-assault-aggravated"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 5995,
+    "population": 2358182,
+    "rate": 254.2,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date",
+      "us-assault-aggravated"
+    ]
+  },
+  {
+    "measure": "tot",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 89046,
+    "population": 2385541,
+    "rate": 37.3,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date"
+    ]
+  },
+  {
+    "measure": "tot",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 98352,
+    "population": 2328520,
+    "rate": 42.2,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date"
+    ]
+  },
+  {
+    "measure": "tot",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 115057,
+    "population": 2291363,
+    "rate": 50.2,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date"
+    ]
+  },
+  {
+    "measure": "tot",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 122318,
+    "population": 2314747,
+    "rate": 52.8,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date"
+    ]
+  },
+  {
+    "measure": "tot",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 128164,
+    "population": 2367034,
+    "rate": 54.1,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date"
+    ]
+  },
+  {
+    "measure": "tot",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 124472,
+    "population": 2358182,
+    "rate": 52.8,
+    "sourceId": "us-nypd-complaints",
+    "family": "us-nypd",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "us-nypd-report-date"
+    ]
+  }
+]

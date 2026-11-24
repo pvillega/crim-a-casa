@@ -552,7 +552,9 @@
       "us-rtci"
     ],
     "grade": "B",
-    "caveats": []
+    "caveats": [
+      "rob-us-es-definition"
+    ]
   },
   {
     "measure": "bur",
@@ -859,6 +861,73 @@
     "families": [
       "gb-police",
       "eurostat"
+    ],
+    "grade": "C",
+    "caveats": [
+      "tot-not-comparable"
+    ]
+  },
+  {
+    "measure": "hom",
+    "families": [
+      "us-nypd",
+      "us-rtci"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "families": [
+      "us-nypd",
+      "us-rtci"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "families": [
+      "us-nypd",
+      "us-rtci"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "the",
+    "families": [
+      "us-nypd",
+      "us-rtci"
+    ],
+    "grade": "B",
+    "caveats": [
+      "us-nypd-larceny"
+    ]
+  },
+  {
+    "measure": "veh",
+    "families": [
+      "us-nypd",
+      "us-rtci"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "asl",
+    "families": [
+      "us-nypd",
+      "us-rtci"
+    ],
+    "grade": "A",
+    "caveats": []
+  },
+  {
+    "measure": "tot",
+    "families": [
+      "us-nypd",
+      "us-rtci"
     ],
     "grade": "C",
     "caveats": [

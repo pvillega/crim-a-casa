@@ -1,0 +1,10 @@
+{
+  "publisher": "Federal Bureau of Investigation",
+  "title": "Crime Data Explorer, arrests by age, sex and race",
+  "url": "https://cde.ucr.cjis.gov/",
+  "licence": "Public domain (US Government work)",
+  "attribution": "FBI Uniform Crime Reporting Program",
+  "fetched": "2026-11-24",
+  "family": "us-fbi",
+  "stage": "arrests"
+}

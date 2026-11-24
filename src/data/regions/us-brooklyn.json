@@ -1,0 +1,51 @@
+{
+  "id": "us-brooklyn",
+  "tier": "none",
+  "role": "part",
+  "parent": "us-new-york-city",
+  "country": "US",
+  "name": {
+    "ca": "Brooklyn",
+    "es": "Brooklyn",
+    "en": "Brooklyn"
+  },
+  "slug": {
+    "ca": "brooklyn",
+    "es": "brooklyn",
+    "en": "brooklyn"
+  },
+  "population": [
+    {
+      "year": 2020,
+      "value": 2722259,
+      "sourceId": "us-census-vintage-2025"
+    },
+    {
+      "year": 2021,
+      "value": 2634576,
+      "sourceId": "us-census-vintage-2025"
+    },
+    {
+      "year": 2022,
+      "value": 2600751,
+      "sourceId": "us-census-vintage-2025"
+    },
+    {
+      "year": 2023,
+      "value": 2611893,
+      "sourceId": "us-census-vintage-2025"
+    },
+    {
+      "year": 2024,
+      "value": 2658657,
+      "sourceId": "us-census-vintage-2025"
+    },
+    {
+      "year": 2025,
+      "value": 2653963,
+      "sourceId": "us-census-vintage-2025"
+    }
+  ],
+  "map": null,
+  "featureId": "us-brooklyn"
+}

@@ -1,0 +1,51 @@
+{
+  "id": "us-san-antonio",
+  "tier": "S",
+  "role": "twin",
+  "parent": null,
+  "country": "US",
+  "name": {
+    "ca": "San Antonio",
+    "es": "San Antonio",
+    "en": "San Antonio"
+  },
+  "slug": {
+    "ca": "san-antonio",
+    "es": "san-antonio",
+    "en": "san-antonio"
+  },
+  "population": [
+    {
+      "year": 2020,
+      "value": 1438310,
+      "sourceId": "us-census-vintage-2025"
+    },
+    {
+      "year": 2021,
+      "value": 1453435,
+      "sourceId": "us-census-vintage-2025"
+    },
+    {
+      "year": 2022,
+      "value": 1476463,
+      "sourceId": "us-census-vintage-2025"
+    },
+    {
+      "year": 2023,
+      "value": 1505047,
+      "sourceId": "us-census-vintage-2025"
+    },
+    {
+      "year": 2024,
+      "value": 1534063,
+      "sourceId": "us-census-vintage-2025"
+    },
+    {
+      "year": 2025,
+      "value": 1548422,
+      "sourceId": "us-census-vintage-2025"
+    }
+  ],
+  "map": null,
+  "featureId": "us-san-antonio"
+}

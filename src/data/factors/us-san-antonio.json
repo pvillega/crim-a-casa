@@ -1,0 +1,31 @@
+[
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "non-citizen",
+    "numerator": null,
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0935,
+        "count": 144791,
+        "total": 1548406,
+        "year": 2025,
+        "sourceId": "us-census-acs-2025"
+      },
+      {
+        "basis": "birth",
+        "share": 0.1612,
+        "count": 249557,
+        "total": 1548406,
+        "year": 2025,
+        "sourceId": "us-census-acs-2025"
+      }
+    ],
+    "sourceId": "us-fbi-cde",
+    "caveats": [
+      "us-no-nationality"
+    ]
+  }
+]

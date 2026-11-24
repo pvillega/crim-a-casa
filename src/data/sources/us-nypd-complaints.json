@@ -1,10 +1,10 @@
 {
   "publisher": "New York City Police Department",
-  "title": "NYPD Complaint Data (qgea-i56i)",
+  "title": "NYPD Complaint Data Historic, counted by report date",
   "url": "https://data.cityofnewyork.us/Public-Safety/NYPD-Complaint-Data-Historic/qgea-i56i",
   "licence": "NYC Open Data terms of use",
   "attribution": "NYPD via NYC Open Data",
-  "fetched": "2026-11-23",
+  "fetched": "2026-11-24",
   "family": "us-nypd",
   "stage": "recorded"
 }

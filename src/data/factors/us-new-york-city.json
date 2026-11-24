@@ -1,0 +1,31 @@
+[
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "non-citizen",
+    "numerator": null,
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.145,
+        "count": 1244692,
+        "total": 8584629,
+        "year": 2025,
+        "sourceId": "us-census-acs-2025"
+      },
+      {
+        "basis": "birth",
+        "share": 0.3641,
+        "count": 3125904,
+        "total": 8584629,
+        "year": 2025,
+        "sourceId": "us-census-acs-2025"
+      }
+    ],
+    "sourceId": "us-nypd-arrests",
+    "caveats": [
+      "us-no-nationality"
+    ]
+  }
+]

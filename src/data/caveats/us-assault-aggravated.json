@@ -1,0 +1,14 @@
+{
+  "severity": "warn",
+  "short": {
+    "ca": "Als EUA les lesions només compten l'agressió greu (amb arma o ferides greus); les lleus en queden fora.",
+    "es": "En EE. UU. las lesiones solo cuentan la agresión grave (con arma o heridas graves); las leves quedan fuera.",
+    "en": "US assault counts aggravated assault only (a weapon or serious injury); minor assaults are left out."
+  },
+  "long": {
+    "ca": "La policia dels EUA informa l'FBI de l'agressió greu com a categoria pròpia; a Nova York correspon a felony assault. Les agressions simples es compten a part i no s'hi inclouen.",
+    "es": "La policía de EE. UU. informa al FBI de la agresión grave como categoría propia; en Nueva York corresponde a felony assault. Las agresiones simples se cuentan aparte y no se incluyen.",
+    "en": "US police report aggravated assault to the FBI as its own category; New York's equivalent is felony assault. Simple assaults are counted separately and are not included."
+  },
+  "link": null
+}

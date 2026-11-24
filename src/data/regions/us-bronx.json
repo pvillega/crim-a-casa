@@ -1,0 +1,51 @@
+{
+  "id": "us-bronx",
+  "tier": "S",
+  "role": "twin",
+  "parent": "us-new-york-city",
+  "country": "US",
+  "name": {
+    "ca": "el Bronx",
+    "es": "el Bronx",
+    "en": "the Bronx"
+  },
+  "slug": {
+    "ca": "bronx",
+    "es": "bronx",
+    "en": "bronx"
+  },
+  "population": [
+    {
+      "year": 2020,
+      "value": 1461233,
+      "sourceId": "us-census-vintage-2025"
+    },
+    {
+      "year": 2021,
+      "value": 1420980,
+      "sourceId": "us-census-vintage-2025"
+    },
+    {
+      "year": 2022,
+      "value": 1384053,
+      "sourceId": "us-census-vintage-2025"
+    },
+    {
+      "year": 2023,
+      "value": 1380478,
+      "sourceId": "us-census-vintage-2025"
+    },
+    {
+      "year": 2024,
+      "value": 1406052,
+      "sourceId": "us-census-vintage-2025"
+    },
+    {
+      "year": 2025,
+      "value": 1406332,
+      "sourceId": "us-census-vintage-2025"
+    }
+  ],
+  "map": null,
+  "featureId": "us-bronx"
+}

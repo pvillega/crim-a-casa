@@ -16,8 +16,33 @@
   },
   "population": [
     {
+      "year": 2020,
+      "value": 8751188,
+      "sourceId": "us-census-vintage-2025"
+    },
+    {
+      "year": 2021,
+      "value": 8447958,
+      "sourceId": "us-census-vintage-2025"
+    },
+    {
+      "year": 2022,
+      "value": 8362665,
+      "sourceId": "us-census-vintage-2025"
+    },
+    {
+      "year": 2023,
+      "value": 8433834,
+      "sourceId": "us-census-vintage-2025"
+    },
+    {
+      "year": 2024,
+      "value": 8596825,
+      "sourceId": "us-census-vintage-2025"
+    },
+    {
       "year": 2025,
-      "value": 8580000,
+      "value": 8584629,
       "sourceId": "us-census-vintage-2025"
     }
   ],

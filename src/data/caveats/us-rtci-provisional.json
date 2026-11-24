@@ -1,0 +1,14 @@
+{
+  "severity": "info",
+  "short": {
+    "ca": "Les xifres del Real-Time Crime Index són provisionals i poden canviar quan l'FBI publiqui les definitives.",
+    "es": "Las cifras del Real-Time Crime Index son provisionales y pueden cambiar cuando el FBI publique las definitivas.",
+    "en": "Real-Time Crime Index counts are preliminary and may change when the FBI publishes final figures."
+  },
+  "long": {
+    "ca": "L'índex recull cada mes les dades de cada policia o del programa estatal d'estadística. Les xifres anuals de l'FBI arriben més tard i de vegades difereixen una mica.",
+    "es": "El índice recoge cada mes los datos de cada policía o del programa estatal de estadística. Las cifras anuales del FBI llegan más tarde y a veces difieren un poco.",
+    "en": "The Index collects each police department's or state programme's figures every month. The FBI's annual figures come later and sometimes differ slightly."
+  },
+  "link": "https://github.com/AH-Datalytics/rtci"
+}

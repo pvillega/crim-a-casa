@@ -1,0 +1,14 @@
+{
+  "severity": "info",
+  "short": {
+    "ca": "Els furts de Nova York sumen denúncies de furt major i menor; les altres ciutats dels EUA usen el recompte de l'FBI.",
+    "es": "Los hurtos de Nueva York suman denuncias de hurto mayor y menor; las demás ciudades de EE. UU. usan el recuento del FBI.",
+    "en": "New York theft adds grand and petit larceny complaints; the other US cities use FBI larceny-theft counts."
+  },
+  "long": {
+    "ca": "Les dues xifres inclouen furts de qualsevol import, però l'NYPD compta denúncies amb les seves pròpies categories i l'FBI aplica les seves regles de recompte. El Real-Time Crime Index només publica el furt major per a Nova York, per això aquí es fan servir les dades de l'NYPD.",
+    "es": "Las dos cifras incluyen hurtos de cualquier importe, pero la NYPD cuenta denuncias con sus propias categorías y el FBI aplica sus reglas de recuento. El Real-Time Crime Index solo publica el hurto mayor para Nueva York, por eso aquí se usan los datos de la NYPD.",
+    "en": "Both figures include thefts of any value, but the NYPD counts complaints in its own categories and the FBI applies its own counting rules. The Real-Time Crime Index only publishes grand larceny for New York, so the site uses NYPD data instead."
+  },
+  "link": null
+}

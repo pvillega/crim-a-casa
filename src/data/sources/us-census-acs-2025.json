@@ -1,0 +1,10 @@
+{
+  "publisher": "US Census Bureau",
+  "title": "American Community Survey 2025 1-year, nativity and citizenship",
+  "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/",
+  "licence": "Public domain (US Government work)",
+  "attribution": "US Census Bureau, American Community Survey",
+  "fetched": "2026-11-23",
+  "family": "us-census",
+  "stage": "population"
+}

@@ -1,0 +1,10 @@
+{
+  "publisher": "New York City Police Department",
+  "title": "NYPD Arrests Data Historic",
+  "url": "https://data.cityofnewyork.us/Public-Safety/NYPD-Arrests-Data-Historic-/8h9b-rp9u",
+  "licence": "NYC Open Data terms of use",
+  "attribution": "NYPD via NYC Open Data",
+  "fetched": "2026-11-23",
+  "family": "us-nypd",
+  "stage": "arrests"
+}

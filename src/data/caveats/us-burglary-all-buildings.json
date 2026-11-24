@@ -1,0 +1,14 @@
+{
+  "severity": "warn",
+  "short": {
+    "ca": "Als EUA el robatori amb força compta entrades a qualsevol edifici, no només a habitatges.",
+    "es": "En EE. UU. el robo con fuerza cuenta entradas en cualquier edificio, no solo en viviendas.",
+    "en": "US burglary counts break-ins to any building, not only homes."
+  },
+  "long": {
+    "ca": "La definició de l'FBI inclou habitatges, botigues, oficines i altres edificis. La xifra espanyola només inclou domicilis, de manera que la taxa dels EUA surt més alta només per això.",
+    "es": "La definición del FBI incluye viviendas, tiendas, oficinas y otros edificios. La cifra española solo incluye domicilios, así que la tasa de EE. UU. sale más alta solo por eso.",
+    "en": "The FBI definition covers homes, shops, offices and other structures. The Spanish figure covers homes only, so US rates come out higher for that reason alone."
+  },
+  "link": null
+}

@@ -1,0 +1,51 @@
+{
+  "id": "us-manhattan",
+  "tier": "S",
+  "role": "twin",
+  "parent": "us-new-york-city",
+  "country": "US",
+  "name": {
+    "ca": "Manhattan",
+    "es": "Manhattan",
+    "en": "Manhattan"
+  },
+  "slug": {
+    "ca": "manhattan",
+    "es": "manhattan",
+    "en": "manhattan"
+  },
+  "population": [
+    {
+      "year": 2020,
+      "value": 1687033,
+      "sourceId": "us-census-vintage-2025"
+    },
+    {
+      "year": 2021,
+      "value": 1569781,
+      "sourceId": "us-census-vintage-2025"
+    },
+    {
+      "year": 2022,
+      "value": 1593919,
+      "sourceId": "us-census-vintage-2025"
+    },
+    {
+      "year": 2023,
+      "value": 1631534,
+      "sourceId": "us-census-vintage-2025"
+    },
+    {
+      "year": 2024,
+      "value": 1665510,
+      "sourceId": "us-census-vintage-2025"
+    },
+    {
+      "year": 2025,
+      "value": 1664862,
+      "sourceId": "us-census-vintage-2025"
+    }
+  ],
+  "map": null,
+  "featureId": "us-manhattan"
+}
