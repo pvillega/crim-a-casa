@@ -419,8 +419,8 @@ export function allShares(data: OgData): Share[] {
   for (const lang of locales) {
     add(homeShare(data, lang));
     for (const r of data.regions.values()) {
-      if (r.role === "context") continue;
-      add(regionShare(data, lang, r.id));
+      // Context regions (England and Wales, the Netherlands) have a Who page but no region page.
+      if (r.role !== "context") add(regionShare(data, lang, r.id));
       add(whoShare(data, lang, r.id));
     }
     for (const p of data.pairs) {
