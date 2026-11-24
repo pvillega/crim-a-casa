@@ -86,18 +86,8 @@ export const groupIds = [
   "first-generation",
   "second-generation",
 ] as const;
-// Groups written before the split was designed. WP1 moves the Spanish ones to the list above and to
-// country codes; then this list shrinks to "non-citizen" (the US "not recorded" entries, which have no numerator).
-export const legacyGroupIds = [
-  "non-citizen",
-  "eu",
-  "rest-of-europe",
-  ...["algeria", "argentina", "bangladesh", "belgium", "bolivia", "brazil", "bulgaria", "cameroon", "chile"],
-  ...["china", "colombia", "cuba", "dominican-republic", "ecuador", "equatorial-guinea", "france", "gambia"],
-  ...["germany", "ghana", "guinea-bissau", "india", "iran", "italy", "lithuania", "mali", "morocco"],
-  ...["netherlands", "nigeria", "pakistan", "paraguay", "peru", "philippines", "poland", "portugal"],
-  ...["romania", "russia", "senegal", "ukraine", "united-kingdom", "uruguay", "venezuela"],
-] as const;
+// The one group written before the split was designed: the US "not recorded" entries, which have no numerator.
+export const legacyGroupIds = ["non-citizen"] as const;
 // A fixed group, or a lower-case ISO 3166-1 alpha-2 country code such as "ma" (names come from Intl.DisplayNames).
 export const group = z.union([z.enum(groupIds), z.string().regex(/^[a-z]{2}$/), z.enum(legacyGroupIds)]);
 

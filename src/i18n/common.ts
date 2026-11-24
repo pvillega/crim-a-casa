@@ -167,11 +167,11 @@ export const groups: L<Record<GroupId, string>> = {
   },
 };
 
-// Names for groups written before the split; WP1 replaces the Spanish ones, then only non-citizen stays.
+// The one group written before the split (US "not recorded" entries).
 const legacyGroups: L<Record<string, string>> = {
-  ca: { "non-citizen": "No ciutadans", eu: "Unió Europea", "rest-of-europe": "Resta d'Europa" },
-  es: { "non-citizen": "No ciudadanos", eu: "Unión Europea", "rest-of-europe": "Resto de Europa" },
-  en: { "non-citizen": "Non-citizens", eu: "European Union", "rest-of-europe": "Rest of Europe" },
+  ca: { "non-citizen": "No ciutadans" },
+  es: { "non-citizen": "No ciudadanos" },
+  en: { "non-citizen": "Non-citizens" },
 };
 
 const intlLocale: Record<Locale, string> = { ca: "ca", es: "es", en: "en-GB" };

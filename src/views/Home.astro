@@ -66,9 +66,34 @@ const flips = data.pairs
       </section>
     )
   }
+  <section class="game" aria-labelledby="game-h">
+    <h2 id="game-h">{t.game}</h2>
+    <p class="dim">{t.gameText}</p>
+    <a class="play" href={path("game", lang)}>{t.gameLink}</a>
+  </section>
 </Region>
 
 <style>
+  .game {
+    margin: 8px 0 24px;
+  }
+  .game h2 {
+    margin-bottom: 2px;
+  }
+  .game p {
+    margin: 0 0 10px;
+    font-size: var(--fs-2);
+  }
+  .play {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    padding: 0 18px;
+    border: 1px solid var(--twin);
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    text-decoration: none;
+  }
   .flips {
     margin: 8px 0 24px;
   }
