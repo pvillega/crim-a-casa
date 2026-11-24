@@ -8,7 +8,7 @@ import type { Locale } from "../../i18n";
 import { bases, counted, groupLabel, stages as stageNames } from "../../i18n/common";
 import { stageOf } from "../../i18n/share";
 import { who } from "../../i18n/who";
-import { methodHref } from "../../i18n/method";
+import { methodHref, whoCaveats } from "../../i18n/method";
 import { formatRatio, formatShare } from "../../lib/format";
 import type { Caveat, Measure, MeasureId } from "../../lib/types";
 import Figure from "../viz/Figure.astro";
@@ -110,7 +110,8 @@ const panels = plan.splits.map((sp) => {
     offenceNote,
     open,
     limits,
-    rest: m.caveats.filter((id) => !listed.has(id)),
+    // Every split is crude: "not adjusted for age or sex" is always one line of How to read this.
+    rest: [...m.caveats.filter((id) => !listed.has(id)), ...(listed.has(whoCaveats.adjusted) || m.caveats.includes(whoCaveats.adjusted) ? [] : [whoCaveats.adjusted])],
     share: { ...share, url: slug ? `${share.url}#${slug}` : share.url },
   };
 });

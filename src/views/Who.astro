@@ -7,7 +7,6 @@ import { getCollection, getEntry } from "astro:content";
 import Base from "../layouts/Base.astro";
 import ShareSheet from "../components/share/ShareSheet.astro";
 import LinkRow from "../components/viz/LinkRow.astro";
-import NoteLink from "../components/viz/NoteLink.astro";
 import Popup from "../components/viz/Popup.astro";
 import SplitBars from "../components/viz/SplitBars.astro";
 import SplitSection from "../components/who/SplitSection.astro";
@@ -15,7 +14,6 @@ import { planSplits, standIn } from "../components/who/logic";
 import { splitComparison } from "../components/viz/logic";
 import { path, type Locale } from "../i18n";
 import { common, groupLabel, separation } from "../i18n/common";
-import { whoCaveats } from "../i18n/method";
 import { viz } from "../i18n/viz";
 import { who } from "../i18n/who";
 import { homeShare, whoShare } from "../lib/og/cards";
@@ -77,7 +75,8 @@ if (plan && ch && id !== "ch-switzerland") {
   }
 }
 
-// Age and sex: published rates per group (Dutch CBS), adjusted figures where a source gives them, else the limit line.
+// Other published figures: rates per group (Dutch CBS) and adjusted shares (Swiss residents only). Most sources
+// publish neither, so the section only shows where one does; the not-adjusted caveat sits in How to read this.
 const shown = plan ? plan.splits.filter((s) => s.measure === null).flatMap((s) => s.factors) : [];
 const rated = shown.filter((f) => f.rates);
 const adjusted = shown.filter((f) => f.adjusted);
@@ -128,7 +127,7 @@ const description = t.lede;
     </section>
 
     {
-      plan && (
+      (rated.length > 0 || adjusted.length > 0) && (
         <section aria-labelledby="who-age">
           <h2 id="who-age">{t.ageHeading}</h2>
           {rated.length > 0 && (
@@ -159,16 +158,6 @@ const description = t.lede;
               {groupLabel(lang, f.group)}: {t.adjusted[f.adjusted!.kind](formatShare(lang, f.adjusted!.share), formatShare(lang, f.adjusted!.denominatorShare))}
             </p>
           ))}
-          {adjusted.length === 0 && (
-            <p class="intro">
-              {t.noAdjust(place)}
-            </p>
-          )}
-          {adjusted.length === 0 && (
-            <LinkRow>
-              <NoteLink caveats={[whoCaveats.adjusted]} lang={lang} />
-            </LinkRow>
-          )}
         </section>
       )
     }
@@ -189,7 +178,6 @@ const description = t.lede;
   .who {
     display: grid;
     gap: 28px;
-    max-width: 46rem;
     padding: 12px 0 40px;
   }
   header {
@@ -208,6 +196,7 @@ const description = t.lede;
   }
   .lede,
   .intro {
+    max-width: var(--measure, 70ch);
     margin: 0;
     color: var(--dim);
     font-size: var(--fs-2);
