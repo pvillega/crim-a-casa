@@ -35,7 +35,7 @@ export const stages: L<Record<"recorded" | "arrests" | "convictions" | "prison" 
 export const bases: L<Record<Basis, string>> = {
   ca: { nationality: "Nacionalitat", birth: "País de naixement", background: "Origen migratori", residence: "Situació de residència" },
   es: { nationality: "Nacionalidad", birth: "País de nacimiento", background: "Origen migratorio", residence: "Situación de residencia" },
-  en: { nationality: "Nationality", birth: "Country of birth", background: "Migration background", residence: "Residence group" },
+  en: { nationality: "Nationality", birth: "Country of birth", background: "Migration background", residence: "Residence status" },
 };
 
 export const tiers: L<Record<Exclude<Tier, "none">, string>> = {
@@ -93,7 +93,7 @@ export function afterPreposition(lang: Locale, prep: string, name: string): stri
   const article = noun && commonNouns[lang][noun];
   if (article) rest = `${article} ${rest.slice(noun.length + 1)}`;
   if (lang === "ca") {
-    const contracted = { a: "al", de: "del", per: "pel" }[prep];
+    const contracted = { a: "al", de: "del", per: "pel", "per a": "per al" }[prep];
     if (contracted && /^el /.test(rest)) return `${contracted} ${rest.slice(3)}`;
     if (contracted && /^els /.test(rest)) return `${contracted}s ${rest.slice(4)}`;
     if (prep === "de" && /^[aeiouàèéíòóúh]/i.test(rest)) return `d'${rest}`;
@@ -125,7 +125,7 @@ export const groups: L<Record<GroupId, string>> = {
     "other-legal-stay": "Altres estades legals",
     "native-background": "Origen autòcton",
     "first-generation": "Nascuts a l'estranger",
-    "second-generation": "Fills de pares nascuts a l'estranger",
+    "second-generation": "Nascuts al país de pares nascuts a l'estranger",
   },
   es: {
     nationals: "Nacionales",
@@ -144,7 +144,7 @@ export const groups: L<Record<GroupId, string>> = {
     "other-legal-stay": "Otras estancias legales",
     "native-background": "Origen autóctono",
     "first-generation": "Nacidos en el extranjero",
-    "second-generation": "Hijos de padres nacidos en el extranjero",
+    "second-generation": "Nacidos en el país de padres nacidos en el extranjero",
   },
   en: {
     nationals: "Nationals",
@@ -163,7 +163,7 @@ export const groups: L<Record<GroupId, string>> = {
     "other-legal-stay": "Other legal stay",
     "native-background": "Native background",
     "first-generation": "Born abroad",
-    "second-generation": "Born here to parents born abroad",
+    "second-generation": "Born in the country to parents born abroad",
   },
 };
 

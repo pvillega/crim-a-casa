@@ -1,8 +1,8 @@
 {
   "severity": "warn",
   "short": {
-    "ca": "Als EUA el robatori inclou tots els robatoris amb força o amenaça; a Espanya, els robatoris amb violència o intimidació.",
-    "es": "En EE. UU. el robo incluye todo robo con fuerza o amenaza; en España, los robos con violencia o intimidación.",
+    "ca": "Als EUA el robatori inclou qualsevol sostracció amb força física o amenaça; a Espanya, els robatoris amb violència o intimidació.",
+    "es": "En EE. UU. el robo incluye toda sustracción con fuerza física o amenaza; en España, los robos con violencia o intimidación.",
     "en": "US robbery covers any theft by force or threat; the Spanish figure covers robbery with violence or intimidation."
   },
   "long": {

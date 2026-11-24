@@ -2,7 +2,7 @@
   "severity": "warn",
   "short": {
     "ca": "La nacionalitat dels residents surt dels passaports del cens del 2021; qui no en té compta com a britànic.",
-    "es": "La nacionalidad de los residentes sale de los pasaportes del censo de 2021; quien no tiene cuenta como británico.",
+    "es": "La nacionalidad de los residentes sale de los pasaportes del censo de 2021; quien no tiene pasaporte cuenta como británico.",
     "en": "Residents' nationality comes from passports held in the 2021 census; people without one count as British."
   },
   "long": {

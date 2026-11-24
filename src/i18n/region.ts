@@ -2,6 +2,7 @@
 // Pure: the page script imports it too, so labels and table cells read the same before and after a switch.
 import type { Locale } from "../i18n.ts";
 import { formatNumber, formatRate, formatShare } from "../lib/format.ts";
+import { afterPreposition } from "./common.ts";
 
 type L<T> = Record<Locale, T>;
 
@@ -45,9 +46,9 @@ export interface RegionStrings {
 
 export const region: L<RegionStrings> = {
   ca: {
-    kicker: (m, p, y) => `${m} a ${p} · ${y}`,
+    kicker: (m, p, y) => `${m} ${afterPreposition("ca", "a", p)} · ${y}`,
     mapTitle: (m, p) => `${m}: ${p}`,
-    highest: (part, rate, unit, y) => `La taxa més alta és la de ${part}: ${rate} ${unit} el ${y}.`,
+    highest: (part, rate, unit, y) => `La taxa més alta és la ${afterPreposition("ca", "de", part)}: ${rate} ${unit} el ${y}.`,
     single: (p, rate, unit, y) => `${p}: ${rate} ${unit} el ${y}.`,
     towns: " Les columnes són els municipis de més de 20.000 habitants: l'alçada és la taxa i l'amplada, els habitants.",
     measures: "Delicte",
@@ -72,14 +73,14 @@ export const region: L<RegionStrings> = {
     compareWith: "Compara amb",
     compareNone: "Aquesta regió encara no té comparacions.",
     trendTitle: "Evolució",
-    trendSummary: (p, a, b) => `Taxes de ${p} per a cada delicte, del ${a} al ${b}.`,
+    trendSummary: (p, a, b) => `Taxes ${afterPreposition("ca", "de", p)} per a cada delicte, del ${a} al ${b}.`,
     latest: "Darrer any",
     who: "Qui va ser detingut",
   },
   es: {
-    kicker: (m, p, y) => `${m} en ${p} · ${y}`,
+    kicker: (m, p, y) => `${m} ${afterPreposition("es", "en", p)} · ${y}`,
     mapTitle: (m, p) => `${m}: ${p}`,
-    highest: (part, rate, unit, y) => `La tasa más alta es la de ${part}: ${rate} ${unit} en ${y}.`,
+    highest: (part, rate, unit, y) => `La tasa más alta es la ${afterPreposition("es", "de", part)}: ${rate} ${unit} en ${y}.`,
     single: (p, rate, unit, y) => `${p}: ${rate} ${unit} en ${y}.`,
     towns: " Las columnas son los municipios de más de 20.000 habitantes: la altura es la tasa y la anchura, los habitantes.",
     measures: "Delito",
@@ -104,14 +105,14 @@ export const region: L<RegionStrings> = {
     compareWith: "Comparar con",
     compareNone: "Esta región aún no tiene comparaciones.",
     trendTitle: "Evolución",
-    trendSummary: (p, a, b) => `Tasas de ${p} para cada delito, de ${a} a ${b}.`,
+    trendSummary: (p, a, b) => `Tasas ${afterPreposition("es", "de", p)} para cada delito, de ${a} a ${b}.`,
     latest: "Último año",
     who: "Quién fue detenido",
   },
   en: {
-    kicker: (m, p, y) => `${m} in ${p} · ${y}`,
+    kicker: (m, p, y) => `${m} ${afterPreposition("en", "in", p)} · ${y}`,
     mapTitle: (m, p) => `${m}: ${p}`,
-    highest: (part, rate, unit, y) => `The highest rate is in ${part}: ${rate} ${unit} in ${y}.`,
+    highest: (part, rate, unit, y) => `The highest rate is ${afterPreposition("en", "in", part)}: ${rate} ${unit} in ${y}.`,
     single: (p, rate, unit, y) => `${p}: ${rate} ${unit} in ${y}.`,
     towns: " The columns are the towns over 20,000 residents: height is the rate, width the number of residents.",
     measures: "Offence",
@@ -136,7 +137,7 @@ export const region: L<RegionStrings> = {
     compareWith: "Compare with",
     compareNone: "This region has no comparisons yet.",
     trendTitle: "Trend",
-    trendSummary: (p, a, b) => `Rates in ${p} for each offence, ${a} to ${b}.`,
+    trendSummary: (p, a, b) => `Rates ${afterPreposition("en", "in", p)} for each offence, ${a} to ${b}.`,
     latest: "Latest year",
     who: "Who was arrested",
   },

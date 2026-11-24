@@ -1,6 +1,7 @@
 // Strings for the figures and honesty kit (src/components/viz). Shared labels such as "Data", grade names,
 // stages and bases come from src/i18n/common.ts so every page words them the same way.
 import type { Locale } from "../i18n.ts";
+import { afterPreposition } from "./common.ts";
 
 export const viz = {
   ca: {
@@ -101,10 +102,10 @@ export const split: Record<Locale, SplitStrings> = {
     none: "cap",
     people: "persones",
     ratioNote: (word) => `Ràtio: proporció de ${word} ÷ proporció de residents.`,
-    dashNote: "– Sense ràtio: menys de 20 casos, o un grup per sota del 0,5% dels residents, on la ràtio mostraria sobretot qui està empadronat i qui no.",
+    dashNote: "– Sense ràtio: menys de 20 casos, o un grup per sota del 0,5 % dels residents, on la ràtio mostraria sobretot qui està empadronat i qui no.",
     hatchNote: "Ratllat: no hi ha població resident amb què comparar.",
     unknownNote: (share) => `El ${share} no té el grup registrat i no es compta.`,
-    notRecordedText: "Aquesta font no registra la nacionalitat, el país de naixement ni la situació de residència. El lloc no mostra cap divisió i no la substitueix per la raça.",
+    notRecordedText: "Aquesta font no registra la nacionalitat, el país de naixement ni la situació de residència. El web no mostra cap divisió ni la substitueix per la raça.",
   },
   es: {
     otherCountries: "Otros países",
@@ -117,10 +118,10 @@ export const split: Record<Locale, SplitStrings> = {
     none: "ninguno",
     people: "personas",
     ratioNote: (word) => `Ratio: proporción de ${word} ÷ proporción de residentes.`,
-    dashNote: "– Sin ratio: menos de 20 casos, o un grupo por debajo del 0,5% de los residentes, donde la ratio mostraría sobre todo quién está empadronado y quién no.",
+    dashNote: "– Sin ratio: menos de 20 casos, o un grupo por debajo del 0,5 % de los residentes, donde la ratio mostraría sobre todo quién está empadronado y quién no.",
     hatchNote: "Rayado: no hay población residente con la que comparar.",
     unknownNote: (share) => `El ${share} no tiene el grupo registrado y no se cuenta.`,
-    notRecordedText: "Esta fuente no registra la nacionalidad, el país de nacimiento ni la situación de residencia. El sitio no muestra ninguna división y no la sustituye por la raza.",
+    notRecordedText: "Esta fuente no registra la nacionalidad, el país de nacimiento ni la situación de residencia. La web no muestra ninguna división ni la sustituye por la raza.",
   },
   en: {
     otherCountries: "Other countries",
@@ -162,7 +163,7 @@ export const panel: Record<Locale, PanelStrings> = {
     topTitle: (year) => `Nacionalitats estrangeres més freqüents · tots els delictes, ${year}`,
     groupsTitle: "Grups",
     ofArrests: "de les detencions",
-    who: (place) => `Qui va ser detingut a ${place}`,
+    who: (place) => `Qui va ser detingut ${afterPreposition("ca", "a", place)}`,
   },
   es: {
     notCrimes: "Proporción de detenciones, no de delitos",
@@ -173,17 +174,17 @@ export const panel: Record<Locale, PanelStrings> = {
     topTitle: (year) => `Nacionalidades extranjeras más frecuentes · todos los delitos, ${year}`,
     groupsTitle: "Grupos",
     ofArrests: "de las detenciones",
-    who: (place) => `Quién fue detenido en ${place}`,
+    who: (place) => `Quién fue detenido ${afterPreposition("es", "en", place)}`,
   },
   en: {
     notCrimes: "Share of arrests, not of crimes",
-    noSplitHere: (area, used) => `${area} has no split by nationality; this is ${used}.`,
-    allOffences: (measure) => `No split for ${measure.toLowerCase()}: this is all offences.`,
+    noSplitHere: (area, used) => `${area} has no split by nationality; showing ${used} instead.`,
+    allOffences: (measure) => `No split for ${measure.toLowerCase()}: showing all offences instead.`,
     recordedVsArrests: (place, recorded, measure, year, arrests) =>
-      `${place} recorded ${recorded} offences of ${measure.toLowerCase()} in ${year} and made ${arrests} arrests for them.`,
+      `${place} recorded ${recorded} ${measure.toLowerCase()} offences in ${year} and made ${arrests} arrests for them.`,
     topTitle: (year) => `Largest foreign nationalities · all offences, ${year}`,
     groupsTitle: "Groups",
     ofArrests: "of arrests",
-    who: (place) => `Who was arrested in ${place}`,
+    who: (place) => `Who was arrested ${afterPreposition("en", "in", place)}`,
   },
 };

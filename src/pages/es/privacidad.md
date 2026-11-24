@@ -21,10 +21,10 @@ Este sitio lo gestiona Pere Villega. Para cualquier consulta sobre privacidad, e
 
 Usamos **Cloudflare Web Analytics** para contar las visitas. Un pequeño script en cada página envía a Cloudflare:
 
-- la página que has visitado y la página desde la que llegaste (el referente)
+- la página que has visitado y la página desde la que has llegado (el referente)
 - tu navegador, sistema operativo y tipo de dispositivo
-- el país desde el que se hizo la solicitud
-- cuánto tardó en cargar la página
+- el país desde el que se ha hecho la solicitud
+- cuánto ha tardado en cargar la página
 
 El script **no** instala ni lee cookies, localStorage, sessionStorage ni ningún otro almacenamiento del navegador. No crea una huella digital de tu dispositivo ni te sigue por otros sitios web. Cloudflare elimina las direcciones IP antes de guardar nada. Solo vemos totales anónimos, como «320 visitas a la página de Barcelona esta semana». Nunca vemos a visitantes individuales.
 

@@ -57,9 +57,9 @@ export const method = {
       B: { what: "El mateix delicte segons dues fonts nacionals, amb una diferència coneguda.", verdict: "Es dona un veredicte i la diferència s'indica al costat." },
       C: { what: "Una etapa, una unitat o una definició diferents, i qualsevol total de tota la criminalitat entre països.", verdict: "Sense veredicte. Les dues xifres es mostren com a contorns i mai es classifiquen." },
     },
-    tableSummary: "Totes les combinacions de fonts amb nota",
+    tableSummary: "Totes les combinacions de fonts amb grau",
     tableSources: "Fonts",
-    tableMissing: "Qualsevol combinació que no sigui en aquesta taula té la nota C.",
+    tableMissing: "Qualsevol combinació que no sigui en aquesta taula té el grau C.",
     rulesTitle: "Regles que segueix el web",
     rules: (min: number, band: string) => [
       "La xifra de cada regió surt d'una sola font. Mai es barregen dues fonts en un sol número.",
@@ -80,7 +80,7 @@ export const method = {
       kindsTitle: "Tres menes de grup",
       // In the order of kindGroups; the names come from groups in src/i18n/common.ts.
       kinds: [
-        { text: "Persones amb la nacionalitat del país. Un immigrant naturalitzat hi compta." },
+        { text: "Persones amb la nacionalitat del país. Les persones naturalitzades també hi compten." },
         { text: "Estrangers que viuen al país amb un permís de residència." },
         { text: "Turistes, treballadors transfronterers i persones sense residència legal. No hi ha cap població resident que els correspongui, de manera que no tenen ràtio." },
       ],
@@ -124,7 +124,7 @@ export const method = {
     description: "Todas las fuentes de crimacasa con el editor, la licencia y el enlace, cómo se calculan las tasas y cuándo dos cifras se pueden comparar.",
     lead: (n: number) =>
       `Todas las cifras de esta web salen de una fuente oficial y pública. Esta página las lista todas (${n}), explica cómo se calculan las tasas y dice cuándo dos cifras se pueden comparar con justicia.`,
-    toc: { sources: "Fuentes", method: "Método", who: "Quién se cuenta", maps: "Mapas", caveats: "Advertencias", downloads: "Descargas" },
+    toc: { sources: "Fuentes", method: "Método", who: "A quién se cuenta", maps: "Mapas", caveats: "Advertencias", downloads: "Descargas" },
     groups: { es: "Cataluña y España", gb: "Londres y el Reino Unido", us: "Nueva York y EE. UU.", ch: "Suiza", eu: "Resto de Europa" },
     usedFor: "Se usa para",
     population: "Población",
@@ -143,9 +143,9 @@ export const method = {
       B: { what: "El mismo delito según dos fuentes nacionales, con una diferencia conocida.", verdict: "Se da un veredicto y la diferencia se indica al lado." },
       C: { what: "Una etapa, una unidad o una definición distintas, y cualquier total de toda la criminalidad entre países.", verdict: "Sin veredicto. Las dos cifras se muestran como contornos y nunca se clasifican." },
     },
-    tableSummary: "Todas las combinaciones de fuentes con nota",
+    tableSummary: "Todas las combinaciones de fuentes con grado",
     tableSources: "Fuentes",
-    tableMissing: "Cualquier combinación que no esté en esta tabla tiene la nota C.",
+    tableMissing: "Cualquier combinación que no esté en esta tabla tiene el grado C.",
     rulesTitle: "Reglas que sigue la web",
     rules: (min: number, band: string) => [
       "La cifra de cada región sale de una sola fuente. Nunca se mezclan dos fuentes en un solo número.",
@@ -161,18 +161,18 @@ export const method = {
     publisherNote: "Nota del editor",
     downloadsLead: "Los datos de la web, tal como se muestran, en archivos CSV. Los nombres de las columnas están en inglés. Reutilízalos según la licencia de cada fuente y cita al editor.",
     who: {
-      title: "Quién se cuenta",
+      title: "A quién se cuenta",
       lead: "Las páginas «Quién» dividen a las personas contadas en una etapa de la justicia (detenciones, condenas o prisión) en grupos, y comparan la parte de cada grupo con su parte de los habitantes.",
       kindsTitle: "Tres tipos de grupo",
       kinds: [
-        { text: "Personas con la nacionalidad del país. Un inmigrante naturalizado cuenta aquí." },
+        { text: "Personas con la nacionalidad del país. Las personas naturalizadas también cuentan aquí." },
         { text: "Extranjeros que viven en el país con un permiso de residencia." },
         { text: "Turistas, trabajadores transfronterizos y personas sin residencia legal. Ninguna población residente les corresponde, así que no tienen ratio." },
       ],
       local: "El grupo local son los nacionales y, cuando la fuente los distingue, los extranjeros residentes. Cada fuente da solo algunos: la mayoría solo registra la nacionalidad. La web dice «extranjeros», e «inmigrantes» solo cuando la fuente mide el origen migratorio.",
       basesTitle: "Las bases",
       bases: {
-        nationality: "Nacionales y extranjeros. Residentes y visitantes no se separan, y la web no estima cuántos extranjeros no viven aquí.",
+        nationality: "Nacionales y extranjeros. Residentes y visitantes no se separan, y la web no estima cuántos extranjeros no viven en el país.",
         residence: "Nacionales, extranjeros residentes, población en asilo y no residentes. Los no residentes se muestran aparte, rayados y sin ratio.",
         birth: "Nacidos en el país y nacidos en el extranjero. Se usa como segunda población de referencia.",
         background: "Origen autóctono, nacidos en el extranjero, o nacidos en el país de padres nacidos en el extranjero. Solo residentes.",
@@ -219,7 +219,7 @@ export const method = {
     noUse: "No published figure uses it yet.",
     credit: "Credit",
     open: "Open the source",
-    rateTitle: "How a rate is made",
+    rateTitle: "How a rate is worked out",
     rateFormula: (per: string) => `Cases recorded in a year ÷ residents × ${per}`,
     rateExample: "Cases and residents always come from matching sources and years.",
     gradesTitle: "When two numbers can be compared",
@@ -250,7 +250,7 @@ export const method = {
       lead: "The Who pages split the people counted at one justice stage (arrests, convictions or prison) into groups, and compare each group's share with its share of residents.",
       kindsTitle: "Three kinds of group",
       kinds: [
-        { text: "People who hold the country's nationality. A naturalised immigrant counts here." },
+        { text: "People who hold the country's nationality. Naturalised citizens count here too." },
         { text: "Foreign nationals who live in the country with a residence permit." },
         { text: "Tourists, cross-border commuters and people without legal residence. No resident population matches them, so they get no ratio." },
       ],

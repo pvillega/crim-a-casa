@@ -1,13 +1,13 @@
 {
   "severity": "info",
   "short": {
-    "ca": "Homicidi inclou temptatives; robatori en domicili inclou tots els edificis; lesions són les lesions simples.",
-    "es": "Homicidio incluye tentativas; robo en domicilio incluye todos los edificios; lesiones son las lesiones simples.",
+    "ca": "L'homicidi inclou les temptatives; el robatori en domicili, tots els edificis; les lesions són només les simples.",
+    "es": "El homicidio incluye tentativas; el robo en domicilio, todos los edificios; las lesiones son solo las simples.",
     "en": "Homicide includes attempts, burglary covers every kind of building, and assault is simple bodily harm."
   },
   "long": {
     "ca": "L'estadística suïssa de persones investigades no té un total de furts ni de robatoris de vehicles que es pugui fer servir: els furts es divideixen en subtipus que no es poden sumar per persones, i el robatori de vehicles inclou les bicicletes. Per això aquestes dues mesures no tenen divisió.",
-    "es": "La estadística suiza de personas investigadas no tiene un total de hurtos ni de robos de vehículos utilizable: los hurtos se dividen en subtipos que no se pueden sumar por personas, y el robo de vehículos incluye las bicicletas. Por eso estas dos medidas no tienen división.",
+    "es": "La estadística suiza de personas investigadas no tiene un total de hurtos ni de sustracciones de vehículos utilizable: los hurtos se dividen en subtipos que no se pueden sumar por personas, y la sustracción de vehículos incluye las bicicletas. Por eso estas dos medidas no tienen división.",
     "en": "The Swiss accused-person statistics have no usable total for theft or vehicle theft: theft is split into sub-types that cannot be summed for people, and vehicle theft includes bicycles. Those two measures have no split."
   },
   "link": null

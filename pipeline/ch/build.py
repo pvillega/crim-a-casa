@@ -248,25 +248,25 @@ CAVEATS = {
         {
             "ca": "La policia suïssa separa residents, població d'asil (permisos F, N i S) i estrangers no residents.",
             "es": "La policía suiza separa residentes, población de asilo (permisos F, N y S) y extranjeros no residentes.",
-            "en": "Swiss police separate residents, the asylum population (permits F, N and S) and foreigners who are not resident.",
+            "en": "Swiss police separate residents, the asylum population (permits F, N and S) and foreign non-residents.",
         },
         {
-            "ca": "Cada persona investigada es compta una vegada l'any. Els estrangers residents tenen permís B, C o Ci (inclosos diplomàtics). La població d'asil són els permisos F, N i S, sigui quina sigui la durada de l'estada. La resta (permís L, transfronterers, turistes, persones sense estada legal o d'estatus desconegut) no té cap població resident equivalent. Els habitants són els del 31 de desembre de l'any anterior.",
-            "es": "Cada persona investigada se cuenta una vez al año. Los extranjeros residentes tienen permiso B, C o Ci (incluidos diplomáticos). La población de asilo son los permisos F, N y S, sea cual sea la duración de la estancia. El resto (permiso L, transfronterizos, turistas, personas sin estancia legal o de estatus desconocido) no tiene una población residente equivalente. Los habitantes son los del 31 de diciembre del año anterior.",
-            "en": "Each accused person is counted once a year. Foreign residents hold a B, C or Ci permit (diplomats included). The asylum population is permits F, N and S, whatever the length of stay. The rest (permit L, cross-border commuters, tourists, people without legal stay or with unknown status) has no matching resident population. Residents are those on 31 December of the year before.",
+            "ca": "Cada persona investigada es compta una vegada l'any. Els estrangers residents tenen permís B, C o Ci (inclosos diplomàtics). La població d'asil són les persones amb permís F, N o S, sigui quina sigui la durada de l'estada. La resta (permís L, transfronterers, turistes, persones sense estada legal o d'estatus desconegut) no té cap població resident equivalent. Els habitants són els del 31 de desembre de l'any anterior.",
+            "es": "Cada persona investigada se cuenta una vez al año. Los extranjeros residentes tienen permiso B, C o Ci (incluidos diplomáticos). La población de asilo son las personas con permiso F, N o S, sea cual sea la duración de la estancia. El resto (permiso L, transfronterizos, turistas, personas sin estancia legal o de estatus desconocido) no tiene una población residente equivalente. Los habitantes son los del 31 de diciembre del año anterior.",
+            "en": "Each accused person is counted once a year. Foreign residents hold a B, C or Ci permit (diplomats included). The asylum population is people holding an F, N or S permit, whatever the length of stay. The rest (permit L, cross-border commuters, tourists, people without legal stay or with unknown status) has no matching resident population. Residents are those on 31 December of the year before.",
         },
         "https://www.bfs.admin.ch/bfs/en/home/statistics/crime-criminal-justice/police.html",
     ),
     "ch-pks-offence-rows": caveat(
         "info",
         {
-            "ca": "Homicidi inclou temptatives; robatori en domicili inclou tots els edificis; lesions són les lesions simples.",
-            "es": "Homicidio incluye tentativas; robo en domicilio incluye todos los edificios; lesiones son las lesiones simples.",
+            "ca": "L'homicidi inclou les temptatives; el robatori en domicili, tots els edificis; les lesions són només les simples.",
+            "es": "El homicidio incluye tentativas; el robo en domicilio, todos los edificios; las lesiones son solo las simples.",
             "en": "Homicide includes attempts, burglary covers every kind of building, and assault is simple bodily harm.",
         },
         {
             "ca": "L'estadística suïssa de persones investigades no té un total de furts ni de robatoris de vehicles que es pugui fer servir: els furts es divideixen en subtipus que no es poden sumar per persones, i el robatori de vehicles inclou les bicicletes. Per això aquestes dues mesures no tenen divisió.",
-            "es": "La estadística suiza de personas investigadas no tiene un total de hurtos ni de robos de vehículos utilizable: los hurtos se dividen en subtipos que no se pueden sumar por personas, y el robo de vehículos incluye las bicicletas. Por eso estas dos medidas no tienen división.",
+            "es": "La estadística suiza de personas investigadas no tiene un total de hurtos ni de sustracciones de vehículos utilizable: los hurtos se dividen en subtipos que no se pueden sumar por personas, y la sustracción de vehículos incluye las bicicletas. Por eso estas dos medidas no tienen división.",
             "en": "The Swiss accused-person statistics have no usable total for theft or vehicle theft: theft is split into sub-types that cannot be summed for people, and vehicle theft includes bicycles. Those two measures have no split.",
         },
     ),
@@ -279,7 +279,7 @@ CAVEATS = {
         },
         {
             "ca": "Els habitants per nacionalitat inclouen persones amb permís F, N o S que fa més de 12 mesos que hi viuen, mentre que la policia les compta com a població d'asil. Per a nacionalitats amb molts refugiats (Ucraïna, Afganistan, Eritrea, Síria) la proporció d'habitants és, doncs, una mica massa alta. Els països que no surten a la taula de la policia formen el grup «altres».",
-            "es": "Los habitantes por nacionalidad incluyen personas con permiso F, N o S que llevan más de 12 meses en el país, mientras que la policía las cuenta como población de asilo. Para nacionalidades con muchos refugiados (Ucrania, Afganistán, Eritrea, Siria) la proporción de habitantes es, por tanto, algo alta. Los países que no salen en la tabla de la policía forman el grupo «otros».",
+            "es": "Los habitantes por nacionalidad incluyen personas con permiso F, N o S que llevan más de 12 meses en el país, mientras que la policía las cuenta como población de asilo. Para nacionalidades con muchos refugiados (Ucrania, Afganistán, Eritrea, Siria) la proporción de habitantes es, por tanto, algo más alta de lo que debería. Los países que no salen en la tabla de la policía forman el grupo «otros».",
             "en": "Residents by nationality include people with an F, N or S permit who have lived in Switzerland for over 12 months, whom the police count as the asylum population. For nationalities with many refugees (Ukraine, Afghanistan, Eritrea, Syria) the share of residents is therefore slightly too high. Countries the police table does not list form the \"other\" group.",
         },
     ),

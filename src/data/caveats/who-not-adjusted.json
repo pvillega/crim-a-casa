@@ -1,8 +1,8 @@
 {
   "severity": "warn",
   "short": {
-    "ca": "No està ajustat per edat ni sexe: la població estrangera és més jove i amb més homes.",
-    "es": "No está ajustado por edad ni sexo: la población extranjera es más joven y con más hombres.",
+    "ca": "No està ajustat per edat ni sexe: la població estrangera és més jove i més masculina.",
+    "es": "No está ajustado por edad ni sexo: la población extranjera es más joven y más masculina.",
     "en": "Not adjusted for age or sex: the foreign population is younger and more often male."
   },
   "long": {

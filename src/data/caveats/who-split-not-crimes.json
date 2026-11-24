@@ -6,8 +6,8 @@
     "en": "This splits identified people, not crimes: most recorded offences have no identified suspect."
   },
   "long": {
-    "ca": "Les xifres compten detencions, condemnes o internaments, no els delictes que es cometen. La policia resol només una part dels fets que registra, i la part resolta no té per què ser representativa de la resta.",
-    "es": "Las cifras cuentan detenciones, condenas o internamientos, no los delitos que se cometen. La policía resuelve solo una parte de los hechos que registra, y la parte resuelta no tiene por qué ser representativa del resto.",
+    "ca": "Les xifres compten detencions, condemnes o persones a la presó, no els delictes que es cometen. La policia resol només una part dels fets que registra, i la part resolta no té per què ser representativa de la resta.",
+    "es": "Las cifras cuentan detenciones, condenas o personas en prisión, no los delitos que se cometen. La policía resuelve solo una parte de los hechos que registra, y la parte resuelta no tiene por qué ser representativa del resto.",
     "en": "The figures count arrests, convictions or prisoners, not the crimes committed. Police solve only part of the offences they record, and the solved part need not be representative of the rest."
   },
   "link": null

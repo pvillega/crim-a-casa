@@ -19,7 +19,7 @@ export const home: Record<Locale, { flips: string; flipsSummary: string; scoreca
     gameLink: "Juega",
   },
   en: {
-    flips: "Flips",
+    flips: "Results that flip",
     flipsSummary: "Comparisons where one offence is higher on one side and another offence on the other.",
     scorecard: "All offences",
     game: "Higher or lower",

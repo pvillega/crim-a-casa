@@ -6,9 +6,9 @@
     "en": "German police figures: completed homicide only, simple assault, and burglary of homes."
   },
   "long": {
-    "ca": "Les taxes fan servir la població del cens del 2022 que publica la Bundeskriminalamt. El robatori de vehicles són els cotxes.",
-    "es": "Las tasas usan la población del censo de 2022 que publica la Bundeskriminalamt. El robo de vehículos son los coches.",
-    "en": "Rates use the Census 2022 based population the Bundeskriminalamt publishes. Vehicle theft means cars."
+    "ca": "Les taxes fan servir la població del cens del 2022 que publica la Bundeskriminalamt. El robatori de vehicles només inclou els cotxes.",
+    "es": "Las tasas usan la población del censo de 2022 que publica la Bundeskriminalamt. La sustracción de vehículos solo incluye los coches.",
+    "en": "Rates use the population based on the 2022 census the Bundeskriminalamt publishes. Vehicle theft means cars."
   },
   "link": null
 }

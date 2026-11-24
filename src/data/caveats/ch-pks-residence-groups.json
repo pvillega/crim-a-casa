@@ -3,12 +3,12 @@
   "short": {
     "ca": "La policia suïssa separa residents, població d'asil (permisos F, N i S) i estrangers no residents.",
     "es": "La policía suiza separa residentes, población de asilo (permisos F, N y S) y extranjeros no residentes.",
-    "en": "Swiss police separate residents, the asylum population (permits F, N and S) and foreigners who are not resident."
+    "en": "Swiss police separate residents, the asylum population (permits F, N and S) and foreign non-residents."
   },
   "long": {
-    "ca": "Cada persona investigada es compta una vegada l'any. Els estrangers residents tenen permís B, C o Ci (inclosos diplomàtics). La població d'asil són els permisos F, N i S, sigui quina sigui la durada de l'estada. La resta (permís L, transfronterers, turistes, persones sense estada legal o d'estatus desconegut) no té cap població resident equivalent. Els habitants són els del 31 de desembre de l'any anterior.",
-    "es": "Cada persona investigada se cuenta una vez al año. Los extranjeros residentes tienen permiso B, C o Ci (incluidos diplomáticos). La población de asilo son los permisos F, N y S, sea cual sea la duración de la estancia. El resto (permiso L, transfronterizos, turistas, personas sin estancia legal o de estatus desconocido) no tiene una población residente equivalente. Los habitantes son los del 31 de diciembre del año anterior.",
-    "en": "Each accused person is counted once a year. Foreign residents hold a B, C or Ci permit (diplomats included). The asylum population is permits F, N and S, whatever the length of stay. The rest (permit L, cross-border commuters, tourists, people without legal stay or with unknown status) has no matching resident population. Residents are those on 31 December of the year before."
+    "ca": "Cada persona investigada es compta una vegada l'any. Els estrangers residents tenen permís B, C o Ci (inclosos diplomàtics). La població d'asil són les persones amb permís F, N o S, sigui quina sigui la durada de l'estada. La resta (permís L, transfronterers, turistes, persones sense estada legal o d'estatus desconegut) no té cap població resident equivalent. Els habitants són els del 31 de desembre de l'any anterior.",
+    "es": "Cada persona investigada se cuenta una vez al año. Los extranjeros residentes tienen permiso B, C o Ci (incluidos diplomáticos). La población de asilo son las personas con permiso F, N o S, sea cual sea la duración de la estancia. El resto (permiso L, transfronterizos, turistas, personas sin estancia legal o de estatus desconocido) no tiene una población residente equivalente. Los habitantes son los del 31 de diciembre del año anterior.",
+    "en": "Each accused person is counted once a year. Foreign residents hold a B, C or Ci permit (diplomats included). The asylum population is people holding an F, N or S permit, whatever the length of stay. The rest (permit L, cross-border commuters, tourists, people without legal stay or with unknown status) has no matching resident population. Residents are those on 31 December of the year before."
   },
   "link": "https://www.bfs.admin.ch/bfs/en/home/statistics/crime-criminal-justice/police.html"
 }

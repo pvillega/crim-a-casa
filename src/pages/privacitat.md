@@ -11,7 +11,7 @@ title: Privacitat
 
 ## En resum
 
-crimacasa.com no té comptes d'usuari, ni publicitat, ni galetes (cookies), ni seguiment entre llocs web. No recollim dades personals. L'única cosa que mesurem és un recompte anònim de visites, que ens indica quines pàgines es llegeixen i com de ràpid carreguen.
+crimacasa.com no té comptes d'usuari, ni publicitat, ni galetes (cookies), ni seguiment entre llocs web. No recollim dades personals. L'única cosa que mesurem és un recompte anònim de visites, que ens indica quines pàgines es llegeixen i a quina velocitat es carreguen.
 
 ## Qui gestiona aquest lloc
 
@@ -24,7 +24,7 @@ Fem servir **Cloudflare Web Analytics** per comptar les visites. Un petit script
 - la pàgina que has visitat i la pàgina des de la qual has arribat (el referent)
 - el teu navegador, sistema operatiu i tipus de dispositiu
 - el país des del qual s'ha fet la sol·licitud
-- quant ha trigat a carregar la pàgina
+- quant ha trigat a carregar-se la pàgina
 
 L'script **no** instal·la ni llegeix galetes, localStorage, sessionStorage ni cap altre emmagatzematge del navegador. No crea cap empremta digital del teu dispositiu ni et segueix per altres llocs web. Cloudflare elimina les adreces IP abans de desar res. Només veiem totals anònims, com ara «320 visites a la pàgina de Barcelona aquesta setmana». Mai no veiem visitants individuals.
 

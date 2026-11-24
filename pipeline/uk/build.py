@@ -376,13 +376,13 @@ caveats = {
     "gb-prison-snapshot": {
         "severity": "info",
         "short": loc(
-            "Població a les presons d'un sol dia (30 de setembre), no les entrades de tot un any.",
-            "Población en las prisiones de un solo día (30 de septiembre), no las entradas de todo un año.",
+            "Població reclusa en un sol dia (30 de setembre), no les entrades de tot un any.",
+            "Población reclusa en un solo día (30 de septiembre), no las entradas de todo un año.",
             "Prison population on one day (30 September), not admissions over a year.",
         ),
         "long": loc(
-            "Les condemnes llargues pesen més en una foto d'un dia que en el recompte d'entrades. Inclou preventius i presos per motius no penals, com ara immigració.",
-            "Las condenas largas pesan más en una foto de un día que en el recuento de entradas. Incluye preventivos y presos por motivos no penales, como inmigración.",
+            "Les condemnes llargues pesen més en una foto d'un dia que en el recompte d'entrades. Inclou preventius i presos per motius no penals, com ara la detenció per immigració.",
+            "Las condenas largas pesan más en una foto de un día que en el recuento de entradas. Incluye preventivos y presos por motivos no penales, como la detención por extranjería.",
             "Long sentences weigh more in a one-day snapshot than in a count of admissions. It includes remand and non-criminal prisoners, such as immigration detainees.",
         ),
         "link": None,
@@ -391,7 +391,7 @@ caveats = {
         "severity": "warn",
         "short": loc(
             "La nacionalitat dels residents surt dels passaports del cens del 2021; qui no en té compta com a britànic.",
-            "La nacionalidad de los residentes sale de los pasaportes del censo de 2021; quien no tiene cuenta como británico.",
+            "La nacionalidad de los residentes sale de los pasaportes del censo de 2021; quien no tiene pasaporte cuenta como británico.",
             "Residents' nationality comes from passports held in the 2021 census; people without one count as British.",
         ),
         "long": loc(
