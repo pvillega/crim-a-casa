@@ -156,9 +156,10 @@ function frame(card: Frame, body: string): string {
 function bars(card: Extract<Card, { kind: "bars" }>): string {
   let size = 64;
   let lines: string[] = [];
-  for (size of [64, 56, 48]) {
+  // With maps, shrink the headline to keep it on one line, so the map panel below it keeps its full height.
+  for (size of card.maps ? [64, 56, 48, 44, 40] : [64, 56, 48]) {
     lines = wrap(card.headline, INNER, size, 700, 9);
-    if (lines.length <= 2) break;
+    if (lines.length <= (card.maps ? 1 : 2)) break;
   }
   lines = wrap(card.headline, INNER, size, 700, 2);
   const lineH = Math.round(size * 1.12);
