@@ -52,3 +52,14 @@ test("column heights compare the rates linearly from zero; grade C draws them da
   assert.deepEqual(c.labels.map((x) => x.y), s.labels.map((x) => x.y));
   assert.ok(c.svg.includes("stroke-dasharray") && !s.svg.includes("stroke-dasharray"));
 });
+
+test("at every angle the label of the column further left opens left and the other right", () => {
+  const l = compareLayout(loadOutline("es-catalonia")!, loadOutline("es-barcelona-province")!);
+  const side = (name: string, value: number) => ({ name, figure: String(value), value, small: false });
+  for (let yaw = -Math.PI; yaw < Math.PI; yaw += Math.PI / 6) {
+    const s = stageSvg({ layout: l, home: side("a", 3), twin: side("b", 2), outline: false }, { width: 640, height: 400 }, "t", yaw);
+    const left = s.labels.find((x) => x.side === "l")!, right = s.labels.find((x) => x.side === "r")!;
+    assert.ok(left.x <= right.x, `yaw ${yaw}`);
+    assert.notEqual(left.tone, right.tone);
+  }
+});

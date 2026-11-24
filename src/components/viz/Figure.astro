@@ -37,11 +37,13 @@ interface Props {
   /** Basis chips drawn under the visual. */
   stage?: Exclude<Stage, "population"> | Exclude<Stage, "population">[];
   basis?: Basis | Basis[];
+  /** Keep the title and summary as the figure's accessible name and description, without showing them. */
+  captionHidden?: boolean;
 }
 
 // Slots: default (the visual), `table` (inside Data), `table-narrow` (an optional table that replaces `table`
 // under 480 px), `notes` (more paragraphs for How to read this). Table cells marked `wide` hide under 480 px.
-const { title, summary, sources, caveats = [], credits = [], csvHref, share, lang, level = 2, stage, basis } = Astro.props;
+const { title, summary, sources, caveats = [], credits = [], csvHref, share, lang, level = 2, stage, basis, captionHidden = false } = Astro.props;
 const t = viz[lang];
 const visual = liftFromVisual(await Astro.slots.render("default"));
 const allSources = [...new Set([...sources, ...visual.sources])];
@@ -60,7 +62,7 @@ const hasData = hasTable || !!csvHref;
 
 <cc-figure>
   <figure class="figure" aria-labelledby={`${id}-t`} aria-describedby={`${id}-s`}>
-    <figcaption>
+    <figcaption class:list={{ "visually-hidden": captionHidden }}>
       <Heading class="title" id={`${id}-t`}>{title}</Heading>
       <p class="summary" id={`${id}-s`}>{summary}</p>
     </figcaption>

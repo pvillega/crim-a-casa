@@ -213,6 +213,8 @@ export interface StageInput {
 
 export interface StageLabel {
   tone: "home" | "twin";
+  /** Which way the label opens: the column further left on screen opens left, the other right, at every angle. */
+  side: "l" | "r";
   name: string;
   figure: string;
   /** The column's centre line and the top of its top face, on screen, in frame px. */
@@ -237,9 +239,9 @@ const lineOf = (pts: number[][]) => pts.map((p, i) => `${i ? "L" : "M"}${r1(p[0]
  * engine's projection. Labels are returned for the caller to place: home's opens to the left of its column,
  * twin's to the right, so they never cover each other.
  */
-export function stageSvg(s: StageInput, frame: Frame, uid: string): Stage {
+export function stageSvg(s: StageInput, frame: Frame, uid: string, yaw = YAW): Stage {
   const { layout } = s;
-  const v = fitView(layout.map, frame, YAW);
+  const v = fitView(layout.map, frame, yaw);
   const R = layout.map.radius;
   const P = (x: number, y: number, z = 0) => project(v, x, y, z);
   const ring = (r: Ring, z = 0) => Array.from({ length: r.length / 2 }, (_, i) => P(r[2 * i], r[2 * i + 1], z));
@@ -297,9 +299,10 @@ export function stageSvg(s: StageInput, frame: Frame, uid: string): Stage {
         (p.d.small ? `<path d="${topFace}" fill="url(#cc-hatch-${uid})"/>` : "");
     }
     const tp = ring(p.sq, p.h);
-    labels.push({ tone: p.tone, name: p.d.name, figure: p.d.figure, x: P(p.x, p.y, p.h)[0], y: Math.min(...tp.map((q) => q[1])) });
+    labels.push({ tone: p.tone, side: "l", name: p.d.name, figure: p.d.figure, x: P(p.x, p.y, p.h)[0], y: Math.min(...tp.map((q) => q[1])) });
   }
-  labels.sort((a) => (a.tone === "home" ? -1 : 1));
+  labels.sort((a, b) => a.x - b.x);
+  labels[1].side = "r";
   const svg = `<svg viewBox="0 0 ${frame.width} ${frame.height}" width="${frame.width}" height="${frame.height}" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" aria-hidden="true" focusable="false">${body}</svg>`;
   const e = layout.enlarged;
   const scales: Stage["scales"] = e
@@ -317,8 +320,8 @@ export function svgLabels(labels: StageLabel[], k = 1): string {
   const esc = (t: string) => t.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
   return labels
     .map((l) => {
-      const x = l.tone === "home" ? l.x + 4 : l.x - 4;
-      const a = `text-anchor="${l.tone === "home" ? "end" : "start"}" fill="${css(TONE[l.tone])}" stroke="#070B14" stroke-width="${r1(3 * k)}" stroke-opacity="0.85" paint-order="stroke"`;
+      const x = l.side === "l" ? l.x + 4 : l.x - 4;
+      const a = `text-anchor="${l.side === "l" ? "end" : "start"}" fill="${css(TONE[l.tone])}" stroke="#070B14" stroke-width="${r1(3 * k)}" stroke-opacity="0.85" paint-order="stroke"`;
       const fy = l.y - 8 * k;
       return (
         `<text x="${r1(x)}" y="${r1(fy - 20 * k)}" font-size="${r1(12 * k)}" font-weight="500" ${a}>${esc(l.name)}</text>` +

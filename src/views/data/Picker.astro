@@ -85,7 +85,8 @@ const Name = heading ? "h1" : "b";
   :global(.dt-stage) {
     position: relative;
   }
-  /* A 48 px strip over the map, as on the comparison stage, so the dropdown never covers a column or a label. */
+  /* The first 48 px row of the map's box, as on the comparison stage, so the dropdown never covers a column or
+     a label: the stage's background and border, none between it and the map. */
   :global(.dt-float) {
     position: relative;
     z-index: 4;
@@ -93,7 +94,16 @@ const Name = heading ? "h1" : "b";
     align-items: center;
     justify-content: flex-end;
     min-height: 48px;
+    padding: 2px 8px 0;
+    border: 1px solid var(--line);
+    border-bottom: 0;
+    border-radius: var(--radius) var(--radius) 0 0;
+    background: var(--ink);
     pointer-events: none;
+  }
+  :global(.dt-float ~ cc-map3d .cc-stage) {
+    border-top: 0;
+    border-radius: 0 0 var(--radius) var(--radius);
   }
   :global(.dt-float > *) {
     pointer-events: auto;

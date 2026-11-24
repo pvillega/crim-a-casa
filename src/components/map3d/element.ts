@@ -3,7 +3,7 @@
 //
 // Events (bubbling): "cc-select" with detail { id }. Method: update({ input, texts }) for a new measure;
 // heights glide for 260 ms. Maps with the same data-sync value rotate together (the two maps of a duel).
-import { areaOrder, type Payload } from "../../lib/map3d/dom.ts";
+import { areaOrder, type Payload } from "../../lib/map3d/payload.ts";
 import type { LiveMap } from "../../lib/map3d/live.ts";
 import { strings } from "./strings.ts";
 

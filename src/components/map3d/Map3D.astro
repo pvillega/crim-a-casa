@@ -11,7 +11,7 @@ import { formatRate } from "../../lib/format";
 import { loadMap, mapCredits } from "../../lib/map3d/maps";
 import { buildScene, fitView, FRAME, layoutLabels, scaleBar, type MapItem, type Tone, type TowerItem } from "../../lib/map3d/project";
 import { labelStyle, renderSvg } from "../../lib/map3d/svg";
-import { areaOrder, type Payload } from "../../lib/map3d/dom";
+import { areaOrder, type Payload } from "../../lib/map3d/payload";
 import SourcesLink from "../viz/SourcesLink.astro";
 import { strings } from "./strings";
 
@@ -152,7 +152,18 @@ const optId = (id: string) => `${uid}-o-${id}`;
     visibility: hidden;
   }
   /* Labels and area buttons are also created in the browser (dom.ts), so these rules are global. */
-  cc-map3d :global(.cc-label),
+  cc-map3d :global(.cc-label) {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    padding: 1px 7px;
+    border: 1px solid rgba(234, 240, 255, 0.55);
+    border-radius: var(--radius-pill);
+    background: rgba(7, 11, 20, 0.88);
+    font-size: 12px;
+    line-height: 16px;
+    white-space: nowrap;
+    pointer-events: none;
+  }
   cc-map3d :global(.cc-label::after) {
     content: "";
     position: absolute;

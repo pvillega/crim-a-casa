@@ -78,7 +78,7 @@ const tableRows = sides.flatMap(({ R, s, map }) => {
 const sources = [...new Set([d.a.observation.sourceId, d.b.observation.sourceId])];
 // The stage enlarges the smaller region past true scale when the two differ more than 3×; say so.
 const layout = A.map && B.map ? pairLayout(A.map, B.map) : null;
-const enlarged = layout?.enlarged ? { name: layout.enlarged.side === "home" ? names.a : names.b, factor: layout.enlarged.factor } : null;
+const enlarged = layout?.enlarged ? { name: layout.enlarged.side === "home" ? names.a : names.b, n: formatNumber(lang, layout.enlarged.factor, 1) } : null;
 const caption = t.mapsSummary(line, names.a, names.b, !enlarged, !outline);
 ---
 
@@ -102,20 +102,23 @@ const caption = t.mapsSummary(line, names.a, names.b, !enlarged, !outline);
     <Verdict duel={d} lang={lang} as="h1" />
 
     <Figure
-      title={t.mapsTitle(m.name[lang], enlarged && { name: enlarged.name, n: formatNumber(lang, enlarged.factor, 1) })}
+      title={t.mapsTitle(m.name[lang], enlarged)}
       summary={caption}
       sources={sources}
       caveats={d.caveats}
       share={{ url, text: share.text, image: share.image }}
       lang={lang}
+      captionHidden
     >
-      <CompareMap duel={d} lang={lang} caption={caption}>
-        <ComparePicker slot="picker" lang={lang} region={home} vs={twin} measure={measure} inline />
-      </CompareMap>
-      <CompareStats duel={d} lang={lang} />
+      {/* From 1024 px the stage and its figures sit side by side, so both are on one screen. */}
+      <div class="dl-split">
+        <CompareMap duel={d} lang={lang} caption={caption} note={enlarged && t.enlarged(enlarged.name, enlarged.n)}>
+          <ComparePicker slot="picker" lang={lang} region={home} vs={twin} measure={measure} inline />
+        </CompareMap>
+        <CompareStats duel={d} lang={lang} />
+      </div>
       <Fragment slot="notes">
-        <p>{t.pillarsHelp}</p>
-        {enlarged && <p>{t.enlarged(enlarged.name, formatNumber(lang, enlarged.factor, 1))}</p>}
+        <p>{enlarged ? t.enlargedHelp(enlarged.name, enlarged.n) : t.pillarsHelp}</p>
         {outline && <p>{t.noPillars}</p>}
         {outline && d.caveats.length === 0 && <p>{t.notGraded}</p>}
       </Fragment>
@@ -230,6 +233,23 @@ const caption = t.mapsSummary(line, names.a, names.b, !enlarged, !outline);
     margin: 0;
     color: var(--dim);
     font-size: var(--fs-1);
+  }
+  /* The CSV links are 44 px tall targets without changing the line. */
+  .dl-tnote a {
+    display: inline-block;
+    padding-block: 14px;
+    margin-block: -14px;
+  }
+  .dl-split {
+    display: grid;
+    gap: 12px;
+  }
+  @media (min-width: 1024px) {
+    .dl-split {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 24px;
+      align-items: start;
+    }
   }
   .dl-duel .table th,
   .dl-duel .table td {
