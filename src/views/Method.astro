@@ -4,6 +4,7 @@
 // record id as its anchor (/en/method/#es-mir-balance), which source lines and caveat lines on other pages link to.
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
+import mapCredits from "../data/geo/attribution.json";
 import GradeBadge from "../components/viz/GradeBadge.astro";
 import type { Locale } from "../i18n";
 import { bases, counted, grades, groups as groupNames, separation, stages } from "../i18n/common";
@@ -30,8 +31,16 @@ const [sources, caveats, regions, observations, factors, measures, grading] = aw
 ]);
 
 // Anchors are record ids; the page's own section ids must not collide with them.
-const anchors = ["sources", "method", "who", "caveats", "downloads", ...sourceGroups.map((g) => `group-${g}`)];
-for (const id of [...sources, ...caveats].map((e) => e.id)) {
+const anchors = ["sources", "method", "who", "maps", "caveats", "downloads", ...sourceGroups.map((g) => `group-${g}`)];
+// Map credits are anchored as map-<source>, so they cannot collide with data source ids.
+const mapSources = Object.entries(mapCredits.sources).map(([key, src]) => ({
+  id: `map-${key}`,
+  ...src,
+  maps: Object.entries(mapCredits.maps as Record<string, string[]>)
+    .filter(([, keys]) => keys.includes(key))
+    .map(([mapId]) => mapId),
+}));
+for (const id of [...sources, ...caveats, ...mapSources].map((e) => e.id)) {
   if (anchors.includes(id)) throw new Error(`Sources and method page: anchor "${id}" is used twice`);
   anchors.push(id);
 }
@@ -163,7 +172,7 @@ const gradesList: Grade[] = ["A", "B", "C"];
     <h1>{t.title}</h1>
     <p class="lead">{t.lead(sources.length)}</p>
     <nav class="chips" aria-label={t.title}>
-      {(["sources", "method", "who", "caveats", "downloads"] as const).map((k) => <a class="chip" href={`#${k}`}>{t.toc[k]}</a>)}
+      {(["sources", "method", "who", "maps", "caveats", "downloads"] as const).map((k) => <a class="chip" href={`#${k}`}>{t.toc[k]}</a>)}
     </nav>
 
     <section id="sources" aria-labelledby="sources-h">
@@ -367,6 +376,35 @@ const gradesList: Grade[] = ["A", "B", "C"];
           ))
         }
       </ul>
+    </section>
+
+    <section id="maps" aria-labelledby="maps-h">
+      <h2 id="maps-h">{t.maps.title}</h2>
+      <p class="dim">{t.maps.lead}</p>
+      {
+        mapSources.map((m) => (
+          <div class="entry" id={m.id}>
+            <p>
+              <b>{m.publisher}</b>
+            </p>
+            {m.attribution !== m.publisher && <p class="dim">{m.attribution}</p>}
+            <p class="dim">
+              {t.maps.drawn}: {m.maps.map((id) => regionById.get(id)?.name[lang] ?? id).join(", ")}
+            </p>
+            <p class="meta">
+              <span>
+                {t.maps.licence}:{" "}
+                <a href={m.licenceUrl} rel="noopener" target="_blank">
+                  {m.licence}
+                </a>
+              </span>
+              <a href={m.url} rel="noopener" target="_blank">
+                {t.open}
+              </a>
+            </p>
+          </div>
+        ))
+      }
     </section>
 
     <section id="caveats" aria-labelledby="caveats-h">

@@ -38,7 +38,7 @@ export const method = {
     description: "Totes les fonts de crimacasa amb l'editor, la llicència i l'enllaç, com es calculen les taxes i quan dues xifres es poden comparar.",
     lead: (n: number) =>
       `Totes les xifres d'aquest web surten d'una font oficial i pública. Aquesta pàgina les llista totes (${n}), explica com es calculen les taxes i diu quan dues xifres es poden comparar amb justícia.`,
-    toc: { sources: "Fonts", method: "Mètode", who: "Qui es compta", caveats: "Advertiments", downloads: "Descàrregues" },
+    toc: { sources: "Fonts", method: "Mètode", who: "Qui es compta", maps: "Mapes", caveats: "Advertiments", downloads: "Descàrregues" },
     groups: { es: "Catalunya i Espanya", gb: "Londres i el Regne Unit", us: "Nova York i els EUA", ch: "Suïssa", eu: "Resta d'Europa" },
     usedFor: "S'hi utilitza per a",
     population: "Població",
@@ -103,6 +103,12 @@ export const method = {
       peopleTitle: "Persones, no delictes",
       people: "La majoria dels delictes registrats no tenen cap sospitós identificat. La divisió descriu les persones detingudes, condemnades o empresonades, no qui va cometre tots els delictes. Tampoc no s'ajusta per edat ni per sexe.",
     },
+    maps: {
+      title: "Crèdits dels mapes",
+      lead: "Els límits dels mapes surten d'aquestes fonts, simplificats per dibuixar-los. Els mapes no fan servir cap servei extern.",
+      drawn: "Mapes",
+      licence: "Llicència",
+    },
     dl: {
       observations: "Totes les xifres de criminalitat registrada, de totes les regions",
       factors: "Qui: detencions, condemnes i presó per grups, amb les poblacions de referència",
@@ -116,7 +122,7 @@ export const method = {
     description: "Todas las fuentes de crimacasa con el editor, la licencia y el enlace, cómo se calculan las tasas y cuándo dos cifras se pueden comparar.",
     lead: (n: number) =>
       `Todas las cifras de esta web salen de una fuente oficial y pública. Esta página las lista todas (${n}), explica cómo se calculan las tasas y dice cuándo dos cifras se pueden comparar con justicia.`,
-    toc: { sources: "Fuentes", method: "Método", who: "Quién se cuenta", caveats: "Advertencias", downloads: "Descargas" },
+    toc: { sources: "Fuentes", method: "Método", who: "Quién se cuenta", maps: "Mapas", caveats: "Advertencias", downloads: "Descargas" },
     groups: { es: "Cataluña y España", gb: "Londres y el Reino Unido", us: "Nueva York y EE. UU.", ch: "Suiza", eu: "Resto de Europa" },
     usedFor: "Se usa para",
     population: "Población",
@@ -180,6 +186,12 @@ export const method = {
       peopleTitle: "Personas, no delitos",
       people: "La mayoría de los delitos registrados no tienen ningún sospechoso identificado. La división describe a las personas detenidas, condenadas o encarceladas, no quién cometió todos los delitos. Tampoco se ajusta por edad ni por sexo.",
     },
+    maps: {
+      title: "Créditos de los mapas",
+      lead: "Los límites de los mapas salen de estas fuentes, simplificados para dibujarlos. Los mapas no usan ningún servicio externo.",
+      drawn: "Mapas",
+      licence: "Licencia",
+    },
     dl: {
       observations: "Todas las cifras de criminalidad registrada, de todas las regiones",
       factors: "Quién: detenciones, condenas y prisión por grupos, con las poblaciones de referencia",
@@ -193,7 +205,7 @@ export const method = {
     description: "Every crimacasa source with its publisher, licence and link, how rates are worked out, and when two numbers can be compared.",
     lead: (n: number) =>
       `Every number on this site comes from an official, public source. This page lists all ${n} of them, explains how rates are worked out, and says when two numbers can fairly be compared.`,
-    toc: { sources: "Sources", method: "Method", who: "Who is counted", caveats: "Caveats", downloads: "Downloads" },
+    toc: { sources: "Sources", method: "Method", who: "Who is counted", maps: "Maps", caveats: "Caveats", downloads: "Downloads" },
     groups: { es: "Catalonia and Spain", gb: "London and the UK", us: "New York and the USA", ch: "Switzerland", eu: "Rest of Europe" },
     usedFor: "Used for",
     population: "Population",
@@ -256,6 +268,12 @@ export const method = {
       countedLead: "A tag above the bars says what is counted:",
       peopleTitle: "People, not crimes",
       people: "Most recorded offences have no identified suspect. The split describes the people arrested, convicted or imprisoned, not who committed all the crimes. Nothing is adjusted for age or sex.",
+    },
+    maps: {
+      title: "Map credits",
+      lead: "Map boundaries come from these sources, simplified for drawing. The maps use no outside service.",
+      drawn: "Maps",
+      licence: "Licence",
     },
     dl: {
       observations: "Every recorded-crime figure, for every region",
