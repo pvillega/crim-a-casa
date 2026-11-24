@@ -1,0 +1,499 @@
+---
+// The Sources and method page, one per language. Generated from the same source, caveat, observation, factor
+// and grade records that feed the charts, so it cannot drift from them. Every source and caveat entry has the
+// record id as its anchor (/en/method/#es-mir-balance), which source lines and caveat lines on other pages link to.
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import GradeBadge from "../components/viz/GradeBadge.astro";
+import type { Locale } from "../i18n";
+import { grades, stages } from "../i18n/common";
+import { csvHref, groupOf, method, sourceGroups } from "../i18n/method";
+import { MIN_EVENTS, SAME_BAND } from "../lib/compare";
+import { formatNumber, formatRate, formatShare } from "../lib/format";
+import type { Grade } from "../lib/types";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = method[lang];
+
+const [sources, caveats, regions, observations, factors, measures, grading] = await Promise.all([
+  getCollection("sources"),
+  getCollection("caveats"),
+  getCollection("regions"),
+  getCollection("observations"),
+  getCollection("factors"),
+  getCollection("measures"),
+  getCollection("comparability"),
+]);
+
+// Anchors are record ids; the page's own section ids must not collide with them.
+const anchors = ["sources", "method", "caveats", "downloads", ...sourceGroups.map((g) => `group-${g}`)];
+for (const id of [...sources, ...caveats].map((e) => e.id)) {
+  if (anchors.includes(id)) throw new Error(`Sources and method page: anchor "${id}" is used twice`);
+  anchors.push(id);
+}
+
+const regionById = new Map(regions.map((r) => [r.id, r.data]));
+const measureById = new Map(measures.map((m) => [m.id, m.data]));
+const sortedMeasures = [...measures].sort((a, b) => a.data.order - b.data.order);
+
+// What the site uses each source for, read from the records that cite it.
+interface Use {
+  regions: Set<string>;
+  measures: Set<string>;
+  years: Set<number>;
+}
+const uses = new Map<string, Use>(sources.map((s) => [s.id, { regions: new Set(), measures: new Set(), years: new Set() }]));
+const use = (sourceId: string, regionId: string, year: number, measure?: string) => {
+  const u = uses.get(sourceId);
+  if (!u) throw new Error(`Sources and method page: ${regionId} cites unknown source "${sourceId}"`);
+  u.regions.add(regionId);
+  u.years.add(year);
+  if (measure) u.measures.add(measure);
+};
+for (const r of regions) for (const p of r.data.population) use(p.sourceId, r.id, p.year);
+for (const o of observations) for (const x of o.data) use(x.sourceId, o.id, x.period.year, x.measure);
+for (const f of factors)
+  for (const x of f.data) {
+    use(x.sourceId, f.id, x.year);
+    for (const d of x.denominators) use(d.sourceId, f.id, d.year);
+  }
+
+const shownRegions = 5;
+const usage = (id: string) => {
+  const u = uses.get(id)!;
+  if (u.regions.size === 0) return null;
+  // Home regions and twins first, then the largest; parts (districts, boroughs) are counted, not named.
+  const list = [...u.regions]
+    .map((r) => regionById.get(r)!)
+    .sort((a, b) => Number(a.role === "part") - Number(b.role === "part") || b.population.at(-1)!.value - a.population.at(-1)!.value);
+  const named = list.filter((r) => r.role !== "part").slice(0, shownRegions);
+  const rest = list.length - named.length;
+  const years = [...u.years].sort();
+  const span = years[0] === years.at(-1) ? `${years[0]}` : `${years[0]}–${years.at(-1)}`;
+  return [
+    named.length ? named.map((r) => r.name[lang]).join(", ") + (rest > 0 ? ` ${t.more(rest)}` : "") : t.areas(rest),
+    u.measures.size ? t.measures(u.measures.size) : null,
+    span,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+};
+const stageLabel = (s: (typeof sources)[number]["data"]["stage"]) => (s === "population" ? t.population : stages[lang][s]);
+
+// Where a country records nothing (a factor without a numerator), its caveats say so under the country's sources.
+const gaps = new Map<string, Set<string>>();
+for (const f of factors)
+  for (const x of f.data)
+    if (x.numerator === null) for (const c of x.caveats) gaps.set(c, (gaps.get(c) ?? new Set()).add(groupOf(f.id)));
+const caveatById = new Map(caveats.map((c) => [c.id, c.data]));
+
+const groups = sourceGroups
+  .map((g) => ({
+    id: g,
+    sources: sources.filter((s) => groupOf(s.id) === g),
+    gaps: [...gaps].filter(([, gs]) => gs.has(g)).map(([id]) => ({ id, ...caveatById.get(id)! })),
+  }))
+  .filter((g) => g.sources.length > 0);
+
+// Worked example: Catalonia's latest homicide figure, or the first figure with a population if it is missing.
+const allObs = observations.flatMap((o) => o.data.map((x) => ({ region: o.id, ...x })));
+const example =
+  allObs.filter((x) => x.region === "es-catalonia" && x.measure === "hom" && x.period.kind === "calendar" && x.population).sort((a, b) => b.period.year - a.period.year)[0] ??
+  allObs.find((x) => x.population);
+const exampleMeasure = example && measureById.get(example.measure)!;
+const exampleSource = example && sources.find((s) => s.id === example.sourceId)!;
+
+// The grade table: one row per pair of source families, one column per measure, each family named by its
+// sources' publishers (recorded-crime sources first). Pairs whose families have no source record yet are left
+// out until the data thread adds one; a missing cell is C, as in compare.gradeFor.
+const familySources = new Map<string, { id: string; name: string }[]>();
+for (const s of [...sources].sort((a, b) => Number(b.data.stage === "recorded") - Number(a.data.stage === "recorded")))
+  if (!familySources.get(s.data.family)?.some((x) => x.name === s.data.publisher))
+    familySources.set(s.data.family, [...(familySources.get(s.data.family) ?? []), { id: s.id, name: s.data.publisher }]);
+const gradePairs = new Map<string, { families: string[]; cells: Map<string, { grade: Grade; caveats: string[] }> }>();
+for (const { data: g } of grading) {
+  if (!g.families.every((f) => familySources.has(f))) continue;
+  const families = [...new Set([...g.families].sort())];
+  const key = families.join("+");
+  if (!gradePairs.has(key)) gradePairs.set(key, { families, cells: new Map() });
+  gradePairs.get(key)!.cells.set(g.measure, { grade: g.grade, caveats: g.caveats });
+}
+const gradeRows = [...gradePairs.values()].sort((a, b) => a.families.length - b.families.length || a.families.join().localeCompare(b.families.join()));
+
+const severityOrder = { strong: 0, warn: 1, info: 2 };
+const sortedCaveats = [...caveats].sort((a, b) => severityOrder[a.data.severity] - severityOrder[b.data.severity] || a.id.localeCompare(b.id));
+// Home regions and twins; parts and context regions have files too, linked from their own figures.
+const regionsWithCsv = observations
+  .filter((o) => o.data.length > 0 && ["home", "twin"].includes(regionById.get(o.id)!.role))
+  .map((o) => ({ id: o.id, name: regionById.get(o.id)!.name[lang] }))
+  .sort((a, b) => a.name.localeCompare(b.name, lang));
+const per = (n: number) => formatNumber(lang, n);
+const gradesList: Grade[] = ["A", "B", "C"];
+---
+
+<Base lang={lang} page="method" title={t.title} description={t.description}>
+  <article class="method">
+    <h1>{t.title}</h1>
+    <p class="lead">{t.lead(sources.length)}</p>
+    <nav class="chips" aria-label={t.title}>
+      {(["sources", "method", "caveats", "downloads"] as const).map((k) => <a class="chip" href={`#${k}`}>{t.toc[k]}</a>)}
+    </nav>
+
+    <section id="sources" aria-labelledby="sources-h">
+      <h2 id="sources-h">{t.toc.sources}</h2>
+      <nav class="chips" aria-label={t.toc.sources}>
+        {groups.map((g) => <a class="chip" href={`#group-${g.id}`}>{t.groups[g.id]}</a>)}
+      </nav>
+      {
+        groups.map((g) => (
+          <section id={`group-${g.id}`} aria-labelledby={`group-${g.id}-h`} class="group">
+            <h3 id={`group-${g.id}-h`}>{t.groups[g.id]}</h3>
+            {g.sources.map((s) => {
+              const u = usage(s.id);
+              return (
+                <div class="entry" id={s.id}>
+                  <p>
+                    <b>{s.data.publisher}</b> · {s.data.title}
+                  </p>
+                  <p class="dim">
+                    <span class="stage">{stageLabel(s.data.stage)}</span> {u ? `${t.usedFor}: ${u}` : t.noUse}
+                  </p>
+                  <p class="meta">
+                    <span>{s.data.licence}</span>
+                    <span>
+                      {t.credit}: {s.data.attribution}
+                    </span>
+                    <a href={s.data.url} rel="noopener" target="_blank">
+                      {t.open}
+                    </a>
+                  </p>
+                </div>
+              );
+            })}
+            {g.gaps.map((c) => (
+              <p class="gap">
+                <a href={`#${c.id}`}>{c.short[lang]}</a>
+              </p>
+            ))}
+          </section>
+        ))
+      }
+    </section>
+
+    <section id="method" aria-labelledby="method-h">
+      <h2 id="method-h">{t.toc.method}</h2>
+      <h3>{t.rateTitle}</h3>
+      <p class="calc num">{t.rateFormula(per(100000))}</p>
+      {
+        example && exampleMeasure && exampleSource && (
+          <p class="dim">
+            {regionById.get(example.region)!.name[lang]}, {exampleMeasure.name[lang].toLowerCase()}, {example.period.year}:{" "}
+            <span class="num">
+              {per(example.count)} ÷ {per(example.population!)} × {per(exampleMeasure.per)} = {formatRate(lang, (example.count / example.population!) * exampleMeasure.per)}
+            </span>{" "}
+            {exampleMeasure.unitLabel[lang]} (<a href={`#${exampleSource.id}`}>{exampleSource.data.publisher}, {exampleSource.data.title}</a>). {t.rateExample}
+          </p>
+        )
+      }
+
+      <h3>{t.gradesTitle}</h3>
+      <div class="grades">
+        {
+          gradesList.map((g) => (
+            <div class="grade-row">
+              <div>
+                <GradeBadge grade={g} lang={lang} />
+              </div>
+              <div>
+                <p>{t.grades[g].what}</p>
+                <p class="dim">{t.grades[g].verdict}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+      <details class="table">
+        <summary>{t.tableSummary}</summary>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{t.tableSources}</th>
+                {sortedMeasures.map((m) => <th scope="col" class="g">{m.data.name[lang]}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {
+                gradeRows.map((r) => (
+                  <tr>
+                    <th scope="row">
+                      {r.families.map((f, i) => (
+                        <>
+                          {i > 0 && " · "}
+                          {familySources.get(f)!.map((s, j) => (
+                            <>
+                              {j > 0 && ", "}
+                              <a href={`#${s.id}`}>{s.name}</a>
+                            </>
+                          ))}
+                        </>
+                      ))}
+                    </th>
+                    {sortedMeasures.map((m) => {
+                      const c = r.cells.get(m.id) ?? { grade: "C" as Grade, caveats: [] };
+                      return (
+                        <td class="g" data-g={c.grade} title={grades[lang][c.grade].meaning}>
+                          {c.caveats.length ? <a href={`#${c.caveats[0]}`}>{c.grade}</a> : c.grade}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="dim">{t.tableMissing}</p>
+      </details>
+
+      <h3>{t.rulesTitle}</h3>
+      <ul class="rules">
+        {t.rules(MIN_EVENTS, formatShare(lang, SAME_BAND, 0)).map((r) => <li>{r}</li>)}
+      </ul>
+    </section>
+
+    <section id="caveats" aria-labelledby="caveats-h">
+      <h2 id="caveats-h">{t.toc.caveats}</h2>
+      <p class="dim">{t.caveatsLead}</p>
+      {
+        sortedCaveats.map((c) => (
+          <div class="entry" id={c.id}>
+            <p>
+              <span class="sev" data-s={c.data.severity}>
+                {t.severity[c.data.severity]}
+              </span>{" "}
+              <b>{c.data.short[lang]}</b>
+            </p>
+            <p class="dim">{c.data.long[lang]}</p>
+            {c.data.link && (
+              <p class="meta">
+                <a href={c.data.link} rel="noopener" target="_blank">
+                  {t.publisherNote}
+                </a>
+              </p>
+            )}
+          </div>
+        ))
+      }
+    </section>
+
+    <section id="downloads" aria-labelledby="downloads-h">
+      <h2 id="downloads-h">{t.toc.downloads}</h2>
+      <p class="dim">{t.downloadsLead}</p>
+      <ul class="downloads">
+        {
+          (["observations", "factors", "sources", "caveats"] as const).map((k) => (
+            <li>
+              <a href={`/data/${k}.csv`} download>
+                {t.dl[k]}
+              </a>{" "}
+              <span class="dim">CSV</span>
+            </li>
+          ))
+        }
+      </ul>
+      <details class="table">
+        <summary>{t.dl.byRegion}</summary>
+        <ul class="by-region">
+          {
+            regionsWithCsv.map((r) => (
+              <li>
+                <a href={csvHref(r.id)} download>
+                  {r.name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </details>
+    </section>
+  </article>
+</Base>
+
+<style is:global>
+  /* Global but prefixed: saves the scoping attribute on every element of this long page. */
+  .method {
+    display: grid;
+    gap: 12px;
+  }
+  .method h1,
+  .method h2,
+  .method h3,
+  .method p {
+    margin: 0;
+  }
+  .method h2 {
+    margin-top: 28px;
+  }
+  .method h3 {
+    margin-top: 18px;
+  }
+  .method section {
+    display: grid;
+    gap: 8px;
+    scroll-margin-top: 16px;
+  }
+  .method .lead {
+    color: var(--dim);
+    max-width: 64ch;
+  }
+  .method .dim {
+    font-size: var(--fs-2);
+  }
+  .method .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .method .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    padding: 0 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    color: var(--text);
+    text-decoration: none;
+    font-size: var(--fs-2);
+  }
+  .method .chip:hover {
+    background: var(--panel);
+  }
+  .method .group {
+    gap: 0;
+  }
+  .method .group h3 {
+    margin-bottom: 6px;
+  }
+  .method .entry {
+    display: grid;
+    gap: 2px;
+    padding: 10px 8px;
+    margin: 0 -8px;
+    border-top: 1px solid var(--line);
+    border-radius: 2px;
+    scroll-margin-top: 16px;
+  }
+  .method .entry:target {
+    background: var(--panel);
+    box-shadow: inset 2px 0 0 var(--twin);
+    border-radius: var(--radius);
+  }
+  .method .entry b {
+    font-weight: 600;
+  }
+  .method .stage {
+    display: inline-block;
+    padding: 0 8px;
+    margin-inline-end: 4px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-1);
+    color: var(--text);
+  }
+  .method .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+    color: var(--dim);
+    font-size: var(--fs-1);
+  }
+  .method .gap {
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+    font-size: var(--fs-2);
+  }
+  .method .calc {
+    font-size: var(--fs-3);
+    font-weight: 600;
+  }
+  .method .grades {
+    display: grid;
+  }
+  .method .grade-row {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 4px 12px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+    align-items: start;
+  }
+  .method .rules {
+    margin: 0;
+    padding-inline-start: 20px;
+    color: var(--dim);
+    font-size: var(--fs-2);
+    display: grid;
+    gap: 4px;
+  }
+  .method details.table summary {
+    cursor: pointer;
+    color: var(--twin);
+    min-height: var(--target);
+    display: flex;
+    align-items: center;
+  }
+  .method .scroll {
+    overflow-x: auto;
+  }
+  .method table {
+    width: 100%;
+    font-size: var(--fs-1);
+  }
+  .method th[scope="row"] {
+    font-weight: 400;
+  }
+  .method .g {
+    text-align: center;
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+  .method td[data-g="C"] {
+    color: var(--dim);
+  }
+  .method .sev {
+    display: inline-block;
+    padding: 0 8px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--line-strong);
+    font-size: var(--fs-1);
+    color: var(--text);
+  }
+  .method .sev[data-s="strong"] {
+    border-width: 2px;
+    font-weight: 600;
+  }
+  .method .sev[data-s="info"] {
+    border-style: dashed;
+    color: var(--dim);
+  }
+  .method .downloads,
+  .method .by-region {
+    margin: 0;
+    padding-inline-start: 20px;
+    display: grid;
+    gap: 6px;
+  }
+  .method .by-region {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+  @media (max-width: 480px) {
+    .method .grade-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
