@@ -1,0 +1,181 @@
+{
+  "note": "Boundaries for every map in src/data/geo, simplified and quantised with mapshaper by pipeline/geo/build.mjs. Each map names the sources whose attribution it needs.",
+  "fetched": "2026-11-24",
+  "sources": {
+    "icgc": {
+      "publisher": "Institut Cartogràfic i Geològic de Catalunya (ICGC)",
+      "title": "Divisions administratives v2.2 (provinces 1:250,000, municipal seats, municipality names)",
+      "url": "https://www.icgc.cat/en/Geoinformation-and-Maps/Data-and-products/Cartographic-geoinformation/Administrative-boundaries",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Map derived from Divisions administratives of the Institut Cartogràfic i Geològic de Catalunya (ICGC), used under a CC BY 4.0 licence"
+    },
+    "bcn": {
+      "publisher": "Ajuntament de Barcelona",
+      "title": "Districtes i barris de la ciutat de Barcelona (BarcelonaCiutat_Districtes)",
+      "url": "https://opendata-ajuntament.barcelona.cat/data/en/dataset/20170706-districtes-barris",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Ajuntament de Barcelona, Open Data BCN (CC BY 4.0), simplified"
+    },
+    "ons": {
+      "publisher": "Office for National Statistics",
+      "title": "Local Authority Districts (December 2024) Boundaries UK BGC",
+      "url": "https://geoportal.statistics.gov.uk/",
+      "licence": "Open Government Licence v3.0",
+      "licenceUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "attribution": "Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data © Crown copyright and database right 2024"
+    },
+    "nyc": {
+      "publisher": "NYC Department of City Planning, via NYC Open Data",
+      "title": "Borough Boundaries (gthc-hcne)",
+      "url": "https://data.cityofnewyork.us/d/gthc-hcne",
+      "licence": "NYC Open Data: no restrictions on use (NYC Administrative Code § 23-502(d))",
+      "licenceUrl": "https://opendata.cityofnewyork.us/overview/#termsofuse",
+      "attribution": "NYC Department of City Planning, Borough Boundaries, NYC Open Data, simplified"
+    },
+    "census": {
+      "publisher": "US Census Bureau",
+      "title": "2024 Cartographic Boundary Files, places 1:500,000 (Arizona, Pennsylvania, Texas)",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html",
+      "licence": "Public domain (work of the US federal government, 17 U.S.C. § 105)",
+      "licenceUrl": "https://www.census.gov/about/policies/open-gov/open-data.html",
+      "attribution": "US Census Bureau, Cartographic Boundary Files 2024"
+    },
+    "swisstopo": {
+      "publisher": "Federal Office of Topography swisstopo",
+      "title": "swissBOUNDARIES3D 2026-01 (cantons)",
+      "url": "https://www.swisstopo.admin.ch/en/landscape-model-swissboundaries3d",
+      "licence": "swisstopo free geodata (OGD): use, distribution and commercial use allowed with source reference",
+      "licenceUrl": "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices",
+      "attribution": "Federal Office of Topography swisstopo"
+    },
+    "naturalearth": {
+      "publisher": "Natural Earth",
+      "title": "Admin 0 countries and Admin 1 states and provinces, 1:10m, v5.1",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+      "licence": "Public domain",
+      "licenceUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "attribution": "Made with Natural Earth"
+    },
+    "osm": {
+      "publisher": "OpenStreetMap contributors",
+      "title": "Administrative boundary relations 109166 (Wien), 62428 (München), 435514 (Praha), 37244 (Budapest), 44881 (Città metropolitana di Milano)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "licence": "ODbL 1.0",
+      "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "shareAlike": "The OSM-derived maps (at-vienna, de-munich, cz-prague, hu-budapest, it-milan) are derived databases and are available under the ODbL 1.0."
+    }
+  },
+  "maps": {
+    "es-catalonia": [
+      "icgc"
+    ],
+    "es-barcelona-province": [
+      "icgc"
+    ],
+    "es-barcelona": [
+      "bcn"
+    ],
+    "gb-greater-london": [
+      "ons"
+    ],
+    "gb-outer-london": [
+      "ons"
+    ],
+    "gb-inner-london-west": [
+      "ons"
+    ],
+    "gb-outer-london-east-and-north-east": [
+      "ons"
+    ],
+    "gb-outer-london-west-and-north-west": [
+      "ons"
+    ],
+    "gb-outer-london-south": [
+      "ons"
+    ],
+    "gb-inner-london-east": [
+      "ons"
+    ],
+    "gb-birmingham": [
+      "ons"
+    ],
+    "us-new-york-city": [
+      "nyc"
+    ],
+    "us-manhattan": [
+      "nyc"
+    ],
+    "us-bronx": [
+      "nyc"
+    ],
+    "us-philadelphia": [
+      "census"
+    ],
+    "us-phoenix": [
+      "census"
+    ],
+    "us-san-antonio": [
+      "census"
+    ],
+    "ch-switzerland": [
+      "swisstopo"
+    ],
+    "ch-zurich": [
+      "swisstopo"
+    ],
+    "at-austria": [
+      "naturalearth"
+    ],
+    "se-sweden": [
+      "naturalearth"
+    ],
+    "cz-czechia": [
+      "naturalearth"
+    ],
+    "hu-hungary": [
+      "naturalearth"
+    ],
+    "pt-portugal": [
+      "naturalearth"
+    ],
+    "fr-auvergne-rhone-alpes": [
+      "naturalearth"
+    ],
+    "se-stockholm": [
+      "naturalearth"
+    ],
+    "at-vienna": [
+      "osm"
+    ],
+    "de-munich": [
+      "osm"
+    ],
+    "cz-prague": [
+      "osm"
+    ],
+    "hu-budapest": [
+      "osm"
+    ],
+    "it-milan": [
+      "osm"
+    ]
+  },
+  "notes": {
+    "pt-portugal": "Drawn as mainland Portugal; the Azores and Madeira are left out of the drawing, not out of the figures.",
+    "it-milan": "The Metropolitan City of Milan (NUTS 3 ITC4C), the unit of the Eurostat figures, not the comune.",
+    "se-stockholm": "Stockholm County (NUTS 3 SE110), the unit of the Eurostat figures; Natural Earth because the OpenStreetMap county boundary extends into the sea.",
+    "ch-zurich": "The canton of Zürich."
+  },
+  "notUsed": {
+    "eurostat-gisco": {
+      "publisher": "Eurostat GISCO",
+      "title": "NUTS, countries, LAU and communes boundaries",
+      "licence": "Non-commercial use only, © EuroGeographics for the administrative boundaries; commercial use needs a EuroGeographics licence",
+      "licenceUrl": "https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units",
+      "reason": "Checked 2026-11-24: the GISCO download terms grant use 'on condition that the data will not be used for commercial purposes'. Not used, so the site carries no non-commercial restriction."
+    }
+  }
+}
