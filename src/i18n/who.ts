@@ -1,0 +1,167 @@
+// Strings for the Who pages (WP12). Group, stage, basis, "counted" and separation labels are shared and come
+// from src/i18n/common.ts; split chart strings come from src/i18n/viz.ts. Wording follows the design:
+// "foreign nationals" (estrangers, extranjeros), never "immigrants" except for migration background.
+import type { Locale } from "../i18n.ts";
+import type { Basis } from "../lib/types.ts";
+
+type WhoStrings = {
+  title: (place: string) => string;
+  lede: string;
+  splitHeading: string;
+  stage: string;
+  variant: string;
+  offence: string;
+  allOffences: string;
+  figTitle: (stage: string, measure: string | null, place: string, year: number) => string;
+  /** "Foreign nationals are 53.2% of arrests for theft and 18.7% of residents." */
+  summary: (basis: Basis, share: string, stageOf: string, measure: string | null, residents: string | null) => string;
+  notSeparated: (share: string) => string;
+  swiss: (share: string) => string;
+  swissLink: string;
+  separated: (all: string, residents: string, nonResidents: string, place: string) => string;
+  offenceNote: (groups: string) => string;
+  splitLimits: string;
+  populationHeading: string;
+  populationIntro: string;
+  compareWith: string;
+  populationTitle: (stage: string, place: string, year: number) => string;
+  populationSummary: (share: string, stageOf: string, residents: string, basis: string) => string;
+  populationLimits: string;
+  ageHeading: string;
+  ratesIntro: (per: string) => string;
+  rateGroup: string;
+  rate: string;
+  rateRest: string;
+  adjusted: Record<"residents-only" | "age-sex", (share: string, residents: string) => string>;
+  noAdjust: (place: string) => string;
+  noSplit: (place: string, other: string) => string;
+  noSplitAnywhere: (place: string) => string;
+  otherWho: (place: string) => string;
+  shareHeading: string;
+  shareText: (place: string) => string;
+};
+
+const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+
+export const who: Record<Locale, WhoStrings> = {
+  ca: {
+    title: (place) => `Qui es compta: ${place}`,
+    lede: "Nacionals, estrangers residents i estrangers que no hi viuen, entre les persones detingudes, condemnades o empresonades, cada grup al costat de la seva proporció de residents.",
+    splitHeading: "Locals i estrangers",
+    stage: "Fase",
+    variant: "Base",
+    offence: "Delicte",
+    allOffences: "Tots",
+    figTitle: (stage, measure, place, year) => `${stage}${measure ? ` per ${lower(measure)}` : ""} · ${place}, ${year}`,
+    summary: (basis, share, stageOf, measure, residents) =>
+      `${{ nationality: "Els estrangers són", residence: "Els estrangers són", birth: "Les persones nascudes a l'estranger són", background: "Les persones d'origen migratori són" }[basis]} el ${share} ${stageOf}${measure ? ` per ${lower(measure)}` : ""}${residents ? ` i el ${residents} dels residents` : ""}.`,
+    notSeparated: (share) => `La font només registra la nacionalitat, així que aquest ${share} barreja residents, turistes i persones no empadronades.`,
+    swiss: (share) => `A Suïssa, on es compten per separat, el ${share} de totes les persones investigades no hi resideixen.`,
+    swissLink: "Qui es compta a Suïssa",
+    separated: (all, residents, nonResidents, place) =>
+      `Tots els estrangers junts són ${all} la seva proporció de residents. Els estrangers residents sols són ${residents}: el ${nonResidents} de totes les persones comptades no viuen a ${place}.`,
+    offenceNote: (groups) => `Per delicte, la font només publica ${groups}; el desglossament per origen és per al total de delictes.`,
+    splitLimits: "Què no pot dir aquesta divisió",
+    populationHeading: "Amb quina població es compara",
+    populationIntro: "La proporció en una fase queda fixa; trieu amb quina població resident es compara. Una etiqueta diu si els dos costats fan servir la mateixa definició.",
+    compareWith: "Compara amb residents per",
+    populationTitle: (stage, place, year) => `${stage} i residents · ${place}, ${year}`,
+    populationSummary: (share, stageOf, residents, basis) => `El ${share} ${stageOf}, davant el ${residents} dels residents (${lower(basis)}).`,
+    populationLimits: "Què no pot dir aquesta xifra",
+    ageHeading: "Edat i sexe",
+    ratesIntro: (per) => `L'oficina d'estadística publica taxes per cada ${per} residents de cada grup, que no depenen de la proporció de residents:`,
+    rateGroup: "Grup",
+    rate: "Taxa del grup",
+    rateRest: "Resta de residents",
+    adjusted: {
+      "residents-only": (share, residents) => `Només residents: ${share}, davant el ${residents} dels residents.`,
+      "age-sex": (share, residents) => `Ajustat per edat i sexe: ${share}, davant el ${residents} dels residents.`,
+    },
+    noAdjust: (place) => `Cap font de ${place} que fa servir aquesta pàgina publica xifres per edat i sexe, així que res del que hi ha aquí no està ajustat.`,
+    noSplit: (place, other) => `Cap font publica aquesta divisió per a ${place}. La regió més gran més propera que en té és ${other}.`,
+    noSplitAnywhere: (place) => `Encara no hi ha cap font que publiqui una divisió per nacionalitat per a ${place}.`,
+    otherWho: (place) => `Qui es compta: ${place}`,
+    shareHeading: "Comparteix",
+    shareText: (place) => `Qui es compta: locals i estrangers a ${place}.`,
+  },
+  es: {
+    title: (place) => `A quién se cuenta: ${place}`,
+    lede: "Nacionales, extranjeros residentes y extranjeros que no viven aquí, entre las personas detenidas, condenadas o en prisión, cada grupo junto a su proporción de residentes.",
+    splitHeading: "Locales y extranjeros",
+    stage: "Fase",
+    variant: "Base",
+    offence: "Delito",
+    allOffences: "Todos",
+    figTitle: (stage, measure, place, year) => `${stage}${measure ? ` por ${lower(measure)}` : ""} · ${place}, ${year}`,
+    summary: (basis, share, stageOf, measure, residents) =>
+      `${{ nationality: "Los extranjeros son", residence: "Los extranjeros son", birth: "Las personas nacidas en el extranjero son", background: "Las personas de origen migratorio son" }[basis]} el ${share} ${stageOf}${measure ? ` por ${lower(measure)}` : ""}${residents ? ` y el ${residents} de los residentes` : ""}.`,
+    notSeparated: (share) => `La fuente solo registra la nacionalidad, así que este ${share} mezcla residentes, turistas y personas no empadronadas.`,
+    swiss: (share) => `En Suiza, donde se cuentan por separado, el ${share} de todas las personas investigadas no residen allí.`,
+    swissLink: "A quién se cuenta en Suiza",
+    separated: (all, residents, nonResidents, place) =>
+      `Todos los extranjeros juntos son ${all} su proporción de residentes. Los extranjeros residentes solos son ${residents}: el ${nonResidents} de todas las personas contadas no viven en ${place}.`,
+    offenceNote: (groups) => `Por delito, la fuente solo publica ${groups}; el desglose por origen es para el total de delitos.`,
+    splitLimits: "Qué no puede decir esta división",
+    populationHeading: "Con qué población se compara",
+    populationIntro: "La proporción en una fase queda fija; elija con qué población residente se compara. Una etiqueta dice si los dos lados usan la misma definición.",
+    compareWith: "Comparar con residentes por",
+    populationTitle: (stage, place, year) => `${stage} y residentes · ${place}, ${year}`,
+    populationSummary: (share, stageOf, residents, basis) => `El ${share} ${stageOf}, frente al ${residents} de los residentes (${lower(basis)}).`,
+    populationLimits: "Qué no puede decir esta cifra",
+    ageHeading: "Edad y sexo",
+    ratesIntro: (per) => `La oficina de estadística publica tasas por cada ${per} residentes de cada grupo, que no dependen de la proporción de residentes:`,
+    rateGroup: "Grupo",
+    rate: "Tasa del grupo",
+    rateRest: "Resto de residentes",
+    adjusted: {
+      "residents-only": (share, residents) => `Solo residentes: ${share}, frente al ${residents} de los residentes.`,
+      "age-sex": (share, residents) => `Ajustado por edad y sexo: ${share}, frente al ${residents} de los residentes.`,
+    },
+    noAdjust: (place) => `Ninguna fuente de ${place} que usa esta página publica cifras por edad y sexo, así que nada de lo que hay aquí está ajustado.`,
+    noSplit: (place, other) => `Ninguna fuente publica esta división para ${place}. La región más grande más cercana que la tiene es ${other}.`,
+    noSplitAnywhere: (place) => `Todavía no hay ninguna fuente que publique una división por nacionalidad para ${place}.`,
+    otherWho: (place) => `A quién se cuenta: ${place}`,
+    shareHeading: "Compartir",
+    shareText: (place) => `A quién se cuenta: locales y extranjeros en ${place}.`,
+  },
+  en: {
+    title: (place) => `Who is counted: ${place}`,
+    lede: "Nationals, foreign residents and foreigners who do not live here, among people arrested, convicted or in prison, each beside its share of residents.",
+    splitHeading: "Locals and foreign nationals",
+    stage: "Stage",
+    variant: "Basis",
+    offence: "Offence",
+    allOffences: "All",
+    figTitle: (stage, measure, place, year) => `${stage}${measure ? ` for ${lower(measure)}` : ""} · ${place}, ${year}`,
+    summary: (basis, share, stageOf, measure, residents) =>
+      `${{ nationality: "Foreign nationals are", residence: "Foreign nationals are", birth: "People born abroad are", background: "People with a migration background are" }[basis]} ${share} ${stageOf}${measure ? ` for ${lower(measure)}` : ""}${residents ? ` and ${residents} of residents` : ""}.`,
+    notSeparated: (share) => `The source records nationality only, so this ${share} mixes residents, tourists and people not registered as residents.`,
+    swiss: (share) => `In Switzerland, where they are counted apart, ${share} of all accused do not live there.`,
+    swissLink: "Who is counted in Switzerland",
+    separated: (all, residents, nonResidents, place) =>
+      `All foreign nationals together are ${all} their share of residents. Foreign residents alone are ${residents}: ${nonResidents} of everyone counted do not live in ${place}.`,
+    offenceNote: (groups) => `By offence, the source publishes only ${groups}; the breakdown by origin is for all offences together.`,
+    splitLimits: "What this split cannot tell you",
+    populationHeading: "Which population it is compared with",
+    populationIntro: "The share at one stage stays fixed; choose which resident population it is compared with. A tag says whether both sides use the same definition.",
+    compareWith: "Compare with residents by",
+    populationTitle: (stage, place, year) => `${stage} and residents · ${place}, ${year}`,
+    populationSummary: (share, stageOf, residents, basis) => `${share} ${stageOf}, against ${residents} of residents (${lower(basis)}).`,
+    populationLimits: "What this number cannot tell you",
+    ageHeading: "Age and sex",
+    ratesIntro: (per) => `The statistics office publishes rates per ${per} residents of each group, which do not depend on the share of residents:`,
+    rateGroup: "Group",
+    rate: "Group rate",
+    rateRest: "Other residents",
+    adjusted: {
+      "residents-only": (share, residents) => `Residents only: ${share}, against ${residents} of residents.`,
+      "age-sex": (share, residents) => `Adjusted for age and sex: ${share}, against ${residents} of residents.`,
+    },
+    noAdjust: (place) => `No source this page uses for ${place} publishes figures by age and sex, so nothing here is adjusted.`,
+    noSplit: (place, other) => `No source publishes this split for ${place}. The nearest larger region that has one is ${other}.`,
+    noSplitAnywhere: (place) => `No source publishes a split by nationality for ${place} yet.`,
+    otherWho: (place) => `Who is counted: ${place}`,
+    shareHeading: "Share",
+    shareText: (place) => `Who is counted: locals and foreign nationals in ${place}.`,
+  },
+};

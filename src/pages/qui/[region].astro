@@ -1,0 +1,9 @@
+---
+import Who from "../../views/Who.astro";
+import { whoPaths } from "../../components/who/paths";
+
+export const getStaticPaths = () => whoPaths("ca");
+const { id } = Astro.props;
+---
+
+<Who lang="ca" id={id} />

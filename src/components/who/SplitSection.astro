@@ -1,0 +1,377 @@
+---
+// The Who page's opening section: the split of nationals and foreign nationals at one justice stage, with stage,
+// basis and offence chips. Every split is rendered at build time as its own panel; the chips only show one.
+// The page reads #<measure-slug> and opens on that offence; pressing a chip writes the fragment back, so the
+// state can be shared, and the flag links carry it into the other languages. Without JavaScript the opening
+// split shows and the chips stay hidden.
+import { path, type Locale } from "../../i18n";
+import { bases, counted, groupLabel, stages as stageNames } from "../../i18n/common";
+import { stageOf } from "../../i18n/share";
+import { viz } from "../../i18n/viz";
+import { who } from "../../i18n/who";
+import { formatRatio, formatShare } from "../../lib/format";
+import type { Caveat, Measure, MeasureId } from "../../lib/types";
+import Figure from "../viz/Figure.astro";
+import SplitBars from "../viz/SplitBars.astro";
+import { splitComparison } from "../viz/logic";
+import { limitCaveats, splitForMeasure, type WhoPlan } from "./logic";
+
+interface Props {
+  plan: WhoPlan;
+  lang: Locale;
+  place: string;
+  measures: (Measure & { id: MeasureId })[];
+  caveats: Map<string, Caveat>;
+  /** Share of all accused in Switzerland who are not residents, and its Who page; shown beside unseparated splits. */
+  swiss: { share: number; href: string } | null;
+}
+
+const { plan, lang, place, measures, caveats, swiss } = Astro.props;
+const t = who[lang];
+const method = path("method", lang);
+const pct = (v: number) => formatShare(lang, v);
+const measureById = new Map(measures.map((m) => [m.id, m]));
+const list = new Intl.ListFormat(lang, { type: "conjunction" });
+
+const variantLabel = (stage: string, basis: string, unit: string) => {
+  const vs = plan.stages.find((s) => s.stage === stage)!.variants;
+  const basisDiffers = new Set(vs.map((v) => v.basis)).size > 1;
+  const unitDiffers = new Set(vs.map((v) => v.unit)).size > 1;
+  const parts = [
+    basisDiffers ? bases[lang][basis as keyof (typeof bases)["en"]] : null,
+    unitDiffers || !basisDiffers ? counted[lang][unit as keyof (typeof counted)["en"]] : null,
+  ];
+  return parts.filter(Boolean).join(" · ");
+};
+
+const panels = plan.splits.map((sp) => {
+  const m = splitComparison(sp.factors);
+  if (!m.recorded) throw new Error(`Who: split ${sp.key} has no numerator`);
+  const measureName = sp.measure ? measureById.get(sp.measure)!.name[lang] : null;
+  const local = m.local;
+  const summary = local
+    ? t.summary(sp.basis, pct(1 - local.share), stageOf[lang][sp.stage], measureName, local.resident !== null ? pct(1 - local.resident) : null)
+    : `${stageNames[lang][sp.stage]}, ${sp.year}.`;
+
+  let insight: { text: string; link?: { href: string; label: string } } | null = null;
+  if (local && m.separation === "not-separated") {
+    insight = { text: t.notSeparated(pct(1 - local.share)) };
+    if (swiss) insight = { text: `${insight.text} ${t.swiss(pct(swiss.share))}`, link: { href: swiss.href, label: t.swissLink } };
+  } else if (local && local.resident !== null && m.separation === "separated") {
+    const fr = m.rows.find((r) => r.group === "foreign-residents");
+    const nr = m.rows.find((r) => r.group === "non-residents");
+    if (fr?.ratio && nr) {
+      insight = {
+        text: t.separated(formatRatio(lang, (1 - local.share) / (1 - local.resident)), formatRatio(lang, fr.ratio), pct(nr.share), place),
+      };
+    }
+  }
+
+  // By offence, a source may publish fewer groups than for all offences (Spain: nationals and foreign only).
+  let offenceNote: string | null = null;
+  if (sp.measure) {
+    const all = plan.splits.find((s) => s.key === `${sp.stage}|${sp.variant}|`)!;
+    if (all.factors.length > sp.factors.length) {
+      offenceNote = t.offenceNote(list.format(m.rows.map((r) => groupLabel(lang, r.group).toLowerCase())));
+    }
+  }
+
+  // The continent with most cases starts open, so one tap on the page is not needed to see countries.
+  const withKids = m.rows.flatMap((r) => r.children).filter((c) => c.children.length);
+  const open = withKids.sort((a, b) => b.count - a.count)[0]?.group;
+
+  const limits = limitCaveats(
+    m.caveats.map((id) => {
+      const c = caveats.get(id);
+      if (!c) throw new Error(`Who: unknown caveat "${id}"`);
+      return { id, ...c };
+    }),
+  );
+  return {
+    sp,
+    m,
+    title: t.figTitle(stageNames[lang][sp.stage], measureName, place, sp.year),
+    summary,
+    insight,
+    offenceNote,
+    open,
+    limits,
+  };
+});
+
+// Fragment slug → panel to open, and every measure's slug in every language for the flag links.
+const fragments: Record<string, string> = {};
+const slugs: Record<string, Record<Locale, string>> = {};
+for (const m of measures) {
+  slugs[m.id] = m.slug;
+  const sp = splitForMeasure(plan, m.id);
+  if (sp) fragments[m.slug[lang]] = sp.key;
+}
+const stagesJson = plan.stages.map((s) => ({ stage: s.stage, variants: s.variants.map((v) => ({ variant: v.variant, measures: v.measures })) }));
+const pressed = (on: boolean) => (on ? "true" : "false");
+const [iStage, iBasis, iUnit] = plan.initial.key.split("|");
+const iVariant = `${iBasis}|${iUnit}`;
+---
+
+<cc-who-split
+  data-initial={plan.initial.key}
+  data-lang={lang}
+  data-fragments={JSON.stringify(fragments)}
+  data-slugs={JSON.stringify(slugs)}
+  data-stages={JSON.stringify(stagesJson)}
+>
+  <div class="controls" hidden>
+    {
+      plan.stages.length > 1 && (
+        <div class="row" role="group" aria-label={t.stage}>
+          <span class="kicker" aria-hidden="true">{t.stage}</span>
+          {plan.stages.map((s) => (
+            <button type="button" class="pill" data-stage={s.stage} aria-pressed={pressed(s.stage === iStage)}>
+              {stageNames[lang][s.stage]}
+            </button>
+          ))}
+        </div>
+      )
+    }
+    {
+      plan.stages
+        .filter((s) => s.variants.length > 1)
+        .map((s) => (
+          <div class="row" role="group" aria-label={t.variant} data-for-stage={s.stage} hidden={s.stage !== iStage}>
+            <span class="kicker" aria-hidden="true">{t.variant}</span>
+            {s.variants.map((v) => (
+              <button type="button" class="pill" data-variant={v.variant} aria-pressed={pressed(s.stage === iStage && v.variant === iVariant)}>
+                {variantLabel(s.stage, v.basis, v.unit)}
+              </button>
+            ))}
+          </div>
+        ))
+    }
+    {
+      plan.stages.flatMap((s) =>
+        s.variants
+          .filter((v) => v.measures.length > 0)
+          .map((v) => (
+            <div
+              class="row"
+              role="group"
+              aria-label={t.offence}
+              data-for-variant={`${s.stage}|${v.variant}`}
+              hidden={s.stage !== iStage || v.variant !== iVariant}
+            >
+              <span class="kicker" aria-hidden="true">{t.offence}</span>
+              <button type="button" class="pill" data-measure="" aria-pressed="true">{t.allOffences}</button>
+              {v.measures.map((id) => (
+                <button type="button" class="pill" data-measure={id} aria-pressed="false">
+                  {measureById.get(id)!.name[lang]}
+                </button>
+              ))}
+            </div>
+          )),
+      )
+    }
+  </div>
+
+  {
+    panels.map((p) => (
+      <div class="panel" data-key={p.sp.key} hidden={p.sp.key !== plan.initial.key}>
+        <Figure
+          title={p.title}
+          summary={p.summary}
+          sources={p.m.recorded ? p.m.sourceIds : []}
+          caveats={p.m.recorded ? p.m.caveats : []}
+          csvHref="/data/factors.csv"
+          lang={lang}
+          level={3}
+          stage={p.sp.stage}
+        >
+          <SplitBars factors={p.sp.factors} lang={lang} place={place} open={p.open} />
+          {p.offenceNote && <p class="note">{p.offenceNote}</p>}
+          {p.insight && (
+            <p class="insight">
+              {p.insight.text}{" "}
+              {p.insight.link ? <a href={p.insight.link.href}>{p.insight.link.label}</a> : <a href={`${method}#who`}>{viz[lang].method}</a>}
+            </p>
+          )}
+          <SplitBars slot="table" factors={p.sp.factors} lang={lang} variant="table" />
+        </Figure>
+        <section class="limits" aria-label={t.splitLimits}>
+          <h4 class="kicker">{t.splitLimits}</h4>
+          <ul>
+            {p.limits.map((c) => (
+              <li>
+                <a href={`${method}#${c.id}`}>{c.short[lang]}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    ))
+  }
+</cc-who-split>
+
+<script>
+  type Stages = { stage: string; variants: { variant: string; measures: string[] }[] }[];
+
+  class CcWhoSplit extends HTMLElement {
+    connectedCallback() {
+      if (this.dataset.ready !== undefined) return;
+      this.dataset.ready = "";
+      const lang = this.dataset.lang!;
+      const fragments: Record<string, string> = JSON.parse(this.dataset.fragments!);
+      const slugs: Record<string, Record<string, string>> = JSON.parse(this.dataset.slugs!);
+      const stages: Stages = JSON.parse(this.dataset.stages!);
+      const parse = (key: string) => {
+        const [stage, basis, unit, measure] = key.split("|");
+        return { stage, variant: `${basis}|${unit}`, measure };
+      };
+      let state = parse(this.dataset.initial!);
+      const variantsOf = (stage: string) => stages.find((s) => s.stage === stage)!.variants;
+      const measuresOf = (stage: string, variant: string) => variantsOf(stage).find((v) => v.variant === variant)?.measures ?? [];
+
+      const controls = this.querySelector<HTMLElement>(".controls")!;
+      controls.hidden = false;
+      const panels = [...this.querySelectorAll<HTMLElement>(".panel")];
+      const flags = [...document.querySelectorAll<HTMLAnchorElement>("a[hreflang]")];
+
+      const render = () => {
+        const key = `${state.stage}|${state.variant}|${state.measure}`;
+        for (const p of panels) p.hidden = p.dataset.key !== key;
+        for (const b of this.querySelectorAll<HTMLButtonElement>("[data-stage]")) b.setAttribute("aria-pressed", String(b.dataset.stage === state.stage));
+        for (const r of this.querySelectorAll<HTMLElement>("[data-for-stage]")) {
+          r.hidden = r.dataset.forStage !== state.stage;
+          for (const b of r.querySelectorAll<HTMLButtonElement>("[data-variant]")) b.setAttribute("aria-pressed", String(b.dataset.variant === state.variant));
+        }
+        for (const r of this.querySelectorAll<HTMLElement>("[data-for-variant]")) {
+          r.hidden = r.dataset.forVariant !== `${state.stage}|${state.variant}`;
+          for (const b of r.querySelectorAll<HTMLButtonElement>("[data-measure]")) b.setAttribute("aria-pressed", String(b.dataset.measure === state.measure));
+        }
+        // Flag links keep the offence: each language gets its own slug.
+        for (const a of flags) {
+          const base = a.href.split("#")[0];
+          const slug = state.measure ? slugs[state.measure]?.[a.hreflang] : "";
+          a.href = slug ? `${base}#${slug}` : base;
+        }
+      };
+      const writeFragment = () => {
+        const slug = state.measure ? slugs[state.measure][lang] : "";
+        const url = `${location.pathname}${location.search}${slug ? `#${slug}` : ""}`;
+        if (url !== `${location.pathname}${location.search}${location.hash}`) history.replaceState(history.state, "", url);
+      };
+      const readFragment = () => {
+        const slug = decodeURIComponent(location.hash.slice(1));
+        const key = fragments[slug];
+        if (key) state = parse(key);
+        else if (!slug) state = { ...state, measure: "" };
+        render();
+      };
+
+      this.addEventListener("click", (e) => {
+        const b = (e.target as Element).closest<HTMLButtonElement>("button");
+        if (!b || !this.contains(b)) return;
+        if (b.dataset.stage !== undefined) {
+          const variant = variantsOf(b.dataset.stage)[0].variant;
+          const measure = measuresOf(b.dataset.stage, variant).includes(state.measure) ? state.measure : "";
+          state = { stage: b.dataset.stage, variant, measure };
+        } else if (b.dataset.variant !== undefined) {
+          const measure = measuresOf(state.stage, b.dataset.variant).includes(state.measure) ? state.measure : "";
+          state = { ...state, variant: b.dataset.variant, measure };
+        } else if (b.dataset.measure !== undefined) {
+          state = { ...state, measure: b.dataset.measure };
+        } else return;
+        render();
+        writeFragment();
+      });
+      window.addEventListener("hashchange", readFragment);
+      readFragment();
+    }
+  }
+  if (!customElements.get("cc-who-split")) customElements.define("cc-who-split", CcWhoSplit);
+</script>
+
+<style>
+  cc-who-split {
+    display: grid;
+    gap: 14px;
+  }
+  .controls {
+    display: grid;
+    gap: 8px;
+  }
+  .controls[hidden],
+  .row[hidden],
+  .panel[hidden] {
+    display: none;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .kicker {
+    margin: 0;
+    min-width: 4.5em;
+    color: var(--dim);
+    font-size: var(--fs-1);
+    font-weight: 400;
+  }
+  .pill {
+    min-height: var(--target);
+    padding: 0 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    background: none;
+    color: var(--dim);
+    font-size: var(--fs-2);
+  }
+  .pill:hover {
+    color: var(--text);
+  }
+  .pill[aria-pressed="true"] {
+    border-color: var(--text);
+    background: var(--text);
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .pill:focus-visible {
+    outline: none;
+    box-shadow: var(--focus);
+  }
+  .panel {
+    display: grid;
+    gap: 14px;
+  }
+  .note,
+  .insight {
+    margin: 0;
+    color: var(--dim);
+    font-size: var(--fs-2);
+    line-height: 1.45;
+  }
+  .insight {
+    margin-top: 12px;
+  }
+  .limits {
+    display: grid;
+    gap: 6px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .limits ul {
+    margin: 0;
+    padding-inline-start: 1.2em;
+    display: grid;
+    gap: 4px;
+    color: var(--dim);
+    font-size: var(--fs-2);
+    line-height: 1.45;
+  }
+  .limits a {
+    color: inherit;
+    text-decoration-color: var(--line-strong);
+  }
+  .limits a:hover {
+    color: var(--text);
+  }
+</style>
