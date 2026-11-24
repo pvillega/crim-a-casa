@@ -3,37 +3,1704 @@
     "stage": "arrests",
     "year": 2024,
     "basis": "nationality",
-    "group": "foreign",
     "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 76658,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "nationals",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.7675,
+        "count": 6753539,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.5937,
+        "count": 5223986,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
       "count": 35672,
       "total": 125770,
-      "unit": "events",
-      "unknownShare": 0.1069,
-      "includesNonResidents": true
+      "unknownShare": 0.1069
     },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "foreign",
     "denominators": [
       {
         "basis": "nationality",
         "share": 0.2325,
-        "count": 2046190,
-        "total": 8799729,
+        "count": 2046189,
+        "total": 8799728,
         "year": 2021,
         "sourceId": "gb-census-2021-passports"
       },
       {
         "basis": "birth",
         "share": 0.4063,
-        "count": 3575740,
-        "total": 8799726,
+        "count": 3575739,
+        "total": 8799725,
         "year": 2021,
         "sourceId": "gb-census-2021-birth"
       }
-    ],
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 7117,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
     "sourceId": "gb-met-custody-nationality",
     "caveats": [
       "gb-custody-records",
       "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
+    ],
+    "group": "africa",
+    "parent": "foreign",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0141,
+        "count": 124286,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0711,
+        "count": 625365,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 1045,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "ng",
+    "parent": "africa",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0047,
+        "count": 41401,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0133,
+        "count": 117145,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 884,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "so",
+    "parent": "africa",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0001,
+        "count": 972,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0075,
+        "count": 66288,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 290,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "gh",
+    "parent": "africa",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0024,
+        "count": 21300,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0075,
+        "count": 65905,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 168,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "zw",
+    "parent": "africa",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0004,
+        "count": 3817,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0019,
+        "count": 17000,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 105,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "ke",
+    "parent": "africa",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0003,
+        "count": 3071,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0066,
+        "count": 58020,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 96,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "za",
+    "parent": "africa",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0013,
+        "count": 11442,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0055,
+        "count": 47964,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 3662,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "americas",
+    "parent": "foreign",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0151,
+        "count": 132870,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0424,
+        "count": 372864,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 832,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "jm",
+    "parent": "americas",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0018,
+        "count": 15988,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0086,
+        "count": 75676,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 291,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "us",
+    "parent": "americas",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.005,
+        "count": 44256,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0081,
+        "count": 71127,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 100,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "ca",
+    "parent": "americas",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0017,
+        "count": 14898,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0025,
+        "count": 21772,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 7914,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "asia",
+    "parent": "foreign",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0417,
+        "count": 367155,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.1303,
+        "count": 1146245,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 2090,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "in",
+    "parent": "asia",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0147,
+        "count": 129471,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0367,
+        "count": 322644,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 881,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "af",
+    "parent": "asia",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0007,
+        "count": 6156,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0054,
+        "count": 47706,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 734,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "pk",
+    "parent": "asia",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0039,
+        "count": 34428,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0147,
+        "count": 129774,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 730,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "ir",
+    "parent": "asia",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0007,
+        "count": 6125,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.005,
+        "count": 43852,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 669,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "bd",
+    "parent": "asia",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0035,
+        "count": 30539,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0158,
+        "count": 138895,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 468,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "lk",
+    "parent": "asia",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0019,
+        "count": 16591,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0091,
+        "count": 80379,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 396,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "cn",
+    "parent": "asia",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0039,
+        "count": 34276,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0064,
+        "count": 56116,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 344,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "iq",
+    "parent": "asia",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0002,
+        "count": 1977,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0035,
+        "count": 30365,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 116,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "my",
+    "parent": "asia",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0014,
+        "count": 12081,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0023,
+        "count": 20215,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 103,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "ph",
+    "parent": "asia",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0023,
+        "count": 20099,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0062,
+        "count": 54930,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 28,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "hk",
+    "parent": "asia",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0006,
+        "count": 5136,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0038,
+        "count": 33760,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 12,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "sg",
+    "parent": "asia",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0005,
+        "count": 4630,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0012,
+        "count": 10357,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 9,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "jp",
+    "parent": "asia",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0019,
+        "count": 16414,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 16824,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "europe",
+    "parent": "foreign",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1574,
+        "count": 1384695,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.1553,
+        "count": 1366430,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 3535,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "ro",
+    "parent": "europe",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0215,
+        "count": 189349,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.02,
+        "count": 175991,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 2269,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "pl",
+    "parent": "europe",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0165,
+        "count": 144849,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.017,
+        "count": 149397,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 1207,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "ie",
+    "parent": "europe",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0138,
+        "count": 121247,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.011,
+        "count": 96566,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 993,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "pt",
+    "parent": "europe",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0129,
+        "count": 113147,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0065,
+        "count": 56963,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 964,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "lt",
+    "parent": "europe",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0058,
+        "count": 50814,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0052,
+        "count": 45378,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 827,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "it",
+    "parent": "europe",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0185,
+        "count": 162442,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0143,
+        "count": 126059,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 615,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "es",
+    "parent": "europe",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0116,
+        "count": 102133,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0077,
+        "count": 68114,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 566,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "tr",
+    "parent": "europe",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0026,
+        "count": 22593,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0083,
+        "count": 72867,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 498,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "fr",
+    "parent": "europe",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0102,
+        "count": 89787,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0088,
+        "count": 77715,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 142,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "de",
+    "parent": "europe",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0053,
+        "count": 46710,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0057,
+        "count": 50364,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 104,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "oceania",
+    "parent": "foreign",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0042,
+        "count": 37090,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0074,
+        "count": 64814,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 64,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "au",
+    "parent": "oceania",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.003,
+        "count": 26483,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0049,
+        "count": 43418,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 23,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "nz",
+    "parent": "oceania",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0012,
+        "count": 10293,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0022,
+        "count": 19058,
+        "total": 8799725,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "events",
+      "includesNonResidents": true,
+      "count": 51,
+      "total": 125770,
+      "unknownShare": 0.1069
+    },
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-split-not-crimes",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "other",
+    "parent": "foreign",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0,
+        "count": 93,
+        "total": 8799728,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      }
     ]
   }
 ]

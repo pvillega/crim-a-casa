@@ -15,6 +15,7 @@ import sys
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from nationalities import classify  # noqa: E402
 from sheets import read_ods, read_xlsx  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -436,30 +437,100 @@ for rid in ["gb-greater-london", "gb-outer-london", *(g[0] for g in GROUPS.value
     write("observations", rid, rows)
 
 # ---------------------------------------------------------------- factors
+# Each factors file holds one split per stage: nationals, foreign, the foreign part by continent, and
+# by country for the countries the census names. Every entry shares the numerator total and unknown share.
 
-def census_share(filename, area, foreign):
-    """Share of usual residents in `area` that `foreign(category)` counts, with count and total."""
+CONTINENTS = ["africa", "americas", "asia", "europe", "oceania", "other"]
+# Census continent rows; Europe also holds the United Kingdom, which is subtracted.
+CENSUS_CONTINENT = {
+    "Africa": "africa",
+    "The Americas and the Caribbean": "americas",
+    "Middle East and Asia": "asia",
+    "Europe": "europe",
+    "Antarctica and Oceania": "oceania",
+    "British Overseas Territories": "other",  # passports only; the birth table has no such row
+}
+
+
+def census_groups(filename, area):
+    """Residents of `area` by group: nationals, foreign, continents, countries. Plus the total."""
     rows = {}
     with open(os.path.join(RAW, "population", filename)) as f:
         for r in csv.reader(f):
             if r[0] == area:
-                rows[r[3]] = int(r[4])
+                rows[r[-2]] = int(r[-1])
     total = rows["Total: All usual residents"]
-    count = foreign(rows, total)
-    return {"share": round(count / total, 4), "count": count, "total": total}
+    uk = rows["Europe: United Kingdom"]
+    # Passports: people holding no passport are counted with the British, as their nationality is not asked.
+    nationals = uk + rows.get("No passport held", 0)
+    groups = {"nationals": nationals, "foreign": total - nationals}
+    for label, g in CENSUS_CONTINENT.items():
+        if label in rows:
+            groups[g] = rows[label] - (uk if g == "europe" else 0)
+    for label, n in rows.items():
+        name = re.sub(r"\s*\(.*\)$", "", label.split(": ")[-1])
+        try:
+            kind, iso = classify(name)
+        except KeyError:
+            continue  # "Other ..." and sub-continent rows
+        if iso and ": " in label:
+            assert iso not in groups or groups[iso] == n, (filename, label)
+            groups[iso] = n
+    return groups, total
 
 
-def passports(area):
-    # Not foreign: a UK passport, or no passport (mostly UK nationals; their nationality is not asked).
-    d = census_share("census2021_ts005_passports_held_ew_regions_las.csv", area,
-                     lambda r, t: t - r["Europe: United Kingdom"] - r["No passport held"])
-    return {"basis": "nationality", **d, "year": 2021, "sourceId": "gb-census-2021-passports"}
+def denominators(area, group):
+    out = []
+    for filename, basis, sid in [
+        ("census2021_ts013_passports_held_detailed_ew_london.csv", "nationality", "gb-census-2021-passports"),
+        ("census2021_ts012_country_of_birth_detailed_ew_regions_las.csv", "birth", "gb-census-2021-birth"),
+    ]:
+        groups, total = census_groups(filename, area)
+        if group in groups:
+            n = groups[group]
+            out.append({"basis": basis, "share": round(n / total, 4), "count": n, "total": total, "year": 2021, "sourceId": sid})
+    return out
 
 
-def birth(area):
-    d = census_share("census2021_ts004_country_of_birth_12_ew_regions_las.csv", area,
-                     lambda r, t: t - r["Europe: United Kingdom"])
-    return {"basis": "birth", **d, "year": 2021, "sourceId": "gb-census-2021-birth"}
+def split(labels, area, base):
+    """`labels` maps each source label to its count. Returns the factor entries of one split."""
+    counts = defaultdict(int)
+    unknown = 0
+    for label, n in labels.items():
+        kind, iso = classify(label)
+        if kind == "unknown":
+            unknown += n
+            continue
+        counts[kind] += n
+        if kind != "nationals":
+            counts["foreign"] += n
+        if iso:
+            counts[(kind, iso)] += n
+    total = sum(labels.values())
+    assert counts["nationals"] + counts["foreign"] + unknown == total
+
+    passports, _ = census_groups("census2021_ts013_passports_held_detailed_ew_london.csv", area)
+    entries = []
+
+    def entry(group, parent, n):
+        e = {**base, "group": group}
+        if parent:
+            e["parent"] = parent
+        e["numerator"] = {**base["numerator"], "count": n, "total": total, "unknownShare": round(unknown / total, 4)}
+        e["denominators"] = denominators(area, group)
+        e["sourceId"], e["caveats"] = base["sourceId"], base["caveats"]
+        return e
+
+    entries.append(entry("nationals", None, counts["nationals"]))
+    entries.append(entry("foreign", None, counts["foreign"]))
+    for c in CONTINENTS:
+        entries.append(entry(c, "foreign", counts[c]))
+        # Countries only where the census names them, so every country row has residents to compare with.
+        isos = sorted((iso for (k, iso) in [key for key in counts if isinstance(key, tuple)] if k == c and iso in passports),
+                      key=lambda iso: (-counts[(c, iso)], iso))
+        for iso in isos:
+            entries.append(entry(iso, c, counts[(c, iso)]))
+    return entries, total, counts, unknown
 
 
 # London: Met custody records by self-declared nationality, 2024.
@@ -467,63 +538,45 @@ sheet = read_xlsx(os.path.join(RAW, "offender-victim-characteristics", "met_mq12
 header = sheet[5]
 assert header[1] == "Nationality"
 col = header.index(2024.0)
-BRITISH = {"British", "England", "Scotland", "Wales", "Northern Ireland", "Channel Islands", "Britain", "United Kingdom",
-           "Isle of Man", "Citizen of the UK. and Colonies"}
-UNKNOWN = {"NULL", "Unknown", "Refused", "Not Stated as placed in cell.", "Other"}
-total = british = unknown = 0
+custody = defaultdict(int)
 for r in sheet[6:]:
-    if not r or len(r) <= col or not r[1]:
-        continue
-    n = int(r[col] or 0)
-    total += n
-    if r[1] in BRITISH:
-        british += n
-    elif r[1] in UNKNOWN:
-        unknown += n
-foreign = total - british - unknown
-print(f"Met custody 2024: {total} records, {foreign} foreign ({foreign / total:.1%}), {unknown} unknown ({unknown / total:.1%})")
-write("factors", "gb-greater-london", [{
-    "stage": "arrests",
-    "year": 2024,
-    "basis": "nationality",
-    "group": "foreign",
-    "numerator": {
-        "count": foreign,
-        "total": total,
-        "unit": "events",
-        "unknownShare": round(unknown / total, 4),
-        "includesNonResidents": True,
-    },
-    "denominators": [passports("London"), birth("London")],
+    if r and len(r) > col and r[1] and r[col]:
+        custody[r[1]] += int(r[col])
+base = {
+    "stage": "arrests", "year": 2024, "basis": "nationality",
+    "numerator": {"unit": "events", "includesNonResidents": True},
     "sourceId": "gb-met-custody-nationality",
-    "caveats": ["gb-custody-records", "gb-census-passports", "who-not-adjusted"],
-}])
+    "caveats": ["gb-custody-records", "gb-census-passports", "who-split-not-crimes", "who-visitors-not-separated",
+                "who-naturalised-count-as-nationals", "who-not-adjusted"],
+}
+entries, total, counts, unknown = split(custody, "London", base)
+print(f"Met custody 2024: {total} records, {counts['foreign']} foreign ({counts['foreign'] / total:.1%}), "
+      f"{unknown} unknown ({unknown / total:.1%}); " + ", ".join(f"{c} {counts[c]}" for c in CONTINENTS))
+print(f"  {sum(1 for e in entries if len(e['group']) == 2)} country rows")
+write("factors", "gb-greater-london", entries)
 
-# England and Wales: prison population by nationality group, 30 September 2026.
-table = read_ods(os.path.join(RAW, "offender-victim-characteristics", "moj_omsq_prison_population_30sep2026.ods"))["Table_1_Q_9"]
-head = next(r for r in table if r and r[0] == "Nationality group")
-col = head.index("30 Sept 2026")
-cell = {(r[0], r[1]): int(r[col]) for r in table if len(r) > col and r[1] == "All custody types"}
-p_total = cell[("All nationalities", "All custody types")]
-p_foreign = cell[("Foreign nationals", "All custody types")]
-p_unknown = cell[("Not recorded", "All custody types")]
-assert p_total == p_foreign + p_unknown + cell[("British nationals", "All custody types")]
-print(f"Prisons E&W 30 Sep 2026: {p_total}, foreign {p_foreign} ({p_foreign / p_total:.1%})")
-write("factors", "gb-england-and-wales", [{
-    "stage": "prison",
-    "year": 2026,
-    "basis": "nationality",
-    "group": "foreign",
-    "numerator": {
-        "count": p_foreign,
-        "total": p_total,
-        "unit": "people",
-        "unknownShare": round(p_unknown / p_total, 4),
-        "includesNonResidents": True,
-    },
-    "denominators": [passports("England and Wales"), birth("England and Wales")],
+# England and Wales: prison population by nationality, 30 September 2026 (Table 1.Q.12).
+table = read_ods(os.path.join(RAW, "offender-victim-characteristics", "moj_omsq_prison_population_30sep2026.ods"))["Table_1_Q_12"]
+assert table[4][:3] == ["Region", "Nationality", "Male and female"]
+MOJ_REGION = {"Africa": "africa", "Asia": "asia", "Middle East": "asia", "Central and South America": "americas",
+              "North America": "americas", "West Indies": "americas", "Oceania": "oceania", "Europe": "europe"}
+prison = {}
+for r in table[5:]:
+    if len(r) > 2 and r[1]:
+        prison[r[1]] = int(r[2])
+        kind, iso = classify(r[1])
+        # The MoJ's own regions agree with the census continents, except for British Overseas Territories.
+        assert kind in ("unknown", "nationals", "other") or MOJ_REGION[r[0]] == kind, r[:2]
+base = {
+    "stage": "prison", "year": 2026, "basis": "nationality",
+    "numerator": {"unit": "people", "includesNonResidents": True},
     "sourceId": "gb-moj-omsq",
-    "caveats": ["gb-prison-snapshot", "gb-census-passports", "who-not-adjusted"],
-}])
-
+    "caveats": ["gb-prison-snapshot", "gb-census-passports", "who-visitors-not-separated",
+                "who-naturalised-count-as-nationals", "who-not-adjusted"],
+}
+entries, total, counts, unknown = split(prison, "England and Wales", base)
+assert total == 87712 and counts["foreign"] == 10217, "does not match Table 1.Q.9"
+print(f"Prisons E&W 30 Sep 2026: {total}, foreign {counts['foreign']} ({counts['foreign'] / total:.1%}); "
+      + ", ".join(f"{c} {counts[c]}" for c in CONTINENTS))
+write("factors", "gb-england-and-wales", entries)
 print("wrote", len(boroughs) + 9, "regions")

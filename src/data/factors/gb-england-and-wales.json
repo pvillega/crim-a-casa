@@ -3,37 +3,1630 @@
     "stage": "prison",
     "year": 2026,
     "basis": "nationality",
-    "group": "foreign",
     "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 77307,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "nationals",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.9012,
+        "count": 53708125,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.8319,
+        "count": 49579567,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
       "count": 10217,
       "total": 87712,
-      "unit": "people",
-      "unknownShare": 0.0021,
-      "includesNonResidents": true
+      "unknownShare": 0.0021
     },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "foreign",
     "denominators": [
       {
         "basis": "nationality",
         "share": 0.0988,
-        "count": 5889413,
-        "total": 59597538,
+        "count": 5889415,
+        "total": 59597540,
         "year": 2021,
         "sourceId": "gb-census-2021-passports"
       },
       {
         "basis": "birth",
         "share": 0.1681,
-        "count": 10017972,
-        "total": 59597542,
+        "count": 10017971,
+        "total": 59597538,
         "year": 2021,
         "sourceId": "gb-census-2021-birth"
       }
-    ],
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 2208,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
     "sourceId": "gb-moj-omsq",
     "caveats": [
       "gb-prison-snapshot",
       "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
       "who-not-adjusted"
+    ],
+    "group": "africa",
+    "parent": "foreign",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0063,
+        "count": 378306,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0266,
+        "count": 1586958,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 248,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "so",
+    "parent": "africa",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0,
+        "count": 2130,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0018,
+        "count": 108921,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 247,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "ng",
+    "parent": "africa",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.002,
+        "count": 117638,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0045,
+        "count": 270768,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 151,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "zw",
+    "parent": "africa",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0005,
+        "count": 29990,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0021,
+        "count": 124146,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 78,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "gh",
+    "parent": "africa",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0008,
+        "count": 47975,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0022,
+        "count": 132577,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 65,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "za",
+    "parent": "africa",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0008,
+        "count": 50407,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0036,
+        "count": 217180,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 38,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "ke",
+    "parent": "africa",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0002,
+        "count": 10643,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0023,
+        "count": 134944,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 826,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "americas",
+    "parent": "foreign",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.005,
+        "count": 300267,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0135,
+        "count": 802630,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 352,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "jm",
+    "parent": "americas",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0005,
+        "count": 28634,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0024,
+        "count": 142154,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 47,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "us",
+    "parent": "americas",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0021,
+        "count": 122794,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0034,
+        "count": 203281,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 12,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "ca",
+    "parent": "americas",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0006,
+        "count": 35161,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0012,
+        "count": 69096,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 2441,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "asia",
+    "parent": "foreign",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0181,
+        "count": 1076221,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0556,
+        "count": 3311030,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 392,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "in",
+    "parent": "asia",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0062,
+        "count": 369224,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0154,
+        "count": 920361,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 341,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "af",
+    "parent": "asia",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0002,
+        "count": 14272,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0014,
+        "count": 85693,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 323,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "ir",
+    "parent": "asia",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0003,
+        "count": 16462,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0018,
+        "count": 109168,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 322,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "pk",
+    "parent": "asia",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0028,
+        "count": 166425,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0105,
+        "count": 623557,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 288,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "iq",
+    "parent": "asia",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0002,
+        "count": 10237,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0015,
+        "count": 89394,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 144,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "bd",
+    "parent": "asia",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.001,
+        "count": 60481,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0046,
+        "count": 273042,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 71,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "cn",
+    "parent": "asia",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0018,
+        "count": 108881,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0031,
+        "count": 182376,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 64,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "lk",
+    "parent": "asia",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0006,
+        "count": 35649,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0024,
+        "count": 144296,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 11,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "my",
+    "parent": "asia",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0006,
+        "count": 32869,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.001,
+        "count": 61510,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 11,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "ph",
+    "parent": "asia",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0009,
+        "count": 52401,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0026,
+        "count": 155016,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 2,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "hk",
+    "parent": "asia",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0003,
+        "count": 19489,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.002,
+        "count": 121429,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 1,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "sg",
+    "parent": "asia",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0002,
+        "count": 9268,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0007,
+        "count": 40924,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 4707,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "europe",
+    "parent": "foreign",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0681,
+        "count": 4057110,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0695,
+        "count": 4142674,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 707,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "ie",
+    "parent": "europe",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0061,
+        "count": 364726,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0054,
+        "count": 324670,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 625,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "pl",
+    "parent": "europe",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0128,
+        "count": 760146,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0125,
+        "count": 743083,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 577,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "ro",
+    "parent": "europe",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0092,
+        "count": 550298,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.009,
+        "count": 538840,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 285,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "pt",
+    "parent": "europe",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0048,
+        "count": 286489,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0026,
+        "count": 156295,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 236,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "lt",
+    "parent": "europe",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0031,
+        "count": 185159,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0028,
+        "count": 164158,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 133,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "it",
+    "parent": "europe",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0062,
+        "count": 368738,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0046,
+        "count": 276669,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 116,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "fr",
+    "parent": "europe",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0027,
+        "count": 163517,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0026,
+        "count": 155322,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 100,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "tr",
+    "parent": "europe",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0008,
+        "count": 45438,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0021,
+        "count": 127644,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 94,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "es",
+    "parent": "europe",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0036,
+        "count": 216728,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0028,
+        "count": 166916,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 56,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "de",
+    "parent": "europe",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.002,
+        "count": 119354,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0044,
+        "count": 263368,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 23,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "oceania",
+    "parent": "foreign",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0013,
+        "count": 76872,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0029,
+        "count": 174596,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 9,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "au",
+    "parent": "oceania",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0009,
+        "count": 51168,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0019,
+        "count": 112971,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 4,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "nz",
+    "parent": "oceania",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0004,
+        "count": 21509,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.0008,
+        "count": 49149,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ]
+  },
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "numerator": {
+      "unit": "people",
+      "includesNonResidents": true,
+      "count": 12,
+      "total": 87712,
+      "unknownShare": 0.0021
+    },
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-visitors-not-separated",
+      "who-naturalised-count-as-nationals",
+      "who-not-adjusted"
+    ],
+    "group": "other",
+    "parent": "foreign",
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0,
+        "count": 639,
+        "total": 59597540,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      }
     ]
   }
 ]

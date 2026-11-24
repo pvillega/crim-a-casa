@@ -38,10 +38,13 @@ Every non-homicide row carries `gb-one-crime-per-victim`, the named difference b
 
 ## Nationality (`factors/`)
 
-- **`gb-greater-london`: arrests in 2024.** Met custody records by self-declared nationality, from Mayor's Question 1263/2025.
-  - The unit is events. `total` is every record, `count` is records with a non-UK nationality, and `unknownShare` covers NULL, Unknown and Refused. The result is 35,672 of 125,770 records (28.4%), with 10.7% unknown.
-  - These count as British: British, England, Scotland, Wales, Northern Ireland and Channel Islands. British Overseas Territories nationalities count as foreign, as they do in the census passport table.
-- **`gb-england-and-wales`: prison on 30 September 2026.** MoJ OMSQ Table 1.Q.9, all custody types: 10,217 foreign nationals of 87,712 (11.6%), with 188 not recorded.
-- **Denominators.** Both factors carry two Census 2021 denominators for the same area:
-  - Nationality, from TS005 passports held. Foreign means everyone without a UK passport, except those holding no passport, who count as British. This gives 23.3% in London and 9.9% in England and Wales.
-  - Birth, from TS004 country of birth outside the UK. This gives 40.6% in London and 16.8% in England and Wales.
+Each factors file holds one split, basis nationality. It gives `nationals`, `foreign`, the six continent groups (`parent: "foreign"`: africa, americas, asia, europe, oceania, and other for British Overseas Territories), and countries as two-letter codes with their continent as `parent`. Every entry shares one `numerator.total` and one `unknownShare`.
+
+- **`gb-greater-london`: arrests in 2024.** Met custody records by self-declared nationality, from the Greater London Authority's published answer on arrests by nationality. The unit is events. 35,672 of 125,770 records (28.4%) are foreign: Europe 16,824, Asia 7,914, Africa 7,117, the Americas 3,662. 10.7% have no nationality (NULL, Unknown, Refused).
+- **`gb-england-and-wales`: prison on 30 September 2026.** MoJ prison population by nationality (Table 1.Q.12), people. 10,217 of 87,712 (11.6%) are foreign, which matches the nationality-group table; 188 are not recorded. The script checks that the MoJ's own regions agree with the continents used here.
+- **Spellings.** `nationalities.py` maps every label to an ISO code. The Met's old custody system (NSPIS, to November 2022) used country names such as "Romania", and the current one (CONNECT) uses demonyms such as "Romanian". The MoJ has its own spellings. All three map to the same code, and a label the table does not know stops the build. British, England, Scotland, Wales, Northern Ireland, Channel Islands and Isle of Man count as nationals. Two vague labels ("Congolese", "Serb or Croat") count in their continent but not as a country.
+- **Continents follow the census groups**, so both sides of each ratio match: Turkey, Cyprus and the Caucasus are Europe; the Middle East and Central Asia are Asia; the Caribbean is the Americas.
+- **Countries appear only where the census names them** (34 passport countries), so every country row has residents to compare with. The rest stay in their continent and show as "Other countries". Albania is the largest of these: 1,597 London custody records and 878 prisoners.
+- **Denominators.** Census 2021 for the same area:
+  - Nationality, from passports held. Nationals are UK passport holders plus people holding no passport, whose nationality the census does not ask. Foreign is everyone else, 23.3% in London and 9.9% in England and Wales.
+  - Country of birth, the second denominator: born in the UK for nationals, born abroad for foreign (40.6% and 16.8%), and each continent and country the birth table names. The birth table has no British Overseas Territories row, and it names no country of birth for Japan.
