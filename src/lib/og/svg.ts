@@ -4,8 +4,7 @@ import { Resvg } from "@resvg/resvg-js";
 import type { Grade } from "../types.ts";
 import { fitSize, fontFiles, textWidth, wrap } from "./font.ts";
 import { encodeIndexedPng } from "./png.ts";
-import { buildScene, fitView } from "../map3d/project.ts";
-import { renderSvg } from "../map3d/svg.ts";
+import { fitView, FRAME, project } from "../map3d/project.ts";
 import { loadPlanar, type CardMap } from "./maps.ts";
 
 export const WIDTH = 1200;
@@ -191,31 +190,113 @@ function bars(card: Extract<Card, { kind: "bars" }>): string {
   return svg;
 }
 
+const TONE_SHADES = {
+  home: { front: C.home, side: "#B8891F", top: "#FFDD85" },
+  twin: { front: C.twin, side: "#1F9DB6", top: "#9AF0FF" },
+};
+
+/** A map's outline seen at the cards' 30° tilt, as screen points per ring, with its bounds. */
+function flatOutline(mapId: string) {
+  const planar = loadPlanar(mapId)!;
+  const view = fitView(planar, FRAME, -0.3);
+  const rings: number[][][] = [];
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const part of planar.parts)
+    for (const poly of part.polygons)
+      for (const r of poly) {
+        const pts: number[][] = [];
+        for (let i = 0; i < r.length; i += 2) {
+          const [x, y] = project(view, r[i], r[i + 1], 0);
+          pts.push([x, y]);
+          x0 = Math.min(x0, x); x1 = Math.max(x1, x);
+          y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+        }
+        rings.push(pts);
+      }
+  return { rings, x0, y0, w: x1 - x0, h: y1 - y0 };
+}
+
+/** One column standing on (cx, base): front, side and top faces in its tone; dashed and unfilled for grade C. */
+function column(cx: number, base: number, h: number, tone: "home" | "twin", outline: boolean): string {
+  const w = 38, dx = 14, dy = -9;
+  const x = cx - w / 2 - dx / 2;
+  const t = base - h;
+  const sh = TONE_SHADES[tone];
+  const poly = (pts: number[][]) => pts.map((p) => `${n(p[0])},${n(p[1])}`).join(" ");
+  const front = poly([[x, t], [x + w, t], [x + w, base], [x, base]]);
+  const side = poly([[x + w, t], [x + w + dx, t + dy], [x + w + dx, base + dy], [x + w, base]]);
+  const top = poly([[x, t], [x + dx, t + dy], [x + w + dx, t + dy], [x + w, t]]);
+  let svg = `<ellipse cx="${n(cx)}" cy="${n(base - 2)}" rx="${w * 0.75}" ry="7" fill="${C.ink}" fill-opacity="0.55"/>`;
+  if (outline) {
+    const st = `fill="${C.panel}" fill-opacity="0.6" stroke="${sh.front}" stroke-width="1.5" stroke-dasharray="5 4"`;
+    return svg + `<polygon points="${side}" ${st}/><polygon points="${front}" ${st}/><polygon points="${top}" ${st}/>`;
+  }
+  return (
+    svg +
+    `<polygon points="${side}" fill="${sh.side}"/><polygon points="${front}" fill="${sh.front}"/>` +
+    `<polygon points="${top}" fill="${sh.top}" stroke="${C.ink}" stroke-opacity="0.35" stroke-width="0.8"/>`
+  );
+}
+
 /**
- * The maps side by side in the right panel, from `top` to `bottom`: each with its name in its tone above it,
- * and below them the licence credits the geometry asks for, each wrapped onto at most two lines.
+ * The right panel: every map flat on one ground level, overlapping a little, and one column per region
+ * rising where they overlap. Heights share one scale from zero; each column carries its region's name and
+ * figure. Below, the licence credits the geometry asks for, each wrapped onto at most two lines.
  */
 function mapsPanel(maps: CardMap[], top: number, bottom: number): string {
   const credits = [...new Set(maps.flatMap((m) => (m.credit ? [m.credit] : [])))];
-  const gap = 16;
-  const w = (WIDTH - P - MAPS_X - gap * (maps.length - 1)) / maps.length;
-  const mapTop = top + 22;
-  const creditW = WIDTH - P - MAPS_X;
-  // Every credit in full (licences require the wording), at most two lines each.
-  const creditLines = credits.flatMap((c) => wrap(c, creditW, 11, 400, 2));
-  const h = bottom - mapTop - (creditLines.length ? creditLines.length * 13 + 6 : 0);
+  const x0 = MAPS_X;
+  const x1 = WIDTH - P;
+  const creditLines = credits.flatMap((c) => wrap(c, x1 - x0, 11, 400, 2));
+  const floor = bottom - (creditLines.length ? creditLines.length * 13 + 10 : 0);
+
+  // Maps sit in the lower part of the panel; the columns rise above them.
+  const bandH = Math.min(150, (floor - top) * 0.5);
+  const base = floor - bandH / 2;
+  const outlines = maps.map((m) => flatOutline(m.mapId));
+  const boxW = maps.length > 1 ? (x1 - x0) * 0.6 : (x1 - x0) * 0.8;
+  let scales = outlines.map((o) => Math.min(boxW / o.w, bandH / o.h));
+  const widths = () => outlines.map((o, i) => o.w * scales[i]);
+  // The maps overlap by a fifth of the narrower one.
+  const overlap = () => (maps.length > 1 ? Math.min(...widths()) * 0.2 : 0);
+  const total = () => widths().reduce((a, b) => a + b, 0) - overlap();
+  if (total() > x1 - x0) scales = scales.map((k) => (k * (x1 - x0)) / total());
+  const ws = widths();
+  let left = x0 + (x1 - x0 - total()) / 2;
+  const meet = maps.length > 1 ? left + ws[0] - overlap() / 2 : left + ws[0] / 2;
+
   let svg = "";
-  for (const [i, m] of maps.entries()) {
-    const planar = loadPlanar(m.mapId);
-    if (!planar) continue;
-    const x = MAPS_X + i * (w + gap);
-    svg += text(x + w / 2, top + 12, m.label, fitSize(m.label, w, 18, 12, 700), { weight: 700, fill: colour(m.tone), anchor: "middle" });
-    const view = fitView(planar, { width: Math.round(w), height: Math.round(h) }, -0.3);
-    const map = renderSvg(planar, buildScene(planar, m.input), view, `og${i}`);
-    svg += map.replace("<svg ", `<svg x="${n(x)}" y="${n(mapTop)}" `);
+  for (const [i, o] of outlines.entries()) {
+    const k = scales[i];
+    const ox = left - o.x0 * k;
+    const oy = base - (o.y0 + o.h / 2) * k;
+    const d = o.rings
+      .map((r) => r.map((p, j) => `${j ? "L" : "M"}${Math.round(ox + p[0] * k)} ${Math.round(oy + p[1] * k)}`).join("") + "z")
+      .join("");
+    const c = colour(maps[i].tone);
+    svg += `<path d="${d}" fill="${c}" fill-opacity="0.2" fill-rule="evenodd" stroke="${c}" stroke-opacity="0.85" stroke-width="1" stroke-linejoin="round"/>`;
+    left += ws[i] - overlap();
   }
+
+  // Columns where the maps overlap, on one scale from zero, with room above the tallest for its two label lines.
+  const max = Math.max(...maps.map((m) => m.rate), 1e-9);
+  const H = base - top - 52;
+  const spacing = 48;
+  for (const [i, m] of maps.entries()) {
+    const cx = maps.length > 1 ? meet + (i === 0 ? -spacing / 2 : spacing / 2) : meet;
+    const h = m.rate > 0 ? Math.max(3, (m.rate / max) * H) : 0;
+    svg += column(cx, base, h, m.tone, m.outline);
+    // Labels open outwards (left column to the left, right column to the right), so they never collide.
+    const anchor = maps.length === 1 ? "middle" : i === 0 ? "end" : "start";
+    const lx = maps.length === 1 ? cx : i === 0 ? cx + 12 : cx - 12;
+    const room = maps.length === 1 ? x1 - x0 : i === 0 ? lx - x0 : x1 - lx;
+    const ty = base - h - 16;
+    svg += text(lx, ty, m.value, fitSize(m.value, room, 24, 14, 700), { weight: 700, fill: colour(m.tone), anchor });
+    svg += text(lx, ty - 26, m.label, fitSize(m.label, room, 15, 11), { fill: colour(m.tone), anchor });
+  }
+
   for (const [i, line] of creditLines.entries())
-    svg += text(WIDTH - P, bottom - 6 - (creditLines.length - 1 - i) * 13, line, 11, { fill: C.dim, anchor: "end" });
+    svg += text(x1, bottom - 6 - (creditLines.length - 1 - i) * 13, line, 11, { fill: C.dim, anchor: "end" });
   return svg;
 }
 

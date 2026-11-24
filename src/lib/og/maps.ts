@@ -1,20 +1,24 @@
-// The static 3D maps on share cards, drawn by WP6's build-time renderer (src/lib/map3d/svg.ts) from WP5's
-// geometry. This module decides what each map shows; svg.ts places the rendered map on the card.
+// The maps on share cards: each region's outline from WP5's geometry, drawn flat at one ground level, with a
+// column per region whose height is its rate. This module picks the data; svg.ts draws the panel.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { Topology } from "topojson-specification";
 import { planarize, type MapItem, type PlanarMap, type SceneInput, type TowerItem } from "../map3d/project.ts";
-import type { Duel } from "../compare.ts";
-import { MIN_EVENTS } from "../compare.ts";
+import { MIN_EVENTS, type Duel } from "../compare.ts";
 import type { MeasureId, Observation } from "../types.ts";
 import type { OgData } from "./cards.ts";
 
 export interface CardMap {
   mapId: string;
-  /** Name over the map, in its tone. */
+  /** Column label: the region's name. */
   label: string;
   tone: "home" | "twin";
-  input: SceneInput;
+  /** Column height, on a scale shared by every map on the card and starting at zero. */
+  rate: number;
+  /** The figure printed on the column, formatted for the card's language ("≈" when few cases). */
+  value: string;
+  /** Grade C: dashed column without fill. */
+  outline: boolean;
   /** Licence credit the image must carry, such as "© OpenStreetMap contributors". */
   credit?: string;
 }
@@ -23,8 +27,9 @@ interface Attribution {
   sources: Record<string, { attribution: string }>;
   maps: Record<string, string[]>;
 }
-// Sources whose credit is printed on the image itself: ODbL (OpenStreetMap), CC BY 4.0 (ICGC, Open Data BCN)
-// the Open Government Licence (ONS) and swisstopo's free geodata terms (source reference). The wording is WP5's, from src/data/geo/attribution.json.
+// Sources whose credit is printed on the image itself: ODbL (OpenStreetMap), CC BY 4.0 (ICGC, Open Data BCN),
+// the Open Government Licence (ONS) and swisstopo's free geodata terms (source reference). The wording is WP5's,
+// from src/data/geo/attribution.json.
 const CREDITED = new Set(["osm", "icgc", "bcn", "ons", "swisstopo"]);
 
 let attribution: Attribution | undefined;
@@ -47,6 +52,39 @@ export function mapCredit(mapId: string): string | undefined {
   attribution ??= JSON.parse(readFileSync(resolve("src/data/geo/attribution.json"), "utf8")) as Attribution;
   const credits = (attribution.maps[mapId] ?? []).filter((s) => CREDITED.has(s)).map((s) => attribution!.sources[s].attribution);
   return credits.length ? credits.join(" · ") : undefined;
+}
+
+export interface MapSide {
+  regionMap: string | null | undefined;
+  label: string;
+  tone: "home" | "twin";
+  rate: number;
+  value: string;
+}
+
+/** The card's maps, or undefined when any side has no geometry (the card then has no map panel). */
+export function cardMaps(sides: MapSide[], outline: boolean): CardMap[] | undefined {
+  if (!sides.every((s) => s.regionMap && loadPlanar(s.regionMap))) return undefined;
+  return sides.map((s) => ({
+    mapId: s.regionMap!,
+    label: s.label,
+    tone: s.tone,
+    rate: s.rate,
+    value: s.value,
+    outline,
+    credit: mapCredit(s.regionMap!),
+  }));
+}
+
+// The duel page's live 3D maps (src/views/Duel.astro) use the scene below; share cards no longer do.
+
+/** A duel map as the duel page draws it: one scene per side on a shared scale. */
+export interface DuelMap {
+  mapId: string;
+  label: string;
+  tone: "home" | "twin";
+  input: SceneInput;
+  credit?: string;
 }
 
 /**
@@ -82,7 +120,7 @@ export function towers(data: OgData, map: PlanarMap, measure: MeasureId, obs: Ob
 }
 
 /** Both sides of a duel on one height and colour scale, each with a plane at the other side's rate. */
-export function duelMaps(data: OgData, d: Duel, measure: MeasureId, names: { a: string; b: string }): CardMap[] | undefined {
+export function duelMaps(data: OgData, d: Duel, measure: MeasureId, names: { a: string; b: string }): DuelMap[] | undefined {
   const mapA = data.regions.get(d.a.id)?.map;
   const mapB = data.regions.get(d.b.id)?.map;
   const ga = mapA ? loadPlanar(mapA) : null;
@@ -100,10 +138,3 @@ export function duelMaps(data: OgData, d: Duel, measure: MeasureId, names: { a: 
   ];
 }
 
-/** One region's map for one measure, on its own scale. */
-export function regionMap(data: OgData, regionId: string, measure: MeasureId, obs: Observation, label: string, tone: "home" | "twin"): CardMap | undefined {
-  const mapId = data.regions.get(regionId)?.map;
-  const g = mapId ? loadPlanar(mapId) : null;
-  if (!mapId || !g) return undefined;
-  return { mapId, label, tone, credit: mapCredit(mapId), input: { items: items(data, g, measure, obs, obs.rate, obs.count < MIN_EVENTS), towers: towers(data, g, measure, obs), tone } };
-}

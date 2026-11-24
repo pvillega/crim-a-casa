@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { allShares, duelShare, pairMeasures, whoShare, type OgData } from "./cards.ts";
+import { duelMaps } from "./maps.ts";
 import { renderPng } from "./svg.ts";
 import { wrap, textWidth } from "./font.ts";
 import type { Factor, Observation } from "../types.ts";
@@ -119,24 +120,20 @@ test("Who cards show the split down to continent level, on the same basis, with 
   assert.ok(ch.card.kind === "split" && ch.card.legend.some((l) => l.hatched && l.text === "Foreign non-residents 19.8%"));
 });
 
-test("duel maps share one scale, never mix sources, and credit their licences", () => {
+test("duel maps carry one column per region with its own figure, and credit their licences", () => {
   const data = seed();
-  // Barcelona's districts only have Mossos figures, so against Vienna (another source) every district
-  // takes the city's own duel rate: one level, no breakdown from a second source.
   const v = duelShare(data, "en", "es-barcelona", "at-vienna", "rob")!;
+  assert.ok(v.card.kind === "bars");
+  if (v.card.kind !== "bars") return;
   const [bcn, vie] = v.card.maps!;
-  const rates = v.card.kind === "bars" ? v.card.bars.map((b) => b.amount) : [];
-  assert.equal(bcn.input.items.length, 10);
-  assert.ok(bcn.input.items.every((i) => i.value === rates[0]));
-  assert.equal(bcn.input.max, vie.input.max);
-  assert.equal(bcn.input.plane?.value, rates[1]);
+  // Columns use the same rates and printed figures as the bars, in home then twin order.
+  assert.deepEqual([bcn.rate, vie.rate], v.card.bars.map((b) => b.amount));
+  assert.deepEqual([bcn.value, vie.value], v.card.bars.map((b) => b.value));
+  assert.deepEqual([bcn.tone, vie.tone], ["home", "twin"]);
   assert.equal(vie.credit, "© OpenStreetMap contributors");
+  assert.match(bcn.credit!, /Ajuntament de Barcelona.*CC BY 4\.0/);
   const zh = duelShare(data, "en", "es-barcelona", "ch-zurich", "rob")!;
   assert.equal(zh.card.maps![1].credit, "Federal Office of Topography swisstopo");
-  assert.match(bcn.credit!, /Ajuntament de Barcelona.*CC BY 4\.0/);
-  // Catalonia's provinces have Balance figures like the duel, so they keep their own rates.
-  const l = duelShare(data, "en", CAT, "gb-greater-london", "bur")!;
-  assert.ok(new Set(l.card.maps![0].input.items.map((i) => i.value)).size > 1);
 });
 
 test("Catalan regions compare on all recorded offences too, with cards and town columns; pairs abroad do not", () => {
@@ -151,9 +148,10 @@ test("Catalan regions compare on all recorded offences too, with cards and town 
   assert.ok(images.has("/og/es/compare/es-girona-province-vs-es-lleida-province/tot.png"));
   assert.ok(images.has("/og/en/compare/es-barcelona-province-vs-es-barcelona.png"));
   assert.ok(!images.has(`/og/en/compare/${CAT}-vs-${NYC}/tot.png`));
-  // A province map is one area with its towns as columns, on the same scale as the other side.
-  const g = duelShare(data, "en", "es-girona-province", "es-tarragona-province", "rob")!;
-  const [a, b] = g.card.maps!;
+  // On the duel page a province map is one area with its towns as columns, on the same scale as the other side.
+  // (Share cards draw only one column per region.)
+  const gd = pairMeasures(data, "es-girona-province", "es-tarragona-province").find((x) => x.m.id === "rob")!.d;
+  const [a, b] = duelMaps(data, gd, "rob", { a: "", b: "" })!;
   assert.equal(a.input.items.length, 1);
   assert.ok(a.input.towers!.length >= 5 && b.input.towers!.length >= 5);
   assert.ok(a.input.towers!.every((t) => t.population > 20000));

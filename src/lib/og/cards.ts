@@ -12,7 +12,7 @@ import { duel, type Duel } from "../compare.ts";
 import { formatRate, formatShare } from "../format.ts";
 import type { Caveat, CountUnit, Factor, GroupId, Measure, MeasureId, Observation, Pair, Region, Source } from "../types.ts";
 import type { Card, Chip, LegendItem, Row, SplitBar, SplitColour } from "./svg.ts";
-import { duelMaps, regionMap } from "./maps.ts";
+import { cardMaps } from "./maps.ts";
 import { allPairs, catalanRegions } from "../pairs.ts";
 
 export interface OgData {
@@ -98,7 +98,13 @@ export function duelShare(data: OgData, lang: Locale, home: string, twin: string
     note: topCaveat(data, d.caveats, lang),
     chips: [{ grade: d.grade, text: grades[lang][d.grade].meaning }, stageChip(data, d.a.observation.sourceId, lang)],
     url: HOST + path("duel", lang, { a: A.slug, b: B.slug, measure: m.slug }),
-    maps: duelMaps(data, d, measureId, names),
+    maps: cardMaps(
+      [
+        { regionMap: A.map, label: names.a, tone: "home", rate: d.a.rate, value: rate(d.a) },
+        { regionMap: B.map, label: names.b, tone: "twin", rate: d.b.rate, value: rate(d.b) },
+      ],
+      d.grade === "C",
+    ),
   };
   const text = `${m.name[lang]}, ${years}. ${verdict}. ${names.a} ${rate(d.a)} vs ${names.b} ${rate(d.b)} ${unit}.`;
   return { image: `/og/${lang}/compare/${home}-vs-${twin}/${measureId}.png`, text, card };
@@ -177,7 +183,12 @@ export function regionShare(data: OgData, lang: Locale, id: string): Share | nul
   const source = latest[0] && data.sources.get(latest[0].o.sourceId);
   // The map shows violent robbery (the first core measure common everywhere with enough cases), else the first row.
   const shown = latest.find((x) => x.m.id === "rob") ?? latest[0];
-  const mapped = shown && regionMap(data, id, shown.m.id, shown.o, `${shown.m.name[lang]} · ${shown.o.period.year}`, R.role === "home" ? "home" : "twin");
+  const mapped =
+    shown &&
+    cardMaps(
+      [{ regionMap: R.map, label: `${shown.m.name[lang]} · ${shown.o.period.year}`, tone: R.role === "home" ? "home" : "twin", rate: shown.o.rate, value: rate(shown.o) }],
+      false,
+    );
   const card: Card = {
     kind: "rows",
     kicker: R.tier !== "none" ? tiers[lang][R.tier] : "",
@@ -187,7 +198,7 @@ export function regionShare(data: OgData, lang: Locale, id: string): Share | nul
     note: source ? `${strings[lang].source}: ${source.publisher}, ${source.title}` : undefined,
     chips: latest[0] ? [stageChip(data, latest[0].o.sourceId, lang)] : [],
     url: HOST + path("region", lang, { region: R.slug }),
-    maps: mapped ? [mapped] : undefined,
+    maps: mapped || undefined,
   };
   const top2 = latest.slice(0, 2).map(({ m, o }) => `${m.name[lang]} ${rate(o)}`);
   const text = top2.length ? `${R.name[lang]} (${years.join(", ")}): ${top2.join(", ")} ${unit}.` : `${R.name[lang]}.`;
