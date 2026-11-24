@@ -9,7 +9,8 @@ interface Props {
 }
 
 // Markdown pages pass their frontmatter; .astro pages pass props directly.
-const { lang, page, title } = (Astro.props.frontmatter ?? Astro.props) as Props;
+const props = Astro.props as Props & { frontmatter?: Props };
+const { lang, page, title } = props.frontmatter ?? props;
 const t = ui[lang];
 const urls = page ? routes[page] : routes.home;
 const fullTitle = page === "home" ? "crimacasa" : `${title} · crimacasa`;
