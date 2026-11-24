@@ -1,8 +1,8 @@
-// Strings more than one work package needs: grade, stage, basis and tier names, and the one-line verdict,
-// which the duel page, the share text and the share image must word identically.
+// Strings more than one work package needs: grade, stage, basis, tier and split-group names, and the one-line
+// verdict, which the duel page, the share text and the share image must word identically.
 import type { Locale } from "../i18n.ts";
 import type { Duel } from "../lib/compare.ts";
-import type { Basis, Grade, Tier } from "../lib/types.ts";
+import type { Basis, CountUnit, Grade, Group, GroupId, Tier } from "../lib/types.ts";
 import { formatRatio } from "../lib/format.ts";
 
 type L<T> = Record<Locale, T>;
@@ -69,3 +69,114 @@ export function verdictLine(lang: Locale, duel: Duel, names: { a: string; b: str
   const r = formatRatio(lang, v.ratio);
   return { ca: `${r} més alt a ${where}`, es: `${r} más alto en ${where}`, en: `${r} higher in ${where}` }[lang];
 }
+
+// Who page split. Wording follows the design's default: "foreign nationals" (estrangers, extranjeros);
+// "immigrants" only where a source measures migration background. pvillega may change it here, in one place.
+export const groups: L<Record<GroupId, string>> = {
+  ca: {
+    nationals: "Nacionals",
+    foreign: "Estrangers",
+    africa: "Àfrica",
+    americas: "Amèrica",
+    asia: "Àsia",
+    europe: "Europa",
+    oceania: "Oceania",
+    other: "Altres",
+    "foreign-residents": "Estrangers residents",
+    asylum: "Població en procés d'asil",
+    "non-residents": "Estrangers no residents",
+    protected: "Persones amb protecció",
+    "illegal-stay": "Estada irregular",
+    "other-legal-stay": "Altres estades legals",
+    "native-background": "Origen autòcton",
+    "first-generation": "Nascuts a l'estranger",
+    "second-generation": "Fills de pares nascuts a l'estranger",
+  },
+  es: {
+    nationals: "Nacionales",
+    foreign: "Extranjeros",
+    africa: "África",
+    americas: "América",
+    asia: "Asia",
+    europe: "Europa",
+    oceania: "Oceanía",
+    other: "Otros",
+    "foreign-residents": "Extranjeros residentes",
+    asylum: "Población en proceso de asilo",
+    "non-residents": "Extranjeros no residentes",
+    protected: "Personas con protección",
+    "illegal-stay": "Estancia irregular",
+    "other-legal-stay": "Otras estancias legales",
+    "native-background": "Origen autóctono",
+    "first-generation": "Nacidos en el extranjero",
+    "second-generation": "Hijos de padres nacidos en el extranjero",
+  },
+  en: {
+    nationals: "Nationals",
+    foreign: "Foreign nationals",
+    africa: "Africa",
+    americas: "The Americas",
+    asia: "Asia",
+    europe: "Europe",
+    oceania: "Oceania",
+    other: "Other",
+    "foreign-residents": "Foreign residents",
+    asylum: "Asylum population",
+    "non-residents": "Foreign non-residents",
+    protected: "Protected status",
+    "illegal-stay": "Irregular stay",
+    "other-legal-stay": "Other legal stay",
+    "native-background": "Native background",
+    "first-generation": "Born abroad",
+    "second-generation": "Born here to parents born abroad",
+  },
+};
+
+// Names for groups written before the split; WP1 replaces the Spanish ones, then only non-citizen stays.
+const legacyGroups: L<Record<string, string>> = {
+  ca: { "non-citizen": "No ciutadans", eu: "Unió Europea", "rest-of-europe": "Resta d'Europa" },
+  es: { "non-citizen": "No ciudadanos", eu: "Unión Europea", "rest-of-europe": "Resto de Europa" },
+  en: { "non-citizen": "Non-citizens", eu: "European Union", "rest-of-europe": "Rest of Europe" },
+};
+
+const intlLocale: Record<Locale, string> = { ca: "ca", es: "es", en: "en-GB" };
+const countryNames = Object.fromEntries(
+  (["ca", "es", "en"] as const).map((l) => [l, new Intl.DisplayNames([intlLocale[l]], { type: "region" })]),
+) as Record<Locale, Intl.DisplayNames>;
+
+/** Name of a split group: a fixed group, or a country code such as "ma" → "Marroc", "Marruecos", "Morocco". */
+export function groupLabel(lang: Locale, group: Group): string {
+  if (group in groups[lang]) return groups[lang][group as GroupId];
+  if (/^[a-z]{2}$/.test(group)) return countryNames[lang].of(group.toUpperCase()) ?? group.toUpperCase();
+  const legacy = legacyGroups[lang][group];
+  return legacy ?? group.charAt(0).toUpperCase() + group.slice(1).replace(/-/g, " ");
+}
+
+/** What a split counts, for the tag above the bars. */
+export const counted: L<Record<CountUnit, string>> = {
+  ca: { people: "Compta persones", events: "Compta fets, no persones", offences: "Compta delictes, no persones" },
+  es: { people: "Cuenta personas", events: "Cuenta hechos, no personas", offences: "Cuenta delitos, no personas" },
+  en: { people: "Counts people", events: "Counts events, not people", offences: "Counts offences, not people" },
+};
+
+/** Whether residents and visitors are separated, for the tag above the bars. */
+export const separation: L<Record<"separated" | "not-separated" | "residents-only" | "not-recorded", string>> = {
+  ca: {
+    separated: "Residents i visitants separats",
+    "not-separated": "Residents i visitants no separats",
+    "residents-only": "Només residents",
+    "not-recorded": "No registrat",
+  },
+  es: {
+    separated: "Residentes y visitantes separados",
+    "not-separated": "Residentes y visitantes no separados",
+    "residents-only": "Solo residentes",
+    "not-recorded": "No registrado",
+  },
+  en: {
+    separated: "Residents and visitors separated",
+    "not-separated": "Residents and visitors not separated",
+    "residents-only": "Residents only",
+    "not-recorded": "Not recorded",
+  },
+};

@@ -1,0 +1,14 @@
+{
+  "severity": "info",
+  "short": {
+    "ca": "Aquest grup no té població resident amb què comparar-lo, així que no té proporció de residents ni ràtio.",
+    "es": "Este grupo no tiene población residente con la que compararlo, así que no tiene proporción de residentes ni ratio.",
+    "en": "This group has no resident population to compare with, so it has no share of residents and no ratio."
+  },
+  "long": {
+    "ca": "Els estrangers no residents (turistes, treballadors transfronterers, persones sense residència) no consten al padró ni a cap altre registre de població.",
+    "es": "Los extranjeros no residentes (turistas, trabajadores transfronterizos, personas sin residencia) no constan en el padrón ni en ningún otro registro de población.",
+    "en": "Foreign non-residents (tourists, cross-border commuters, people without residence) are not in any population register."
+  },
+  "link": null
+}

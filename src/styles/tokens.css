@@ -16,6 +16,17 @@
   --ramp-4: #ff8a4c;
   --ramp-5: #ffe45c;
 
+  /* Who page split. Nationals, and foreign nationals as one block; then the parts of the foreign group in a
+     fixed order per basis (Africa, the Americas, Europe, Asia; or foreign residents, asylum population).
+     A group with no resident population is hatched, not coloured. */
+  --group-nationals: #c9d4f0;
+  --group-foreign: #9b8cff;
+  --group-1: #56b4e9;
+  --group-2: #2fbf8f;
+  --group-3: #f0e442;
+  --group-4: #d78bc0;
+  --group-other: #7c8aae;
+
   --font-display: "Space Grotesk", system-ui, sans-serif;
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --fs-1: 13px;

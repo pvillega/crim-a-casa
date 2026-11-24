@@ -5,6 +5,7 @@ import type {
   caveatSchema,
   comparabilitySchema,
   factorSchema,
+  groupIds,
   measureIds,
   measureSchema,
   observationSchema,
@@ -28,4 +29,8 @@ export type Grade = ComparabilityRow["grade"];
 export type Tier = Region["tier"];
 export type Stage = Source["stage"];
 export type Basis = Factor["basis"];
+export type GroupId = (typeof groupIds)[number];
+/** A fixed group, a lower-case country code such as "ma", or a legacy group name. */
+export type Group = Factor["group"];
+export type CountUnit = NonNullable<Factor["numerator"]>["unit"];
 export type Localized<T = string> = Record<Locale, T>;

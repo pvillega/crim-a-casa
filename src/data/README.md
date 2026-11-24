@@ -29,6 +29,18 @@ Data threads may add rows for their own families; keep the file sorted by measur
 
 `period.kind` is `calendar` (January to December of `year`), `rolling12` (12 months ending on `end`) or `pooled3` (three years ending in `year`; `compare.duel` ignores these and pools annual rows itself). Mark the latest Balance year `provisional: true`.
 
+## Who splits (factors)
+
+- A **split** is the set of a region's factor entries that share `stage`, `year`, `basis`, `measure` and `numerator.unit`. All of them carry the same `numerator.total` and `numerator.unknownShare`.
+- `group` is one of `nationals`, `foreign`, `africa`, `americas`, `asia`, `europe`, `oceania`, `other`, `foreign-residents`, `asylum`, `non-residents`, `protected`, `illegal-stay`, `other-legal-stay`, `native-background`, `first-generation`, `second-generation`, or a lower-case ISO country code (`ma`). Do not write country names: `groupLabel()` in `src/i18n/common.ts` names them through `Intl.DisplayNames`.
+- `parent` is `foreign` for a continent (and for German reasons for stay) and the continent for a country. Top-level groups have no `parent`.
+- `measure` is absent for all offences, or a measure id for a per-offence split. `numerator.unit` is `people`, `events` or `offences`.
+- `non-residents` (and any other group with no resident population) has `denominators: []`.
+- Sums (`src/data/data.test.ts`): the top-level counts add up to `total × (1 − unknownShare)` within 0.1%, and the children of a group add up to at most the group. The page shows the remainder as "Other countries". The checks apply to splits that have `nationals`, `native-background` or any `parent`. Splits written before the split design only get the shared-total check.
+- Legacy group names (`eu`, `rest-of-europe` and Spanish country names such as `morocco`) are accepted until WP1 replaces them. A designed split may not contain them. `non-citizen` stays for the US "not recorded" entries.
+- Shared caveats: `who-split-not-crimes`, `who-visitors-not-separated`, `who-no-resident-population`, `who-naturalised-count-as-nationals` and `who-not-adjusted`.
+- Shared UI: `groups`, `groupLabel`, `counted` and `separation` in `src/i18n/common.ts`, and the colours `--group-nationals`, `--group-foreign`, `--group-1` to `--group-4` and `--group-other` in `src/styles/tokens.css`.
+
 ## Pairs
 
 `pairs.json` is the curated duel list, `{home, twin}` in display order, 25 rows: 9 for Catalonia (tier L), 1 for Barcelona province (M), 15 for Barcelona city (S). The design document says 16 for Barcelona city; the list it came from names 15, and `ch-zurich` is one twin (canton or city is WP4's call; keep the id). A twin's region file must have the same tier as its home region; the test skips twins whose file does not exist yet.

@@ -65,22 +65,64 @@ export const observationSchema = z.object({
   caveats: z.array(caveatId),
 });
 
+// Who-page groups. Top level: nationals plus foreign (nationality), or nationals plus the residence groups
+// (Switzerland), or the background groups. Continents have parent "foreign"; German reasons for stay too.
+export const groupIds = [
+  "nationals",
+  "foreign",
+  "africa",
+  "americas",
+  "asia",
+  "europe",
+  "oceania",
+  "other",
+  "foreign-residents",
+  "asylum",
+  "non-residents",
+  "protected",
+  "illegal-stay",
+  "other-legal-stay",
+  "native-background",
+  "first-generation",
+  "second-generation",
+] as const;
+// Groups written before the split was designed. WP1 moves the Spanish ones to the list above and to
+// country codes; then this list shrinks to "non-citizen" (the US "not recorded" entries, which have no numerator).
+export const legacyGroupIds = [
+  "non-citizen",
+  "eu",
+  "rest-of-europe",
+  ...["algeria", "argentina", "bangladesh", "belgium", "bolivia", "brazil", "bulgaria", "cameroon", "chile"],
+  ...["china", "colombia", "cuba", "dominican-republic", "ecuador", "equatorial-guinea", "france", "gambia"],
+  ...["germany", "ghana", "guinea-bissau", "india", "iran", "italy", "lithuania", "mali", "morocco"],
+  ...["netherlands", "nigeria", "pakistan", "paraguay", "peru", "philippines", "poland", "portugal"],
+  ...["romania", "russia", "senegal", "ukraine", "united-kingdom", "uruguay", "venezuela"],
+] as const;
+// A fixed group, or a lower-case ISO 3166-1 alpha-2 country code such as "ma" (names come from Intl.DisplayNames).
+export const group = z.union([z.enum(groupIds), z.string().regex(/^[a-z]{2}$/), z.enum(legacyGroupIds)]);
+
+// A split is the set of entries sharing stage, year, basis, measure and numerator.unit; they share numerator.total.
+// src/data/data.test.ts checks the sums.
 export const factorSchema = z.object({
   stage: stage.exclude(["recorded", "population"]),
   year,
   basis,
-  // The group the numerator counts, such as foreign (nationality) or born-abroad (birth).
-  group: z.string().regex(kebab),
+  group,
+  // The group one level up: "foreign" for a continent, the continent for a country. Absent at the top level.
+  parent: group.optional(),
+  // Absent for all offences; a measure id when the source splits by offence.
+  measure: measureId.optional(),
   // null when the source records nothing on this basis (US police and nationality).
   numerator: z
     .object({
       count: z.number().int().nonnegative(),
       total: z.number().int().positive(),
-      unit: z.enum(["people", "events"]),
+      unit: z.enum(["people", "events", "offences"]),
       unknownShare: share.nullable(),
       includesNonResidents: z.boolean().nullable(),
     })
     .nullable(),
+  // Empty for a group with no resident population, such as non-residents.
   denominators: z.array(
     z.object({
       basis,

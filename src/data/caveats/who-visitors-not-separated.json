@@ -1,0 +1,14 @@
+{
+  "severity": "warn",
+  "short": {
+    "ca": "La font només registra la nacionalitat: els estrangers inclouen residents i visitants, que no es poden separar.",
+    "es": "La fuente solo registra la nacionalidad: los extranjeros incluyen residentes y visitantes, que no se pueden separar.",
+    "en": "The source records only nationality: foreign nationals include residents and visitors, who cannot be told apart."
+  },
+  "long": {
+    "ca": "Turistes, treballadors transfronterers i persones sense residència legal compten com a estrangers, però no són a la població resident. El web no estima quina part dels estrangers no hi resideix.",
+    "es": "Turistas, trabajadores transfronterizos y personas sin residencia legal cuentan como extranjeros, pero no están en la población residente. La web no estima qué parte de los extranjeros no reside aquí.",
+    "en": "Tourists, cross-border commuters and people without legal residence count as foreign nationals but are not in the resident population. The site does not estimate how many of the foreign nationals are non-residents."
+  },
+  "link": null
+}

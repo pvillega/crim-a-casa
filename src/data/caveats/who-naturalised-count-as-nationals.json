@@ -1,0 +1,14 @@
+{
+  "severity": "info",
+  "short": {
+    "ca": "Els immigrants que han obtingut la nacionalitat compten com a nacionals, no com a estrangers.",
+    "es": "Los inmigrantes que han obtenido la nacionalidad cuentan como nacionales, no como extranjeros.",
+    "en": "Immigrants who have become citizens count as nationals, not as foreign nationals."
+  },
+  "long": {
+    "ca": "La policia i els tribunals registren la nacionalitat, no el lloc de naixement. Una persona nascuda a l'estranger i naturalitzada compta com a nacional, tant a les xifres de justícia com a les de població.",
+    "es": "La policía y los tribunales registran la nacionalidad, no el lugar de nacimiento. Una persona nacida en el extranjero y naturalizada cuenta como nacional, tanto en las cifras de justicia como en las de población.",
+    "en": "Police and courts record nationality, not place of birth. A person born abroad who has naturalised counts as a national, in both the justice and the population figures."
+  },
+  "link": null
+}
