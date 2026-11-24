@@ -469,6 +469,45 @@ const title = R.name[lang];
     gap: 12px;
     margin: 8px 0 24px;
   }
+  /* From 1024 px, the comparison's split (Duel.astro, .dl-split): the map's box on the left; the headline figure,
+     the figure's title and summary, the notes, the key and the split panel on the right; the figure's row of links
+     under both. The figure's wrappers give up their boxes so their parts take cells of this grid, which keeps the
+     DOM order (headline, map, notes) of the narrow layout. Rows replace the gap with margins, so the rows the right
+     column leaves empty take no space, and the last right-hand row takes whatever height the map needs beyond it. */
+  @media (min-width: 1024px) {
+    .atlas {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      grid-template-rows: auto auto repeat(7, auto) 1fr auto;
+      gap: 0 24px;
+      align-items: start;
+    }
+    .atlas > :global(*),
+    .atlas :global(.figure > *),
+    .atlas :global(.figure > .visual > *) {
+      grid-column: 2;
+      margin-top: 12px;
+    }
+    .atlas > :global(:first-child),
+    .atlas > .chips {
+      grid-column: 1 / -1;
+    }
+    .atlas > :global(:first-child) {
+      margin-top: 0;
+    }
+    .atlas :global(cc-figure),
+    .atlas :global(.figure),
+    .atlas :global(.figure > .visual) {
+      display: contents;
+    }
+    .atlas .dt-stage {
+      grid-column: 1;
+      grid-row: 3 / -2;
+    }
+    .atlas :global(.figure > .row) {
+      grid-column: 1 / -1;
+      grid-row: -2;
+    }
+  }
   .kicker {
     margin: 0;
     color: var(--dim);
