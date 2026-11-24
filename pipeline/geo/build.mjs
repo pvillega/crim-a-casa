@@ -84,6 +84,16 @@ const BCN_DATASTORE =
 const ONS_LAD =
   "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Local_Authority_Districts_December_2024_Boundaries_UK_BGC/FeatureServer/0/query?" +
   new URLSearchParams({ where: "LAD24CD LIKE 'E09%' OR LAD24CD = 'E08000025'", outFields: "LAD24CD,LAD24NM", outSR: "4326", f: "geojson" });
+// The local authorities of three English police force areas, dissolved into one outline each.
+const forceAreas = {
+  "gb-suffolk": ["E07000200", "E07000202", "E07000203", "E07000244", "E07000245"], // Babergh, Ipswich, Mid Suffolk, East Suffolk, West Suffolk
+  "gb-dorset": ["E06000058", "E06000059"], // Bournemouth, Christchurch and Poole; Dorset
+  "gb-cumbria": ["E06000063", "E06000064"], // Cumberland; Westmorland and Furness
+};
+const ONS_FORCE_LADS = ONS_LAD.replace(
+  /where=[^&]*/,
+  new URLSearchParams({ where: `LAD24CD IN (${Object.values(forceAreas).flat().map((c) => `'${c}'`).join(",")})` }).toString(),
+);
 const NYC_BOROUGHS = "https://data.cityofnewyork.us/resource/gthc-hcne.geojson";
 const census = (state) => `https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_${state}_place_500k.zip`;
 const SWISSBOUNDARIES =
@@ -151,6 +161,13 @@ const boroughs = lads
 if (boroughs.length !== 33 || boroughs.some((b) => !b.lookup)) throw new Error("expected 33 boroughs, all in the ITL2 lookup");
 const birmingham = lads.filter((f) => f.properties.LAD24CD === "E08000025").map((f) => feature("gb-birmingham", "Birmingham", f.geometry));
 const strip = ({ lookup, ...f }) => f;
+const forceLads = readJson(await download("ons-lad-forces.json", ONS_FORCE_LADS)).features;
+const forceArea = (id, name) => {
+  const lads = forceLads.filter((f) => forceAreas[id].includes(f.properties.LAD24CD));
+  if (lads.length !== forceAreas[id].length) throw new Error(`${id}: found ${lads.length} of ${forceAreas[id].length} local authorities`);
+  writeJson(join(work, `${id}.lads.json`), fc(lads));
+  return shpToGeojson(join(work, `${id}.lads.json`), id, ["-each", "force=1", "-dissolve", "force"]).map((f) => feature(id, name, f.geometry));
+};
 
 // --- New York City boroughs and US cities -------------------------------------------------------------------------
 
@@ -183,6 +200,9 @@ const country = (iso, id) => shpToGeojson(ne0, id, ["-filter", `ISO_A2 == '${iso
 // Mainland Portugal only: the Azores and Madeira lie 900 to 1,500 km away and would shrink the mainland to a sliver.
 const mainland = ([f]) => [{ ...f, geometry: { type: "MultiPolygon", coordinates: f.geometry.coordinates.filter((p) => p[0][0][0] > -10) } }];
 const osmCity = async (relation, id, name) => [feature(id, name, readJson(await download(`osm-${relation}.json`, osm(relation))))];
+// One Natural Earth Admin 1 unit by its ISO 3166-2 code: a French department, an Austrian state, an Italian province
+// or a Portuguese district.
+const admin1 = (iso, id) => shpToGeojson(ne1, id, ["-filter", `iso_3166_2 == '${iso}'`]).map((f) => feature(id, f.properties.name, f.geometry));
 
 // --- Maps ---------------------------------------------------------------------------------------------------------
 
@@ -212,6 +232,22 @@ const maps = {
   "us-san-antonio": { areas: await place("48", "4865000", "us-san-antonio"), sources: ["census"] },
   "ch-switzerland": { areas: cantons, sources: ["swisstopo"] },
   "ch-zurich": { areas: only(cantons, "ch-zurich"), sources: ["swisstopo"] },
+  "ch-vaud": { areas: only(cantons, "ch-vaud"), sources: ["swisstopo"] },
+  "ch-luzern": { areas: only(cantons, "ch-luzern"), sources: ["swisstopo"] },
+  "gb-suffolk": { areas: forceArea("gb-suffolk", "Suffolk"), sources: ["ons"] },
+  "gb-dorset": { areas: forceArea("gb-dorset", "Dorset"), sources: ["ons"] },
+  "gb-cumbria": { areas: forceArea("gb-cumbria", "Cumbria"), sources: ["ons"] },
+  "fr-haute-savoie": { areas: admin1("FR-74", "fr-haute-savoie"), sources: ["naturalearth"] },
+  "fr-pyrenees-atlantiques": { areas: admin1("FR-64", "fr-pyrenees-atlantiques"), sources: ["naturalearth"] },
+  "fr-gard": { areas: admin1("FR-30", "fr-gard"), sources: ["naturalearth"] },
+  "fr-pyrenees-orientales": { areas: admin1("FR-66", "fr-pyrenees-orientales"), sources: ["naturalearth"] },
+  "fr-savoie": { areas: admin1("FR-73", "fr-savoie"), sources: ["naturalearth"] },
+  "at-tyrol": { areas: admin1("AT-7", "at-tyrol"), sources: ["naturalearth"] },
+  "at-vorarlberg": { areas: admin1("AT-8", "at-vorarlberg"), sources: ["naturalearth"] },
+  "at-salzburg": { areas: admin1("AT-5", "at-salzburg"), sources: ["naturalearth"] },
+  "it-genoa": { areas: admin1("IT-GE", "it-genoa"), sources: ["naturalearth"] },
+  "it-south-tyrol": { areas: admin1("IT-BZ", "it-south-tyrol"), sources: ["naturalearth"] },
+  "pt-algarve": { areas: admin1("PT-08", "pt-algarve"), sources: ["naturalearth"] },
   "at-austria": { areas: country("AT", "at-austria"), sources: ["naturalearth"] },
   "se-sweden": { areas: country("SE", "se-sweden"), sources: ["naturalearth"] },
   "cz-czechia": { areas: country("CZ", "cz-czechia"), sources: ["naturalearth"] },
@@ -347,6 +383,14 @@ const attribution = {
     "it-milan": "The Metropolitan City of Milan (NUTS 3 ITC4C), the unit of the Eurostat figures, not the comune.",
     "se-stockholm": "Stockholm County (NUTS 3 SE110), the unit of the Eurostat figures; Natural Earth because the OpenStreetMap county boundary extends into the sea.",
     "ch-zurich": "The canton of Zürich.",
+    "ch-vaud": "The canton of Vaud.",
+    "ch-luzern": "The canton of Lucerne.",
+    "gb-suffolk": "Suffolk police force area: Babergh, East Suffolk, Ipswich, Mid Suffolk and West Suffolk, dissolved.",
+    "gb-dorset": "Dorset police force area: Dorset and Bournemouth, Christchurch and Poole, dissolved.",
+    "gb-cumbria": "Cumbria police force area: Cumberland and Westmorland and Furness, dissolved.",
+    "it-genoa": "The Metropolitan City of Genoa (NUTS 3 ITC33), drawn from Natural Earth's province of Genova, which has the same boundary.",
+    "it-south-tyrol": "The Autonomous Province of Bolzano/Bozen – South Tyrol (NUTS 3 ITH10).",
+    "pt-algarve": "The Algarve (NUTS 3 PT150), drawn from Natural Earth's district of Faro, which has the same boundary.",
   },
   notUsed: {
     "eurostat-gisco": {

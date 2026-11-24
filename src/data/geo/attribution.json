@@ -135,6 +135,54 @@
     "ch-zurich": [
       "swisstopo"
     ],
+    "ch-vaud": [
+      "swisstopo"
+    ],
+    "ch-luzern": [
+      "swisstopo"
+    ],
+    "gb-suffolk": [
+      "ons"
+    ],
+    "gb-dorset": [
+      "ons"
+    ],
+    "gb-cumbria": [
+      "ons"
+    ],
+    "fr-haute-savoie": [
+      "naturalearth"
+    ],
+    "fr-pyrenees-atlantiques": [
+      "naturalearth"
+    ],
+    "fr-gard": [
+      "naturalearth"
+    ],
+    "fr-pyrenees-orientales": [
+      "naturalearth"
+    ],
+    "fr-savoie": [
+      "naturalearth"
+    ],
+    "at-tyrol": [
+      "naturalearth"
+    ],
+    "at-vorarlberg": [
+      "naturalearth"
+    ],
+    "at-salzburg": [
+      "naturalearth"
+    ],
+    "it-genoa": [
+      "naturalearth"
+    ],
+    "it-south-tyrol": [
+      "naturalearth"
+    ],
+    "pt-algarve": [
+      "naturalearth"
+    ],
     "at-austria": [
       "naturalearth"
     ],
@@ -176,7 +224,15 @@
     "pt-portugal": "Drawn as mainland Portugal; the Azores and Madeira are left out of the drawing, not out of the figures.",
     "it-milan": "The Metropolitan City of Milan (NUTS 3 ITC4C), the unit of the Eurostat figures, not the comune.",
     "se-stockholm": "Stockholm County (NUTS 3 SE110), the unit of the Eurostat figures; Natural Earth because the OpenStreetMap county boundary extends into the sea.",
-    "ch-zurich": "The canton of Zürich."
+    "ch-zurich": "The canton of Zürich.",
+    "ch-vaud": "The canton of Vaud.",
+    "ch-luzern": "The canton of Lucerne.",
+    "gb-suffolk": "Suffolk police force area: Babergh, East Suffolk, Ipswich, Mid Suffolk and West Suffolk, dissolved.",
+    "gb-dorset": "Dorset police force area: Dorset and Bournemouth, Christchurch and Poole, dissolved.",
+    "gb-cumbria": "Cumbria police force area: Cumberland and Westmorland and Furness, dissolved.",
+    "it-genoa": "The Metropolitan City of Genoa (NUTS 3 ITC33), drawn from Natural Earth's province of Genova, which has the same boundary.",
+    "it-south-tyrol": "The Autonomous Province of Bolzano/Bozen – South Tyrol (NUTS 3 ITH10).",
+    "pt-algarve": "The Algarve (NUTS 3 PT150), drawn from Natural Earth's district of Faro, which has the same boundary."
   },
   "notUsed": {
     "eurostat-gisco": {
