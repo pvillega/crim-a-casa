@@ -29,7 +29,7 @@ const flags: Record<Locale, string> = {
         href={urls[l]}
         hreflang={l}
         lang={l}
-        aria-label={languageNames[l]}
+        aria-label={`${code[l]} – ${languageNames[l]}`}
         aria-current={l === lang ? "page" : undefined}
       >
         <svg viewBox="0 0 21 14" width="21" height="14" aria-hidden="true" set:html={flags[l]} />
