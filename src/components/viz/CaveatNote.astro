@@ -1,0 +1,77 @@
+---
+// One caveat sentence, always visible, chosen from the registry by severity; "How to read this" opens at most
+// three more. The line links to that caveat's entry on the Sources and method page.
+import { getEntry } from "astro:content";
+import { path, type Locale } from "../../i18n";
+import { common } from "../../i18n/common";
+import { viz } from "../../i18n/viz";
+import type { Caveat } from "../../lib/types";
+import { pickCaveats } from "./logic";
+
+interface Props {
+  /** Caveat ids, such as a duel's `caveats`. Unknown ids fail the build. */
+  caveats: string[];
+  lang: Locale;
+}
+
+const { caveats, lang } = Astro.props;
+const entries: (Caveat & { id: string })[] = await Promise.all(
+  [...new Set(caveats)].map(async (id) => {
+    const entry = await getEntry("caveats", id);
+    if (!entry) throw new Error(`CaveatNote: unknown caveat "${id}"`);
+    return { id, ...entry.data };
+  }),
+);
+const picked = pickCaveats(entries, lang);
+const method = path("method", lang);
+---
+
+{
+  picked && (
+    <div class="caveat">
+      <p class="lead">
+        {picked.lead}{" "}
+        <a href={`${method}#${picked.caveat.id}`}>{viz[lang].method}</a>
+      </p>
+      {picked.more.length > 0 && (
+        <details class="how">
+          <summary>{common[lang].howToRead}</summary>
+          <ul>
+            {picked.more.map((m) => (
+              <li>{m}</li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </div>
+  )
+}
+
+<style>
+  .caveat {
+    color: var(--dim);
+    font-size: var(--fs-2);
+    line-height: 1.45;
+  }
+  .lead {
+    margin: 0;
+  }
+  .lead a {
+    white-space: nowrap;
+  }
+  .how summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    color: var(--twin);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+  .how ul {
+    margin: 0;
+    padding-inline-start: 1.2em;
+    display: grid;
+    gap: 4px;
+  }
+</style>

@@ -1,0 +1,164 @@
+---
+// Horizontal bars from highest to lowest, linear from zero. Grade C items are dashed outlines, listed after
+// the ranked ones without a number. Items with fewer than 20 events are hatched and get "≈".
+import type { Locale } from "../../i18n";
+import { viz } from "../../i18n/viz";
+import { formatRate } from "../../lib/format";
+import { rankItems } from "./logic";
+
+interface Item {
+  id: string;
+  label: string;
+  value: number;
+  /** home or twin colours the bar by side; omitted uses the rate ramp. */
+  tone?: "home" | "twin";
+  /** Fewer than 20 events: hatched, "≈". */
+  small?: boolean;
+  /** Grade C: dashed outline, never ranked. */
+  outline?: boolean;
+  href?: string;
+}
+
+interface Props {
+  items: Item[];
+  lang: Locale;
+  /** Scale maximum, to share one scale between charts; defaults to the largest value. */
+  max?: number;
+  /** Highlighted item, such as the region the page is about. */
+  current?: string;
+}
+
+const { items, lang, max: maxProp, current } = Astro.props;
+const t = viz[lang];
+const { ranked, unranked } = rankItems(items);
+const max = maxProp ?? (Math.max(...items.map((i) => i.value), 0) || 1);
+const ramp = (v: number) => `var(--ramp-${Math.min(5, 1 + Math.floor((v / max) * 5))})`;
+const width = (v: number) => `${Math.max(0.6, (v / max) * 100).toFixed(1)}%`;
+const anySmall = items.some((i) => i.small);
+---
+
+<ol class="bars" role="list">
+  {
+    [...ranked, ...unranked].map((item) => {
+      const rank = "rank" in item ? (item.rank as number) : null;
+      const label = item.href ? <a href={item.href}>{item.label}</a> : item.label;
+      return (
+        <li
+          class:list={["row", item.tone, { small: item.small, outline: item.outline, current: item.id === current }]}
+          style={`--w:${width(item.value)};--c:${item.tone ? `var(--${item.tone})` : ramp(item.value)}`}
+        >
+          <span class="rank num" aria-hidden={rank === null ? "true" : undefined}>
+            {rank ?? "–"}
+          </span>
+          <span class="label">{label}</span>
+          <span class="value num">
+            {item.small ? "≈" : ""}
+            {formatRate(lang, item.value)}
+            {item.outline && <span class="visually-hidden">({t.notRanked})</span>}
+          </span>
+          <span class="track" aria-hidden="true">
+            <i />
+          </span>
+        </li>
+      );
+    })
+  }
+</ol>
+{(anySmall || unranked.length > 0) && (
+  <p class="key">
+    {anySmall && <span>{t.few}</span>}
+    {unranked.length > 0 && <span><i class="dash" aria-hidden="true" />{t.notRanked}</span>}
+  </p>
+)}
+
+<style>
+  .bars {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 1.6em minmax(0, 1fr) auto;
+    grid-template-areas: "rank label value" ". track track";
+    gap: 2px 8px;
+    align-items: baseline;
+    font-size: var(--fs-2);
+  }
+  .rank {
+    grid-area: rank;
+    color: var(--dim);
+    font-size: var(--fs-1);
+    text-align: end;
+  }
+  .label {
+    grid-area: label;
+    overflow-wrap: anywhere;
+  }
+  .value {
+    grid-area: value;
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+  .current .label,
+  .current .value {
+    font-weight: 700;
+  }
+  .home .value {
+    color: var(--home);
+  }
+  .twin .value {
+    color: var(--twin);
+  }
+  .track {
+    grid-area: track;
+    height: 12px;
+    border-radius: 6px;
+    background: var(--panel);
+    box-shadow: inset 0 0 0 1px var(--line);
+    overflow: hidden;
+  }
+  .track i {
+    display: block;
+    height: 100%;
+    width: var(--w);
+    border-radius: 6px;
+    background: var(--c);
+    /* Light edge: the darkest ramp step is only 1.8:1 against the background. */
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35);
+    transition: width var(--glide) ease-out;
+  }
+  .current .track {
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+  }
+  .small .track i {
+    background: repeating-linear-gradient(135deg, var(--c) 0 3px, rgb(7 11 20 / 0.6) 3px 6px);
+  }
+  .outline .track i {
+    background: none;
+    box-shadow: none;
+    border: 1.5px dashed var(--dim);
+  }
+  .outline .value,
+  .outline .label {
+    color: var(--dim);
+  }
+  .key {
+    margin: 8px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    color: var(--dim);
+    font-size: var(--fs-1);
+  }
+  .dash {
+    display: inline-block;
+    width: 18px;
+    height: 8px;
+    margin-inline-end: 6px;
+    border: 1.5px dashed var(--dim);
+    border-radius: 4px;
+  }
+</style>

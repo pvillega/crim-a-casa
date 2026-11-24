@@ -1,0 +1,122 @@
+---
+// The verdict block of a duel: grade glyph, the one-line verdict (the same words as the share text and image)
+// and both numbers. Grade C and too few cases read "No verdict" and still show both numbers.
+import { getEntry } from "astro:content";
+import type { Locale } from "../../i18n";
+import { verdictLine } from "../../i18n/common";
+import { viz } from "../../i18n/viz";
+import type { Duel } from "../../lib/compare";
+import { formatRate } from "../../lib/format";
+import GradeBadge from "./GradeBadge.astro";
+
+interface Props {
+  /** The result of compare.duel(a, b, measure). Side a is drawn in the home colour, side b in the twin colour. */
+  duel: Duel;
+  lang: Locale;
+  /** The verdict line's element: a heading on duel pages, a paragraph elsewhere. */
+  as?: "p" | "h1" | "h2" | "h3";
+}
+
+const { duel, lang, as: Tag = "p" } = Astro.props;
+const [regionA, regionB, measure] = await Promise.all([
+  getEntry("regions", duel.a.id),
+  getEntry("regions", duel.b.id),
+  getEntry("measures", duel.measure),
+]);
+if (!regionA || !regionB || !measure) throw new Error(`Verdict: missing region or measure for ${duel.a.id} vs ${duel.b.id}`);
+const names = { a: regionA.data.name[lang], b: regionB.data.name[lang] };
+const line = verdictLine(lang, duel, names);
+const when = duel.pooled ? viz[lang].pooled(duel.years[0], duel.years[1]) : String(duel.year);
+const sides = [
+  { tone: "home", name: names.a, side: duel.a },
+  { tone: "twin", name: names.b, side: duel.b },
+];
+---
+
+<div class="verdict" data-grade={duel.grade} data-kind={duel.verdict.kind}>
+  <GradeBadge grade={duel.grade} lang={lang} />
+  <Tag class="line">{line}</Tag>
+  <p class="sides">
+    {
+      sides.map((s) => (
+        <span class={`side ${s.tone}`}>
+          <i class="dot" aria-hidden="true" />
+          {s.name} <b class="num">{s.side.small ? "≈" : ""}{formatRate(lang, s.side.rate)}</b>
+        </span>
+      ))
+    }
+    <span class="unit">{measure.data.unitLabel[lang]} · {when}</span>
+  </p>
+</div>
+
+<style>
+  .verdict {
+    display: grid;
+    justify-items: start;
+    gap: 6px;
+  }
+  .line {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--fs-4);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  [data-kind="none"] .line {
+    color: var(--dim);
+    font-weight: 600;
+  }
+  .sides {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    align-items: baseline;
+    color: var(--dim);
+    font-size: var(--fs-2);
+  }
+  .side {
+    color: var(--text);
+  }
+  .side b {
+    font-size: var(--fs-3);
+    font-weight: 700;
+  }
+  .home b {
+    color: var(--home);
+  }
+  .twin b {
+    color: var(--twin);
+  }
+  .dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-inline-end: 6px;
+    border-radius: 50%;
+  }
+  .home .dot {
+    background: var(--home);
+  }
+  .twin .dot {
+    background: var(--twin);
+  }
+  /* Not comparable: the markers turn into outlines, like the maps. */
+  [data-grade="C"] .dot {
+    background: none;
+    border: 1.5px dashed currentColor;
+  }
+  [data-grade="C"] .home .dot {
+    color: var(--home);
+  }
+  [data-grade="C"] .twin .dot {
+    color: var(--twin);
+  }
+  @media (max-width: 599px) {
+    .line {
+      font-size: 22px;
+    }
+  }
+</style>

@@ -1,0 +1,59 @@
+---
+// The chips under every figure: which justice stage the numbers come from and, on Who pages, which basis
+// defines the group. Two different values (one per side) are both shown, so a mismatch is visible.
+import type { Locale } from "../../i18n";
+import { bases, stages } from "../../i18n/common";
+import { viz } from "../../i18n/viz";
+import type { Basis, Stage } from "../../lib/types";
+
+type ChipStage = Exclude<Stage, "population">;
+
+interface Props {
+  stage: ChipStage | ChipStage[];
+  basis?: Basis | Basis[];
+  lang: Locale;
+}
+
+const { stage, basis = [], lang } = Astro.props;
+const uniq = <T,>(v: T | T[]) => [...new Set(Array.isArray(v) ? v : [v])];
+const stageList = uniq(stage);
+const basisList = uniq(basis);
+---
+
+<ul class="chips" role="list">
+  {stageList.map((s) => <li class="chip">{stages[lang][s]}</li>)}
+  {
+    basisList.map((b) => (
+      <li class="chip basis">
+        <span class="visually-hidden">{viz[lang].basis}:</span>
+        {bases[lang][b]}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 2px 10px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--line);
+    color: var(--dim);
+    font-size: var(--fs-1);
+    line-height: 1.2;
+  }
+  .basis {
+    border-color: var(--line-strong);
+    color: var(--text);
+  }
+</style>

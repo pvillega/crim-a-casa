@@ -1,0 +1,357 @@
+---
+// Every chart on the site: the visual, a one-sentence caption generated from the data (also the accessible
+// description), and a closed "Data" disclosure with the table, sources, caveats and CSV. All rendered at build
+// time; without JavaScript the disclosure is native, with it the same disclosure opens as a bottom sheet on phones.
+import { getEntry } from "astro:content";
+import { path, type Locale } from "../../i18n";
+import { common } from "../../i18n/common";
+import { viz } from "../../i18n/viz";
+import type { Basis, Caveat, Source, Stage } from "../../lib/types";
+import BasisChips from "./BasisChips.astro";
+
+interface Props {
+  title: string;
+  /** One sentence written from the data, such as "Homicide is 5.1× higher in New York City than in Catalonia." */
+  summary: string;
+  /** Source ids; each becomes a linked source line with its licence. Unknown ids fail the build. */
+  sources: string[];
+  /** Caveat ids, listed in full inside the disclosure. */
+  caveats?: string[];
+  /** Link to the static CSV of the table, when there is one. */
+  csvHref?: string;
+  lang: Locale;
+  /** Heading level of the title. */
+  level?: 2 | 3 | 4;
+  /** Basis chips drawn under the visual. */
+  stage?: Exclude<Stage, "population"> | Exclude<Stage, "population">[];
+  basis?: Basis | Basis[];
+}
+
+const { title, summary, sources, caveats = [], csvHref, lang, level = 2, stage, basis } = Astro.props;
+const t = viz[lang];
+
+// Every source and caveat links to its entry on the Sources and method page (anchors are the record ids);
+// the text names the publisher and publication, never a folder, file or dataset code.
+const method = path("method", lang);
+const load = async <T,>(collection: "sources" | "caveats", ids: string[]) =>
+  Promise.all(
+    [...new Set(ids)].map(async (id) => {
+      const entry = await getEntry(collection, id);
+      if (!entry) throw new Error(`Figure "${title}": unknown ${collection.slice(0, -1)} "${id}"`);
+      return { id, ...(entry.data as T) };
+    }),
+  );
+const sourceList = await load<Source>("sources", sources);
+const caveatList = await load<Caveat>("caveats", caveats);
+
+// Stable ids for aria references: the same figure gets the same ids on every build.
+let h = 0;
+for (const ch of title + summary) h = (Math.imul(h, 31) + ch.charCodeAt(0)) | 0;
+const id = `fig-${(h >>> 0).toString(36)}`;
+const Heading = `h${level}` as "h2" | "h3" | "h4";
+const hasTable = Astro.slots.has("table");
+---
+
+<cc-figure>
+  <figure class="figure" aria-labelledby={`${id}-t`} aria-describedby={`${id}-s`}>
+    <figcaption>
+      <Heading class="title" id={`${id}-t`}>{title}</Heading>
+      <p class="summary" id={`${id}-s`}>{summary}</p>
+    </figcaption>
+    <div class="visual"><slot /></div>
+    {stage && <BasisChips stage={stage} basis={basis} lang={lang} />}
+    <details class="data">
+      <summary class="chip">
+        <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"
+          ><path d="M1.5 2.5h11M1.5 7h11M1.5 11.5h11M5 1v12" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg
+        >
+        {common[lang].data}
+      </summary>
+      <div class="backdrop" aria-hidden="true"></div>
+      <div class="sheet" aria-label={`${common[lang].data}: ${title}`} tabindex="-1">
+        <div class="sheet-head">
+          <span class="sheet-title">{title}</span>
+          <button type="button" class="close" hidden>{t.close}</button>
+        </div>
+        {
+          hasTable && (
+            <div class="table">
+              <slot name="table" />
+            </div>
+          )
+        }
+        {
+          sourceList.length > 0 && (
+            <section>
+              <h4>{t.sources}</h4>
+              <ul class="lines">
+                {sourceList.map((s) => (
+                  <li>
+                    <a href={`${method}#${s.id}`}>
+                      {s.publisher}, {s.title}
+                    </a>
+                    . {t.licence}: {s.licence}.
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+        {
+          caveatList.length > 0 && (
+            <section>
+              <h4>{t.caveats}</h4>
+              <ul class="lines">
+                {caveatList.map((c) => (
+                  <li>
+                    <a href={`${method}#${c.id}`}>{c.short[lang]}</a> <span class="long">{c.long[lang]}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+        <p class="foot">
+          {
+            csvHref && (
+              <a class="csv chip" href={csvHref} download>
+                {t.csv}
+              </a>
+            )
+          }
+          <a href={method}>{t.method}</a>
+        </p>
+      </div>
+    </details>
+  </figure>
+</cc-figure>
+
+<script>
+  // Enhancement only: on phones the open disclosure becomes a modal bottom sheet with a close button,
+  // Escape, a backdrop and a focus trap. Desktop keeps the native in-place disclosure.
+  class CcFigure extends HTMLElement {
+    connectedCallback() {
+      const details = this.querySelector<HTMLDetailsElement>("details.data");
+      const sheet = details?.querySelector<HTMLElement>(".sheet");
+      const close = sheet?.querySelector<HTMLButtonElement>(".close");
+      const summary = details?.querySelector("summary");
+      if (!details || !sheet || !close || !summary || this.dataset.enhanced !== undefined) return;
+      this.dataset.enhanced = "";
+      close.hidden = false;
+      const phone = matchMedia("(max-width: 599px)");
+      let modal = false;
+
+      const onKey = (e: KeyboardEvent) => {
+        if (e.key === "Escape") {
+          details.open = false;
+        } else if (e.key === "Tab") {
+          const items = [...sheet.querySelectorAll<HTMLElement>("a[href], button:not([hidden]), summary, [tabindex='0']")];
+          const first = items[0];
+          const last = items[items.length - 1];
+          if (!first) return;
+          if (e.shiftKey && (document.activeElement === first || document.activeElement === sheet)) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      };
+      const setModal = (on: boolean) => {
+        modal = on;
+        if (on) {
+          sheet.setAttribute("role", "dialog");
+          sheet.setAttribute("aria-modal", "true");
+        } else {
+          sheet.removeAttribute("role");
+          sheet.removeAttribute("aria-modal");
+        }
+        document.documentElement.classList.toggle("cc-sheet-open", on);
+        if (on) document.addEventListener("keydown", onKey);
+        else document.removeEventListener("keydown", onKey);
+      };
+
+      details.addEventListener("toggle", () => {
+        if (details.open && phone.matches) {
+          setModal(true);
+          close.focus();
+        } else if (!details.open && modal) {
+          setModal(false);
+          summary.focus();
+        }
+      });
+      close.addEventListener("click", () => (details.open = false));
+      details.querySelector(".backdrop")?.addEventListener("click", () => (details.open = false));
+    }
+  }
+  if (!customElements.get("cc-figure")) customElements.define("cc-figure", CcFigure);
+</script>
+
+<style>
+  cc-figure {
+    display: block;
+  }
+  .figure {
+    margin: 0;
+    display: grid;
+    gap: 10px;
+  }
+  figcaption {
+    display: grid;
+    gap: 4px;
+  }
+  .title {
+    margin: 0;
+    font-size: var(--fs-3);
+    font-weight: 600;
+  }
+  .summary {
+    margin: 0;
+    color: var(--dim);
+    font-size: var(--fs-2);
+  }
+  .visual {
+    min-width: 0;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: var(--target);
+    padding: 0 14px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--line-strong);
+    color: var(--text);
+    font-size: var(--fs-2);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  summary.chip {
+    list-style: none;
+    width: fit-content;
+  }
+  summary.chip::-webkit-details-marker {
+    display: none;
+  }
+  details[open] > summary.chip {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .sheet {
+    margin-top: 10px;
+    padding: 12px;
+    display: grid;
+    gap: 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--panel);
+    font-size: var(--fs-2);
+  }
+  .sheet:focus {
+    outline: none;
+  }
+  .sheet-head {
+    display: none;
+  }
+  .table {
+    overflow-x: auto;
+  }
+  .table :global(table) {
+    width: 100%;
+    font-size: var(--fs-2);
+  }
+  .table :global(th) {
+    color: var(--dim);
+    font-weight: 500;
+  }
+  section {
+    display: grid;
+    gap: 4px;
+  }
+  h4 {
+    margin: 0;
+    font-size: var(--fs-1);
+    font-weight: 600;
+    color: var(--dim);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .lines {
+    margin: 0;
+    padding-inline-start: 1.1em;
+    display: grid;
+    gap: 4px;
+    color: var(--dim);
+  }
+  .long {
+    opacity: 0.85;
+  }
+  .foot {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+  }
+  .csv {
+    color: var(--twin);
+  }
+  .backdrop {
+    display: none;
+  }
+
+  /* Phones with JavaScript: the open disclosure is a bottom sheet over a dimmed page. */
+  @media (max-width: 599px) {
+    cc-figure[data-enhanced] details[open] > .backdrop {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgb(7 11 20 / 0.72);
+    }
+    cc-figure[data-enhanced] details[open] > .sheet {
+      position: fixed;
+      inset: auto 0 0 0;
+      z-index: 41;
+      margin: 0;
+      max-height: 80vh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      border: 0;
+      border-top: 1px solid var(--line-strong);
+      padding: 0 14px calc(14px + env(safe-area-inset-bottom));
+      animation: rise var(--glide) ease-out;
+    }
+    cc-figure[data-enhanced] details[open] .sheet-head {
+      display: flex;
+      position: sticky;
+      top: 0;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0 6px;
+      background: var(--panel);
+      font-family: var(--font-display);
+      font-weight: 600;
+    }
+    .close {
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+    }
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(24px);
+      opacity: 0;
+    }
+  }
+  :global(html.cc-sheet-open) {
+    overflow: hidden;
+  }
+</style>

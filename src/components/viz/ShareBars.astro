@@ -1,0 +1,199 @@
+---
+// The Who chart: the group's share at one justice stage (cyan) against its share of residents (amber), on one
+// linear axis from zero. The other resident basis stays on both tracks as a dashed line; the ratio is solid
+// when both sides use the same basis and an outline when they do not.
+import type { Locale } from "../../i18n";
+import { bases, stages } from "../../i18n/common";
+import { viz } from "../../i18n/viz";
+import { formatRatio, formatShare } from "../../lib/format";
+import type { Basis, Factor } from "../../lib/types";
+import GradeBadge from "./GradeBadge.astro";
+import { shareAxisMax, shareComparison } from "./logic";
+
+interface Props {
+  /** One entry of src/data/factors/<region>.json with a numerator. */
+  factor: Factor;
+  /** Which resident population to compare with; defaults to the factor's own basis (same basis). */
+  basis?: Basis;
+  lang: Locale;
+  /** Place name shown with each bar, such as "Catalonia". */
+  place?: string;
+}
+
+const { factor, basis, lang, place } = Astro.props;
+const t = viz[lang];
+const c = shareComparison(factor, basis);
+const max = shareAxisMax([c.share, c.den.share, c.other?.share ?? 0]);
+const x = (v: number) => `${((v / max) * 100).toFixed(2)}%`;
+const lo = Math.min(c.share, c.den.share);
+const hi = Math.max(c.share, c.den.share);
+// Ticks every 10 points, or 20 on a wide axis; the last tick stays clear of the right edge.
+const step = max > 0.5 ? 2 : 1;
+const ticks = Array.from({ length: Math.ceil((max * 10) / step) }, (_, i) => (i * step) / 10);
+const stageName = stages[lang][factor.stage];
+const where = place ? ` · ${place}` : "";
+const numBasis = bases[lang][factor.basis];
+const denBasis = bases[lang][c.den.basis];
+---
+
+<div class="share">
+  <div class="bars">
+    <div>
+      <p class="lbl">
+        {stageName}, {factor.year}{where} · {numBasis}<br /><b class="num">{formatShare(lang, c.share)}</b>
+      </p>
+      <div class="track" aria-hidden="true">
+        <i class="fill stage" style={`width:${x(c.share)}`}></i>
+        <i class="gap" style={`left:${x(lo)};width:calc(${x(hi)} - ${x(lo)})`}></i>
+        {c.other && <i class="ghost" style={`left:${x(c.other.share)}`} />}
+      </div>
+    </div>
+    <div>
+      <p class="lbl">
+        {t.residents}, {c.den.year}{where} · {denBasis}<br /><b class="num">{formatShare(lang, c.den.share)}</b>
+      </p>
+      <div class="track" aria-hidden="true">
+        <i class="fill res" style={`width:${x(c.den.share)}`}></i>
+        {c.other && <i class="ghost" style={`left:${x(c.other.share)}`} />}
+      </div>
+    </div>
+    <div class="axis" aria-hidden="true">
+      {ticks.map((v) => <span style={`left:${x(v)}`}>{formatShare(lang, v, 0)}</span>)}
+    </div>
+  </div>
+  {
+    c.other && (
+      <p class="key">
+        <i class="dash" aria-hidden="true" />
+        {t.otherChoice(bases[lang][c.other.basis], formatShare(lang, c.other.share))}
+      </p>
+    )
+  }
+  <div class="result">
+    <p class:list={["ratio", "num", { mixed: !c.matched }]}>
+      {formatRatio(lang, c.ratio)}<span class="visually-hidden"> {t.ratioOf}</span>
+    </p>
+    <div class="what">
+      <p>
+        <b>{c.ratio >= 1 ? t.over : t.under}</b>: {formatShare(lang, c.share)} · {formatShare(lang, c.den.share)}
+      </p>
+      <span class="tag">
+        <GradeBadge grade={c.matched ? "A" : "C"} lang={lang} compact />
+        {c.matched ? t.sameBasis(numBasis) : t.mixedBasis(numBasis, denBasis)}
+      </span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .share {
+    display: grid;
+    gap: 10px;
+  }
+  .bars {
+    position: relative;
+    display: grid;
+    gap: 12px;
+    padding-bottom: 18px;
+  }
+  .lbl {
+    margin: 0 0 4px;
+    color: var(--dim);
+    font-size: var(--fs-1);
+  }
+  .lbl b {
+    color: var(--text);
+    font-size: var(--fs-3);
+  }
+  .track {
+    position: relative;
+    height: 28px;
+    border-radius: 6px;
+    background: var(--panel);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .track i {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+  }
+  .fill {
+    left: 0;
+    border-radius: 6px 0 0 6px;
+    transition: width var(--glide) ease-out;
+  }
+  .stage {
+    background: var(--twin);
+  }
+  .res {
+    background: var(--home);
+  }
+  /* The difference between the two shares, hatched so it reads without colour. */
+  .gap {
+    background: repeating-linear-gradient(135deg, rgb(234 240 255 / 0.3) 0 2px, transparent 2px 6px);
+  }
+  .track .ghost {
+    top: -4px;
+    bottom: -4px;
+    border-left: 2px dashed var(--dim);
+  }
+  .axis {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 14px;
+    color: var(--dim);
+    font-size: 11px;
+  }
+  .axis span {
+    position: absolute;
+    transform: translateX(-50%);
+  }
+  .axis span:first-child {
+    transform: none;
+  }
+  .key {
+    margin: 0;
+    color: var(--dim);
+    font-size: var(--fs-1);
+  }
+  .dash {
+    display: inline-block;
+    height: 12px;
+    margin: 0 8px -2px 1px;
+    border-left: 2px dashed var(--dim);
+  }
+  .result {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+  }
+  .ratio {
+    margin: 0;
+    font-size: var(--fs-5);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  /* Mixed basis: the ratio is only an outline, like a grade C map. */
+  .ratio.mixed {
+    color: transparent;
+    -webkit-text-stroke: 1.2px var(--text);
+  }
+  .what {
+    display: grid;
+    gap: 6px;
+    flex: 1 1 200px;
+    font-size: var(--fs-2);
+  }
+  .what p {
+    margin: 0;
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--dim);
+    font-size: var(--fs-1);
+  }
+</style>

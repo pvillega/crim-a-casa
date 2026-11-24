@@ -1,0 +1,96 @@
+---
+// A small trend line, linear from zero. A missing year breaks the line; provisional years get a hollow dot.
+// The SVG is described by its label, so it needs no table of its own (the Figure around it carries one).
+import type { Locale } from "../../i18n";
+import { viz } from "../../i18n/viz";
+import { formatRate } from "../../lib/format";
+import { sparkSegments } from "./logic";
+
+interface Point {
+  year: number;
+  value: number;
+  provisional?: boolean;
+}
+
+interface Props {
+  points: Point[];
+  lang: Locale;
+  tone?: "home" | "twin";
+  width?: number;
+  height?: number;
+}
+
+const { points, lang, tone = "home", width = 120, height = 36 } = Astro.props;
+const t = viz[lang];
+const sorted = [...points].sort((a, b) => a.year - b.year);
+const { paths, xy } = sparkSegments(sorted, width, height);
+const last = sorted.at(-1);
+const label = t.trend(
+  sorted.map((p) => `${p.year} ${formatRate(lang, p.value)}${p.provisional ? ` (${t.provisional})` : ""}`).join(", "),
+);
+---
+
+{
+  last && (
+    <span class={`spark ${tone}`}>
+      <svg viewBox={`0 0 ${width} ${height}`} width={width} height={height} role="img" aria-label={label}>
+        <line class="base" x1="0" x2={width} y1={height - 4} y2={height - 4} />
+        {paths.map((d) => (
+          <path d={d} />
+        ))}
+        {sorted.map((p) => {
+          const [cx, cy] = xy(p);
+          return <circle class:list={{ prov: p.provisional }} cx={cx} cy={cy} r={p === last ? 3 : 1.6} />;
+        })}
+      </svg>
+      <span class="last num" aria-hidden="true">
+        {formatRate(lang, last.value)} <small>{last.year}</small>
+      </span>
+    </span>
+  )
+}
+
+<style>
+  .spark {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    --c: var(--home);
+  }
+  .twin {
+    --c: var(--twin);
+  }
+  svg {
+    display: block;
+    overflow: visible;
+  }
+  .base {
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+  path {
+    fill: none;
+    stroke: var(--c);
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  circle {
+    fill: var(--c);
+  }
+  circle.prov {
+    fill: var(--ink);
+    stroke: var(--c);
+    stroke-width: 1.4;
+  }
+  .last {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--c);
+  }
+  .last small {
+    color: var(--dim);
+    font-size: var(--fs-1);
+    font-weight: 400;
+  }
+</style>
