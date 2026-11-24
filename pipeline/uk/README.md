@@ -12,6 +12,7 @@
 | `gb-inner-london-east`, `gb-outer-london-east-and-north-east`, `gb-outer-london-west-and-north-west` | none | context | own | The other three ITL2 groups |
 | `gb-<borough>` (33) | none | part | null | Parent `gb-greater-london`, `featureId` equal to the id |
 | `gb-birmingham` | S | twin | own | Birmingham local authority, drawn as a single outline |
+| `gb-suffolk`, `gb-dorset`, `gb-cumbria` | none | twin | null until their outlines are on main, then own | Police force areas, twins of Girona, Lleida and Tarragona provinces; `featureId` equal to the id |
 | `gb-england-and-wales` | none | context | null | Holds the prison figures only |
 
 Every borough has `gb-greater-london` as its parent, even though it also appears in the Outer London and ITL2 maps. Groups take their boroughs from `data/uk/population/london_borough_itl2_lookup.csv`, and WP5 cuts those maps with the same lookup. Populations are ONS mid-year estimates from 2021 to 2025. The boroughs sum exactly to the ONS London figure, and the script checks this.
@@ -20,6 +21,7 @@ Every borough has `gb-greater-london` as its parent, even though it also appears
 
 - **Source.** Home Office police recorded crime, Community Safety Partnership tables (family `gb-police`). A CSP is one borough or local authority.
 - **Years.** Calendar years 2021 to 2025, each built from four financial quarters (Q4 of one financial year plus Q1 to Q3 of the next), so they line up with the Spanish calendar years. The rate is per the measure's `per` residents of that year's mid-year estimate, rounded to 2 decimals.
+- **Police force areas.** Suffolk, Dorset and Cumbria are counted from the force tables (`ho_prc_pfa_quarterly_*`), with the same codes and calendar years. The script checks them against the sum of each force's CSPs, and in 2021 to 2025 the two match exactly. Residents are the ONS mid-year estimates of the force's local authorities on April 2023 boundaries: Babergh, East Suffolk, Ipswich, Mid Suffolk and West Suffolk; Dorset with Bournemouth, Christchurch and Poole; Cumberland with Westmorland and Furness. Their rows carry the same caveats as Birmingham's.
 - **Unassigned Met crime.** The Met's "Unassigned Metropolitan Police" CSP counts toward Greater London only. In 2025 it was 5.3% of Met crime, and 9% of theft. The script checks that Greater London equals the Met plus City of London totals in the force-level tables, and the two match exactly.
 
 The measures use these offence codes:

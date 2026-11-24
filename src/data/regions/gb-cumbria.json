@@ -1,0 +1,46 @@
+{
+  "id": "gb-cumbria",
+  "tier": "none",
+  "role": "twin",
+  "parent": null,
+  "country": "GB",
+  "name": {
+    "ca": "Cúmbria",
+    "es": "Cumbria",
+    "en": "Cumbria"
+  },
+  "slug": {
+    "ca": "cumbria",
+    "es": "cumbria",
+    "en": "cumbria"
+  },
+  "population": [
+    {
+      "year": 2021,
+      "value": 500729,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2022,
+      "value": 502864,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2023,
+      "value": 506303,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2024,
+      "value": 509835,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2025,
+      "value": 513650,
+      "sourceId": "gb-ons-mye"
+    }
+  ],
+  "map": null,
+  "featureId": "gb-cumbria"
+}

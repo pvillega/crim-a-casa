@@ -1,0 +1,46 @@
+{
+  "id": "gb-suffolk",
+  "tier": "none",
+  "role": "twin",
+  "parent": null,
+  "country": "GB",
+  "name": {
+    "ca": "Suffolk",
+    "es": "Suffolk",
+    "en": "Suffolk"
+  },
+  "slug": {
+    "ca": "suffolk",
+    "es": "suffolk",
+    "en": "suffolk"
+  },
+  "population": [
+    {
+      "year": 2021,
+      "value": 763349,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2022,
+      "value": 769034,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2023,
+      "value": 778217,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2024,
+      "value": 785501,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2025,
+      "value": 789850,
+      "sourceId": "gb-ons-mye"
+    }
+  ],
+  "map": null,
+  "featureId": "gb-suffolk"
+}

@@ -131,6 +131,21 @@ for y in range(2021, 2026):
     pop["gb-birmingham"][y] = mye[(BIRMINGHAM, y)]
     pop["gb-england-and-wales"][y] = mye[(ENGLAND, y)] + mye[(WALES, y)]
 
+# Police force areas paired with the small Catalan provinces: the force's name in the Home Office tables, its
+# names, and the local authorities (April 2023 boundaries) whose mid-year estimates make up its residents.
+FORCES = {
+    "gb-suffolk": ("Suffolk", loc("Suffolk"), loc("suffolk"),
+                   ["E07000200", "E07000244", "E07000202", "E07000203", "E07000245"]),  # Babergh, East Suffolk, Ipswich, Mid Suffolk, West Suffolk
+    "gb-dorset": ("Dorset", loc("Dorset"), loc("dorset"),
+                  ["E06000059", "E06000058"]),  # Dorset; Bournemouth, Christchurch and Poole
+    "gb-cumbria": ("Cumbria", loc("Cúmbria", "Cumbria", "Cumbria"), loc("cumbria"),
+                   ["E06000063", "E06000064"]),  # Cumberland; Westmorland and Furness
+}
+force_region = {force: rid for rid, (force, *_rest) in FORCES.items()}
+for rid, (_force, _name, _slug, lads) in FORCES.items():
+    for y in range(2021, 2026):
+        pop[rid][y] = sum(mye[(lad, y)] for lad in lads)
+
 # ---------------------------------------------------------------- recorded crime
 
 def calendar_year(fy, quarter):
@@ -143,9 +158,18 @@ counts = defaultdict(int)  # (region id, measure, year) -> offences
 quarters = defaultdict(set)  # (region id, year) -> quarters seen
 unassigned_met = defaultdict(int)  # (measure, year) -> offences the Met could not place in a borough
 met_total = defaultdict(int)
+force_csp = defaultdict(int)  # (force region id, measure, year) -> offences summed over the force's CSPs
 with gzip.open(os.path.join(RAW, "ons-home-office", "ho_prc_csp_quarterly_2020-21_to_2026-27Q1.csv.gz"), "rt") as f:
     for r in csv.DictReader(f):
         force, csp = r["Police Force"], r["CSP Name"]
+        if force in force_region:
+            # Force areas are counted from the force tables below; their CSP sums only cross-check them.
+            y = calendar_year(r["Financial Year"], int(r["Financial Quarter"]))
+            if y in YEARS:
+                for m in MEASURES:
+                    if matches(m, r["Offence Code"], r["Offence Subgroup"]):
+                        force_csp[(force_region[force], m, y)] += int(r["Offence Count"] or 0)
+            continue
         if force not in ("Metropolitan Police", "London, City of") and csp != "Birmingham":
             continue
         y = calendar_year(r["Financial Year"], int(r["Financial Quarter"]))
@@ -179,14 +203,31 @@ for (t, y), qs in quarters.items():
 pfa = defaultdict(int)
 with gzip.open(os.path.join(RAW, "ons-home-office", "ho_prc_pfa_quarterly_2012-13_to_2026-27Q1.csv.gz"), "rt") as f:
     for r in csv.DictReader(f):
-        if r["Force Name"] not in ("Metropolitan Police", "London, City of"):
+        force = r["Force Name"]
+        if force not in ("Metropolitan Police", "London, City of") and force not in force_region:
             continue
         y = calendar_year(r["Financial Year"], int(r["Financial Quarter"]))
         if y not in YEARS:
             continue
+        if force in force_region:
+            quarters[(force_region[force], y)].add((r["Financial Year"], r["Financial Quarter"]))
         for m in MEASURES:
             if matches(m, r["Offence Code"], r["Offence Subgroup"]):
-                pfa[(m, y)] += int(float(r["Number of Offences"] or 0))
+                n = int(float(r["Number of Offences"] or 0))
+                if force in force_region:
+                    counts[(force_region[force], m, y)] += n
+                else:
+                    pfa[(m, y)] += n
+for (t, y), qs in quarters.items():
+    assert len(qs) == 4, (t, y, qs)
+# Cross-check: each force area equals the sum of its CSPs.
+for rid in FORCES:
+    for m in MEASURES:
+        for y in YEARS:
+            a, b = force_csp[(rid, m, y)], counts[(rid, m, y)]
+            if a != b:
+                print(f"note: {rid} {m} {y}: CSP tables {a}, force tables {b} ({(a - b) / b:+.2%})")
+                assert abs(a - b) <= max(5, 0.01 * b), "CSP and force tables disagree by more than 1%"
 for m in MEASURES:
     for y in YEARS:
         a, b = counts[("gb-greater-london", m, y)], pfa[(m, y)]
@@ -294,6 +335,10 @@ for rid, name, *_ in boroughs:
     else:
         region(rid, "none", "part", "gb-greater-london", loc(name), loc(kebab(name)), None, rid)
 region("gb-birmingham", "S", "twin", None, loc("Birmingham"), loc("birmingham"), "gb-birmingham", "gb-birmingham")
+# Twins of Girona, Lleida and Tarragona provinces, tier none like them. The map stays null until its geometry
+# (src/data/geo/<id>.topo.json) is on main: the build draws every twin that names a map.
+for rid, (_force, name, slug, _lads) in FORCES.items():
+    region(rid, "none", "twin", None, name, slug, None, rid)
 # Context for the England and Wales prison figures; it has no map and no recorded-crime observations.
 region("gb-england-and-wales", "none", "context", None, loc("Anglaterra i Gal·les", "Inglaterra y Gales", "England and Wales"),
        loc("anglaterra-i-gales", "inglaterra-y-gales", "england-and-wales"), None, None)
@@ -409,7 +454,7 @@ for cid, c in caveats.items():
 
 # ---------------------------------------------------------------- observations
 
-for rid in ["gb-greater-london", "gb-outer-london", *(g[0] for g in GROUPS.values()), *(b[0] for b in boroughs), "gb-birmingham"]:
+for rid in ["gb-greater-london", "gb-outer-london", *(g[0] for g in GROUPS.values()), *(b[0] for b in boroughs), "gb-birmingham", *FORCES]:
     rows = []
     for m in MEASURES:
         for y in (BUR_YEARS if m == "bur" else YEARS):
@@ -579,4 +624,4 @@ assert total == 87712 and counts["foreign"] == 10217, "does not match Table 1.Q.
 print(f"Prisons E&W 30 Sep 2026: {total}, foreign {counts['foreign']} ({counts['foreign'] / total:.1%}); "
       + ", ".join(f"{c} {counts[c]}" for c in CONTINENTS))
 write("factors", "gb-england-and-wales", entries)
-print("wrote", len(boroughs) + 9, "regions")
+print("wrote", len(boroughs) + 9 + len(FORCES), "regions")
