@@ -1,0 +1,71 @@
+{
+  "id": "es-amposta",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-tarragona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Amposta",
+    "es": "Amposta",
+    "en": "Amposta"
+  },
+  "slug": {
+    "ca": "amposta",
+    "es": "amposta",
+    "en": "amposta"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 20654,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 20572,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 20606,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 20738,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 21115,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 21317,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 21807,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 22270,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 22637,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 23080,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-amposta"
+}

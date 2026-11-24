@@ -1,0 +1,814 @@
+[
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2019,
+      "kind": "calendar",
+      "end": "2019-12-31"
+    },
+    "count": 0,
+    "population": 20738,
+    "rate": 0,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 0,
+    "population": 21115,
+    "rate": 0,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 0,
+    "population": 21317,
+    "rate": 0,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 0,
+    "population": 21807,
+    "rate": 0,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 0,
+    "population": 22270,
+    "rate": 0,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": true,
+    "flags": [],
+    "caveats": [
+      "es-balance-provisional"
+    ]
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 1,
+    "population": 22637,
+    "rate": 4.42,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 0,
+    "population": 23080,
+    "rate": 0,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": true,
+    "flags": [],
+    "caveats": [
+      "es-balance-provisional"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2019,
+      "kind": "calendar",
+      "end": "2019-12-31"
+    },
+    "count": 7,
+    "population": 20738,
+    "rate": 33.75,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 5,
+    "population": 21115,
+    "rate": 23.68,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 16,
+    "population": 21317,
+    "rate": 75.06,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 12,
+    "population": 21807,
+    "rate": 55.03,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 24,
+    "population": 22270,
+    "rate": 107.77,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": true,
+    "flags": [],
+    "caveats": [
+      "es-balance-provisional"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 30,
+    "population": 22637,
+    "rate": 132.53,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 23,
+    "population": 23080,
+    "rate": 99.65,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": true,
+    "flags": [],
+    "caveats": [
+      "es-balance-provisional"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2019,
+      "kind": "calendar",
+      "end": "2019-12-31"
+    },
+    "count": 45,
+    "population": 20738,
+    "rate": 216.99,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 47,
+    "population": 21115,
+    "rate": 222.59,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 35,
+    "population": 21317,
+    "rate": 164.19,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 38,
+    "population": 21807,
+    "rate": 174.26,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 60,
+    "population": 22270,
+    "rate": 269.42,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": true,
+    "flags": [],
+    "caveats": [
+      "es-balance-provisional"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 35,
+    "population": 22637,
+    "rate": 154.61,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 31,
+    "population": 23080,
+    "rate": 134.32,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": true,
+    "flags": [],
+    "caveats": [
+      "es-balance-provisional"
+    ]
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2019,
+      "kind": "calendar",
+      "end": "2019-12-31"
+    },
+    "count": 222,
+    "population": 20738,
+    "rate": 1070.5,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 170,
+    "population": 21115,
+    "rate": 805.11,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 205,
+    "population": 21317,
+    "rate": 961.67,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 277,
+    "population": 21807,
+    "rate": 1270.23,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 323,
+    "population": 22270,
+    "rate": 1450.38,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": true,
+    "flags": [],
+    "caveats": [
+      "es-balance-provisional"
+    ]
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 293,
+    "population": 22637,
+    "rate": 1294.34,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 271,
+    "population": 23080,
+    "rate": 1174.18,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": true,
+    "flags": [],
+    "caveats": [
+      "es-balance-provisional"
+    ]
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2019,
+      "kind": "calendar",
+      "end": "2019-12-31"
+    },
+    "count": 8,
+    "population": 20738,
+    "rate": 38.58,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 6,
+    "population": 21115,
+    "rate": 28.42,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 9,
+    "population": 21317,
+    "rate": 42.22,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 6,
+    "population": 21807,
+    "rate": 27.51,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 9,
+    "population": 22270,
+    "rate": 40.41,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": true,
+    "flags": [],
+    "caveats": [
+      "es-balance-provisional"
+    ]
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 10,
+    "population": 22637,
+    "rate": 44.18,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 9,
+    "population": 23080,
+    "rate": 38.99,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": true,
+    "flags": [],
+    "caveats": [
+      "es-balance-provisional"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2019,
+      "kind": "calendar",
+      "end": "2019-12-31"
+    },
+    "count": 3,
+    "population": 20738,
+    "rate": 14.47,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 5,
+    "population": 21115,
+    "rate": 23.68,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 11,
+    "population": 21317,
+    "rate": 51.6,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 7,
+    "population": 21807,
+    "rate": 32.1,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 10,
+    "population": 22270,
+    "rate": 44.9,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": true,
+    "flags": [],
+    "caveats": [
+      "es-balance-provisional"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 18,
+    "population": 22637,
+    "rate": 79.52,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 15,
+    "population": 23080,
+    "rate": 64.99,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": true,
+    "flags": [],
+    "caveats": [
+      "es-balance-provisional"
+    ]
+  },
+  {
+    "measure": "tot",
+    "period": {
+      "year": 2019,
+      "kind": "calendar",
+      "end": "2019-12-31"
+    },
+    "count": 897,
+    "population": 20738,
+    "rate": 43.25,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "tot",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 784,
+    "population": 21115,
+    "rate": 37.13,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "tot",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 924,
+    "population": 21317,
+    "rate": 43.35,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "tot",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 1001,
+    "population": 21807,
+    "rate": 45.9,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "tot",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 1342,
+    "population": 22270,
+    "rate": 60.26,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": true,
+    "flags": [],
+    "caveats": [
+      "es-balance-provisional"
+    ]
+  },
+  {
+    "measure": "tot",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 1268,
+    "population": 22637,
+    "rate": 56.01,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "tot",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 1243,
+    "population": 23080,
+    "rate": 53.86,
+    "sourceId": "es-mir-balance",
+    "family": "es-balance",
+    "provisional": true,
+    "flags": [],
+    "caveats": [
+      "es-balance-provisional"
+    ]
+  }
+]

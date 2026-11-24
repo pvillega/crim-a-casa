@@ -1,0 +1,71 @@
+{
+  "id": "es-sant-feliu-de-llobregat",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Sant Feliu de Llobregat",
+    "es": "Sant Feliu de Llobregat",
+    "en": "Sant Feliu de Llobregat"
+  },
+  "slug": {
+    "ca": "sant-feliu-de-llobregat",
+    "es": "sant-feliu-de-llobregat",
+    "en": "sant-feliu-de-llobregat"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 44086,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 44198,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 44474,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 44860,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 45467,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 45463,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 45642,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 46056,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 46554,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 46781,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-sant-feliu-de-llobregat"
+}

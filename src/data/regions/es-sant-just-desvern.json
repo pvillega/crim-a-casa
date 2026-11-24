@@ -1,0 +1,71 @@
+{
+  "id": "es-sant-just-desvern",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Sant Just Desvern",
+    "es": "Sant Just Desvern",
+    "en": "Sant Just Desvern"
+  },
+  "slug": {
+    "ca": "sant-just-desvern",
+    "es": "sant-just-desvern",
+    "en": "sant-just-desvern"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 16927,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 17201,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 17494,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 17805,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 18670,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 19379,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 19806,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 20462,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 20881,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 21037,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-sant-just-desvern"
+}

@@ -1,0 +1,71 @@
+{
+  "id": "es-salou",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-tarragona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Salou",
+    "es": "Salou",
+    "en": "Salou"
+  },
+  "slug": {
+    "ca": "salou",
+    "es": "salou",
+    "en": "salou"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 26386,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 26233,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 26775,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 27476,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 28526,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 28512,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 29028,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 30224,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 30810,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 31491,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-salou"
+}

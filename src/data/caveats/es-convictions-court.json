@@ -1,0 +1,14 @@
+{
+  "severity": "info",
+  "short": {
+    "ca": "Condemnes segons el lloc del jutjat, no on viu la persona condemnada.",
+    "es": "Condenas según el lugar del juzgado, no donde vive la persona condenada.",
+    "en": "Convictions by place of the court, not where the person lives."
+  },
+  "long": {
+    "ca": "Les xifres per grup de nacionalitat compten delictes, no persones, perquè una persona pot ser condemnada per més d'un delicte.",
+    "es": "Las cifras por grupo de nacionalidad cuentan delitos, no personas, porque una persona puede ser condenada por más de un delito.",
+    "en": "Figures by nationality group count offences, not people, because one person can be convicted of more than one offence."
+  },
+  "link": null
+}

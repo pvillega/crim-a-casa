@@ -14,7 +14,48 @@
     "es": "barcelona",
     "en": "barcelona"
   },
+  "map": "es-barcelona",
   "population": [
+    {
+      "year": 2016,
+      "value": 1608746,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 1620809,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 1620343,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 1636762,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 1664182,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 1636732,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 1636193,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 1660122,
+      "sourceId": "es-ine-padron"
+    },
     {
       "year": 2024,
       "value": 1702547,
@@ -26,6 +67,5 @@
       "sourceId": "es-ine-padron"
     }
   ],
-  "map": "es-barcelona",
   "featureId": "es-barcelona"
 }

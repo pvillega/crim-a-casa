@@ -1,0 +1,71 @@
+{
+  "id": "es-cerdanyola-del-valles",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Cerdanyola del Vallès",
+    "es": "Cerdanyola del Vallès",
+    "en": "Cerdanyola del Vallès"
+  },
+  "slug": {
+    "ca": "cerdanyola-del-valles",
+    "es": "cerdanyola-del-valles",
+    "en": "cerdanyola-del-valles"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 57543,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 57723,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 57740,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 57403,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 57855,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 57217,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 57291,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 57879,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 58100,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 58528,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-cerdanyola-del-valles"
+}

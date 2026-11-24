@@ -1,0 +1,71 @@
+{
+  "id": "es-barbera-del-valles",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Barberà del Vallès",
+    "es": "Barberà del Vallès",
+    "en": "Barberà del Vallès"
+  },
+  "slug": {
+    "ca": "barbera-del-valles",
+    "es": "barbera-del-valles",
+    "en": "barbera-del-valles"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 32832,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 32860,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 32839,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 33091,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 33334,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 33016,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 33082,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 33322,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 33575,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 33987,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-barbera-del-valles"
+}

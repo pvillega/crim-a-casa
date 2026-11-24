@@ -1,0 +1,10 @@
+{
+  "publisher": "Ajuntament de Barcelona",
+  "title": "Padró municipal d'habitants: població per sexe",
+  "url": "https://opendata-ajuntament.barcelona.cat/data/ca/dataset/pad_mdbas_sexe",
+  "licence": "CC BY 4.0",
+  "attribution": "Ajuntament de Barcelona, Open Data BCN",
+  "fetched": "2026-11-24",
+  "family": "es-bcn-padro",
+  "stage": "population"
+}

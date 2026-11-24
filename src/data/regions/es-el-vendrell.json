@@ -1,0 +1,71 @@
+{
+  "id": "es-el-vendrell",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-tarragona-province",
+  "country": "ES",
+  "name": {
+    "ca": "El Vendrell",
+    "es": "El Vendrell",
+    "en": "El Vendrell"
+  },
+  "slug": {
+    "ca": "el-vendrell",
+    "es": "el-vendrell",
+    "en": "el-vendrell"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 36482,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 36568,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 37153,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 37606,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 38373,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 38891,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 39072,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 39601,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 40440,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 41133,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-el-vendrell"
+}

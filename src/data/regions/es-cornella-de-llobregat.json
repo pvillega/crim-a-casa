@@ -1,0 +1,71 @@
+{
+  "id": "es-cornella-de-llobregat",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Cornellà de Llobregat",
+    "es": "Cornellà de Llobregat",
+    "en": "Cornellà de Llobregat"
+  },
+  "slug": {
+    "ca": "cornella-de-llobregat",
+    "es": "cornella-de-llobregat",
+    "en": "cornella-de-llobregat"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 86072,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 86610,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 87173,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 88592,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 89936,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 89300,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 89039,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 90303,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 91589,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 92237,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-cornella-de-llobregat"
+}

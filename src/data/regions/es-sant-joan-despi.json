@@ -1,0 +1,71 @@
+{
+  "id": "es-sant-joan-despi",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Sant Joan Despí",
+    "es": "Sant Joan Despí",
+    "en": "Sant Joan Despí"
+  },
+  "slug": {
+    "ca": "sant-joan-despi",
+    "es": "sant-joan-despi",
+    "en": "sant-joan-despi"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 33502,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 33873,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 34084,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 34123,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 34267,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 34130,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 34039,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 34568,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 35083,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 35926,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-sant-joan-despi"
+}

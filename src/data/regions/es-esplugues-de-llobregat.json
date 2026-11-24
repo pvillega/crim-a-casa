@@ -1,0 +1,71 @@
+{
+  "id": "es-esplugues-de-llobregat",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Esplugues de Llobregat",
+    "es": "Esplugues de Llobregat",
+    "en": "Esplugues de Llobregat"
+  },
+  "slug": {
+    "ca": "esplugues-de-llobregat",
+    "es": "esplugues-de-llobregat",
+    "en": "esplugues-de-llobregat"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 45733,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 45890,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 46355,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 46680,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 47150,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 46777,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 46414,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 46921,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 47613,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 48221,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-esplugues-de-llobregat"
+}

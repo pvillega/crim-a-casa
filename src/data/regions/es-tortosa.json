@@ -1,0 +1,71 @@
+{
+  "id": "es-tortosa",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-tarragona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Tortosa",
+    "es": "Tortosa",
+    "en": "Tortosa"
+  },
+  "slug": {
+    "ca": "tortosa",
+    "es": "tortosa",
+    "en": "tortosa"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 33743,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 33445,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 33510,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 33372,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 33439,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 33572,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 33890,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 34639,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 35265,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 35997,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-tortosa"
+}

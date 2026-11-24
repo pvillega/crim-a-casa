@@ -1,0 +1,71 @@
+{
+  "id": "es-sabadell",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Sabadell",
+    "es": "Sabadell",
+    "en": "Sabadell"
+  },
+  "slug": {
+    "ca": "sabadell",
+    "es": "sabadell",
+    "en": "sabadell"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 208246,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 209931,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 211734,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 213644,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 216520,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 216204,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 215760,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 218300,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 222177,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 225368,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-sabadell"
+}

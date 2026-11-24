@@ -1,0 +1,71 @@
+{
+  "id": "es-barcelona-gracia",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona",
+  "country": "ES",
+  "name": {
+    "ca": "Gràcia",
+    "es": "Gràcia",
+    "en": "Gràcia"
+  },
+  "slug": {
+    "ca": "gracia",
+    "es": "gracia",
+    "en": "gracia"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 121088,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2017,
+      "value": 121772,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2018,
+      "value": 121789,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2019,
+      "value": 123060,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2020,
+      "value": 123852,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2021,
+      "value": 123276,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2022,
+      "value": 121915,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2023,
+      "value": 122928,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2024,
+      "value": 125787,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2025,
+      "value": 127603,
+      "sourceId": "es-bcn-padro"
+    }
+  ],
+  "featureId": "es-barcelona-gracia"
+}

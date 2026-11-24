@@ -1,0 +1,14 @@
+{
+  "severity": "warn",
+  "short": {
+    "ca": "Inclou les lesions lleus, a diferència del Balanç del Ministeri.",
+    "es": "Incluye las lesiones leves, a diferencia del Balance del Ministerio.",
+    "en": "Includes minor injuries, unlike the Ministry's Balance."
+  },
+  "long": {
+    "ca": "La categoria de lesions dels Mossos compta totes les lesions; el Balanç només compta les greus i menys greus i la riña tumultuària.",
+    "es": "La categoría de lesiones de los Mossos cuenta todas las lesiones; el Balance solo cuenta las graves y menos graves y la riña tumultuaria.",
+    "en": "The Mossos injury category counts every assault; the Balance counts only serious and less serious injuries and brawls."
+  },
+  "link": null
+}

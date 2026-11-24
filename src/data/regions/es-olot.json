@@ -1,0 +1,71 @@
+{
+  "id": "es-olot",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-girona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Olot",
+    "es": "Olot",
+    "en": "Olot"
+  },
+  "slug": {
+    "ca": "olot",
+    "es": "olot",
+    "en": "olot"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 34000,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 34194,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 34486,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 35228,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 35926,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 36299,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 36716,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 37975,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 38822,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 39519,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-olot"
+}

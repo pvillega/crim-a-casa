@@ -1,0 +1,71 @@
+{
+  "id": "es-lleida-province",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-catalonia",
+  "country": "ES",
+  "name": {
+    "ca": "Província de Lleida",
+    "es": "Provincia de Lleida",
+    "en": "Lleida province"
+  },
+  "slug": {
+    "ca": "provincia-de-lleida",
+    "es": "provincia-de-lleida",
+    "en": "lleida-province"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 434041,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 432384,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 432866,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 434930,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 438517,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 439727,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 441443,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 446793,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 451197,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 456106,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-lleida-province"
+}

@@ -1,0 +1,71 @@
+{
+  "id": "es-sant-adria-de-besos",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Sant Adrià de Besòs",
+    "es": "Sant Adrià de Besòs",
+    "en": "Sant Adrià de Besòs"
+  },
+  "slug": {
+    "ca": "sant-adria-de-besos",
+    "es": "sant-adria-de-besos",
+    "en": "sant-adria-de-besos"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 36496,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 36624,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 36669,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 37097,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 37447,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 37283,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 36918,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 37925,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 38490,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 39323,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-sant-adria-de-besos"
+}

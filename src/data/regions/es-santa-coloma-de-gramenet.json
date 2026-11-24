@@ -1,0 +1,71 @@
+{
+  "id": "es-santa-coloma-de-gramenet",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Santa Coloma de Gramenet",
+    "es": "Santa Coloma de Gramenet",
+    "en": "Santa Coloma de Gramenet"
+  },
+  "slug": {
+    "ca": "santa-coloma-de-gramenet",
+    "es": "santa-coloma-de-gramenet",
+    "en": "santa-coloma-de-gramenet"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 117153,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 117597,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 118821,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 119215,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 120443,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 119289,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 117981,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 119862,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 121203,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 123981,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-santa-coloma-de-gramenet"
+}

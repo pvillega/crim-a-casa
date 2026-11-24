@@ -1,0 +1,71 @@
+{
+  "id": "es-manresa",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Manresa",
+    "es": "Manresa",
+    "en": "Manresa"
+  },
+  "slug": {
+    "ca": "manresa",
+    "es": "manresa",
+    "en": "manresa"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 74752,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 75152,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 76250,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 77714,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 78245,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 78192,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 77452,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 78877,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 80201,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 80974,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-manresa"
+}

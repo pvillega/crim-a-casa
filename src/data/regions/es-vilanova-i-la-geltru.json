@@ -1,0 +1,71 @@
+{
+  "id": "es-vilanova-i-la-geltru",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Vilanova i la Geltrú",
+    "es": "Vilanova i la Geltrú",
+    "en": "Vilanova i la Geltrú"
+  },
+  "slug": {
+    "ca": "vilanova-i-la-geltru",
+    "es": "vilanova-i-la-geltru",
+    "en": "vilanova-i-la-geltru"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 65972,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 66077,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 66274,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 67086,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 67733,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 67458,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 68152,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 68854,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 70418,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 71641,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-vilanova-i-la-geltru"
+}

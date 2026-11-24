@@ -1,0 +1,71 @@
+{
+  "id": "es-sant-quirze-del-valles",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Sant Quirze del Vallès",
+    "es": "Sant Quirze del Vallès",
+    "en": "Sant Quirze del Vallès"
+  },
+  "slug": {
+    "ca": "sant-quirze-del-valles",
+    "es": "sant-quirze-del-valles",
+    "en": "sant-quirze-del-valles"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 19664,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 19867,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 19939,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 20141,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 20195,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 20156,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 20180,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 20241,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 20161,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 20209,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-sant-quirze-del-valles"
+}

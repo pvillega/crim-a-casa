@@ -1,0 +1,71 @@
+{
+  "id": "es-valls",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-tarragona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Valls",
+    "es": "Valls",
+    "en": "Valls"
+  },
+  "slug": {
+    "ca": "valls",
+    "es": "valls",
+    "en": "valls"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 24285,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 24112,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 24156,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 24359,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 24477,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 24553,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 24727,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 25014,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 25047,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 25518,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-valls"
+}

@@ -1,0 +1,71 @@
+{
+  "id": "es-barcelona-ciutat-vella",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona",
+  "country": "ES",
+  "name": {
+    "ca": "Ciutat Vella",
+    "es": "Ciutat Vella",
+    "en": "Ciutat Vella"
+  },
+  "slug": {
+    "ca": "ciutat-vella",
+    "es": "ciutat-vella",
+    "en": "ciutat-vella"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 100373,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2017,
+      "value": 102165,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2018,
+      "value": 102047,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2019,
+      "value": 105733,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2020,
+      "value": 108248,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2021,
+      "value": 109672,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2022,
+      "value": 106028,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2023,
+      "value": 106446,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2024,
+      "value": 111155,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2025,
+      "value": 115311,
+      "sourceId": "es-bcn-padro"
+    }
+  ],
+  "featureId": "es-barcelona-ciutat-vella"
+}

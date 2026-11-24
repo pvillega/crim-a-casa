@@ -1,0 +1,71 @@
+{
+  "id": "es-reus",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-tarragona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Reus",
+    "es": "Reus",
+    "en": "Reus"
+  },
+  "slug": {
+    "ca": "reus",
+    "es": "reus",
+    "en": "reus"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 103615,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 103123,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 103477,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 104373,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 106168,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 106084,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 106741,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 108479,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 109930,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 111601,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-reus"
+}

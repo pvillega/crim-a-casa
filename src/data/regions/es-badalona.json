@@ -1,0 +1,71 @@
+{
+  "id": "es-badalona",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Badalona",
+    "es": "Badalona",
+    "en": "Badalona"
+  },
+  "slug": {
+    "ca": "badalona",
+    "es": "badalona",
+    "en": "badalona"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 215634,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 215848,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 217741,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 220440,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 223166,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 223006,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 223506,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 225957,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 227083,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 231542,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-badalona"
+}

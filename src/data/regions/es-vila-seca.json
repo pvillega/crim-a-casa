@@ -1,0 +1,71 @@
+{
+  "id": "es-vila-seca",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-tarragona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Vila-seca",
+    "es": "Vila-seca",
+    "en": "Vila-seca"
+  },
+  "slug": {
+    "ca": "vila-seca",
+    "es": "vila-seca",
+    "en": "vila-seca"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 21935,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 21993,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 22107,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 22187,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 22555,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 22522,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 22681,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 23176,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 23826,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 23917,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-vila-seca"
+}

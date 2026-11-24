@@ -87,3 +87,12 @@ All files were fetched on 2026-11-23. Files are stored as downloaded. Large CSVs
 - File: `crim_gen_reg_spain_catalonia.csv` for Spain (ES), East (ES5), Catalonia (ES51), its four provinces (ES511 Barcelona, ES512 Girona, ES513 Lleida, ES514 Tarragona) and Madrid (ES3/ES30/ES300) for reference. Covers 2008 to 2024; units are counts (NR) and rate per 100,000 people (P_HTHAB). ICCS categories: homicide, assault, robbery, burglary, residential burglary, theft, motor vehicle theft.
 - Catalan figures for 2008 and 2009 are near zero (Mossos data not included); use 2010 onward.
 - License: Eurostat, CC BY 4.0.
+
+## raw/ajuntament_bcn/: Ajuntament de Barcelona, residents by census section
+
+- `pad_mdbas_sexe.csv.gz`: dataset `pad_mdbas_sexe` "Població per sexe" (https://opendata-ajuntament.barcelona.cat/data/ca/dataset/pad_mdbas_sexe), residents on 1 January 2016 to 2026 by district, neighbourhood, census section and sex. Fetched on 2026-11-24 with `pipeline/es/fetch-ajuntament.ts` through the CKAN datastore API, because the portal's file downloads answer 403 to scripts. Barcelona on 1 January 2025: 1,732,066 (INE Padrón: 1,731,649).
+- License: CC BY 4.0, attribution "Ajuntament de Barcelona".
+
+## raw/population_nationality/: additions on 2026-11-24
+
+- `ine_ecp_t79277_ccaa_nacionalidad_pais_nacimiento.csv.gz` and `ine_ecp_t79278_provincias_nacionalidad_pais_nacimiento.csv.gz`: INE Estadística Continua de Población, tables 79277 and 79278, residents by sex, nationality (Spanish/foreign) and country of birth (Spain/abroad), filtered to Spain and Catalonia or its four provinces. Catalonia on 1 January 2025: 2,038,870 born abroad out of 8,124,126.

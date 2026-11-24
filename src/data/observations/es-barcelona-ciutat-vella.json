@@ -1,0 +1,1282 @@
+[
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2016,
+      "kind": "calendar",
+      "end": "2016-12-31"
+    },
+    "count": 2,
+    "population": 100373,
+    "rate": 1.99,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2017,
+      "kind": "calendar",
+      "end": "2017-12-31"
+    },
+    "count": 20,
+    "population": 102165,
+    "rate": 19.58,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2018,
+      "kind": "calendar",
+      "end": "2018-12-31"
+    },
+    "count": 2,
+    "population": 102047,
+    "rate": 1.96,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2019,
+      "kind": "calendar",
+      "end": "2019-12-31"
+    },
+    "count": 3,
+    "population": 105733,
+    "rate": 2.84,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 5,
+    "population": 108248,
+    "rate": 4.62,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 1,
+    "population": 109672,
+    "rate": 0.91,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 1,
+    "population": 106028,
+    "rate": 0.94,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 1,
+    "population": 106446,
+    "rate": 0.94,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 4,
+    "population": 111155,
+    "rate": 3.6,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 4,
+    "population": 115311,
+    "rate": 3.47,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2016,
+      "kind": "calendar",
+      "end": "2016-12-31"
+    },
+    "count": 2123,
+    "population": 100373,
+    "rate": 2115.11,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2017,
+      "kind": "calendar",
+      "end": "2017-12-31"
+    },
+    "count": 2447,
+    "population": 102165,
+    "rate": 2395.15,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2018,
+      "kind": "calendar",
+      "end": "2018-12-31"
+    },
+    "count": 3496,
+    "population": 102047,
+    "rate": 3425.87,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2019,
+      "kind": "calendar",
+      "end": "2019-12-31"
+    },
+    "count": 4117,
+    "population": 105733,
+    "rate": 3893.77,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 2174,
+    "population": 108248,
+    "rate": 2008.35,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 2856,
+    "population": 109672,
+    "rate": 2604.13,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 3678,
+    "population": 106028,
+    "rate": 3468.9,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 4220,
+    "population": 106446,
+    "rate": 3964.45,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 3962,
+    "population": 111155,
+    "rate": 3564.39,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 4058,
+    "population": 115311,
+    "rate": 3519.18,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2016,
+      "kind": "calendar",
+      "end": "2016-12-31"
+    },
+    "count": 1222,
+    "population": 100373,
+    "rate": 1217.46,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source",
+      "es-mossos-burglary-premises"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2017,
+      "kind": "calendar",
+      "end": "2017-12-31"
+    },
+    "count": 1480,
+    "population": 102165,
+    "rate": 1448.64,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source",
+      "es-mossos-burglary-premises"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2018,
+      "kind": "calendar",
+      "end": "2018-12-31"
+    },
+    "count": 1682,
+    "population": 102047,
+    "rate": 1648.26,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source",
+      "es-mossos-burglary-premises"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2019,
+      "kind": "calendar",
+      "end": "2019-12-31"
+    },
+    "count": 1496,
+    "population": 105733,
+    "rate": 1414.88,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source",
+      "es-mossos-burglary-premises"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 866,
+    "population": 108248,
+    "rate": 800.01,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source",
+      "es-mossos-burglary-premises"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 757,
+    "population": 109672,
+    "rate": 690.24,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source",
+      "es-mossos-burglary-premises"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 851,
+    "population": 106028,
+    "rate": 802.62,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source",
+      "es-mossos-burglary-premises"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 977,
+    "population": 106446,
+    "rate": 917.84,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source",
+      "es-mossos-burglary-premises"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 854,
+    "population": 111155,
+    "rate": 768.3,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source",
+      "es-mossos-burglary-premises"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 500,
+    "population": 115311,
+    "rate": 433.61,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source",
+      "es-mossos-burglary-premises"
+    ]
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2016,
+      "kind": "calendar",
+      "end": "2016-12-31"
+    },
+    "count": 30742,
+    "population": 100373,
+    "rate": 30627.76,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2017,
+      "kind": "calendar",
+      "end": "2017-12-31"
+    },
+    "count": 32953,
+    "population": 102165,
+    "rate": 32254.69,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2018,
+      "kind": "calendar",
+      "end": "2018-12-31"
+    },
+    "count": 39970,
+    "population": 102047,
+    "rate": 39168.23,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2019,
+      "kind": "calendar",
+      "end": "2019-12-31"
+    },
+    "count": 35163,
+    "population": 105733,
+    "rate": 33256.41,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 11813,
+    "population": 108248,
+    "rate": 10912.9,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 16172,
+    "population": 109672,
+    "rate": 14745.79,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 25989,
+    "population": 106028,
+    "rate": 24511.45,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 28924,
+    "population": 106446,
+    "rate": 27172.46,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 26062,
+    "population": 111155,
+    "rate": 23446.54,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 22480,
+    "population": 115311,
+    "rate": 19495.1,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2016,
+      "kind": "calendar",
+      "end": "2016-12-31"
+    },
+    "count": 191,
+    "population": 100373,
+    "rate": 190.29,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2017,
+      "kind": "calendar",
+      "end": "2017-12-31"
+    },
+    "count": 213,
+    "population": 102165,
+    "rate": 208.49,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2018,
+      "kind": "calendar",
+      "end": "2018-12-31"
+    },
+    "count": 205,
+    "population": 102047,
+    "rate": 200.89,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2019,
+      "kind": "calendar",
+      "end": "2019-12-31"
+    },
+    "count": 204,
+    "population": 105733,
+    "rate": 192.94,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 88,
+    "population": 108248,
+    "rate": 81.29,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 106,
+    "population": 109672,
+    "rate": 96.65,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 113,
+    "population": 106028,
+    "rate": 106.58,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 125,
+    "population": 106446,
+    "rate": 117.43,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 125,
+    "population": 111155,
+    "rate": 112.46,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 97,
+    "population": 115311,
+    "rate": 84.12,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2016,
+      "kind": "calendar",
+      "end": "2016-12-31"
+    },
+    "count": 1063,
+    "population": 100373,
+    "rate": 1059.05,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source",
+      "es-mossos-assault-minor"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2017,
+      "kind": "calendar",
+      "end": "2017-12-31"
+    },
+    "count": 1148,
+    "population": 102165,
+    "rate": 1123.67,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source",
+      "es-mossos-assault-minor"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2018,
+      "kind": "calendar",
+      "end": "2018-12-31"
+    },
+    "count": 1006,
+    "population": 102047,
+    "rate": 985.82,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source",
+      "es-mossos-assault-minor"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2019,
+      "kind": "calendar",
+      "end": "2019-12-31"
+    },
+    "count": 932,
+    "population": 105733,
+    "rate": 881.47,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source",
+      "es-mossos-assault-minor"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 754,
+    "population": 108248,
+    "rate": 696.55,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source",
+      "es-mossos-assault-minor"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 881,
+    "population": 109672,
+    "rate": 803.3,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source",
+      "es-mossos-assault-minor"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 1295,
+    "population": 106028,
+    "rate": 1221.38,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source",
+      "es-mossos-assault-minor"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 1321,
+    "population": 106446,
+    "rate": 1241,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source",
+      "es-mossos-assault-minor"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 1410,
+    "population": 111155,
+    "rate": 1268.5,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source",
+      "es-mossos-assault-minor"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 1361,
+    "population": 115311,
+    "rate": 1180.29,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source",
+      "es-mossos-assault-minor"
+    ]
+  },
+  {
+    "measure": "tot",
+    "period": {
+      "year": 2016,
+      "kind": "calendar",
+      "end": "2016-12-31"
+    },
+    "count": 40900,
+    "population": 100373,
+    "rate": 407.48,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "tot",
+    "period": {
+      "year": 2017,
+      "kind": "calendar",
+      "end": "2017-12-31"
+    },
+    "count": 44124,
+    "population": 102165,
+    "rate": 431.89,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "tot",
+    "period": {
+      "year": 2018,
+      "kind": "calendar",
+      "end": "2018-12-31"
+    },
+    "count": 53720,
+    "population": 102047,
+    "rate": 526.42,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "tot",
+    "period": {
+      "year": 2019,
+      "kind": "calendar",
+      "end": "2019-12-31"
+    },
+    "count": 49622,
+    "population": 105733,
+    "rate": 469.31,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "tot",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 22245,
+    "population": 108248,
+    "rate": 205.5,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "tot",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 28550,
+    "population": 109672,
+    "rate": 260.32,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "tot",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 41123,
+    "population": 106028,
+    "rate": 387.85,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "tot",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 46340,
+    "population": 106446,
+    "rate": 435.34,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "tot",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 43015,
+    "population": 111155,
+    "rate": 386.98,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  },
+  {
+    "measure": "tot",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 37781,
+    "population": 115311,
+    "rate": 327.64,
+    "sourceId": "es-mossos-offences",
+    "family": "es-mossos",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "es-mossos-source"
+    ]
+  }
+]

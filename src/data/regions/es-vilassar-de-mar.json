@@ -1,0 +1,71 @@
+{
+  "id": "es-vilassar-de-mar",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Vilassar de Mar",
+    "es": "Vilassar de Mar",
+    "en": "Vilassar de Mar"
+  },
+  "slug": {
+    "ca": "vilassar-de-mar",
+    "es": "vilassar-de-mar",
+    "en": "vilassar-de-mar"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 20678,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 20636,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 20764,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 20837,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 21035,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 20936,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 21067,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 21055,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 21162,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 21227,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-vilassar-de-mar"
+}

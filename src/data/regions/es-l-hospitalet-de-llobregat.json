@@ -1,0 +1,71 @@
+{
+  "id": "es-l-hospitalet-de-llobregat",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "L'Hospitalet de Llobregat",
+    "es": "L'Hospitalet de Llobregat",
+    "en": "L'Hospitalet de Llobregat"
+  },
+  "slug": {
+    "ca": "l-hospitalet-de-llobregat",
+    "es": "l-hospitalet-de-llobregat",
+    "en": "l-hospitalet-de-llobregat"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 254804,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 257349,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 261068,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 264923,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 269382,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 264657,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 265444,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 274455,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 279993,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 289510,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-l-hospitalet-de-llobregat"
+}

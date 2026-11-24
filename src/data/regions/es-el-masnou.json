@@ -1,0 +1,71 @@
+{
+  "id": "es-el-masnou",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "El Masnou",
+    "es": "El Masnou",
+    "en": "El Masnou"
+  },
+  "slug": {
+    "ca": "el-masnou",
+    "es": "el-masnou",
+    "en": "el-masnou"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 23119,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 23288,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 23340,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 23515,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 23831,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 23848,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 23829,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 24181,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 24479,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 24761,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-el-masnou"
+}

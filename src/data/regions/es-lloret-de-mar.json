@@ -1,0 +1,71 @@
+{
+  "id": "es-lloret-de-mar",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-girona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Lloret de Mar",
+    "es": "Lloret de Mar",
+    "en": "Lloret de Mar"
+  },
+  "slug": {
+    "ca": "lloret-de-mar",
+    "es": "lloret-de-mar",
+    "en": "lloret-de-mar"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 37042,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 36878,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 37350,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 38373,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 39089,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 38402,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 38941,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 41559,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 42600,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 43000,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-lloret-de-mar"
+}

@@ -1,0 +1,71 @@
+{
+  "id": "es-barcelona-horta-guinardo",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona",
+  "country": "ES",
+  "name": {
+    "ca": "Horta-Guinardó",
+    "es": "Horta-Guinardó",
+    "en": "Horta-Guinardó"
+  },
+  "slug": {
+    "ca": "horta-guinardo",
+    "es": "horta-guinardo",
+    "en": "horta-guinardo"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 167390,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2017,
+      "value": 168981,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2018,
+      "value": 170053,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2019,
+      "value": 172266,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2020,
+      "value": 174598,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2021,
+      "value": 173944,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2022,
+      "value": 172109,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2023,
+      "value": 175550,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2024,
+      "value": 180138,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2025,
+      "value": 183009,
+      "sourceId": "es-bcn-padro"
+    }
+  ],
+  "featureId": "es-barcelona-horta-guinardo"
+}

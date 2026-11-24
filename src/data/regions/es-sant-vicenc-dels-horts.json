@@ -1,0 +1,71 @@
+{
+  "id": "es-sant-vicenc-dels-horts",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Sant Vicenç dels Horts",
+    "es": "Sant Vicenç dels Horts",
+    "en": "Sant Vicenç dels Horts"
+  },
+  "slug": {
+    "ca": "sant-vicenc-dels-horts",
+    "es": "sant-vicenc-dels-horts",
+    "en": "sant-vicenc-dels-horts"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 27961,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 27982,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 27901,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 28117,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 28268,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 28115,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 28079,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 28406,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 28568,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 28746,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-sant-vicenc-dels-horts"
+}

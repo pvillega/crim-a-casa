@@ -1,0 +1,71 @@
+{
+  "id": "es-ripollet",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Ripollet",
+    "es": "Ripollet",
+    "en": "Ripollet"
+  },
+  "slug": {
+    "ca": "ripollet",
+    "es": "ripollet",
+    "en": "ripollet"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 37648,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 37899,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 38347,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 38665,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 39179,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 39139,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 39031,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 39269,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 39462,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 39897,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-ripollet"
+}

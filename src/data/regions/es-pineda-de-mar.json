@@ -1,0 +1,71 @@
+{
+  "id": "es-pineda-de-mar",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Pineda de Mar",
+    "es": "Pineda de Mar",
+    "en": "Pineda de Mar"
+  },
+  "slug": {
+    "ca": "pineda-de-mar",
+    "es": "pineda-de-mar",
+    "en": "pineda-de-mar"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 26240,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 26349,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 26659,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 27272,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 27984,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 27974,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 28083,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 28751,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 29455,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 30108,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-pineda-de-mar"
+}

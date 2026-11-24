@@ -1,0 +1,71 @@
+{
+  "id": "es-igualada",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Igualada",
+    "es": "Igualada",
+    "en": "Igualada"
+  },
+  "slug": {
+    "ca": "igualada",
+    "es": "igualada",
+    "en": "igualada"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 38987,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 39316,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 39540,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 39967,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 40742,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 40875,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 40767,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 41164,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 41466,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 42085,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-igualada"
+}

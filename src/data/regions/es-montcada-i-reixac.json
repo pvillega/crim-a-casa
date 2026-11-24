@@ -1,0 +1,71 @@
+{
+  "id": "es-montcada-i-reixac",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Montcada i Reixac",
+    "es": "Montcada i Reixac",
+    "en": "Montcada i Reixac"
+  },
+  "slug": {
+    "ca": "montcada-i-reixac",
+    "es": "montcada-i-reixac",
+    "en": "montcada-i-reixac"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 34802,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 35063,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 35599,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 36239,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 36803,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 36794,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 36666,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 36891,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 37153,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 37460,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-montcada-i-reixac"
+}

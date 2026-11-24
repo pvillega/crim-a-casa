@@ -1,0 +1,71 @@
+{
+  "id": "es-figueres",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-girona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Figueres",
+    "es": "Figueres",
+    "en": "Figueres"
+  },
+  "slug": {
+    "ca": "figueres",
+    "es": "figueres",
+    "en": "figueres"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 45726,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 45961,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 46381,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 46654,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 47235,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 47043,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 47088,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 47879,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 48875,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 49689,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-figueres"
+}

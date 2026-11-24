@@ -1,0 +1,14 @@
+{
+  "severity": "warn",
+  "short": {
+    "ca": "Inclou persones que no hi viuen, com turistes i persones de pas.",
+    "es": "Incluye personas que no viven aquí, como turistas y personas de paso.",
+    "en": "Includes people who do not live here, such as tourists and people passing through."
+  },
+  "long": {
+    "ca": "La població de referència només compta residents empadronats. Les persones estrangeres no residents augmenten el numerador però no el denominador.",
+    "es": "La población de referencia solo cuenta residentes empadronados. Las personas extranjeras no residentes aumentan el numerador pero no el denominador.",
+    "en": "The resident population counts only registered residents. Foreign nationals who do not live here add to the numerator but not to the denominator."
+  },
+  "link": null
+}

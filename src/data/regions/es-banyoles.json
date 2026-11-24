@@ -1,0 +1,71 @@
+{
+  "id": "es-banyoles",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-girona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Banyoles",
+    "es": "Banyoles",
+    "en": "Banyoles"
+  },
+  "slug": {
+    "ca": "banyoles",
+    "es": "banyoles",
+    "en": "banyoles"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 19239,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 19397,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 19615,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 19826,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 20053,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 20168,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 20187,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 20506,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 20599,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 20865,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-banyoles"
+}

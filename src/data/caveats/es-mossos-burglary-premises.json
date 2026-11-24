@@ -1,0 +1,14 @@
+{
+  "severity": "warn",
+  "short": {
+    "ca": "Inclou tots els robatoris amb força, no només els de domicilis.",
+    "es": "Incluye todos los robos con fuerza, no solo los de domicilios.",
+    "en": "Includes every burglary, not only homes."
+  },
+  "long": {
+    "ca": "Les dades dels Mossos no separen els robatoris amb força per tipus de lloc, de manera que la xifra inclou comerços i altres locals.",
+    "es": "Los datos de los Mossos no separan los robos con fuerza por tipo de lugar, así que la cifra incluye comercios y otros locales.",
+    "en": "The Mossos data do not split burglary by premises, so the figure includes shops and other buildings as well as homes."
+  },
+  "link": null
+}

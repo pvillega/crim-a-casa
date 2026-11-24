@@ -1,0 +1,10 @@
+{
+  "publisher": "INE",
+  "title": "Estadística de condenados: adultos",
+  "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176793&menu=resultados&idp=1254735573206",
+  "licence": "Free reuse with attribution (INE legal notice)",
+  "attribution": "Instituto Nacional de Estadística",
+  "fetched": "2026-11-23",
+  "family": "es-ine-convictions",
+  "stage": "convictions"
+}

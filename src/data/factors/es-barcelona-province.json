@@ -1,0 +1,2481 @@
+[
+  {
+    "stage": "arrests",
+    "year": 2020,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+      "count": 27792,
+      "total": 55556,
+      "unit": "events",
+      "unknownShare": null,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1446,
+        "count": 822986,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.1926,
+        "count": 1096153,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2020,
+    "basis": "nationality",
+    "group": "africa",
+    "numerator": {
+      "count": 9646,
+      "total": 55556,
+      "unit": "events",
+      "unknownShare": null,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0309,
+        "count": 175834,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2020,
+    "basis": "nationality",
+    "group": "americas",
+    "numerator": {
+      "count": 10230,
+      "total": 55556,
+      "unit": "events",
+      "unknownShare": null,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0459,
+        "count": 261324,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2020,
+    "basis": "nationality",
+    "group": "asia",
+    "numerator": {
+      "count": 1441,
+      "total": 55556,
+      "unit": "events",
+      "unknownShare": null,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0258,
+        "count": 146840,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2020,
+    "basis": "nationality",
+    "group": "europe",
+    "numerator": {
+      "count": 6350,
+      "total": 55556,
+      "unit": "events",
+      "unknownShare": null,
+      "includesNonResidents": true
+    },
+    "denominators": [],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2021,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+      "count": 30039,
+      "total": 61479,
+      "unit": "events",
+      "unknownShare": null,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1499,
+        "count": 854573,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2007,
+        "count": 1144290,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2021,
+    "basis": "nationality",
+    "group": "africa",
+    "numerator": {
+      "count": 12001,
+      "total": 61479,
+      "unit": "events",
+      "unknownShare": null,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0315,
+        "count": 179776,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2021,
+    "basis": "nationality",
+    "group": "americas",
+    "numerator": {
+      "count": 9753,
+      "total": 61479,
+      "unit": "events",
+      "unknownShare": null,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0478,
+        "count": 272608,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2021,
+    "basis": "nationality",
+    "group": "asia",
+    "numerator": {
+      "count": 1527,
+      "total": 61479,
+      "unit": "events",
+      "unknownShare": null,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0268,
+        "count": 152541,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2021,
+    "basis": "nationality",
+    "group": "europe",
+    "numerator": {
+      "count": 6623,
+      "total": 61479,
+      "unit": "events",
+      "unknownShare": null,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0436,
+        "count": 248743,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2022,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+      "count": 37653,
+      "total": 72847,
+      "unit": "events",
+      "unknownShare": null,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1501,
+        "count": 855403,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2051,
+        "count": 1169104,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2022,
+    "basis": "nationality",
+    "group": "africa",
+    "numerator": {
+      "count": 15054,
+      "total": 72847,
+      "unit": "events",
+      "unknownShare": null,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0307,
+        "count": 174849,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2022,
+    "basis": "nationality",
+    "group": "americas",
+    "numerator": {
+      "count": 11830,
+      "total": 72847,
+      "unit": "events",
+      "unknownShare": null,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0486,
+        "count": 277081,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2022,
+    "basis": "nationality",
+    "group": "asia",
+    "numerator": {
+      "count": 1916,
+      "total": 72847,
+      "unit": "events",
+      "unknownShare": null,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0265,
+        "count": 151113,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2022,
+    "basis": "nationality",
+    "group": "europe",
+    "numerator": {
+      "count": 8724,
+      "total": 72847,
+      "unit": "events",
+      "unknownShare": null,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0441,
+        "count": 251473,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2023,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+      "count": 44382,
+      "total": 81939,
+      "unit": "events",
+      "unknownShare": null,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.164,
+        "count": 950707,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2227,
+        "count": 1291198,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2023,
+    "basis": "nationality",
+    "group": "africa",
+    "numerator": {
+      "count": 17530,
+      "total": 81939,
+      "unit": "events",
+      "unknownShare": null,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0311,
+        "count": 180174,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2023,
+    "basis": "nationality",
+    "group": "americas",
+    "numerator": {
+      "count": 13715,
+      "total": 81939,
+      "unit": "events",
+      "unknownShare": null,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0573,
+        "count": 332112,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2023,
+    "basis": "nationality",
+    "group": "asia",
+    "numerator": {
+      "count": 2119,
+      "total": 81939,
+      "unit": "events",
+      "unknownShare": null,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0274,
+        "count": 158911,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2023,
+    "basis": "nationality",
+    "group": "europe",
+    "numerator": {
+      "count": 10811,
+      "total": 81939,
+      "unit": "events",
+      "unknownShare": null,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.048,
+        "count": 278504,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+      "count": 50051,
+      "total": 91018,
+      "unit": "events",
+      "unknownShare": null,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1728,
+        "count": 1015934,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2368,
+        "count": 1391802,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "group": "africa",
+    "numerator": {
+      "count": 20117,
+      "total": 91018,
+      "unit": "events",
+      "unknownShare": null,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0315,
+        "count": 184985,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "group": "americas",
+    "numerator": {
+      "count": 14976,
+      "total": 91018,
+      "unit": "events",
+      "unknownShare": null,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0626,
+        "count": 368181,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "group": "asia",
+    "numerator": {
+      "count": 2303,
+      "total": 91018,
+      "unit": "events",
+      "unknownShare": null,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0284,
+        "count": 167144,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "group": "europe",
+    "numerator": {
+      "count": 12444,
+      "total": 91018,
+      "unit": "events",
+      "unknownShare": null,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0501,
+        "count": 294454,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+      "count": 53370,
+      "total": 95936,
+      "unit": "events",
+      "unknownShare": null,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1804,
+        "count": 1075119,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2504,
+        "count": 1492633,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "africa",
+    "numerator": {
+      "count": 21390,
+      "total": 95936,
+      "unit": "events",
+      "unknownShare": null,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0326,
+        "count": 194534,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "americas",
+    "numerator": {
+      "count": 16824,
+      "total": 95936,
+      "unit": "events",
+      "unknownShare": null,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0658,
+        "count": 392276,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "asia",
+    "numerator": {
+      "count": 2820,
+      "total": 95936,
+      "unit": "events",
+      "unknownShare": null,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0307,
+        "count": 182909,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "arrests",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "europe",
+    "numerator": {
+      "count": 12102,
+      "total": 95936,
+      "unit": "events",
+      "unknownShare": null,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.051,
+        "count": 304035,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-mir-arrests",
+    "caveats": [
+      "es-arrests-events",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2016,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+      "count": 11213,
+      "total": 30993,
+      "unit": "people",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1113,
+        "count": 609358,
+        "total": 5472926,
+        "year": 2016,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.1546,
+        "count": 845852,
+        "total": 5472926,
+        "year": 2016,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2016,
+    "basis": "nationality",
+    "group": "africa",
+    "numerator": {
+      "count": 5165,
+      "total": 44226,
+      "unit": "events",
+      "unknownShare": 0.1374,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0275,
+        "count": 150250,
+        "total": 5472926,
+        "year": 2016,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2016,
+    "basis": "nationality",
+    "group": "americas",
+    "numerator": {
+      "count": 5014,
+      "total": 44226,
+      "unit": "events",
+      "unknownShare": 0.1374,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0312,
+        "count": 170646,
+        "total": 5472926,
+        "year": 2016,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2016,
+    "basis": "nationality",
+    "group": "asia",
+    "numerator": {
+      "count": 1135,
+      "total": 44226,
+      "unit": "events",
+      "unknownShare": 0.1374,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0189,
+        "count": 103215,
+        "total": 5472926,
+        "year": 2016,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2017,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+      "count": 11194,
+      "total": 32481,
+      "unit": "people",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1143,
+        "count": 629700,
+        "total": 5507412,
+        "year": 2017,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.1601,
+        "count": 881623,
+        "total": 5507412,
+        "year": 2017,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2017,
+    "basis": "nationality",
+    "group": "africa",
+    "numerator": {
+      "count": 5505,
+      "total": 48501,
+      "unit": "events",
+      "unknownShare": 0.1428,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.027,
+        "count": 148830,
+        "total": 5507412,
+        "year": 2017,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2017,
+    "basis": "nationality",
+    "group": "americas",
+    "numerator": {
+      "count": 5391,
+      "total": 48501,
+      "unit": "events",
+      "unknownShare": 0.1428,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0322,
+        "count": 177350,
+        "total": 5507412,
+        "year": 2017,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2017,
+    "basis": "nationality",
+    "group": "asia",
+    "numerator": {
+      "count": 1168,
+      "total": 48501,
+      "unit": "events",
+      "unknownShare": 0.1428,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0198,
+        "count": 109190,
+        "total": 5507412,
+        "year": 2017,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2018,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+      "count": 11637,
+      "total": 31757,
+      "unit": "people",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1219,
+        "count": 677441,
+        "total": 5556273,
+        "year": 2018,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.1682,
+        "count": 934369,
+        "total": 5556273,
+        "year": 2018,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2018,
+    "basis": "nationality",
+    "group": "africa",
+    "numerator": {
+      "count": 5716,
+      "total": 49976,
+      "unit": "events",
+      "unknownShare": 0.1743,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0277,
+        "count": 153662,
+        "total": 5556273,
+        "year": 2018,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2018,
+    "basis": "nationality",
+    "group": "americas",
+    "numerator": {
+      "count": 5841,
+      "total": 49976,
+      "unit": "events",
+      "unknownShare": 0.1743,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0357,
+        "count": 198162,
+        "total": 5556273,
+        "year": 2018,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2018,
+    "basis": "nationality",
+    "group": "asia",
+    "numerator": {
+      "count": 1169,
+      "total": 49976,
+      "unit": "events",
+      "unknownShare": 0.1743,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0214,
+        "count": 119043,
+        "total": 5556273,
+        "year": 2018,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2019,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+      "count": 13579,
+      "total": 33150,
+      "unit": "people",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1336,
+        "count": 751119,
+        "total": 5622704,
+        "year": 2019,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.1804,
+        "count": 1014307,
+        "total": 5622704,
+        "year": 2019,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2019,
+    "basis": "nationality",
+    "group": "africa",
+    "numerator": {
+      "count": 6981,
+      "total": 53536,
+      "unit": "events",
+      "unknownShare": 0.1923,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0291,
+        "count": 163607,
+        "total": 5622704,
+        "year": 2019,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2019,
+    "basis": "nationality",
+    "group": "americas",
+    "numerator": {
+      "count": 7029,
+      "total": 53536,
+      "unit": "events",
+      "unknownShare": 0.1923,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0406,
+        "count": 228148,
+        "total": 5622704,
+        "year": 2019,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2019,
+    "basis": "nationality",
+    "group": "asia",
+    "numerator": {
+      "count": 1122,
+      "total": 53536,
+      "unit": "events",
+      "unknownShare": 0.1923,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0238,
+        "count": 134006,
+        "total": 5622704,
+        "year": 2019,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2020,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+      "count": 10901,
+      "total": 25751,
+      "unit": "people",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1446,
+        "count": 822986,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.1926,
+        "count": 1096153,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2020,
+    "basis": "nationality",
+    "group": "africa",
+    "numerator": {
+      "count": 5587,
+      "total": 39085,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0309,
+        "count": 175834,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2020,
+    "basis": "nationality",
+    "group": "americas",
+    "numerator": {
+      "count": 5932,
+      "total": 39085,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0459,
+        "count": 261324,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2020,
+    "basis": "nationality",
+    "group": "asia",
+    "numerator": {
+      "count": 913,
+      "total": 39085,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0258,
+        "count": 146840,
+        "total": 5690371,
+        "year": 2020,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2020,
+    "basis": "nationality",
+    "group": "eu",
+    "numerator": {
+      "count": 3289,
+      "total": 39085,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2020,
+    "basis": "nationality",
+    "group": "rest-of-europe",
+    "numerator": {
+      "count": 2211,
+      "total": 39085,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2021,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+      "count": 12350,
+      "total": 31860,
+      "unit": "people",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1499,
+        "count": 854573,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2007,
+        "count": 1144290,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2021,
+    "basis": "nationality",
+    "group": "africa",
+    "numerator": {
+      "count": 7229,
+      "total": 48812,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0315,
+        "count": 179776,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2021,
+    "basis": "nationality",
+    "group": "americas",
+    "numerator": {
+      "count": 6897,
+      "total": 48812,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0478,
+        "count": 272608,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2021,
+    "basis": "nationality",
+    "group": "asia",
+    "numerator": {
+      "count": 1105,
+      "total": 48812,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0268,
+        "count": 152541,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2021,
+    "basis": "nationality",
+    "group": "eu",
+    "numerator": {
+      "count": 2996,
+      "total": 48812,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.032,
+        "count": 182469,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2021,
+    "basis": "nationality",
+    "group": "rest-of-europe",
+    "numerator": {
+      "count": 1814,
+      "total": 48812,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0116,
+        "count": 66274,
+        "total": 5702262,
+        "year": 2021,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2022,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+      "count": 14362,
+      "total": 36340,
+      "unit": "people",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1501,
+        "count": 855403,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2051,
+        "count": 1169104,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2022,
+    "basis": "nationality",
+    "group": "africa",
+    "numerator": {
+      "count": 8298,
+      "total": 52174,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0307,
+        "count": 174849,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2022,
+    "basis": "nationality",
+    "group": "americas",
+    "numerator": {
+      "count": 7681,
+      "total": 52174,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0486,
+        "count": 277081,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2022,
+    "basis": "nationality",
+    "group": "asia",
+    "numerator": {
+      "count": 1055,
+      "total": 52174,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0265,
+        "count": 151113,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2022,
+    "basis": "nationality",
+    "group": "eu",
+    "numerator": {
+      "count": 3143,
+      "total": 52174,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0324,
+        "count": 184653,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2022,
+    "basis": "nationality",
+    "group": "rest-of-europe",
+    "numerator": {
+      "count": 1758,
+      "total": 52174,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0117,
+        "count": 66820,
+        "total": 5699602,
+        "year": 2022,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2023,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+      "count": 14461,
+      "total": 34140,
+      "unit": "people",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.164,
+        "count": 950707,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2227,
+        "count": 1291198,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2023,
+    "basis": "nationality",
+    "group": "africa",
+    "numerator": {
+      "count": 9290,
+      "total": 51974,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0311,
+        "count": 180174,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2023,
+    "basis": "nationality",
+    "group": "americas",
+    "numerator": {
+      "count": 7842,
+      "total": 51974,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0573,
+        "count": 332112,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2023,
+    "basis": "nationality",
+    "group": "asia",
+    "numerator": {
+      "count": 1109,
+      "total": 51974,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0274,
+        "count": 158911,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2023,
+    "basis": "nationality",
+    "group": "eu",
+    "numerator": {
+      "count": 3031,
+      "total": 51974,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.034,
+        "count": 197054,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2023,
+    "basis": "nationality",
+    "group": "rest-of-europe",
+    "numerator": {
+      "count": 1969,
+      "total": 51974,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.014,
+        "count": 81450,
+        "total": 5797356,
+        "year": 2023,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2024,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+      "count": 15114,
+      "total": 35131,
+      "unit": "people",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1728,
+        "count": 1015934,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2368,
+        "count": 1391802,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2024,
+    "basis": "nationality",
+    "group": "africa",
+    "numerator": {
+      "count": 10594,
+      "total": 55947,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0315,
+        "count": 184985,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2024,
+    "basis": "nationality",
+    "group": "americas",
+    "numerator": {
+      "count": 8540,
+      "total": 55947,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0626,
+        "count": 368181,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2024,
+    "basis": "nationality",
+    "group": "asia",
+    "numerator": {
+      "count": 1125,
+      "total": 55947,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0284,
+        "count": 167144,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2024,
+    "basis": "nationality",
+    "group": "eu",
+    "numerator": {
+      "count": 3431,
+      "total": 55947,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0351,
+        "count": 206156,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2024,
+    "basis": "nationality",
+    "group": "rest-of-europe",
+    "numerator": {
+      "count": 2225,
+      "total": 55947,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.015,
+        "count": 88298,
+        "total": 5877672,
+        "year": 2024,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+      "count": 15506,
+      "total": 35526,
+      "unit": "people",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.1804,
+        "count": 1075119,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      },
+      {
+        "basis": "birth",
+        "share": 0.2504,
+        "count": 1492633,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "africa",
+    "numerator": {
+      "count": 10837,
+      "total": 55771,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0326,
+        "count": 194534,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "americas",
+    "numerator": {
+      "count": 8645,
+      "total": 55771,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0658,
+        "count": 392276,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "asia",
+    "numerator": {
+      "count": 1129,
+      "total": 55771,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0307,
+        "count": 182909,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "eu",
+    "numerator": {
+      "count": 3578,
+      "total": 55771,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0361,
+        "count": 215073,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  },
+  {
+    "stage": "convictions",
+    "year": 2025,
+    "basis": "nationality",
+    "group": "rest-of-europe",
+    "numerator": {
+      "count": 1835,
+      "total": 55771,
+      "unit": "events",
+      "unknownShare": 0,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0149,
+        "count": 88962,
+        "total": 5959941,
+        "year": 2025,
+        "sourceId": "es-ine-ecp"
+      }
+    ],
+    "sourceId": "es-ine-convictions",
+    "caveats": [
+      "es-convictions-court",
+      "es-who-non-residents",
+      "who-not-adjusted"
+    ]
+  }
+]

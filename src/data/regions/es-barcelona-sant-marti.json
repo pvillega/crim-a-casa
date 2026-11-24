@@ -1,0 +1,71 @@
+{
+  "id": "es-barcelona-sant-marti",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona",
+  "country": "ES",
+  "name": {
+    "ca": "Sant Martí",
+    "es": "Sant Martí",
+    "en": "Sant Martí"
+  },
+  "slug": {
+    "ca": "sant-marti",
+    "es": "sant-marti",
+    "en": "sant-marti"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 234170,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2017,
+      "value": 236039,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2018,
+      "value": 236999,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2019,
+      "value": 239965,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2020,
+      "value": 241578,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2021,
+      "value": 241181,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2022,
+      "value": 239465,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2023,
+      "value": 242752,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2024,
+      "value": 249206,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2025,
+      "value": 253139,
+      "sourceId": "es-bcn-padro"
+    }
+  ],
+  "featureId": "es-barcelona-sant-marti"
+}

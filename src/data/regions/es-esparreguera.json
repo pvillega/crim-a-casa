@@ -1,0 +1,71 @@
+{
+  "id": "es-esparreguera",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Esparreguera",
+    "es": "Esparreguera",
+    "en": "Esparreguera"
+  },
+  "slug": {
+    "ca": "esparreguera",
+    "es": "esparreguera",
+    "en": "esparreguera"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 21766,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 21889,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 22045,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 22251,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 22302,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 22358,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 22365,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 22442,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 22550,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 22665,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-esparreguera"
+}

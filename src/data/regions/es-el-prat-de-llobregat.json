@@ -1,0 +1,71 @@
+{
+  "id": "es-el-prat-de-llobregat",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "El Prat de Llobregat",
+    "es": "El Prat de Llobregat",
+    "en": "El Prat de Llobregat"
+  },
+  "slug": {
+    "ca": "el-prat-de-llobregat",
+    "es": "el-prat-de-llobregat",
+    "en": "el-prat-de-llobregat"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 63457,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 63897,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 64132,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 64599,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 65385,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 65532,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 65030,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 65516,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 66184,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 66338,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-el-prat-de-llobregat"
+}

@@ -1,0 +1,71 @@
+{
+  "id": "es-girona",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-girona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Girona",
+    "es": "Girona",
+    "en": "Girona"
+  },
+  "slug": {
+    "ca": "girona",
+    "es": "girona",
+    "en": "girona"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 98255,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 99013,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 100266,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 101852,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 103369,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 101932,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 102666,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 104320,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 107032,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 108666,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-girona"
+}

@@ -1,0 +1,14 @@
+{
+  "severity": "warn",
+  "short": {
+    "ca": "Compta detencions i investigacions, no persones: una persona pot sortir-hi diverses vegades.",
+    "es": "Cuenta detenciones e investigaciones, no personas: una persona puede aparecer varias veces.",
+    "en": "Counts arrests and investigations, not people: one person can appear several times."
+  },
+  "long": {
+    "ca": "Les dades dels Mossos d'Esquadra entren en aquesta sèrie el 2020, per això Catalunya comença aquell any.",
+    "es": "Los datos de los Mossos d'Esquadra entran en esta serie en 2020, por eso Cataluña empieza ese año.",
+    "en": "Mossos d'Esquadra records enter this series in 2020, so Catalonia starts that year."
+  },
+  "link": null
+}

@@ -1,0 +1,14 @@
+{
+  "severity": "info",
+  "short": {
+    "ca": "Persones a la presó el 31 de desembre, incloses les preventives.",
+    "es": "Personas en prisión el 31 de diciembre, incluidas las preventivas.",
+    "en": "People in prison on 31 December, including those held on remand."
+  },
+  "long": {
+    "ca": "Es compara amb la població resident l'1 de gener següent. Les presons catalanes depenen de la Generalitat.",
+    "es": "Se compara con la población residente el 1 de enero siguiente. Las prisiones catalanas dependen de la Generalitat.",
+    "en": "Compared with residents on the following 1 January. Catalan prisons are run by the Generalitat."
+  },
+  "link": null
+}

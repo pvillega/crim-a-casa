@@ -1,0 +1,71 @@
+{
+  "id": "es-rubi",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Rubí",
+    "es": "Rubí",
+    "en": "Rubí"
+  },
+  "slug": {
+    "ca": "rubi",
+    "es": "rubi",
+    "en": "rubi"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 75167,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 75568,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 76423,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 77464,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 78591,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 78549,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 79007,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 80044,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 81532,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 82823,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-rubi"
+}

@@ -1,0 +1,71 @@
+{
+  "id": "es-castelldefels",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Castelldefels",
+    "es": "Castelldefels",
+    "en": "Castelldefels"
+  },
+  "slug": {
+    "ca": "castelldefels",
+    "es": "castelldefels",
+    "en": "castelldefels"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 64892,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 65954,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 66375,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 67004,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 67460,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 67226,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 67307,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 68427,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 69450,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 70057,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-castelldefels"
+}

@@ -1,0 +1,71 @@
+{
+  "id": "es-mataro",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Mataró",
+    "es": "Mataró",
+    "en": "Mataró"
+  },
+  "slug": {
+    "ca": "mataro",
+    "es": "mataro",
+    "en": "mataro"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 125517,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 126127,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 126988,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 128265,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 129661,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 129120,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 128956,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 129870,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 131798,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 131683,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-mataro"
+}

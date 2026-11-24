@@ -1,0 +1,71 @@
+{
+  "id": "es-mollet-del-valles",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Mollet del Vallès",
+    "es": "Mollet del Vallès",
+    "en": "Mollet del Vallès"
+  },
+  "slug": {
+    "ca": "mollet-del-valles",
+    "es": "mollet-del-valles",
+    "en": "mollet-del-valles"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 51491,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 51128,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 51133,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 51318,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 51600,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 51151,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 51294,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 51824,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 52283,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 52990,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-mollet-del-valles"
+}

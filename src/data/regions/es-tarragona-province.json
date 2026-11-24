@@ -1,0 +1,71 @@
+{
+  "id": "es-tarragona-province",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-catalonia",
+  "country": "ES",
+  "name": {
+    "ca": "Província de Tarragona",
+    "es": "Provincia de Tarragona",
+    "en": "Tarragona province"
+  },
+  "slug": {
+    "ca": "provincia-de-tarragona",
+    "es": "provincia-de-tarragona",
+    "en": "tarragona-province"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 792299,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 791693,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 795902,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 804664,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 816772,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 822309,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 830075,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 847566,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 861531,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 874808,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-tarragona-province"
+}

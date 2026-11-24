@@ -1,0 +1,71 @@
+{
+  "id": "es-sant-boi-de-llobregat",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Sant Boi de Llobregat",
+    "es": "Sant Boi de Llobregat",
+    "en": "Sant Boi de Llobregat"
+  },
+  "slug": {
+    "ca": "sant-boi-de-llobregat",
+    "es": "sant-boi-de-llobregat",
+    "en": "sant-boi-de-llobregat"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 82402,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 82142,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 82904,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 83605,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 84500,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 83755,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 83371,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 83919,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 84831,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 85610,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-sant-boi-de-llobregat"
+}

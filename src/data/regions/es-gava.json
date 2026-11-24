@@ -1,0 +1,71 @@
+{
+  "id": "es-gava",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Gavà",
+    "es": "Gavà",
+    "en": "Gavà"
+  },
+  "slug": {
+    "ca": "gava",
+    "es": "gava",
+    "en": "gava"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 46266,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 46538,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 46705,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 46771,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 47057,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 46931,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 46974,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 47593,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 48007,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 48243,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-gava"
+}

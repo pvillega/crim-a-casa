@@ -1,0 +1,10 @@
+{
+  "publisher": "Ministerio del Interior",
+  "title": "Anuario estadístico: detenciones e investigados",
+  "url": "https://estadisticasdecriminalidad.ses.mir.es/publico/portalestadistico/",
+  "licence": "Reuse with attribution (Ley 37/2007)",
+  "attribution": "Ministerio del Interior, Portal Estadístico de Criminalidad",
+  "fetched": "2026-11-23",
+  "family": "es-mir-arrests",
+  "stage": "arrests"
+}

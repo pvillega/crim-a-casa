@@ -132,6 +132,8 @@ test("seed data reproduces the design's Catalonia vs New York verdicts", () => {
   assert.equal(rob.verdict.kind === "higher" && rob.verdict.side, "a");
   assert.equal(rob.verdict.kind === "higher" && rob.verdict.ratio.toFixed(1), "1.7");
   assert.ok(rob.caveats.includes("rob-us-es-definition"));
-  // Barcelona city has 10 homicides and New York has no earlier years to pool with.
-  assert.deepEqual(duel(load("es-barcelona"), nyc, "hom")!.verdict, { kind: "none", reason: "few-events" });
+  // Barcelona city has 10 homicides in 2025, so both sides pool 2023 to 2025 and the verdict stands.
+  const bcn = duel(load("es-barcelona"), nyc, "hom")!;
+  assert.deepEqual([bcn.pooled, bcn.years, bcn.a.small], [true, [2023, 2025], false]);
+  assert.equal(bcn.verdict.kind === "higher" && bcn.verdict.side, "b");
 });

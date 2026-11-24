@@ -1,0 +1,10 @@
+{
+  "publisher": "Idescat",
+  "title": "Població estrangera a 1 de gener per països",
+  "url": "https://www.idescat.cat/poblacioestrangera/?b=12",
+  "licence": "Free reuse with attribution (Idescat)",
+  "attribution": "Idescat, a partir del Cens anual de població de l'INE",
+  "fetched": "2026-11-23",
+  "family": "es-idescat-census",
+  "stage": "population"
+}

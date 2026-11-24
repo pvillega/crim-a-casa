@@ -1,0 +1,71 @@
+{
+  "id": "es-calafell",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-tarragona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Calafell",
+    "es": "Calafell",
+    "en": "Calafell"
+  },
+  "slug": {
+    "ca": "calafell",
+    "es": "calafell",
+    "en": "calafell"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 24289,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 24898,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 25444,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 26538,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 27601,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 28463,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 29102,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 30631,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 31828,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 32624,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-calafell"
+}

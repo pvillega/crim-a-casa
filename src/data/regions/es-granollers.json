@@ -1,0 +1,71 @@
+{
+  "id": "es-granollers",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Granollers",
+    "es": "Granollers",
+    "en": "Granollers"
+  },
+  "slug": {
+    "ca": "granollers",
+    "es": "granollers",
+    "en": "granollers"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 60174,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 60695,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 60981,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 61275,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 62419,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 62475,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 61983,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 63092,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 64181,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 65341,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-granollers"
+}

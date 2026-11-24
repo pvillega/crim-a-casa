@@ -1,0 +1,71 @@
+{
+  "id": "es-girona-province",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-catalonia",
+  "country": "ES",
+  "name": {
+    "ca": "Província de Girona",
+    "es": "Provincia de Girona",
+    "en": "Girona province"
+  },
+  "slug": {
+    "ca": "provincia-de-girona",
+    "es": "provincia-de-girona",
+    "en": "girona-province"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 753576,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 755716,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 761947,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 771044,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 781788,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 786596,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 793478,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 809266,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 822952,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 832026,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-girona-province"
+}

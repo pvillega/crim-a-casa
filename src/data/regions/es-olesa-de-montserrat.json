@@ -1,0 +1,71 @@
+{
+  "id": "es-olesa-de-montserrat",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Olesa de Montserrat",
+    "es": "Olesa de Montserrat",
+    "en": "Olesa de Montserrat"
+  },
+  "slug": {
+    "ca": "olesa-de-montserrat",
+    "es": "olesa-de-montserrat",
+    "en": "olesa-de-montserrat"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 23645,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 23552,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 23779,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 23904,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 24144,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 24132,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 24272,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 24446,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 24677,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 24966,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-olesa-de-montserrat"
+}

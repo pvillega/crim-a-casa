@@ -1,0 +1,71 @@
+{
+  "id": "es-vilafranca-del-penedes",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Vilafranca del Penedès",
+    "es": "Vilafranca del Penedès",
+    "en": "Vilafranca del Penedès"
+  },
+  "slug": {
+    "ca": "vilafranca-del-penedes",
+    "es": "vilafranca-del-penedes",
+    "en": "vilafranca-del-penedes"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 39365,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 39532,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 40055,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 39746,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 40154,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 39969,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 40056,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 40714,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 41504,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 42607,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-vilafranca-del-penedes"
+}

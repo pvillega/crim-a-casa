@@ -1,0 +1,14 @@
+{
+  "severity": "info",
+  "short": {
+    "ca": "Dades dels Mossos d'Esquadra: no es barregen amb el Balanç del Ministeri.",
+    "es": "Datos de los Mossos d'Esquadra: no se mezclan con el Balance del Ministerio.",
+    "en": "Mossos d'Esquadra figures; they are never mixed with the Ministry's Balance."
+  },
+  "long": {
+    "ca": "Els mapes per districte usen els fets coneguts pels Mossos. Els totals no coincideixen exactament amb el Balanç del Ministeri de l'Interior, i el total de la ciutat inclou fets que els Mossos no assignen a cap districte.",
+    "es": "Los mapas por distrito usan los hechos conocidos por los Mossos. Los totales no coinciden exactamente con el Balance del Ministerio del Interior, y el total de la ciudad incluye hechos que los Mossos no asignan a ningún distrito.",
+    "en": "District maps use offences known to the Mossos d'Esquadra. Totals differ slightly from the Ministry of the Interior's Balance, and the city total includes offences the Mossos assign to no district."
+  },
+  "link": null
+}

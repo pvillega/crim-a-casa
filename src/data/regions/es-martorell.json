@@ -1,0 +1,71 @@
+{
+  "id": "es-martorell",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Martorell",
+    "es": "Martorell",
+    "en": "Martorell"
+  },
+  "slug": {
+    "ca": "martorell",
+    "es": "martorell",
+    "en": "martorell"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 27645,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 27681,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 27850,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 28189,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 28772,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 28667,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 28684,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 28760,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 28507,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 29175,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-martorell"
+}

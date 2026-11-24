@@ -14,7 +14,48 @@
     "es": "cataluna",
     "en": "catalonia"
   },
+  "map": "es-catalonia",
   "population": [
+    {
+      "year": 2016,
+      "value": 7522596,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 7555830,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 7600065,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 7675217,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 7780479,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 7763362,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 7792611,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 7909125,
+      "sourceId": "es-ine-padron"
+    },
     {
       "year": 2024,
       "value": 8034743,
@@ -26,6 +67,5 @@
       "sourceId": "es-ine-padron"
     }
   ],
-  "map": "es-catalonia",
   "featureId": "es-catalonia"
 }

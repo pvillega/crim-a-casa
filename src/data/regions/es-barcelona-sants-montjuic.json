@@ -1,0 +1,71 @@
+{
+  "id": "es-barcelona-sants-montjuic",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona",
+  "country": "ES",
+  "name": {
+    "ca": "Sants-Montjuïc",
+    "es": "Sants-Montjuïc",
+    "en": "Sants-Montjuïc"
+  },
+  "slug": {
+    "ca": "sants-montjuic",
+    "es": "sants-montjuic",
+    "en": "sants-montjuic"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 181187,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2017,
+      "value": 182381,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2018,
+      "value": 182210,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2019,
+      "value": 185481,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2020,
+      "value": 187615,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2021,
+      "value": 187026,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2022,
+      "value": 183770,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2023,
+      "value": 185963,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2024,
+      "value": 191391,
+      "sourceId": "es-bcn-padro"
+    },
+    {
+      "year": 2025,
+      "value": 196300,
+      "sourceId": "es-bcn-padro"
+    }
+  ],
+  "featureId": "es-barcelona-sants-montjuic"
+}

@@ -1,0 +1,71 @@
+{
+  "id": "es-vic",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-barcelona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Vic",
+    "es": "Vic",
+    "en": "Vic"
+  },
+  "slug": {
+    "ca": "vic",
+    "es": "vic",
+    "en": "vic"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 43287,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 43964,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 45040,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 46214,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 47630,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 47319,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 47545,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 48364,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 49530,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 50796,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-vic"
+}

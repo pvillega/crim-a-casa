@@ -1,0 +1,71 @@
+{
+  "id": "es-tarragona",
+  "tier": "none",
+  "role": "part",
+  "parent": "es-tarragona-province",
+  "country": "ES",
+  "name": {
+    "ca": "Tarragona",
+    "es": "Tarragona",
+    "en": "Tarragona"
+  },
+  "slug": {
+    "ca": "tarragona",
+    "es": "tarragona",
+    "en": "tarragona"
+  },
+  "map": null,
+  "population": [
+    {
+      "year": 2016,
+      "value": 131094,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2017,
+      "value": 131507,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2018,
+      "value": 132299,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2019,
+      "value": 134515,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2020,
+      "value": 136496,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2021,
+      "value": 135436,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2022,
+      "value": 134883,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2023,
+      "value": 138262,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2024,
+      "value": 141151,
+      "sourceId": "es-ine-padron"
+    },
+    {
+      "year": 2025,
+      "value": 143649,
+      "sourceId": "es-ine-padron"
+    }
+  ],
+  "featureId": "es-tarragona"
+}
