@@ -1,0 +1,419 @@
+---
+// Higher or lower (WP15). Every round is a duel graded A or B with a verdict, derived at build time by
+// gameData() from compare.duel(); the page inlines them as JSON and a small script plays ten of them, the
+// same ten for everyone on one UTC day. Each answer shows the grade, the basis chip, the verdict, the sources
+// (linked to the Sources and method page) and the duel page. The score is shared as text through ShareSheet.
+import Base from "../layouts/Base.astro";
+import GradeBadge from "../components/viz/GradeBadge.astro";
+import BasisChips from "../components/viz/BasisChips.astro";
+import ShareSheet from "../components/share/ShareSheet.astro";
+import { path, type Locale } from "../i18n";
+import { client, game } from "../i18n/game";
+import { gameData } from "../lib/game/rounds";
+import { homeShare } from "../lib/og/cards";
+import { loadOgData } from "../lib/og/load";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = game[lang];
+const data = await loadOgData();
+const g = gameData(data, lang);
+const url = path("game", lang);
+const method = path("method", lang);
+// The game has no image of its own (the score is text); the home card previews the site.
+const image = homeShare(data, lang).image;
+const intl = { ca: "ca-ES", es: "es-ES", en: "en-GB" }[lang];
+const payload = JSON.stringify({ ...g, t: client[lang], intl, method }).replace(/</g, "\\u003c");
+---
+
+<Base lang={lang} page="game" title={t.title} description={t.description} image={image}>
+  <article class="gm">
+    <header class="gm-head">
+      <h1>{t.title}</h1>
+      <p>{t.lead}</p>
+      <p class="gm-dim">{t.daily}</p>
+    </header>
+
+    <noscript>
+      <p class="gm-card">{t.noscript} <a href={path("home", lang)}>{t.home}</a></p>
+    </noscript>
+
+    <cc-game class="gm-play" hidden>
+      <p class="gm-progress" data-progress><span data-round></span><span data-score></span></p>
+      <section class="gm-card" data-play aria-live="polite">
+        <div class="gm-meta">
+          <span class="gm-kicker" data-kicker></span>
+          <span data-grade></span>
+          <span data-stage></span>
+        </div>
+        <div class="gm-tiles">
+          <div class="gm-tile gm-home">
+            <span class="gm-name" data-a></span>
+            <b class="gm-rate" data-ra></b>
+            <span class="gm-unit" data-unit></span>
+          </div>
+          <div class="gm-tile gm-twin">
+            <span class="gm-name" data-b></span>
+            <b class="gm-rate" data-rb></b>
+            <span class="gm-unit" data-unit></span>
+          </div>
+        </div>
+        <p class="gm-question" data-question></p>
+        <div class="gm-answers" data-answers>
+          <button type="button" data-guess="1"><span aria-hidden="true">▲</span> <span data-higher></span></button>
+          <button type="button" data-guess="0"><span aria-hidden="true">▼</span> <span data-lower></span></button>
+        </div>
+        <div class="gm-reveal" data-reveal hidden>
+          <p class="gm-outcome"><b data-outcome></b> <span data-verdict></span></p>
+          <p class="gm-dim"><span data-src-label></span>: <span data-sources></span></p>
+          <p class="gm-links">
+            <a data-duel></a>
+            <button type="button" class="gm-next" data-next></button>
+          </p>
+        </div>
+      </section>
+
+      <section class="gm-card gm-end" data-end hidden tabindex="-1">
+        <p class="gm-final" data-final></p>
+        <p class="gm-marks" data-marks aria-hidden="true"></p>
+        <ol class="gm-recap" data-recap></ol>
+        <div data-share></div>
+        <p class="gm-links">
+          <button type="button" data-again></button>
+          <a href={method}>{t.method}</a>
+        </p>
+      </section>
+
+      <template data-tpl-grade="A"><GradeBadge grade="A" lang={lang} /></template>
+      <template data-tpl-grade="B"><GradeBadge grade="B" lang={lang} /></template>
+      {g.stages.map((s) => <template data-tpl-stage={s}><BasisChips stage={s} lang={lang} /></template>)}
+      <template data-tpl-share><ShareSheet url={url} text="CCGAMESCORE" image={image} lang={lang} /></template>
+      <script type="application/json" data-game set:html={payload} />
+    </cc-game>
+
+    <p class="gm-dim gm-honesty">{t.honesty} <a href={`${method}#method`}>{t.method}</a></p>
+  </article>
+</Base>
+
+<script>
+  import { daySeed, marks, pickRounds, ROUNDS } from "../lib/game/pick";
+  import type { GameData } from "../lib/game/rounds";
+
+  type Payload = GameData & { t: Record<string, string>; intl: string; method: string };
+  const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
+
+  class CcGame extends HTMLElement {
+    connectedCallback() {
+      const d: Payload = JSON.parse(this.querySelector("[data-game]")!.textContent!);
+      const t = d.t;
+      const $ = <T extends HTMLElement = HTMLElement>(sel: string) => this.querySelector<T>(sel)!;
+      const set = (sel: string, text: string) => this.querySelectorAll<HTMLElement>(sel).forEach((el) => (el.textContent = text));
+      const tpl = (sel: string) => ($(sel) as unknown as HTMLTemplateElement).content.cloneNode(true);
+      set("[data-higher]", t.higher);
+      set("[data-lower]", t.lower);
+      $("[data-again]").textContent = t.again;
+
+      let picks: number[] = [];
+      let at = 0;
+      let results: boolean[] = [];
+      let label = "";
+
+      const start = (seed: number, daily: boolean) => {
+        picks = pickRounds(d.rounds.length, ROUNDS, seed);
+        at = 0;
+        results = [];
+        label = daily
+          ? new Intl.DateTimeFormat(d.intl, { dateStyle: "medium", timeZone: "UTC" }).format(new Date())
+          : t.practice;
+        $("[data-end]").hidden = true;
+        $("[data-play]").hidden = false;
+        $("[data-progress]").hidden = false;
+        show();
+      };
+
+      const show = () => {
+        const r = d.rounds[picks[at]];
+        const p = d.pairs[r.p];
+        const m = d.measures[r.m];
+        set("[data-round]", fill(t.round, { n: at + 1, total: picks.length }));
+        set("[data-score]", fill(t.score, { score: results.filter(Boolean).length }));
+        set("[data-kicker]", `${m.name} · ${r.y}`);
+        $("[data-grade]").replaceChildren(tpl(`[data-tpl-grade="${r.g}"]`));
+        $("[data-stage]").replaceChildren(tpl(`[data-tpl-stage="${d.stages[r.st]}"]`));
+        set("[data-a]", p.a);
+        set("[data-b]", p.b);
+        set("[data-ra]", r.ra);
+        set("[data-rb]", "?");
+        set("[data-unit]", m.unit);
+        set("[data-question]", fill(t.question, { b: p.b }));
+        $("[data-answers]").hidden = false;
+        $("[data-reveal]").hidden = true;
+        this.classList.remove("gm-done");
+      };
+
+      const answer = (up: boolean) => {
+        const r = d.rounds[picks[at]];
+        const p = d.pairs[r.p];
+        const m = d.measures[r.m];
+        const ok = up === (r.up === 1);
+        results.push(ok);
+        set("[data-rb]", r.rb);
+        set("[data-score]", fill(t.score, { score: results.filter(Boolean).length }));
+        set("[data-outcome]", ok ? t.right : t.wrong);
+        $("[data-outcome]").dataset.ok = String(ok);
+        set("[data-verdict]", `${r.v}.`);
+        set("[data-src-label]", r.s.length > 1 ? t.sources : t.source);
+        $("[data-sources]").replaceChildren(
+          ...r.s.flatMap((i, k) => {
+            const a = document.createElement("a");
+            a.href = `${d.method}#${d.sources[i].id}`;
+            a.textContent = d.sources[i].label;
+            return k ? [document.createTextNode("; "), a] : [a];
+          }),
+        );
+        const duel = $<HTMLAnchorElement>("[data-duel]");
+        duel.href = `${p.path}${m.slug}/`;
+        duel.textContent = `${t.duel} →`;
+        const last = at === picks.length - 1;
+        $("[data-next]").textContent = last ? t.finish : t.next;
+        $("[data-answers]").hidden = true;
+        $("[data-reveal]").hidden = false;
+        this.classList.add("gm-done");
+        $("[data-next]").focus();
+      };
+
+      const finish = () => {
+        const score = results.filter(Boolean).length;
+        const total = results.length;
+        set("[data-final]", fill(t.result, { score, total }));
+        set("[data-marks]", marks(results));
+        const text = fill(t.shareText, { label, score, total, marks: marks(results) });
+        const frag = tpl("[data-tpl-share]") as DocumentFragment;
+        const sheet = frag.querySelector<HTMLElement>("cc-share")!;
+        sheet.dataset.text = text;
+        for (const a of sheet.querySelectorAll<HTMLAnchorElement>("a[href]")) {
+          a.href = a.href.replace("CCGAMESCORE", encodeURIComponent(text));
+        }
+        // The score is text: the sheet's image download would offer the home card, so it is left out.
+        sheet.querySelector("a[download]")?.remove();
+        $("[data-share]").replaceChildren(frag);
+        // One line per round, linking to its duel, so the score leads back to the figures.
+        $("[data-recap]").replaceChildren(
+          ...picks.map((i, k) => {
+            const r = d.rounds[i];
+            const p = d.pairs[r.p];
+            const m = d.measures[r.m];
+            const li = document.createElement("li");
+            const a = document.createElement("a");
+            a.href = `${p.path}${m.slug}/`;
+            a.textContent = `${m.name}: ${p.a} vs ${p.b}`;
+            li.append(`${results[k] ? "✅" : "❌"} `, a, ` · ${r.v} (${r.g}, ${r.y})`);
+            return li;
+          }),
+        );
+        $("[data-play]").hidden = true;
+        $("[data-progress]").hidden = true;
+        const end = $("[data-end]");
+        end.hidden = false;
+        end.focus();
+      };
+
+      this.querySelectorAll<HTMLButtonElement>("[data-guess]").forEach((b) =>
+        b.addEventListener("click", () => answer(b.dataset.guess === "1")),
+      );
+      $("[data-next]").addEventListener("click", () => {
+        if (at === picks.length - 1) return finish();
+        at++;
+        show();
+        $<HTMLButtonElement>("[data-guess]").focus();
+      });
+      $("[data-again]").addEventListener("click", () => start((Math.random() * 2 ** 32) >>> 0, false));
+
+      this.hidden = false;
+      start(daySeed(new Date()), true);
+    }
+  }
+  if (!customElements.get("cc-game")) customElements.define("cc-game", CcGame);
+</script>
+
+<style is:global>
+  .gm {
+    display: grid;
+    gap: 16px;
+    max-width: 760px;
+    padding-block: 12px 32px;
+  }
+  .gm-head h1 {
+    margin: 0 0 8px;
+  }
+  .gm-head p {
+    margin: 0 0 6px;
+  }
+  .gm-dim {
+    margin: 0;
+    color: var(--dim);
+    font-size: var(--fs-2);
+  }
+  .gm-play {
+    display: grid;
+    gap: 8px;
+  }
+  .gm-play[hidden],
+  .gm [hidden] {
+    display: none !important;
+  }
+  .gm-progress {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    color: var(--dim);
+    font-size: var(--fs-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .gm-card {
+    display: grid;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--panel);
+  }
+  .gm-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .gm-kicker {
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+  .gm-tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .gm-tile {
+    display: grid;
+    gap: 2px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-top: 3px solid currentColor;
+    border-radius: var(--radius);
+    background: var(--ink);
+  }
+  .gm-home {
+    color: var(--home);
+  }
+  .gm-twin {
+    color: var(--twin);
+  }
+  .gm-name {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .gm-rate {
+    font-family: var(--font-display);
+    font-size: var(--fs-5);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+  }
+  .gm-unit {
+    color: var(--dim);
+    font-size: var(--fs-1);
+  }
+  .gm-question {
+    margin: 0;
+    font-size: var(--fs-3);
+  }
+  .gm-answers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .gm-answers button {
+    min-height: 52px;
+    font-size: var(--fs-3);
+    font-weight: 600;
+  }
+  .gm-answers button:hover,
+  .gm-end button:hover,
+  .gm-next:hover {
+    border-color: var(--twin);
+  }
+  .gm-reveal {
+    display: grid;
+    gap: 8px;
+  }
+  .gm-reveal p {
+    margin: 0;
+  }
+  .gm-outcome {
+    font-size: var(--fs-3);
+  }
+  .gm-outcome b {
+    font-family: var(--font-display);
+  }
+  .gm-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+  }
+  .gm-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+  }
+  .gm-next,
+  .gm-end button {
+    padding: 0 18px;
+    border-color: var(--twin);
+    color: var(--twin);
+    font-weight: 600;
+  }
+  .gm-end:focus {
+    outline: none;
+  }
+  .gm-final {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--fs-5);
+    font-weight: 700;
+  }
+  .gm-marks {
+    margin: 0;
+    font-size: var(--fs-4);
+    letter-spacing: 2px;
+    overflow-wrap: anywhere;
+  }
+  .gm-recap {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--fs-2);
+    color: var(--dim);
+  }
+  .gm-honesty {
+    font-size: var(--fs-1);
+  }
+  @media (max-width: 599px) {
+    .gm-rate {
+      font-size: var(--fs-4);
+    }
+    .gm-tile {
+      padding: 10px;
+    }
+    .gm-marks {
+      font-size: var(--fs-3);
+      letter-spacing: 0;
+    }
+  }
+</style>
