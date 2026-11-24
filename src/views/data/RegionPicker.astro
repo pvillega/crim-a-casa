@@ -1,0 +1,23 @@
+---
+// The Region dropdown, which is the page title: the six Catalan regions (and a region abroad when it is the one on screen). With a second
+// region chosen, a choice keeps the comparison when the site has that pair; otherwise it opens the region alone.
+import type { Locale } from "../../i18n";
+import { region as strings } from "../../i18n/region";
+import { loadOgData } from "../../lib/og/load";
+import type { MeasureId } from "../../lib/types";
+import Picker from "./Picker.astro";
+import { makeOptions, type PickState } from "./options";
+
+interface Props extends PickState {
+  lang: Locale;
+  /** On a Region page: the measures its chips switch between, so each link can follow them. */
+  track?: MeasureId[];
+  /** The region's name is the page's h1 (Region pages; a comparison's h1 is its verdict). */
+  heading?: boolean;
+}
+
+const { lang, region, vs, measure, track, heading } = Astro.props;
+const groups = makeOptions(await loadOgData(), lang, track).region({ region, vs, measure });
+---
+
+<Picker label={strings[lang].region} tone="home" groups={groups} look="title" heading={heading} />

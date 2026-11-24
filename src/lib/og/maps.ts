@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { Topology } from "topojson-specification";
-import { planarize, type MapItem, type PlanarMap, type SceneInput } from "../map3d/project.ts";
+import { planarize, type MapItem, type PlanarMap, type SceneInput, type TowerItem } from "../map3d/project.ts";
 import type { Duel } from "../compare.ts";
 import { MIN_EVENTS } from "../compare.ts";
 import type { MeasureId, Observation } from "../types.ts";
@@ -65,6 +65,22 @@ function items(data: OgData, map: PlanarMap, measure: MeasureId, obs: Observatio
   return map.parts.map((p) => ({ featureId: p.id, value: regionRate, small }));
 }
 
+/**
+ * Town columns on a province map: a map with one area and town points shows each town over 20,000 residents
+ * that has a figure in the same source family and year as the region's, as Catalonia's map does. Maps with
+ * several areas show their areas instead.
+ */
+export function towers(data: OgData, map: PlanarMap, measure: MeasureId, obs: Observation): TowerItem[] {
+  if (map.parts.length !== 1) return [];
+  return map.points.flatMap((p) => {
+    const o = (data.observations.get(p.id) ?? []).find(
+      (x) => x.measure === measure && x.family === obs.family && x.period.year === obs.period.year && x.period.kind !== "pooled3",
+    );
+    const pop = o?.population ?? [...(data.regions.get(p.id)?.population ?? [])].sort((a, b) => b.year - a.year)[0]?.value;
+    return o && pop ? [{ featureId: p.id, value: o.rate, small: o.count < MIN_EVENTS, population: pop }] : [];
+  });
+}
+
 /** Both sides of a duel on one height and colour scale, each with a plane at the other side's rate. */
 export function duelMaps(data: OgData, d: Duel, measure: MeasureId, names: { a: string; b: string }): CardMap[] | undefined {
   const mapA = data.regions.get(d.a.id)?.map;
@@ -74,11 +90,13 @@ export function duelMaps(data: OgData, d: Duel, measure: MeasureId, names: { a: 
   if (!mapA || !mapB || !ga || !gb) return undefined;
   const ia = items(data, ga, measure, d.a.observation, d.a.rate, d.a.small);
   const ib = items(data, gb, measure, d.b.observation, d.b.rate, d.b.small);
-  const max = Math.max(...ia.map((i) => i.value), ...ib.map((i) => i.value), d.a.rate, d.b.rate);
+  const ta = towers(data, ga, measure, d.a.observation);
+  const tb = towers(data, gb, measure, d.b.observation);
+  const max = Math.max(...[...ia, ...ib, ...ta, ...tb].map((i) => i.value), d.a.rate, d.b.rate);
   const mode = d.grade === "C" ? "outline" : "solid";
   return [
-    { mapId: mapA, label: names.a, tone: "home", credit: mapCredit(mapA), input: { items: ia, max, tone: "home", mode, plane: { value: d.b.rate, label: "", tone: "twin" } } },
-    { mapId: mapB, label: names.b, tone: "twin", credit: mapCredit(mapB), input: { items: ib, max, tone: "twin", mode, plane: { value: d.a.rate, label: "", tone: "home" } } },
+    { mapId: mapA, label: names.a, tone: "home", credit: mapCredit(mapA), input: { items: ia, towers: ta, max, tone: "home", mode, plane: { value: d.b.rate, label: "", tone: "twin" } } },
+    { mapId: mapB, label: names.b, tone: "twin", credit: mapCredit(mapB), input: { items: ib, towers: tb, max, tone: "twin", mode, plane: { value: d.a.rate, label: "", tone: "home" } } },
   ];
 }
 
@@ -87,5 +105,5 @@ export function regionMap(data: OgData, regionId: string, measure: MeasureId, ob
   const mapId = data.regions.get(regionId)?.map;
   const g = mapId ? loadPlanar(mapId) : null;
   if (!mapId || !g) return undefined;
-  return { mapId, label, tone, credit: mapCredit(mapId), input: { items: items(data, g, measure, obs, obs.rate, obs.count < MIN_EVENTS), tone } };
+  return { mapId, label, tone, credit: mapCredit(mapId), input: { items: items(data, g, measure, obs, obs.rate, obs.count < MIN_EVENTS), towers: towers(data, g, measure, obs), tone } };
 }

@@ -37,10 +37,15 @@ export interface RegionStrings {
   townsRow: string;
   moreTowns: (n: number) => string;
   compareWith: string;
-  compareNone: string;
-  trendTitle: string;
-  trendSummary: (place: string, from: number, to: number) => string;
-  latest: string;
+  /** The Region dropdown. */
+  region: string;
+  /** "Compare with": the first entry, its note, and the two groups below it. */
+  nobody: string;
+  nobodyNote: string;
+  similar: string;
+  inCatalonia: string;
+  /** The link to the region's page on the Trends tab. */
+  trends: (place: string) => string;
   who: string;
 }
 
@@ -71,10 +76,12 @@ export const region: L<RegionStrings> = {
     townsRow: "Municipis de més de 20.000 habitants",
     moreTowns: (n) => `i ${n} municipis més: tots són al CSV`,
     compareWith: "Compara amb",
-    compareNone: "Aquesta regió encara no té comparacions.",
-    trendTitle: "Evolució",
-    trendSummary: (p, a, b) => `Taxes ${afterPreposition("ca", "de", p)} per a cada delicte, del ${a} al ${b}.`,
-    latest: "Darrer any",
+    region: "Regió",
+    nobody: "Ningú",
+    nobodyNote: "un sol mapa",
+    similar: "De mida semblant, a fora",
+    inCatalonia: "A Catalunya",
+    trends: (p) => `Evolució i sorpreses: ${p}`,
     who: "Qui va ser detingut",
   },
   es: {
@@ -103,10 +110,12 @@ export const region: L<RegionStrings> = {
     townsRow: "Municipios de más de 20.000 habitantes",
     moreTowns: (n) => `y ${n} municipios más: todos están en el CSV`,
     compareWith: "Comparar con",
-    compareNone: "Esta región aún no tiene comparaciones.",
-    trendTitle: "Evolución",
-    trendSummary: (p, a, b) => `Tasas ${afterPreposition("es", "de", p)} para cada delito, de ${a} a ${b}.`,
-    latest: "Último año",
+    region: "Región",
+    nobody: "Nadie",
+    nobodyNote: "un solo mapa",
+    similar: "De tamaño parecido, fuera",
+    inCatalonia: "En Cataluña",
+    trends: (p) => `Evolución y sorpresas: ${p}`,
     who: "Quién fue detenido",
   },
   en: {
@@ -135,10 +144,12 @@ export const region: L<RegionStrings> = {
     townsRow: "Towns over 20,000 residents",
     moreTowns: (n) => `and ${n} more towns, all in the CSV`,
     compareWith: "Compare with",
-    compareNone: "This region has no comparisons yet.",
-    trendTitle: "Trend",
-    trendSummary: (p, a, b) => `Rates ${afterPreposition("en", "in", p)} for each offence, ${a} to ${b}.`,
-    latest: "Latest year",
+    region: "Region",
+    nobody: "Nobody",
+    nobodyNote: "one map",
+    similar: "Similar size abroad",
+    inCatalonia: "In Catalonia",
+    trends: (p) => `Trends and surprises: ${p}`,
     who: "Who was arrested",
   },
 };

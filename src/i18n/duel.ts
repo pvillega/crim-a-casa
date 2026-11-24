@@ -1,20 +1,16 @@
 // Strings for the duel pages (WP11): the scorecard of one pair and one page per pair and measure.
 // The verdict itself comes from verdictLine in common.ts, so page, share text and image word it identically.
 import type { Locale } from "../i18n.ts";
-import { afterPreposition } from "./common.ts";
 
 type L<T> = Record<Locale, T>;
-
-const inPlace = { ca: "a", es: "en", en: "in" } as const;
-const at = (lang: Locale, place: string) => afterPreposition(lang, inPlace[lang], place);
 
 export const duelText = {
   ca: {
     notGraded: "Aquestes dues fonts no tenen cap fila a la taula de comparabilitat, així que es tracten com a no comparables.",
     vs: "vs",
     measures: "Mesures",
-    scorecard: "Totes les mesures",
-    scorecardTitle: (a: string, b: string) => `${a} vs ${b}: totes les mesures`,
+    scorecard: "Resum",
+    scorecardTitle: (a: string, b: string) => `${a} vs ${b}: resum`,
     scorecardLead: (n: number) => `Un veredicte per mesura, sobre ${n} mesures comparables entre si. Toca'n una per veure els mapes.`,
     noData: "Sense dades d'un dels dos costats",
     mapsTitle: (measure: string) => `${measure}: els dos mapes a la mateixa escala`,
@@ -26,21 +22,17 @@ export const duelText = {
     cases: "Casos",
     rate: "Taxa",
     total: "Total",
-    shareTitle: "Comparteix aquest veredicte",
-    shareAlt: (line: string) => `Targeta per compartir: ${line}`,
     whoTitle: "Qui va ser detingut",
-    whoLink: (place: string) => `Qui va ser detingut ${at("ca", place)}`,
-    whoFallback: (place: string) => `Sense dades per a aquesta àrea. Es mostra: ${place}.`,
+    whoSee: "Mira el repartiment",
+    casesIn: (when: string) => `Casos, ${when}`,
     whoNotRecorded: "No registrat",
-    whoNotRecordedWhy: (place: string) => `La policia ${afterPreposition("ca", "de", place)} no registra la nacionalitat de les persones detingudes. No se substitueix per cap altra dada.`,
-    whoNone: (place: string) => `No hi ha dades de detencions per nacionalitat ${at("ca", place)}.`,
   },
   es: {
     notGraded: "Estas dos fuentes no tienen ninguna fila en la tabla de comparabilidad, así que se tratan como no comparables.",
     vs: "vs",
     measures: "Medidas",
-    scorecard: "Todas las medidas",
-    scorecardTitle: (a: string, b: string) => `${a} vs ${b}: todas las medidas`,
+    scorecard: "Resumen",
+    scorecardTitle: (a: string, b: string) => `${a} vs ${b}: resumen`,
     scorecardLead: (n: number) => `Un veredicto por medida, sobre ${n} medidas comparables entre sí. Toca una para ver los mapas.`,
     noData: "Sin datos de uno de los dos lados",
     mapsTitle: (measure: string) => `${measure}: los dos mapas a la misma escala`,
@@ -52,21 +44,17 @@ export const duelText = {
     cases: "Casos",
     rate: "Tasa",
     total: "Total",
-    shareTitle: "Comparte este veredicto",
-    shareAlt: (line: string) => `Tarjeta para compartir: ${line}`,
     whoTitle: "Quién fue detenido",
-    whoLink: (place: string) => `Quién fue detenido ${at("es", place)}`,
-    whoFallback: (place: string) => `Sin datos para esta área. Se muestra: ${place}.`,
+    whoSee: "Ver el reparto",
+    casesIn: (when: string) => `Casos, ${when}`,
     whoNotRecorded: "No registrado",
-    whoNotRecordedWhy: (place: string) => `La policía ${afterPreposition("es", "de", place)} no registra la nacionalidad de las personas detenidas. No se sustituye por ningún otro dato.`,
-    whoNone: (place: string) => `No hay datos de detenciones por nacionalidad ${at("es", place)}.`,
   },
   en: {
     notGraded: "These two sources have no row in the comparability table, so they are treated as not comparable.",
     vs: "vs",
     measures: "Measures",
-    scorecard: "All measures",
-    scorecardTitle: (a: string, b: string) => `${a} vs ${b}: all measures`,
+    scorecard: "Summary",
+    scorecardTitle: (a: string, b: string) => `${a} vs ${b}: summary`,
     scorecardLead: (n: number) => `One verdict per measure, across ${n} measures matched between the two. Tap one to see the maps.`,
     noData: "No figures on one of the two sides",
     mapsTitle: (measure: string) => `${measure}: both maps on one scale`,
@@ -78,13 +66,9 @@ export const duelText = {
     cases: "Cases",
     rate: "Rate",
     total: "Total",
-    shareTitle: "Share this verdict",
-    shareAlt: (line: string) => `Share card: ${line}`,
     whoTitle: "Who was arrested",
-    whoLink: (place: string) => `Who was arrested ${at("en", place)}`,
-    whoFallback: (place: string) => `No figures for this area. Showing: ${place}.`,
+    whoSee: "See the split",
+    casesIn: (when: string) => `Cases, ${when}`,
     whoNotRecorded: "Not recorded",
-    whoNotRecordedWhy: (place: string) => `Police ${at("en", place)} do not record the nationality of people arrested. Nothing else is used in its place.`,
-    whoNone: (place: string) => `No arrests by nationality are published ${at("en", place)}.`,
   },
 } satisfies L<Record<string, unknown>>;

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
-import { allShares, duelShare, whoShare, type OgData } from "./cards.ts";
+import { allShares, duelShare, pairMeasures, whoShare, type OgData } from "./cards.ts";
 import { renderPng } from "./svg.ts";
 import { wrap, textWidth } from "./font.ts";
 import type { Factor, Observation } from "../types.ts";
@@ -137,6 +137,27 @@ test("duel maps share one scale, never mix sources, and credit their licences", 
   // Catalonia's provinces have Balance figures like the duel, so they keep their own rates.
   const l = duelShare(data, "en", CAT, "gb-greater-london", "bur")!;
   assert.ok(new Set(l.card.maps![0].input.items.map((i) => i.value)).size > 1);
+});
+
+test("Catalan regions compare on all recorded offences too, with cards and town columns; pairs abroad do not", () => {
+  const data = seed();
+  const ids = (home: string, twin: string) => pairMeasures(data, home, twin).map((x) => x.m.id);
+  // Both sides come from the Balance, so the total is grade A between Catalan regions.
+  const inside = pairMeasures(data, "es-girona-province", "es-lleida-province");
+  assert.ok(ids("es-girona-province", "es-lleida-province").includes("tot"));
+  assert.equal(inside.find((x) => x.m.id === "tot")!.d.grade, "A");
+  assert.ok(!ids(CAT, NYC).includes("tot"));
+  const images = new Set(allShares(data).map((s) => s.image));
+  assert.ok(images.has("/og/es/compare/es-girona-province-vs-es-lleida-province/tot.png"));
+  assert.ok(images.has("/og/en/compare/es-barcelona-province-vs-es-barcelona.png"));
+  assert.ok(!images.has(`/og/en/compare/${CAT}-vs-${NYC}/tot.png`));
+  // A province map is one area with its towns as columns, on the same scale as the other side.
+  const g = duelShare(data, "en", "es-girona-province", "es-tarragona-province", "rob")!;
+  const [a, b] = g.card.maps!;
+  assert.equal(a.input.items.length, 1);
+  assert.ok(a.input.towers!.length >= 5 && b.input.towers!.length >= 5);
+  assert.ok(a.input.towers!.every((t) => t.population > 20000));
+  assert.ok(a.input.max! >= Math.max(...a.input.towers!.map((t) => t.value), ...b.input.towers!.map((t) => t.value)));
 });
 
 test("every share text fits a post with its link, and every image stays under 60 KB at 1200×630", () => {

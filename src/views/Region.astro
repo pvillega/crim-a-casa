@@ -1,26 +1,27 @@
 ---
-// One region: the 3D map of its parts for one measure at a time, with the split by nationality on the columns,
-// the Data table, its twins, and its trend. The Home page is this view for Catalonia, with the flips under it.
+// The Data tab with one region: the Region and "Compare with" dropdowns, the 3D map of its parts (and town
+// columns) for one measure at a time, with the split by nationality on the columns, the Data table, and a link to
+// the region's page on the Trends tab. The measure on screen is kept in the fragment (#<measure slug>), so the
+// dropdowns of a comparison can open the region on the same offence.
 // With `panels`, renders only the panels under the banded map for that measure: a fragment the page fetches
 // once when the split is turned on, so selecting an area needs no request.
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import Map3D from "../components/map3d/Map3D.astro";
 import Figure from "../components/viz/Figure.astro";
-import CaveatNote from "../components/viz/CaveatNote.astro";
 import SplitPanel from "../components/viz/SplitPanel.astro";
-import Sparkline from "../components/viz/Sparkline.astro";
-import ShareSheet from "../components/share/ShareSheet.astro";
+import RegionPicker from "./data/RegionPicker.astro";
+import ComparePicker from "./data/ComparePicker.astro";
 import { path, type Locale } from "../i18n";
 import { groupLabel } from "../i18n/common";
 import { csvHref } from "../i18n/method";
 import { labelText, packValues, rateText, region as strings, tableHtml, tableRows, type AreaSplit, type AtlasMeasure, type AtlasModel } from "../i18n/region";
-import { millions } from "../i18n/shell";
 import { mapSplit, type MapSplit } from "../components/viz/logic";
 import { MIN_EVENTS } from "../lib/compare";
 import { loadMap } from "../lib/map3d/maps";
 import { css, groupColor, NO_RESIDENTS } from "../lib/map3d/project";
-import { homeShare, regionShare } from "../lib/og/cards";
+import { regionShare } from "../lib/og/cards";
+import { trendsHref } from "../components/trends/paths";
 import { loadOgData } from "../lib/og/load";
 import type { MeasureId, Observation } from "../lib/types";
 import { panelsSegment } from "../pages/regio/_paths";
@@ -28,19 +29,16 @@ import { panelsSegment } from "../pages/regio/_paths";
 interface Props {
   lang: Locale;
   id: string;
-  /** The Home page: same atlas, the home page's URL and share card. */
-  home?: boolean;
   panels?: MeasureId;
 }
 
-const { lang, id, home = false, panels } = Astro.props;
+const { lang, id, panels } = Astro.props;
 const t = strings[lang];
-const [regionFiles, obsFiles, factorFiles, measureFiles, pairFiles] = await Promise.all([
+const [regionFiles, obsFiles, factorFiles, measureFiles] = await Promise.all([
   getCollection("regions"),
   getCollection("observations"),
   getCollection("factors"),
   getCollection("measures"),
-  getCollection("pairs"),
 ]);
 const regions = new Map(regionFiles.map((r) => [r.id, r.data]));
 const observations = new Map(obsFiles.map((o) => [o.id, o.data]));
@@ -196,51 +194,15 @@ const keyLabel = (g: string) => (g === "unknown" ? t.notRecorded : groupLabel(la
 
 const sources = [...new Set(shown.flatMap(({ p }) => p.used.map((o) => o.sourceId)))];
 const caveatsOf = (mid: string) => [...new Set(shown.find((s) => s.m.id === mid)!.p.used.flatMap((o) => o.caveats))];
-// One note per distinct caveat list; most measures of a map share theirs.
-const caveatSets: { ids: string[]; measures: string[] }[] = [];
-for (const { m } of shown) {
-  const ids = caveatsOf(m.id);
-  const same = caveatSets.find((c) => c.ids.join() === ids.join());
-  if (same) same.measures.push(m.id);
-  else if (ids.length) caveatSets.push({ ids, measures: [m.id] });
-}
 const allCaveats = [...new Set([...shown.flatMap(({ m }) => caveatsOf(m.id)), ...(anyRecorded ? ["map-split-arrests-not-crimes"] : [])])];
 
-// Duels: this region's pairs, home first in the URL. Each link follows the measure on screen.
-const pairs = pairFiles.map((p) => p.data).filter((p) => p.home === id || p.twin === id);
-const duelLinks = pairs.map((p) => {
-  const a = regions.get(p.home)!;
-  const b = regions.get(p.twin)!;
-  const other = p.home === id ? b : a;
-  const hrefs = Object.fromEntries(
-    // A duel page exists only when both sides have the measure; otherwise the pair's scorecard.
-    shown.map(({ m }) => [
-      m.id,
-      m.core && annual(other.id, m.id).length
-        ? path("duel", lang, { a: a.slug, b: b.slug, measure: m.slug })
-        : path("scorecard", lang, { a: a.slug, b: b.slug }),
-    ]),
-  );
-  return { name: other.name[lang], pop: millions(lang, popOf(other.id)), tone: other.role === "home" ? "home" : "twin", hrefs };
-});
-
-// Trend: the region's own series per measure, in the family the map uses.
-const trend = shown
-  .map(({ m, p }) => {
-    const points = annual(id, m.id)
-      .filter((o) => o.family === p.f)
-      .sort((a, b) => a.period.year - b.period.year)
-      .map((o) => ({ year: o.period.year, value: o.rate, provisional: o.provisional, small: o.count < MIN_EVENTS, seriesBreak: o.flags.includes("series-break") }));
-    return { m, points };
-  })
-  .filter((x) => x.points.length > 1);
-const trendYears = [...new Set(trend.flatMap((x) => x.points.map((p) => p.year)))].sort();
+const measureSlugs = Object.fromEntries(shown.map(({ m }) => [m.id, m.slug[lang]]));
 
 const data = await loadOgData();
-const share = home ? homeShare(data, lang) : regionShare(data, lang, id);
-const pageUrl = home ? path("home", lang) : path("region", lang, { region: R.slug });
+const share = regionShare(data, lang, id);
+const pageUrl = path("region", lang, { region: R.slug });
 const hasWho = !!factors[id];
-const title = home ? "crimacasa" : R.name[lang];
+const title = R.name[lang];
 ---
 
 {
@@ -255,27 +217,16 @@ const title = home ? "crimacasa" : R.name[lang];
   ) : (
     <Base
       lang={lang}
-      page={home ? "home" : "region"}
-      params={home ? undefined : { region: R.slug }}
+      page="region"
+      params={{ region: R.slug }}
       title={title}
       description={share?.text}
       image={share?.image}
       imageAlt={share?.text}
-      tier={R.tier === "none" ? undefined : R.tier}
+      section="data"
     >
-      <cc-atlas class="atlas" data-split={chipState}>
-        <header class="head">
-          {home ? <h1 class="visually-hidden">crimacasa · {R.name[lang]}</h1> : <h1>{R.name[lang]}</h1>}
-          {m0?.head && (
-            <>
-              <p class="kicker" data-kicker>{t.kicker(m0.name, R.name[lang], m0.head.year)}</p>
-              <p class="big num">
-                <span data-big>{rateText(lang, m0.head.rate, m0.head.small)}</span> <small data-unit>{m0.unit}</small>
-              </p>
-            </>
-          )}
-        </header>
-
+      <cc-atlas class="atlas" data-split={chipState} data-slugs={JSON.stringify(measureSlugs)} data-name={R.name[lang]}>
+        <RegionPicker lang={lang} region={id} vs={null} measure={m0?.id as MeasureId} track={shown.map(({ m }) => m.id)} heading />
         <div class="chips" role="group" aria-label={t.measures}>
           {atlasMeasures.map((m, i) => (
             <button type="button" class="chip" data-m={i} aria-pressed={i === first ? "true" : "false"}>
@@ -289,11 +240,30 @@ const title = home ? "crimacasa" : R.name[lang];
             {chipState === "none" && <span class="chip-note">· {t.noFigures}</span>}
           </button>
         </div>
+        <header class="head">
+          {m0?.head && (
+            <>
+              <p class="kicker" data-kicker>{t.kicker(m0.name, R.name[lang], m0.head.year)}</p>
+              <p class="big num">
+                <span data-big>{rateText(lang, m0.head.rate, m0.head.small)}</span> <small data-unit>{m0.unit}</small>
+              </p>
+            </>
+          )}
+        </header>
+
         {chipState === "not-recorded" && <p class="dim note">{t.notRecordedNote}</p>}
 
         {m0 && table0 && (
-          <Figure title={t.mapTitle(m0.name, R.name[lang])} summary={m0.summary} sources={sources} caveats={allCaveats} csvHref={csvHref(id)} lang={lang} stage="recorded">
-            <Map3D map={R.map} items={items0} towers={towers0} max={max0} tone={tone} texts={texts0} labels={parts.length > 1 ? 4 : 1} lang={lang} />
+          <Figure title={t.mapTitle(m0.name, R.name[lang])} summary={m0.summary} sources={sources}
+            caveats={allCaveats}
+            csvHref={csvHref(id)}
+            share={share ? { url: pageUrl, text: share.text, image: share.image } : undefined}
+            lang={lang}
+          >
+            <div class="dt-stage">
+              <Map3D map={R.map} items={items0} towers={towers0} max={max0} tone={tone} texts={texts0} labels={parts.length > 1 ? 4 : 1} lang={lang} />
+              <ComparePicker lang={lang} region={id} vs={null} measure={m0?.id as MeasureId} track={shown.map(({ m }) => m.id)} />
+            </div>
             <div class="key" data-key hidden>
               {keyGroups.map((g) => (
                 <span class="sw">
@@ -321,84 +291,14 @@ const title = home ? "crimacasa" : R.name[lang];
           <p class="dim status" data-status role="status" hidden></p>
         </div>
 
-        <div class="caveats">
-          {caveatSets.map((c) => (
-            <div data-caveat={c.measures.join(" ")} hidden={!c.measures.includes(m0?.id ?? "")}>
-              <CaveatNote caveats={c.ids} lang={lang} />
-            </div>
-          ))}
-          {anyRecorded && (
-            <div data-caveat="split" hidden>
-              <CaveatNote caveats={["map-split-arrests-not-crimes"]} lang={lang} />
-            </div>
-          )}
-        </div>
-
-        <nav class="twins" aria-label={t.compareWith}>
-          <span class="kicker">{t.compareWith}</span>
-          {duelLinks.length ? (
-            duelLinks.map((d) => (
-              <a class={`chip ${d.tone}`} href={d.hrefs[m0?.id ?? ""]} data-hrefs={JSON.stringify(d.hrefs)}>
-                {d.name} <span class="dim">{d.pop}</span>
-              </a>
-            ))
-          ) : (
-            <span class="dim">{t.compareNone}</span>
-          )}
-        </nav>
-
         <script type="application/json" data-atlas set:html={JSON.stringify(model).replace(/</g, "\\u003c")} />
       </cc-atlas>
 
-      <slot />
+      <p class="more">
+        <a href={trendsHref(lang, id, R.slug)}>{t.trends(R.name[lang])} →</a>
+        {hasWho && <a href={path("who", lang, { region: R.slug })}>{t.who}: {R.name[lang]} →</a>}
+      </p>
 
-      {trend.length > 0 && (
-        <Figure
-          title={t.trendTitle}
-          summary={t.trendSummary(R.name[lang], trendYears[0], trendYears[trendYears.length - 1])}
-          sources={[...new Set(trend.flatMap((x) => annual(id, x.m.id).map((o) => o.sourceId)))]}
-          lang={lang}
-          stage="recorded"
-        >
-          <ul class="trend">
-            {trend.map(({ m, points }) => (
-              <li>
-                <span>
-                  {m.name[lang]} <small class="dim">{unitOf(m)}</small>
-                </span>
-                <Sparkline points={points} lang={lang} tone={tone} />
-              </li>
-            ))}
-          </ul>
-          <div slot="table" class="table-wrap">
-            <table class="atlas-table">
-              <thead>
-                <tr>
-                  <th scope="col">{t.measures}</th>
-                  {trendYears.map((y) => <th class="num" scope="col">{y}</th>)}
-                </tr>
-              </thead>
-              <tbody>
-                {trend.map(({ m, points }) => (
-                  <tr>
-                    <th scope="row">{m.name[lang]}</th>
-                    {trendYears.map((y) => {
-                      const p = points.find((q) => q.year === y);
-                      return <td class="num">{p ? rateText(lang, p.value, p.small) : "–"}</td>;
-                    })}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </Figure>
-      )}
-
-      {hasWho && !home && (
-        <p><a class="who" href={path("who", lang, { region: R.slug })}>{t.who}: {R.name[lang]} →</a></p>
-      )}
-
-      {share && <ShareSheet url={pageUrl} text={share.text} image={share.image} lang={lang} />}
     </Base>
   )
 }
@@ -486,7 +386,7 @@ const title = home ? "crimacasa" : R.name[lang];
         $("[data-key]")!.hidden = !split;
 
         if (m.head) {
-          const name = this.querySelector("h1")!.textContent!.replace(/^crimacasa · /, "");
+          const name = this.dataset.name!;
           $("[data-kicker]")!.textContent = t.kicker(m.name, name, m.head.year);
           $("[data-big]")!.textContent = rateText(model.lang, m.head.rate, m.head.small);
           $("[data-unit]")!.textContent = m.unit;
@@ -498,7 +398,6 @@ const title = home ? "crimacasa" : R.name[lang];
         if (summary) summary.textContent = split ? m.summary.replace(t.towns, "") : m.summary;
         for (const b of this.querySelectorAll<HTMLButtonElement>("[data-m]")) b.setAttribute("aria-pressed", String(+b.dataset.m! === mi));
         $("[data-split-chip]")!.setAttribute("aria-pressed", String(split));
-        for (const c of this.querySelectorAll<HTMLElement>("[data-caveat]")) c.hidden = split ? c.dataset.caveat !== "split" : !c.dataset.caveat!.split(" ").includes(m.id);
         for (const a of this.querySelectorAll<HTMLAnchorElement>("a[data-hrefs]")) {
           const href = JSON.parse(a.dataset.hrefs!)[m.id];
           if (href) a.href = href;
@@ -508,11 +407,17 @@ const title = home ? "crimacasa" : R.name[lang];
         void showPanel();
       };
 
+      // The measure travels in the fragment, so a comparison's "Nobody" opens the region on the same offence.
+      const slugs: Record<string, string> = JSON.parse(this.dataset.slugs ?? "{}");
+      const asked = model.measures.findIndex((m) => slugs[m.id] === decodeURIComponent(location.hash.slice(1)));
+
       this.addEventListener("click", (e) => {
         const b = (e.target as Element).closest<HTMLButtonElement>("button[data-m], button[data-split-chip]");
         if (!b || b.disabled) return;
-        if (b.dataset.m !== undefined) mi = +b.dataset.m;
-        else {
+        if (b.dataset.m !== undefined) {
+          mi = +b.dataset.m;
+          history.replaceState(history.state, "", `#${slugs[model.measures[mi].id]}`);
+        } else {
           split = !split;
           if (split && !sel && model.sel) {
             sel = model.sel;
@@ -526,6 +431,10 @@ const title = home ? "crimacasa" : R.name[lang];
         if (split) render();
         else void showPanel();
       });
+      if (asked >= 0 && asked !== mi) {
+        mi = asked;
+        render();
+      }
     }
   }
 
@@ -537,9 +446,6 @@ const title = home ? "crimacasa" : R.name[lang];
     display: grid;
     gap: 12px;
     margin: 8px 0 24px;
-  }
-  .head h1 {
-    margin: 4px 0 0;
   }
   .kicker {
     margin: 0;
@@ -561,8 +467,7 @@ const title = home ? "crimacasa" : R.name[lang];
     letter-spacing: 0;
     color: var(--dim);
   }
-  .chips,
-  .twins {
+  .chips {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
@@ -600,15 +505,6 @@ const title = home ? "crimacasa" : R.name[lang];
     background: var(--line);
     margin: 0 2px;
   }
-  .twins .chip {
-    color: var(--text);
-  }
-  .twins .chip.twin {
-    border-color: var(--twin);
-  }
-  .twins .chip.home {
-    border-color: var(--home);
-  }
   .note {
     margin: 0;
     font-size: var(--fs-1);
@@ -634,6 +530,16 @@ const title = home ? "crimacasa" : R.name[lang];
   .sw i.hatch {
     background-image: repeating-linear-gradient(45deg, transparent 0 2px, rgba(7, 11, 20, 0.7) 2px 4px) !important;
   }
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+  }
+  .more a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+  }
   .status {
     margin: 0;
   }
@@ -654,29 +560,5 @@ const title = home ? "crimacasa" : R.name[lang];
     color: var(--dim);
     font-weight: 600;
     text-align: start;
-  }
-  .trend {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 6px;
-  }
-  .trend li {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 4px 12px;
-    align-items: center;
-    font-size: var(--fs-2);
-  }
-  .trend small {
-    display: block;
-    font-size: var(--fs-1);
-  }
-  .who {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--target);
   }
 </style>

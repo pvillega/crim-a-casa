@@ -1,8 +1,12 @@
 ---
-// All core measures for one pair, one verdict row each, linking to that measure's duel page.
+// The Summary of one pair: every measure it is compared on, one verdict row each, linking to that measure's
+// comparison page. It sits behind the "Summary" chip, under the same two dropdowns as the comparison.
 import Base from "../layouts/Base.astro";
+import RegionPicker from "./data/RegionPicker.astro";
+import ComparePicker from "./data/ComparePicker.astro";
 import GradeBadge from "../components/viz/GradeBadge.astro";
 import CaveatNote from "../components/viz/CaveatNote.astro";
+import LinkRow from "../components/viz/LinkRow.astro";
 import ShareSheet from "../components/share/ShareSheet.astro";
 import { path, type Locale } from "../i18n";
 import { common, verdictLine } from "../i18n/common";
@@ -10,7 +14,8 @@ import { duelText } from "../i18n/duel";
 import { viz } from "../i18n/viz";
 import { duel as compare } from "../lib/compare";
 import { formatNumber, formatRate } from "../lib/format";
-import { scorecardShare } from "../lib/og/cards";
+import { pairMeasures, scorecardShare } from "../lib/og/cards";
+import { catalanRegions } from "../lib/pairs";
 import { loadOgData } from "../lib/og/load";
 
 interface Props {
@@ -26,8 +31,10 @@ const A = data.regions.get(home)!;
 const B = data.regions.get(twin)!;
 const names = { a: A.name[lang], b: B.name[lang] };
 const side = (id: string) => ({ id, observations: data.observations.get(id) ?? [] });
+// Core measures, and "all recorded offences" between two Catalan regions; a measure one side lacks reads "no data".
+const inside = [home, twin].every((id) => (catalanRegions as readonly string[]).includes(id));
 const rows = data.measures
-  .filter((m) => m.core)
+  .filter((m) => m.core || (inside && m.id === "tot"))
   .map((m) => {
     const d = compare(side(home), side(twin), m.id);
     return { m, d, href: d ? path("duel", lang, { a: A.slug, b: B.slug, measure: m.slug }) : null };
@@ -38,17 +45,27 @@ const url = path("scorecard", lang, params);
 const latestPop = (r: typeof A) => [...r.population].sort((x, y) => y.year - x.year)[0].value;
 const millions = (r: typeof A) => `${formatNumber(lang, latestPop(r) / 1e6, 1)} M`;
 const rate = (s: { small: boolean; rate: number }) => `${s.small ? "≈" : ""}${formatRate(lang, s.rate)}`;
+const chips = pairMeasures(data, home, twin).map(({ m }) => ({ name: m.name[lang], href: path("duel", lang, { ...params, measure: m.slug }) }));
 const matched = rows.filter((r) => r.d && r.d.grade !== "C").length;
 // The strongest caveats across the pair; CaveatNote picks one line and keeps three behind "How to read this".
 const caveats = [...new Set(rows.flatMap((r) => r.d?.caveats ?? []))];
 ---
 
-<Base lang={lang} page="scorecard" params={params} title={t.scorecardTitle(names.a, names.b)} description={share.text} image={share.image} imageAlt={share.text} tier={A.tier}>
+<Base lang={lang} page="scorecard" params={params} title={t.scorecardTitle(names.a, names.b)} description={share.text} image={share.image} imageAlt={share.text} section="data">
   <article class="dl-score">
+    <div class="dl-head">
+      <RegionPicker lang={lang} region={home} vs={twin} measure={null} />
+      <ComparePicker lang={lang} region={home} vs={twin} measure={null} inline />
+    </div>
+    <nav class="dl-chips" aria-label={t.measures}>
+      {chips.map((c) => <a class="dl-chip" href={c.href}>{c.name}</a>)}
+      <a class="dl-chip dl-all" href={url} aria-current="page">{t.scorecard}</a>
+    </nav>
     <h1 class="dl-pair">
       <span class="dl-home"><i class="dl-dot" aria-hidden="true"></i>{names.a} <small>{millions(A)}</small></span>
       <small>{t.vs}</small>
       <span class="dl-twin"><i class="dl-dot" aria-hidden="true"></i>{names.b} <small>{millions(B)}</small></span>
+      <small>· {t.scorecard}</small>
     </h1>
     <p class="dl-lead">{t.scorecardLead(matched)}</p>
     <ol class="dl-rows">
@@ -73,12 +90,10 @@ const caveats = [...new Set(rows.flatMap((r) => r.d?.caveats ?? []))];
         })
       }
     </ol>
-    <CaveatNote caveats={caveats} lang={lang} />
-    <details class="dl-share">
-      <summary class="dl-chip">{common[lang].share}</summary>
-      <img src={share.image} width="1200" height="630" loading="lazy" decoding="async" alt={t.shareAlt(share.text)} />
+    <LinkRow>
+      <CaveatNote caveats={caveats} lang={lang} />
       <ShareSheet url={url} text={share.text} image={share.image} lang={lang} />
-    </details>
+    </LinkRow>
   </article>
 </Base>
 
@@ -196,21 +211,33 @@ const caveats = [...new Set(rows.flatMap((r) => r.d?.caveats ?? []))];
     list-style: none;
     width: fit-content;
   }
+  .dl-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 8px 16px;
+  }
+  .dl-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  a.dl-chip {
+    text-decoration: none;
+  }
+  .dl-chip[aria-current] {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .dl-chip.dl-all:not([aria-current]) {
+    color: var(--twin);
+    border-style: dashed;
+  }
   .dl-chip::-webkit-details-marker {
     display: none;
-  }
-  .dl-share[open] .dl-chip {
-    border-color: var(--twin);
-    color: var(--twin);
-  }
-  .dl-share img {
-    display: block;
-    width: 100%;
-    max-width: 600px;
-    height: auto;
-    margin: 12px 0;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
   }
   @media (max-width: 599px) {
     .dl-rows a,

@@ -3,7 +3,7 @@
 //
 // Events (bubbling): "cc-select" with detail { id }. Method: update({ input, texts }) for a new measure;
 // heights glide for 260 ms. Maps with the same data-sync value rotate together (the two maps of a duel).
-import { renderAreaList, type Payload } from "../../lib/map3d/dom.ts";
+import { areaOrder, type Payload } from "../../lib/map3d/dom.ts";
 import type { LiveMap } from "../../lib/map3d/live.ts";
 import { strings } from "./strings.ts";
 
@@ -36,7 +36,6 @@ class CcMap3d extends HTMLElement {
     if (this.payload) return;
     this.payload = JSON.parse(this.querySelector("script[type='application/json']")!.textContent!);
     const stage = this.querySelector<HTMLElement>(".cc-stage")!;
-    this.renderAreas();
 
     // Horizontal drag rotates; vertical drag scrolls the page (touch-action: pan-y in CSS). A tap selects.
     let down: { x: number; yaw: number; moved: boolean } | null = null;
@@ -62,14 +61,21 @@ class CcMap3d extends HTMLElement {
       down = null;
     });
     stage.addEventListener("pointercancel", () => (down = null));
+    // Left and Right rotate; Up and Down step through the areas, highest first, as a tap on the map selects one.
     stage.addEventListener("keydown", (e) => {
-      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-      e.preventDefault();
-      this.setYaw(this.payload.yaw + (e.key === "ArrowLeft" ? -STEP : STEP));
-    });
-    this.querySelector(".cc-areas")?.addEventListener("click", (e) => {
-      const id = (e.target as Element).closest("button")?.dataset.id;
-      if (id) this.select(id);
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        e.preventDefault();
+        this.setYaw(this.payload.yaw + (e.key === "ArrowLeft" ? -STEP : STEP));
+      } else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+        const order = areaOrder(this.payload, strings[this.payload.lang as keyof typeof strings].few);
+        if (!order.length) return;
+        e.preventDefault();
+        const at = order.findIndex((a) => a.id === this.payload.selected);
+        const next = order[at < 0 ? 0 : (at + (e.key === "ArrowDown" ? 1 : order.length - 1)) % order.length];
+        this.select(next.id);
+        const live = this.querySelector<HTMLElement>(".cc-live");
+        if (live) live.textContent = next.text;
+      }
     });
     document.addEventListener("cc-map3d-yaw", this.onSync);
 
@@ -124,20 +130,14 @@ class CcMap3d extends HTMLElement {
 
   select(id: string | null) {
     this.payload = { ...this.payload, selected: id };
-    for (const b of this.querySelectorAll<HTMLButtonElement>(".cc-areas button")) b.setAttribute("aria-pressed", String(b.dataset.id === id));
     if (this.live) this.live.select(id);
     else this.redrawStatic();
     this.dispatchEvent(new CustomEvent("cc-select", { bubbles: true, detail: { id } }));
   }
 
-  private renderAreas() {
-    renderAreaList(this, this.payload, strings[this.payload.lang as keyof typeof strings].few);
-  }
-
   /** New data for the same map, such as another measure: heights, labels and the area list follow it. */
   update(next: Pick<Payload, "input" | "texts">) {
     this.payload = { ...this.payload, ...next };
-    this.renderAreas();
     if (this.live) this.live.update(this.payload);
     else this.redrawStatic();
   }

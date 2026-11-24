@@ -13,6 +13,7 @@ import { formatRate, formatShare } from "../format.ts";
 import type { Caveat, CountUnit, Factor, GroupId, Measure, MeasureId, Observation, Pair, Region, Source } from "../types.ts";
 import type { Card, Chip, LegendItem, Row, SplitBar, SplitColour } from "./svg.ts";
 import { duelMaps, regionMap } from "./maps.ts";
+import { allPairs, catalanRegions } from "../pairs.ts";
 
 export interface OgData {
   regions: Map<string, Region>;
@@ -37,6 +38,20 @@ const HOST = "crimacasa.com";
 const severity: Record<Caveat["severity"], number> = { strong: 0, warn: 1, info: 2 };
 
 const core = (data: OgData) => data.measures.filter((m) => m.core);
+const catalan = (id: string) => (catalanRegions as readonly string[]).includes(id);
+
+/**
+ * The measures one pair is compared on, in display order: every core measure both sides share a year of, and,
+ * between two Catalan regions, "all recorded offences" too (both come from the Balance, so the totals count the
+ * same thing; across countries they do not). Each one has a comparison page and a share card.
+ */
+export function pairMeasures(data: OgData, home: string, twin: string): { m: Measure; d: Duel }[] {
+  const both = catalan(home) && catalan(twin);
+  return data.measures
+    .filter((m) => m.core || (both && m.id === "tot"))
+    .map((m) => ({ m, d: duelOf(data, home, twin, m.id) }))
+    .filter((x): x is { m: Measure; d: Duel } => !!x.d);
+}
 const yearsLabel = (d: Duel) => (d.pooled ? `${d.years[0]}–${d.years[1]}` : `${d.year}`);
 const side = (data: OgData, id: string) => ({ id, observations: data.observations.get(id) ?? [] });
 
@@ -91,9 +106,7 @@ export function duelShare(data: OgData, lang: Locale, home: string, twin: string
 
 /** All core measures for one pair, one verdict row each. Null when no measure has a duel. */
 export function scorecardShare(data: OgData, lang: Locale, home: string, twin: string): Share | null {
-  const duels = core(data)
-    .map((m) => ({ m, d: duelOf(data, home, twin, m.id) }))
-    .filter((x): x is { m: Measure; d: Duel } => !!x.d);
+  const duels = pairMeasures(data, home, twin);
   if (duels.length === 0) return null;
   const A = data.regions.get(home)!;
   const B = data.regions.get(twin)!;
@@ -101,7 +114,8 @@ export function scorecardShare(data: OgData, lang: Locale, home: string, twin: s
   const yrs = [...new Set(duels.map((x) => yearsLabel(x.d)))].sort();
   const card: Card = {
     kind: "rows",
-    kicker: A.tier !== "none" ? tiers[lang][A.tier] : yrs.join(", "),
+    // Pairs inside Catalonia cross the size tiers, so they name no tier.
+    kicker: A.tier !== "none" && !catalan(twin) ? tiers[lang][A.tier] : yrs.join(", "),
     title: [{ text: names.a, tone: "home" }, { text: " vs ", tone: "dim" }, { text: names.b, tone: "twin" }],
     rows: duels.map(({ m, d }): Row => {
       const v = d.verdict;
@@ -423,9 +437,9 @@ export function allShares(data: OgData): Share[] {
       if (r.role !== "context") add(regionShare(data, lang, r.id));
       add(whoShare(data, lang, r.id));
     }
-    for (const p of data.pairs) {
+    for (const p of allPairs(data.pairs)) {
       add(scorecardShare(data, lang, p.home, p.twin));
-      for (const m of core(data)) add(duelShare(data, lang, p.home, p.twin, m.id));
+      for (const { m } of pairMeasures(data, p.home, p.twin)) add(duelShare(data, lang, p.home, p.twin, m.id));
     }
   }
   return out;

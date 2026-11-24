@@ -99,10 +99,7 @@ const payload: Payload = { map: mapId, url, input, texts, labelCount: labels, ya
   <cc-lift data-maps={mapId}>
     <SourcesLink sources={[]} credits={credits.filter((c) => !c.visible)} label={t.credit} lang={lang} />
   </cc-lift>
-  <details class="cc-areas-wrap" hidden>
-    <summary>{t.areas}</summary>
-    <ul class="cc-areas"></ul>
-  </details>
+  <p class="cc-live visually-hidden" role="status"></p>
   <script type="application/json" set:html={JSON.stringify(payload).replace(/</g, "\\u003c")} />
 </cc-map3d>
 
@@ -221,30 +218,5 @@ const payload: Payload = { map: mapId, url, input, texts, labelCount: labels, ya
   }
   .cc-credit a {
     color: inherit;
-  }
-  .cc-areas-wrap summary {
-    cursor: pointer;
-    color: var(--twin);
-    font-size: var(--fs-2);
-    min-height: var(--target);
-    display: flex;
-    align-items: center;
-  }
-  .cc-areas {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .cc-areas :global(button) {
-    padding: 0 12px;
-    border-radius: var(--radius-pill);
-    font-size: var(--fs-2);
-  }
-  .cc-areas :global(button[aria-pressed="true"]) {
-    background: var(--text);
-    color: var(--ink);
   }
 </style>

@@ -1,0 +1,32 @@
+---
+// The "Compare with" dropdown, over the top-right corner of the map (inside a .dt-stage): Nobody (the region alone), the regions of similar size abroad the site pairs with
+// the region, then the other Catalan regions. Each choice opens that pair's comparison on the measure on screen.
+import type { Locale } from "../../i18n";
+import { region as strings } from "../../i18n/region";
+import { loadOgData } from "../../lib/og/load";
+import type { MeasureId } from "../../lib/types";
+import Picker from "./Picker.astro";
+import { makeOptions, type PickState } from "./options";
+
+interface Props extends PickState {
+  lang: Locale;
+  /** On a Region page: the measures its chips switch between, so each link can follow them. */
+  track?: MeasureId[];
+  /** In the flow of the page (the Summary, which has no map) rather than over the map's corner. */
+  inline?: boolean;
+}
+
+const { lang, region, vs, measure, track, inline = false } = Astro.props;
+const t = strings[lang];
+const groups = makeOptions(await loadOgData(), lang, track).compare({ region, vs, measure }, t);
+---
+
+{
+  inline ? (
+    <Picker label={t.compareWith} tone={vs ? "twin" : undefined} groups={groups} look="float" />
+  ) : (
+    <div class="dt-float">
+      <Picker label={t.compareWith} tone={vs ? "twin" : undefined} groups={groups} look="float" />
+    </div>
+  )
+}

@@ -1,0 +1,144 @@
+---
+// The figures of a comparison side by side: one column per region with its rate, cases and residents, and a
+// "Who was arrested" link to its Who page on this offence, or "Not recorded" where the police record no
+// nationality. A side without its own split links to the nearest larger region that has one.
+import { mapSplit } from "../../components/viz/logic";
+import { path, type Locale } from "../../i18n";
+import { duelText } from "../../i18n/duel";
+import { viz } from "../../i18n/viz";
+import type { Duel } from "../../lib/compare";
+import { formatNumber, formatRate } from "../../lib/format";
+import { loadOgData } from "../../lib/og/load";
+
+interface Props {
+  duel: Duel;
+  lang: Locale;
+}
+
+const { duel: d, lang } = Astro.props;
+const t = duelText[lang];
+const data = await loadOgData();
+const m = data.measures.find((x) => x.id === d.measure)!;
+const factors = Object.fromEntries(data.factors);
+const regionList = [...data.regions.values()].map((r) => ({ id: r.id, parent: r.parent }));
+const when = d.pooled ? viz[lang].pooled(d.years[0], d.years[1]) : String(d.year);
+const latestPop = (id: string) => [...(data.regions.get(id)?.population ?? [])].sort((a, b) => b.year - a.year)[0]?.value ?? null;
+
+const sides = (["a", "b"] as const).map((k) => {
+  const s = d[k];
+  const R = data.regions.get(s.id)!;
+  const split = mapSplit(s.id, d.measure, factors, regionList);
+  const P = split?.split.recorded ? data.regions.get(split.region) : undefined;
+  return {
+    tone: k === "a" ? "home" : "twin",
+    name: R.name[lang],
+    rate: `${s.small ? "≈" : ""}${formatRate(lang, s.rate)}`,
+    count: formatNumber(lang, s.count),
+    pop: s.observation.population ?? latestPop(s.id),
+    who: P ? { href: `${path("who", lang, { region: P.slug })}#${m.slug[lang]}`, place: P.id !== s.id ? P.name[lang] : null } : null,
+  };
+});
+---
+
+<table class="dt-stats">
+  <thead>
+    <tr>
+      <td></td>
+      {
+        sides.map((s) => (
+          <th scope="col" class={s.tone}>
+            <i class="dot" aria-hidden="true" />
+            {s.name}
+          </th>
+        ))
+      }
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">{t.rate}, {m.unitLabel[lang]}</th>
+      {sides.map((s) => <td><b class="num">{s.rate}</b></td>)}
+    </tr>
+    <tr>
+      <th scope="row">{t.casesIn(when)}</th>
+      {sides.map((s) => <td class="num">{s.count}</td>)}
+    </tr>
+    <tr>
+      <th scope="row">{t.residents}</th>
+      {sides.map((s) => <td class="num">{s.pop === null ? "–" : formatNumber(lang, s.pop)}</td>)}
+    </tr>
+    <tr>
+      <th scope="row">{t.whoTitle}</th>
+      {
+        sides.map((s) => (
+          <td>
+            {s.who ? (
+              <a href={s.who.href}>
+                {t.whoSee}
+                {s.who.place && <small>{s.who.place}</small>}
+              </a>
+            ) : (
+              <span class="dim">{t.whoNotRecorded}</span>
+            )}
+          </td>
+        ))
+      }
+    </tr>
+  </tbody>
+</table>
+
+<style>
+  .dt-stats {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-1);
+  }
+  th,
+  td {
+    padding: 5px 0 5px 8px;
+    border-top: 1px solid var(--line);
+    text-align: right;
+    font-weight: 400;
+  }
+  tbody th {
+    padding-inline: 0 6px;
+    color: var(--dim);
+    text-align: left;
+  }
+  td {
+    width: 36%;
+  }
+  thead th,
+  thead td {
+    border-top: 0;
+    color: var(--text);
+    font-weight: 600;
+  }
+  td b {
+    font-size: var(--fs-3);
+  }
+  .dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-inline-end: 6px;
+    border-radius: 50%;
+  }
+  .home .dot {
+    background: var(--home);
+  }
+  .twin .dot {
+    background: var(--twin);
+  }
+  a {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: var(--target);
+  }
+  a small {
+    color: var(--dim);
+    font-size: var(--fs-1);
+  }
+</style>

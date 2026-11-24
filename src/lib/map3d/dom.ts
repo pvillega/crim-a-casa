@@ -56,31 +56,13 @@ export function applyLabels(host: HTMLElement, map: PlanarMap, scene: Scene, vie
 }
 
 /**
- * The keyboard list of areas, highest first, written from the payload: it only works with JavaScript, so
- * the page does not ship it. `few` is the hidden note for areas with fewer than 20 events.
+ * The areas a keyboard steps through on the focused map, highest first: the same ones that carry a label, with
+ * "fewer than 20 cases" spelled out for screen readers. Up and Down select the next one; the map announces it.
  */
-export function renderAreaList(host: HTMLElement, p: Payload, few: string): void {
-  const list = host.querySelector<HTMLElement>(".cc-areas");
-  if (!list) return;
+export function areaOrder(p: Payload, few: string): { id: string; text: string }[] {
   const { items, towers = [], columns } = p.input;
-  const valued = [...items, ...(columns === "centres" ? [] : towers)].filter((i) => p.texts[i.featureId]).sort((a, b) => b.value - a.value);
-  list.replaceChildren(
-    ...valued.map((i) => {
-      const li = document.createElement("li");
-      const b = document.createElement("button");
-      b.type = "button";
-      b.dataset.id = i.featureId;
-      b.setAttribute("aria-pressed", String(i.featureId === p.selected));
-      b.textContent = p.texts[i.featureId];
-      if (i.small) {
-        const s = document.createElement("span");
-        s.className = "visually-hidden";
-        s.textContent = ` (${few})`;
-        b.append(s);
-      }
-      li.append(b);
-      return li;
-    }),
-  );
-  list.closest<HTMLElement>(".cc-areas-wrap")!.hidden = valued.length === 0;
+  return [...items, ...(columns === "centres" ? [] : towers)]
+    .filter((i) => p.texts[i.featureId])
+    .sort((a, b) => b.value - a.value)
+    .map((i) => ({ id: i.featureId, text: p.texts[i.featureId] + (i.small ? ` (${few})` : "") }));
 }

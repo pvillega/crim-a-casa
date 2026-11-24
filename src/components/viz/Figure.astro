@@ -14,7 +14,6 @@ import type { Basis, Stage } from "../../lib/types";
 import ShareSheet from "../share/ShareSheet.astro";
 import BasisChips from "./BasisChips.astro";
 import NoteLink from "./NoteLink.astro";
-import Popup from "./Popup.astro";
 import SourcesLink from "./SourcesLink.astro";
 import { liftFromVisual } from "./logic";
 
@@ -106,9 +105,7 @@ const hasData = hasTable || !!csvHref;
       <NoteLink caveats={caveats} lang={lang}><Fragment set:html={notes} /></NoteLink>
       {
         share && (
-          <Popup label={common[lang].share} lang={lang}>
-            <ShareSheet url={share.url} text={share.text} image={share.image} lang={lang} />
-          </Popup>
+          <ShareSheet url={share.url} text={share.text} image={share.image} lang={lang} />
         )
       }
     </div>

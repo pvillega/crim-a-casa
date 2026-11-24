@@ -1,21 +1,21 @@
-// Static paths for the duel pages: one scorecard per pair in pairs.json and one page per pair and core measure
-// that has a duel (both regions share a year). The six route files call these with their language.
+// Static paths for the comparison pages: one Summary (scorecard) per pair and one page per pair and measure it is
+// compared on. The pairs are the curated pairs abroad and the 15 inside Catalonia (src/lib/pairs.ts); the
+// measures follow pairMeasures in src/lib/og/cards.ts, so every page has its share card. The six route files
+// call these with their language.
 import { pairSlug, type Locale } from "../i18n";
-import { duel } from "../lib/compare";
+import { pairMeasures } from "../lib/og/cards";
 import { loadOgData } from "../lib/og/load";
+import { allPairs } from "../lib/pairs";
 import type { MeasureId } from "../lib/types";
 
 async function pairs(lang: Locale) {
   const data = await loadOgData();
-  return data.pairs
+  return allPairs(data.pairs)
     .filter((p) => data.regions.has(p.home) && data.regions.has(p.twin))
     .map((p) => {
       const A = data.regions.get(p.home)!;
       const B = data.regions.get(p.twin)!;
-      const side = (id: string) => ({ id, observations: data.observations.get(id) ?? [] });
-      const measures = data.measures
-        .filter((m) => m.core && duel(side(p.home), side(p.twin), m.id))
-        .map((m) => ({ id: m.id as MeasureId, slug: m.slug[lang] }));
+      const measures = pairMeasures(data, p.home, p.twin).map(({ m }) => ({ id: m.id as MeasureId, slug: m.slug[lang] }));
       return { home: p.home, twin: p.twin, pair: pairSlug(A.slug[lang], B.slug[lang]), measures };
     });
 }

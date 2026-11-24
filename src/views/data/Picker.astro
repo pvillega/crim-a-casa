@@ -1,0 +1,260 @@
+---
+// One dropdown over the Data tab's map: a native disclosure holding a list of links, so it works without
+// JavaScript and every choice has its own address. The script only closes an open list on Escape or a tap
+// outside it, and, on a Region page, points each link at the measure on screen (data-hrefs).
+import type { PickGroup } from "./options";
+
+interface Props {
+  /** "Region" or "Compare with". */
+  label: string;
+  /** Amber for the first region, cyan for the second, none for "Nobody". */
+  tone?: "home" | "twin";
+  groups: PickGroup[];
+  /**
+   * "title": the page title is the dropdown (the region's name, large, with its residents); "h1" makes the name
+   * the page's heading. "float": a compact dropdown that sits over the top-right corner of the map.
+   */
+  look?: "title" | "float";
+  heading?: boolean;
+}
+
+const { label, tone, groups, look, heading = false } = Astro.props;
+const current = groups.flatMap((g) => g.options).find((o) => o.current);
+const Name = heading ? "h1" : "b";
+---
+
+<details class="pick" data-tone={tone} data-look={look}>
+  <summary>
+    <small class:list={{ "visually-hidden": look === "title" }}>{label}</small>
+    <span class="cur"><Name class="name">{current?.name}</Name>{current?.id && <i>{current.pop}</i>}</span>
+  </summary>
+  <div class="menu">
+    {
+      groups.map((g) => (
+        <>
+          {g.label && <p class="group">{g.label}</p>}
+          <ul role="list">
+            {g.options.map((o) => (
+              <li>
+                {o.href ? (
+                  <a href={o.href} aria-current={o.current ? "page" : undefined} data-hrefs={o.hrefs && JSON.stringify(o.hrefs)}>
+                    {o.name}
+                    <span>{o.pop}</span>
+                  </a>
+                ) : (
+                  <span class="off" aria-disabled="true">
+                    {o.name}
+                    <span>{o.pop}</span>
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </>
+      ))
+    }
+  </div>
+</details>
+
+<script>
+  // Close an open list on Escape (focus back on its summary) or on a tap outside it.
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const open = (e.target as Element | null)?.closest?.("details.pick[open]");
+    if (!open) return;
+    open.removeAttribute("open");
+    open.querySelector("summary")?.focus();
+  });
+  document.addEventListener("click", (e) => {
+    for (const d of document.querySelectorAll("details.pick[open]")) if (!d.contains(e.target as Node)) d.removeAttribute("open");
+  });
+  // One list open at a time.
+  document.addEventListener(
+    "toggle",
+    (e) => {
+      const d = e.target as HTMLDetailsElement;
+      if (!d.matches?.("details.pick") || !d.open) return;
+      for (const o of document.querySelectorAll<HTMLDetailsElement>("details.pick[open]")) if (o !== d) o.open = false;
+    },
+    true,
+  );
+</script>
+
+<style>
+  /* The map with "Compare with" over its top-right corner. */
+  :global(.dt-stage) {
+    position: relative;
+    /* As wide as the map, which keeps its 16:10 frame under 60% of the viewport height. */
+    max-width: calc(60vh * 1.6);
+  }
+  :global(.dt-float) {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 4;
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    pointer-events: none;
+  }
+  :global(.dt-float > *) {
+    pointer-events: auto;
+  }
+  .pick {
+    position: relative;
+    min-width: 0;
+  }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    position: relative;
+    display: grid;
+    min-height: 44px;
+    padding: 5px 30px 5px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--panel);
+    line-height: 1.25;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: "";
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid var(--dim);
+    border-bottom: 2px solid var(--dim);
+    transform: translateY(-70%) rotate(45deg);
+  }
+  .pick[open] summary::after {
+    transform: translateY(-20%) rotate(225deg);
+  }
+  .pick[data-tone="home"] summary {
+    border-color: var(--home);
+  }
+  .pick[data-tone="twin"] summary {
+    border-color: var(--twin);
+  }
+  summary small {
+    color: var(--dim);
+    font-size: var(--fs-1);
+  }
+  .name {
+    display: inline;
+    margin: 0;
+    font: inherit;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .cur i {
+    white-space: nowrap;
+    margin-inline-start: 5px;
+    color: var(--dim);
+    font-style: normal;
+    font-weight: 400;
+  }
+  /* The title: the region's name as the page heading, the chevron after it. */
+  .pick[data-look="title"] {
+    justify-self: start;
+    max-width: 100%;
+  }
+  .pick[data-look="title"] summary {
+    display: inline-grid;
+    padding: 2px 34px 2px 0;
+    border: 0;
+    border-bottom: 2px solid var(--home);
+    border-radius: 0;
+    background: none;
+  }
+  .pick[data-look="title"] summary::after {
+    right: 8px;
+    width: 10px;
+    height: 10px;
+  }
+  .pick[data-look="title"] .name {
+    font-family: var(--font-display);
+    font-size: var(--fs-5);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .pick[data-look="title"] .menu {
+    inset-inline: 0 auto;
+    min-width: min(340px, 90vw);
+  }
+  /* Over the map's top-right corner. */
+  .pick[data-look="float"] {
+    width: min(250px, 55%);
+  }
+  .pick[data-look="float"] summary {
+    background: rgba(14, 22, 38, 0.92);
+  }
+  .pick[data-look="float"] .menu {
+    inset-inline: auto 0;
+    min-width: min(300px, 85vw);
+  }
+  .menu {
+    position: absolute;
+    inset-inline: 0;
+    top: calc(100% + 4px);
+    z-index: 5;
+    display: grid;
+    max-height: min(60vh, 420px);
+    overflow: auto;
+    padding: 4px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--panel);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .group {
+    margin: 4px 0 0;
+    padding: 7px 8px 2px;
+    border-top: 1px solid var(--line);
+    color: var(--dim);
+    font-size: var(--fs-1);
+  }
+  a,
+  .off {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    min-height: var(--target);
+    padding: 2px 8px;
+    border-radius: 6px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  a span,
+  .off span {
+    color: var(--dim);
+    font-size: var(--fs-1);
+    white-space: nowrap;
+  }
+  a[aria-current] {
+    background: rgba(234, 240, 255, 0.1);
+    font-weight: 600;
+  }
+  .off {
+    color: var(--dim);
+  }
+  a:focus-visible {
+    outline: 2px solid var(--twin);
+    outline-offset: -2px;
+  }
+  @media (hover: hover) {
+    a:hover {
+      background: rgba(234, 240, 255, 0.14);
+    }
+  }
+</style>
