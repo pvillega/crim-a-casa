@@ -1,0 +1,74 @@
+---
+// The top-level navigation: the three size tiers, each named after its home region with its population.
+// Each tab opens that home region's page; duels only exist inside a tier.
+import { getCollection } from "astro:content";
+import { path, type Locale } from "../../i18n";
+import { tiers } from "../../i18n/common";
+import { millions, shell } from "../../i18n/shell";
+import type { Tier } from "../../lib/types";
+
+interface Props {
+  lang: Locale;
+  // The tier the page belongs to, marked as current; omit on pages outside a tier.
+  tier?: Tier;
+}
+
+const { lang, tier } = Astro.props;
+const order = ["L", "M", "S"] as const;
+const homes = (await getCollection("regions", (r) => r.data.role === "home" && r.data.tier !== "none"))
+  .map((r) => r.data)
+  .sort((a, b) => order.indexOf(a.tier as (typeof order)[number]) - order.indexOf(b.tier as (typeof order)[number]));
+const latest = (r: (typeof homes)[number]) => r.population.reduce((a, b) => (b.year > a.year ? b : a)).value;
+---
+
+<nav class="tiers" aria-label={shell[lang].tiers}>
+  {
+    homes.map((r) => (
+      <a
+        href={path("region", lang, { region: r.slug })}
+        aria-current={r.tier === tier ? "page" : undefined}
+        title={tiers[lang][r.tier as (typeof order)[number]]}
+      >
+        <span class="name">{r.name[lang]}</span>
+        <small class="num">{millions(lang, latest(r))}</small>
+      </a>
+    ))
+  }
+</nav>
+
+<style>
+  .tiers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  a {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: var(--target);
+    padding: 4px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    color: var(--dim);
+    line-height: 1.2;
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--text);
+  }
+  a[aria-current] {
+    background: var(--panel);
+    border-color: var(--home);
+    color: var(--text);
+  }
+  .name {
+    font-size: var(--fs-2);
+    overflow-wrap: anywhere;
+  }
+  small {
+    font-size: var(--fs-1);
+    color: inherit;
+    opacity: 0.85;
+  }
+</style>

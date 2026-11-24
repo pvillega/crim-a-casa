@@ -1,19 +1,37 @@
 ---
-import { defaultLocale, languageNames, locales, routes, ui, type Locale, type PageId } from "../i18n";
+// The page shell: head with canonical, hreflang and Open Graph tags, header with flags and tier navigation,
+// footer with the privacy link, and the Cloudflare Web Analytics beacon. Every page uses it.
+import "../styles/global.css";
+import { alternates, defaultLocale, locales, ui, type AnyPageId, type Locale, type PageParams } from "../i18n";
+import { ogLocale } from "../i18n/shell";
+import type { Tier } from "../lib/types";
+import Header from "../components/shell/Header.astro";
+import Footer from "../components/shell/Footer.astro";
 
 interface Props {
   lang: Locale;
-  // Omit for pages without per-language URLs (the 404 page).
-  page?: PageId;
+  // Omit for pages without per-language URLs (the 404 page): no canonical, noindex.
+  page?: AnyPageId;
+  // Slugs for pages with parameters, as path() takes them.
+  params?: PageParams;
   title: string;
+  // Meta and Open Graph description; defaults to the site tagline.
+  description?: string;
+  // Share image, a site path such as /og/en/compare/catalonia-vs-new-york-city/homicide.png (1200×630).
+  image?: string;
+  // Alt text for the share image.
+  imageAlt?: string;
+  // The size tier the page belongs to, marked in the tier navigation.
+  tier?: Tier;
 }
 
 // Markdown pages pass their frontmatter; .astro pages pass props directly.
 const props = Astro.props as Props & { frontmatter?: Props };
-const { lang, page, title } = props.frontmatter ?? props;
-const t = ui[lang];
-const urls = page ? routes[page] : routes.home;
+const { lang, page, params, title, description, image, imageAlt, tier } = props.frontmatter ?? props;
+const urls = page ? alternates(page, params) : null;
 const fullTitle = page === "home" ? "crimacasa" : `${title} · crimacasa`;
+const desc = description ?? `${ui[lang].tagline}.`;
+const abs = (p: string) => new URL(p, Astro.site).href;
 ---
 
 <!doctype html>
@@ -21,43 +39,55 @@ const fullTitle = page === "home" ? "crimacasa" : `${title} · crimacasa`;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070B14" />
     <title>{fullTitle}</title>
-    <meta name="description" content={t.tagline} />
+    <meta name="description" content={desc} />
+    <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
     {
-      page ? (
+      urls ? (
         <>
-          <link rel="canonical" href={new URL(urls[lang], Astro.site)} />
-          {locales.map((l) => <link rel="alternate" hreflang={l} href={new URL(urls[l], Astro.site)} />)}
-          <link rel="alternate" hreflang="x-default" href={new URL(urls[defaultLocale], Astro.site)} />
+          <link rel="canonical" href={abs(urls[lang])} />
+          {locales.map((l) => (
+            <link rel="alternate" hreflang={l} href={abs(urls[l])} />
+          ))}
+          <link rel="alternate" hreflang="x-default" href={abs(urls[defaultLocale])} />
+          <meta property="og:url" content={abs(urls[lang])} />
         </>
       ) : (
         <meta name="robots" content="noindex" />
       )
     }
+    <meta property="og:site_name" content="crimacasa" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    {locales.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={ogLocale[l]} />)}
+    {
+      image ? (
+        <>
+          <meta property="og:image" content={abs(image)} />
+          <meta property="og:image:type" content="image/png" />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+          <meta name="twitter:card" content="summary_large_image" />
+        </>
+      ) : (
+        <meta name="twitter:card" content="summary" />
+      )
+    }
+    <!-- Pages add their own head tags, such as JSON-LD or preloads, here. -->
+    <slot name="head" />
   </head>
   <body>
-    <header>
-      <a class="brand" href={routes.home[lang]}>crimacasa</a>
-      <nav aria-label={t.language}>
-        {
-          locales.map((l) =>
-            l === lang ? (
-              <span aria-current="true">{languageNames[l]}</span>
-            ) : (
-              <a href={urls[l]} hreflang={l} lang={l}>
-                {languageNames[l]}
-              </a>
-            ),
-          )
-        }
-      </nav>
-    </header>
-    <main>
-      <slot />
-    </main>
-    <footer>
-      <a href={routes.privacy[lang]}>{t.privacy}</a>
-    </footer>
+    <div class="shell">
+      <Header lang={lang} page={page} params={params} tier={tier} />
+      <main id="main" tabindex="-1">
+        <slot />
+      </main>
+      <Footer lang={lang} />
+    </div>
     <!-- Cloudflare Web Analytics: cookieless; explained on the privacy page. -->
     <script
       is:inline
@@ -67,39 +97,16 @@ const fullTitle = page === "home" ? "crimacasa" : `${title} · crimacasa`;
   </body>
 </html>
 
-<style is:global>
-  :root {
-    color-scheme: light dark;
-    font-family: system-ui, sans-serif;
-    line-height: 1.6;
-  }
-  body {
-    max-width: 46rem;
+<style>
+  .shell {
+    max-width: 72rem;
     margin: 0 auto;
-    padding: 0 1rem;
+    padding: 0 16px;
   }
-  header,
-  footer {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 1rem 0;
+  main {
+    min-height: 50vh;
   }
-  header nav {
-    display: flex;
-    gap: 0.75rem;
-  }
-  footer {
-    border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
-    margin-top: 3rem;
-    font-size: 0.9rem;
-  }
-  .brand {
-    font-weight: 700;
-    text-decoration: none;
-  }
-  [aria-current] {
-    font-weight: 600;
+  main:focus {
+    outline: none;
   }
 </style>

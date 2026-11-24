@@ -1,0 +1,64 @@
+---
+import type { AnyPageId, Locale, PageParams } from "../../i18n";
+import { routes } from "../../i18n";
+import { shell } from "../../i18n/shell";
+import type { Tier } from "../../lib/types";
+import FlagSwitcher from "./FlagSwitcher.astro";
+import TierNav from "./TierNav.astro";
+
+interface Props {
+  lang: Locale;
+  page?: AnyPageId;
+  params?: PageParams;
+  tier?: Tier;
+}
+
+const { lang, page, params, tier } = Astro.props;
+---
+
+<header class="shell-header">
+  <a class="skip" href="#main">{shell[lang].skip}</a>
+  <div class="top">
+    <a class="brand" href={routes.home[lang]} aria-label={shell[lang].home}>crim<i>a</i>casa</a>
+    <FlagSwitcher lang={lang} page={page} params={params} />
+  </div>
+  <TierNav lang={lang} tier={tier} />
+</header>
+
+<style>
+  .shell-header {
+    display: grid;
+    gap: 10px;
+    padding: 12px 0 4px;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .brand {
+    font-family: var(--font-display);
+    font-size: var(--fs-4);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .brand i {
+    font-style: normal;
+    color: var(--home);
+  }
+  .skip {
+    position: absolute;
+    left: 12px;
+    top: -100px;
+    z-index: 10;
+    padding: 8px 12px;
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+  .skip:focus {
+    top: 12px;
+  }
+</style>

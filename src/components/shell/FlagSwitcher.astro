@@ -1,0 +1,86 @@
+---
+// Three language links with flags. Each keeps the reader on the same page, region and measure,
+// because it links to this page's own URL in the other language. Language is never detected or stored.
+import { alternates, languageNames, locales, routes, type AnyPageId, type Locale, type PageParams } from "../../i18n";
+import { shell } from "../../i18n/shell";
+
+interface Props {
+  lang: Locale;
+  // Omit on pages without per-language URLs (the 404 page): the flags then link to each home page.
+  page?: AnyPageId;
+  params?: PageParams;
+}
+
+const { lang, page, params } = Astro.props;
+const urls = page ? alternates(page, params) : routes.home;
+const code = { ca: "CA", es: "ES", en: "EN" } satisfies Record<Locale, string>;
+// Senyera, Spanish flag without the coat of arms, Union Jack (the design's default for English).
+const flags: Record<Locale, string> = {
+  ca: '<rect width="21" height="14" fill="#FCDD09"/><path d="M0 2.33h21M0 5.44h21M0 8.56h21M0 11.67h21" stroke="#DA121A" stroke-width="1.556"/>',
+  es: '<rect width="21" height="14" fill="#AA151B"/><rect y="3.5" width="21" height="7" fill="#F1BF00"/>',
+  en: '<rect width="21" height="14" fill="#012169"/><path d="M0 0L21 14M21 0L0 14" stroke="#fff" stroke-width="2.8"/><path d="M0 0L21 14M21 0L0 14" stroke="#C8102E" stroke-width="1"/><path d="M10.5 0v14M0 7h21" stroke="#fff" stroke-width="4.4"/><path d="M10.5 0v14M0 7h21" stroke="#C8102E" stroke-width="2.6"/>',
+};
+---
+
+<nav class="flags" aria-label={shell[lang].language}>
+  {
+    locales.map((l) => (
+      <a
+        href={urls[l]}
+        hreflang={l}
+        lang={l}
+        aria-label={languageNames[l]}
+        aria-current={l === lang ? "page" : undefined}
+      >
+        <svg viewBox="0 0 21 14" width="21" height="14" aria-hidden="true" set:html={flags[l]} />
+        <span>{code[l]}</span>
+      </a>
+    ))
+  }
+</nav>
+
+<style>
+  .flags {
+    display: flex;
+    gap: 2px;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: var(--target);
+    min-width: var(--target);
+    padding: 0 10px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    color: var(--dim);
+    font-size: var(--fs-1);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--text);
+  }
+  a[aria-current] {
+    border-color: var(--line-strong);
+    background: var(--panel);
+    color: var(--text);
+  }
+  svg {
+    display: block;
+    flex: none;
+    border-radius: 2.5px;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.28);
+  }
+  /* Phones: only the current language keeps its code; the others are a flag in a full-size target. */
+  @media (max-width: 480px) {
+    a:not([aria-current]) {
+      padding: 0;
+    }
+    a:not([aria-current]) span {
+      display: none;
+    }
+  }
+</style>

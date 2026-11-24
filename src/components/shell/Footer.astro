@@ -1,0 +1,47 @@
+---
+import { routes, ui, type Locale } from "../../i18n";
+import { shell } from "../../i18n/shell";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = shell[lang];
+---
+
+<footer class="shell-footer">
+  <p>{ui[lang].tagline}.</p>
+  <nav>
+    <a href={routes.method[lang]}>{t.method}</a>
+    <a href={routes.privacy[lang]}>{t.privacy}</a>
+  </nav>
+</footer>
+
+<style>
+  .shell-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin-top: 48px;
+    padding: 16px 0 24px;
+    border-top: 1px solid var(--line);
+    color: var(--dim);
+    font-size: var(--fs-2);
+  }
+  p {
+    margin: 0;
+    max-width: 40ch;
+  }
+  nav {
+    display: flex;
+    gap: 16px;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+  }
+</style>
