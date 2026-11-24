@@ -1,15 +1,19 @@
 ---
-// Share controls for one page. Uses the Web Share API where the browser has it; otherwise plain links to
-// WhatsApp, Telegram, X and Bluesky. Copy link and download image always. No third-party scripts:
-// the links are ordinary URLs and the only script is the small custom element below.
+// One Share button for a page. Where the browser has the Web Share API, it opens the system share sheet.
+// Otherwise it opens a small menu with WhatsApp, Telegram, X and Bluesky links, copy link, and download image
+// when there is an image. No third-party scripts: the links are ordinary URLs.
+// Built on a native <details> disclosure, so the menu also works without JavaScript.
 // Props: `url` (page path or absolute URL), `text` and `image` from the page's share in src/lib/og/cards.ts.
+// The Game page fills in its score after rendering: it sets data-text on <cc-share>, rewrites the links'
+// href and removes a[download]. Keep those hooks.
 import { locales, type Locale } from "../../i18n";
 import { share as strings } from "../../i18n/share";
 
 interface Props {
   url: string;
   text: string;
-  image: string;
+  /** Omit when the page has no image to download. */
+  image?: string;
   /** Defaults to the language of `url`'s path. */
   lang?: Locale;
 }
@@ -25,50 +29,95 @@ const links = [
   ["X", `https://x.com/intent/post?text=${e(text)}&url=${e(abs.href)}`],
   ["Bluesky", `https://bsky.app/intent/compose?text=${e(`${text} ${abs.href}`)}`],
 ];
-const file = image.split("/").pop();
+const file = image?.split("/").pop();
+const id = `share-${Math.random().toString(36).slice(2, 8)}`;
 ---
 
 <cc-share class="share" data-url={abs.href} data-text={text} data-copied={t.copied}>
-  <button type="button" class="chip primary" data-native hidden>{t.share}</button>
-  <ul class="links" aria-label={t.shareOn}>
-    {
-      links.map(([name, href]) => (
-        <li>
-          <a class="chip" href={href} target="_blank" rel="noopener noreferrer">
-            {name}
-          </a>
-        </li>
-      ))
-    }
-  </ul>
-  <button type="button" class="chip" data-copy hidden>{t.copy}</button>
-  <a class="chip" href={image} download={file}>{t.download}</a>
+  <details>
+    <summary class="chip primary" aria-controls={id}>{t.share}</summary>
+    <ul class="menu" id={id} aria-label={t.shareOn}>
+      {
+        links.map(([name, href]) => (
+          <li>
+            <a href={href} target="_blank" rel="noopener noreferrer">
+              {name}
+            </a>
+          </li>
+        ))
+      }
+      <li data-copy-item hidden><button type="button" data-copy>{t.copy}</button></li>
+      {
+        image && (
+          <li>
+            <a href={image} download={file}>
+              {t.download}
+            </a>
+          </li>
+        )
+      }
+    </ul>
+  </details>
   <span class="status" role="status"></span>
 </cc-share>
 
 <script>
   class CcShare extends HTMLElement {
     connectedCallback() {
-      const { url = "", text = "", copied = "" } = this.dataset;
-      const native = this.querySelector<HTMLButtonElement>("[data-native]")!;
-      const copy = this.querySelector<HTMLButtonElement>("[data-copy]")!;
-      const links = this.querySelector<HTMLElement>(".links")!;
+      const details = this.querySelector<HTMLDetailsElement>("details")!;
+      const summary = details.querySelector<HTMLElement>("summary")!;
       const status = this.querySelector<HTMLElement>(".status")!;
+      // Read at click time: the Game page sets data-text after rendering.
+      const data = () => ({ url: this.dataset.url ?? "", text: this.dataset.text ?? "" });
+
       if (typeof navigator.share === "function") {
-        native.hidden = false;
-        links.hidden = true;
-        // A dismissed sheet rejects with AbortError; nothing to report.
-        native.addEventListener("click", () => navigator.share({ title: document.title, text, url }).catch(() => {}));
+        // One tap opens the system sheet; the menu stays closed. A dismissed sheet rejects with AbortError.
+        summary.setAttribute("aria-haspopup", "dialog");
+        summary.addEventListener("click", (ev) => {
+          ev.preventDefault();
+          navigator.share({ title: document.title, ...data() }).catch(() => {});
+        });
+        return;
       }
+
+      const copyItem = this.querySelector<HTMLElement>("[data-copy-item]")!;
       if (navigator.clipboard) {
-        copy.hidden = false;
-        copy.addEventListener("click", () =>
-          navigator.clipboard.writeText(url).then(
-            () => (status.textContent = copied),
+        copyItem.hidden = false;
+        copyItem.querySelector("button")!.addEventListener("click", () =>
+          navigator.clipboard.writeText(data().url).then(
+            () => {
+              status.textContent = this.dataset.copied ?? "";
+              details.open = false;
+              summary.focus();
+            },
             () => {},
           ),
         );
       }
+      const close = () => {
+        if (!details.open) return;
+        details.open = false;
+        summary.focus();
+      };
+      details.addEventListener("toggle", () => {
+        if (details.open) {
+          status.textContent = "";
+          details.querySelector<HTMLElement>(".menu a, .menu button:not([hidden])")?.focus();
+        }
+      });
+      details.addEventListener("keydown", (ev) => {
+        if (ev.key === "Escape") {
+          ev.preventDefault();
+          close();
+        }
+      });
+      // Close when focus or a click leaves the control.
+      document.addEventListener("click", (ev) => {
+        if (details.open && !details.contains(ev.target as Node)) details.open = false;
+      });
+      details.addEventListener("focusout", (ev) => {
+        if (details.open && !details.contains(ev.relatedTarget as Node | null) && ev.relatedTarget) details.open = false;
+      });
     }
   }
   if (!customElements.get("cc-share")) customElements.define("cc-share", CcShare);
@@ -76,43 +125,78 @@ const file = image.split("/").pop();
 
 <style>
   .share {
-    display: flex;
-    flex-wrap: wrap;
+    display: inline-flex;
     align-items: center;
     gap: 8px;
   }
-  .links {
-    display: contents;
-    list-style: none;
+  details {
+    position: relative;
   }
   [hidden] {
     display: none !important;
+  }
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
   }
   .chip {
     display: inline-flex;
     align-items: center;
     min-height: var(--target);
-    padding: 0 16px;
-    border: 1px solid var(--line-strong);
+    padding: 0 18px;
+    border: 1px solid var(--twin);
     border-radius: var(--radius-pill);
     background: var(--panel);
-    color: var(--text);
+    color: var(--twin);
     font: inherit;
     font-size: var(--fs-2);
-    text-decoration: none;
+    font-weight: 600;
     cursor: pointer;
+    user-select: none;
   }
-  .chip:hover {
-    border-color: var(--twin);
-  }
-  .chip:focus-visible {
+  .chip:focus-visible,
+  .menu a:focus-visible,
+  .menu button:focus-visible {
     outline: none;
     box-shadow: var(--focus);
   }
-  .primary {
-    border-color: var(--twin);
+  .menu {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 210px;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-lg);
+    background: var(--panel);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.5);
+  }
+  .menu a,
+  .menu button {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: var(--target);
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--radius);
+    background: none;
+    color: var(--text);
+    font: inherit;
+    font-size: var(--fs-2);
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .menu a:hover,
+  .menu button:hover {
+    background: var(--ink);
     color: var(--twin);
-    font-weight: 600;
   }
   .status {
     color: var(--dim);
