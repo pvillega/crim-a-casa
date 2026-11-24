@@ -8,7 +8,8 @@ import mapCredits from "../data/geo/attribution.json";
 import GradeBadge from "../components/viz/GradeBadge.astro";
 import type { Locale } from "../i18n";
 import { bases, counted, grades, groups as groupNames, separation, stages } from "../i18n/common";
-import { csvHref, groupOf, kindGroups, method, MIN_RESIDENT_SHARE, sourceGroups, whoCaveats } from "../i18n/method";
+import { csvHref, groupOf, kindGroups, method, sourceGroups, whoCaveats } from "../i18n/method";
+import { SPLIT_MIN_CASES, SPLIT_MIN_RESIDENT_SHARE } from "../components/viz/logic";
 import { MIN_EVENTS, SAME_BAND } from "../lib/compare";
 import { formatNumber, formatRate, formatShare } from "../lib/format";
 import type { Basis, Grade } from "../lib/types";
@@ -355,7 +356,7 @@ const gradesList: Grade[] = ["A", "B", "C"];
       </div>
 
       <h3>{t.who.ratioTitle}</h3>
-      <p class="dim">{t.who.ratio(MIN_EVENTS, formatShare(lang, MIN_RESIDENT_SHARE))}</p>
+      <p class="dim">{t.who.ratio(SPLIT_MIN_CASES, formatShare(lang, SPLIT_MIN_RESIDENT_SHARE))}</p>
 
       <h3>{t.who.partsTitle}</h3>
       <p class="dim">{t.who.parts}</p>
@@ -364,6 +365,18 @@ const gradesList: Grade[] = ["A", "B", "C"];
         {t.who.countedLead}{" "}
         {(["people", "events", "offences"] as const).map((u) => <span class="stage tag">{counted[lang][u]}</span>)}
       </p>
+
+      <h3>{t.who.mapTitle}</h3>
+      <p class="dim">{t.who.map}</p>
+      <ul class="rules">
+        {
+          [wl.solved, wl.mapSplit].filter((c) => c).map((c) => (
+            <li>
+              <a href={`#${c!.id}`}>{c!.text}</a>
+            </li>
+          ))
+        }
+      </ul>
 
       <h3>{t.who.peopleTitle}</h3>
       <p class="dim">{t.who.people}</p>

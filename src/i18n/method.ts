@@ -7,9 +7,6 @@ type L<T> = Record<Locale, T>;
 export const methodHref = (lang: Locale, id?: string) => path("method", lang) + (id ? `#${id}` : "");
 
 /** The static CSV with every recorded-crime figure for one region (the `csvHref` of its figures). */
-/** A split ratio needs the group to be at least this share of residents (design: Who page, ratio rule). */
-export const MIN_RESIDENT_SHARE = 0.005;
-
 /** The four shared caveats the "Who is counted" section links to, each where it explains the text. */
 export const whoCaveats = {
   nonResidents: "who-no-resident-population",
@@ -17,6 +14,9 @@ export const whoCaveats = {
   naturalised: "who-naturalised-count-as-nationals",
   people: "who-split-not-crimes",
   adjusted: "who-not-adjusted",
+  // On maps: height is recorded crime, bands are arrests; the solved share says how far apart the two are.
+  mapSplit: "map-split-arrests-not-crimes",
+  solved: "es-mossos-solved",
 } as const;
 
 /** The three kinds of group the "Who is counted" section explains, as split group ids. */
@@ -100,6 +100,8 @@ export const method = {
       partsTitle: "Continents i països",
       parts: "La part estrangera es divideix per continents i, un nivell més avall, per països, quan la font ho permet. Cada fila és una part del mateix total, de manera que les files sumen. Dues divisions amb bases diferents mai es mostren en el mateix gràfic.",
       countedLead: "Una etiqueta damunt de les barres diu què es compta:",
+      mapTitle: "Als mapes",
+      map: "Quan el mapa es divideix per nacionalitat, cada àrea té una columna. L'alçada continua sent la criminalitat registrada per a la mesura; les franges són les parts de les persones detingudes per aquesta mesura, per nacionalitat, perquè la nacionalitat només es coneix de les persones detingudes. Una àrea sense divisió es dibuixa com un contorn discontinu.",
       peopleTitle: "Persones, no delictes",
       people: "La majoria dels delictes registrats no tenen cap sospitós identificat. La divisió descriu les persones detingudes, condemnades o empresonades, no qui va cometre tots els delictes. Tampoc no s'ajusta per edat ni per sexe.",
     },
@@ -183,6 +185,8 @@ export const method = {
       partsTitle: "Continentes y países",
       parts: "La parte extranjera se divide por continentes y, un nivel más abajo, por países, cuando la fuente lo permite. Cada fila es una parte del mismo total, así que las filas suman. Dos divisiones con bases distintas nunca se muestran en el mismo gráfico.",
       countedLead: "Una etiqueta sobre las barras dice qué se cuenta:",
+      mapTitle: "En los mapas",
+      map: "Cuando el mapa se divide por nacionalidad, cada área tiene una columna. La altura sigue siendo la criminalidad registrada para la medida; las franjas son las partes de las personas detenidas por esa medida, por nacionalidad, porque la nacionalidad solo se conoce de las personas detenidas. Un área sin división se dibuja como un contorno discontinuo.",
       peopleTitle: "Personas, no delitos",
       people: "La mayoría de los delitos registrados no tienen ningún sospechoso identificado. La división describe a las personas detenidas, condenadas o encarceladas, no quién cometió todos los delitos. Tampoco se ajusta por edad ni por sexo.",
     },
@@ -266,6 +270,8 @@ export const method = {
       partsTitle: "Continents and countries",
       parts: "The foreign part breaks down by continent and, one level deeper, by country, when the source has it. Each row is a share of the same total, so rows add up. Two splits on different bases are never put in one chart.",
       countedLead: "A tag above the bars says what is counted:",
+      mapTitle: "On the maps",
+      map: "When a map is split by nationality, each area gets one column. Its height is still recorded crime for the measure; its bands are the shares of people arrested for that measure, by nationality, because nationality is known only for people arrested. An area without a split is drawn as a dashed outline.",
       peopleTitle: "People, not crimes",
       people: "Most recorded offences have no identified suspect. The split describes the people arrested, convicted or imprisoned, not who committed all the crimes. Nothing is adjusted for age or sex.",
     },
