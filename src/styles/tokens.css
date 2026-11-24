@@ -29,11 +29,15 @@
 
   --font-display: "Space Grotesk", system-ui, sans-serif;
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --fs-1: 13px;
-  --fs-2: 15px;
-  --fs-3: 17px;
-  --fs-4: 26px;
-  --fs-5: 34px;
+  /* Type grows with the window between 480 and 1600 px wide; up to 480 px the sizes are the phone sizes
+     (13, 15, 17, 26, 34). Bounds stay in px, so browser zoom still enlarges every step. Map labels and
+     share images size their own text and do not use these. */
+  --fs-grow: clamp(0px, 100vw - 480px, 1120px);
+  --fs-1: calc(13px + var(--fs-grow) * 1 / 1120);
+  --fs-2: calc(15px + var(--fs-grow) * 2 / 1120);
+  --fs-3: calc(17px + var(--fs-grow) * 3 / 1120);
+  --fs-4: calc(26px + var(--fs-grow) * 8 / 1120);
+  --fs-5: calc(34px + var(--fs-grow) * 12 / 1120);
 
   /* Page frame. The shell (header, main, footer) is fluid up to --page-max, with a gutter that grows with
      the window. Charts, maps, tables and their captions take the full width; only long-form pages

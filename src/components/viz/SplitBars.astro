@@ -318,9 +318,15 @@ const ariaBar = (label: string, rows: SplitRow[], pick: (r: SplitRow) => number)
     font-size: var(--fs-1);
     line-height: 1.2;
   }
-  /* Long stage names ("Detencions") wrap instead of running into the next column. */
+  /* Long stage names ("Detencions") wrap instead of running into the next column on phones; a wider
+     figure gives the share columns room for the whole word. */
   .r.hd span {
     hyphens: auto;
+  }
+  @container figure (min-width: 40rem) {
+    .r {
+      grid-template-columns: minmax(0, 1fr) 6.6em 6.6em 3.8em;
+    }
   }
   .n {
     text-align: end;
