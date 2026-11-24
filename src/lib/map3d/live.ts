@@ -31,6 +31,7 @@ import {
 } from "three";
 import { applyLabels, type Payload } from "./dom.ts";
 import {
+  BASE_WALL,
   buildScene,
   cameraSetup,
   fitView,
@@ -47,7 +48,7 @@ import {
   type Scene,
   type View,
 } from "./project.ts";
-import { edgeColor } from "./svg.ts";
+import { edgeColor, isOutlined } from "./svg.ts";
 
 const GLIDE_MS = 260;
 
@@ -84,10 +85,11 @@ function shapes(polygons: Polygon[]): Shape[] {
 }
 
 /** Per-vertex colours from the face normals, with the same shading as the SVG walls and tops. */
-function paint(g: BufferGeometry, base: RGB): void {
+function paint(g: BufferGeometry, base: RGB, flatWalls: boolean): void {
   const n = g.getAttribute("normal"), out = new Float32Array(n.count * 3);
   for (let i = 0; i < n.count; i++) {
-    const c = color(base, shade(n.getX(i), n.getY(i), n.getZ(i)));
+    const nz = n.getZ(i);
+    const c = color(base, flatWalls && Math.abs(nz) < 0.5 ? BASE_WALL : shade(n.getX(i), n.getY(i), nz));
     out.set([c.r, c.g, c.b], i * 3);
   }
   g.setAttribute("color", new Float32BufferAttribute(out, 3));
@@ -101,15 +103,26 @@ function ringLoop(r: number[], material: Material): LineLoop {
   return loop;
 }
 
-function hatchTexture(): CanvasTexture {
+/**
+ * Hatching as a texture. `walls`: opaque, vertical stripes that multiply the wall colour; wall UVs run along
+ * the wall in u and up the (scaled) height in v, so stripes that vary only in u stay even as heights glide.
+ */
+function hatchTexture(walls = false): CanvasTexture {
   const c = document.createElement("canvas");
   c.width = c.height = 16;
   const x = c.getContext("2d")!;
-  x.strokeStyle = "rgba(7,11,20,.6)";
-  x.lineWidth = 4;
-  x.beginPath();
-  for (let o = -16; o <= 32; o += 16) { x.moveTo(o, 0); x.lineTo(o + 16, 16); }
-  x.stroke();
+  if (walls) {
+    x.fillStyle = "#fff";
+    x.fillRect(0, 0, 16, 16);
+    x.fillStyle = "rgb(70,70,80)";
+    x.fillRect(0, 0, 5, 16);
+  } else {
+    x.strokeStyle = "rgba(7,11,20,.6)";
+    x.lineWidth = 4;
+    x.beginPath();
+    for (let o = -16; o <= 32; o += 16) { x.moveTo(o, 0); x.lineTo(o + 16, 16); }
+    x.stroke();
+  }
   const t = new CanvasTexture(c);
   t.wrapS = t.wrapT = RepeatWrapping;
   return t;
@@ -117,8 +130,8 @@ function hatchTexture(): CanvasTexture {
 
 interface Built {
   prism: Prism;
-  /** Scaled in z to the current height. */
-  body: Mesh;
+  /** Scaled in z to the current height; one mesh per band, each spanning its fraction of the height. */
+  body: Group;
   /** Top edge and hatching, moved to the current height. */
   top: Group;
 }
@@ -146,6 +159,8 @@ export function mount(host: HTMLElement, map: PlanarMap, payload: Payload): Live
   three.add(rig.rot);
   const hatch = hatchTexture();
   hatch.repeat.set(view.k / 6, view.k / 6);
+  const wallHatch = hatchTexture(true);
+  wallHatch.repeat.set(view.k / 6, 1);
 
   // Floor: disc, rim and grid, as in the SVG.
   const fl = floor(map);
@@ -179,21 +194,30 @@ export function mount(host: HTMLElement, map: PlanarMap, payload: Payload): Live
     if (planeObj) { rig.inner.remove(planeObj); dispose(planeObj); planeObj = null; }
     scene = buildScene(map, { ...p.input, selected: p.selected });
     built = scene.prisms.map((prism) => {
-      const geo = new ExtrudeGeometry(shapes(prism.polygons), { depth: 1, bevelEnabled: false });
-      const mat = scene.outline
-        ? new MeshBasicMaterial({ color: color(OUTLINE), transparent: true, opacity: 0.06, depthWrite: false })
-        : new MeshBasicMaterial({ vertexColors: true });
-      if (!scene.outline) paint(geo, prism.color ?? NO_DATA);
-      const body = new Mesh(geo, mat);
-      body.userData.id = prism.kind === "part" || prism.kind === "tower" ? prism.id : null;
-      body.renderOrder = prism.layer;
+      const outlined = isOutlined(scene, prism);
+      const body = new Group();
+      const segments = prism.bands ?? [{ from: 0, to: 1, color: prism.color ?? NO_DATA, hatched: false }];
+      for (const seg of segments) {
+        const geo = new ExtrudeGeometry(shapes(prism.polygons), { depth: 1, bevelEnabled: false });
+        const mat = outlined
+          ? new MeshBasicMaterial({ color: color(OUTLINE), transparent: true, opacity: 0.06, depthWrite: false })
+          : new MeshBasicMaterial({ vertexColors: true, map: seg.hatched ? wallHatch : null });
+        if (!outlined) paint(geo, seg.color, prism.kind === "base");
+        const mesh = new Mesh(geo, mat);
+        mesh.position.z = seg.from;
+        mesh.scale.z = Math.max(seg.to - seg.from, 1e-4);
+        mesh.userData.id = prism.kind === "part" || prism.kind === "tower" ? prism.id : null;
+        mesh.renderOrder = prism.layer;
+        body.add(mesh);
+      }
       const top = new Group();
       const [edge, opacity] = cssColor(edgeColor(scene, prism));
-      const line = scene.outline
+      const line = outlined
         ? new LineDashedMaterial({ color: edge, transparent: true, opacity, dashSize: 3 / view.k, gapSize: 3 / view.k })
         : new LineBasicMaterial({ color: edge, transparent: true, opacity });
       for (const poly of prism.polygons) for (const r of poly) top.add(ringLoop(r, line));
-      if (prism.small && !scene.outline) {
+      const hatchTop = prism.bands ? prism.bands[prism.bands.length - 1].hatched : prism.small;
+      if (hatchTop && !outlined) {
         const h = new Mesh(new ShapeGeometry(shapes(prism.polygons)), new MeshBasicMaterial({ map: hatch, transparent: true, depthWrite: false }));
         h.position.z = 0.002 * map.radius;
         top.add(h);
@@ -283,7 +307,7 @@ export function mount(host: HTMLElement, map: PlanarMap, payload: Payload): Live
     pick(x, y) {
       const b = canvas.getBoundingClientRect();
       raycaster.setFromCamera(new Vector2(((x - b.left) / b.width) * 2 - 1, -((y - b.top) / b.height) * 2 + 1), rig.camera);
-      const hit = raycaster.intersectObjects(built.map((b) => b.body), false).find((h) => h.object.userData.id);
+      const hit = raycaster.intersectObjects(built.map((b) => b.body), true).find((h) => h.object.userData.id);
       return hit ? (hit.object.userData.id as string) : null;
     },
     destroy() {
@@ -291,6 +315,7 @@ export function mount(host: HTMLElement, map: PlanarMap, payload: Payload): Live
       resize.disconnect();
       dispose(three);
       hatch.dispose();
+      wallHatch.dispose();
       renderer.dispose();
       canvas.remove();
     },

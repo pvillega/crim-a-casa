@@ -1,6 +1,7 @@
 ---
 // One 3D map: build-time SVG first, upgraded to three.js by <cc-map3d> when possible.
 // Contract (design doc, "Component contracts for wave 2"): map, items, max, tone, mode, plane, labels.
+// Shows the boundary credits from src/data/geo/attribution.json under the map (required by the licences).
 // Extra props: lang, towers (city columns on regional maps), yaw, selected, sync (maps that rotate together).
 import { getCollection } from "astro:content";
 import type { Locale } from "../../i18n";
@@ -9,7 +10,7 @@ import { loadMap } from "../../lib/map3d/maps";
 import { buildScene, fitView, FRAME, layoutLabels, planeLabelAt, scaleBar, type MapItem, type PlaneSpec, type Tone, type TowerItem } from "../../lib/map3d/project";
 import { labelStyle, renderSvg } from "../../lib/map3d/svg";
 import type { Payload } from "../../lib/map3d/dom";
-import { strings } from "./strings";
+import { credits as creditLines, strings } from "./strings";
 
 interface Props {
   map: string;
@@ -17,6 +18,10 @@ interface Props {
   max?: number;
   tone?: Tone;
   mode?: "solid" | "outline";
+  /** "centres": areas flat, one column per item at its area's centre, banded by `items[].bands`. */
+  columns?: "areas" | "centres";
+  /** Label text per featureId, replacing "<name> <value>", such as "Barcelona 368 · 74% foreign nationals". */
+  texts?: Record<string, string>;
   plane?: PlaneSpec | null;
   /** How many of the highest areas carry a label (the selection is always labelled). */
   labels?: number;
@@ -27,18 +32,24 @@ interface Props {
   sync?: string;
 }
 
-const { map: mapId, items, max, tone = "home", mode = "solid", plane = null, labels = 3, lang, towers = [], yaw = -0.3, selected = null, sync } = Astro.props;
+const { map: mapId, items: rawItems, max, tone = "home", mode = "solid", columns = "areas", texts: customTexts = {}, plane = null, labels = 3, lang, towers = [], yaw = -0.3, selected = null, sync } = Astro.props;
 const t = strings[lang];
-const { map, url } = loadMap(mapId);
-const regions = new Map((await getCollection("regions")).map((r) => [r.id, r.data.name[lang]]));
+const { map, url, credits } = loadMap(mapId);
+const regionFiles = await getCollection("regions");
+const regions = new Map(regionFiles.map((r) => [r.id, r.data.name[lang]]));
+// Column footprints follow residents: an item without `population` takes its region file's latest figure.
+const latestPopulation = new Map(regionFiles.map((r) => [r.id, [...r.data.population].sort((a, b) => b.year - a.year)[0].value]));
+const items = rawItems.map((i) => (columns === "centres" && i.population == null ? { ...i, population: latestPopulation.get(i.featureId) } : i));
 const geoName = new Map([...map.parts, ...map.points].map((p) => [p.id, p.name]));
 const nameOf = (id: string) => regions.get(id) ?? geoName.get(id) ?? id;
 
-const input = { items, towers, max, tone, mode, plane };
+const input = { items, towers, max, tone, mode, plane, columns };
 const scene = buildScene(map, { ...input, selected });
 const view = fitView(map, FRAME, yaw);
-const valued = [...items, ...towers];
-const texts = Object.fromEntries(valued.map((i) => [i.featureId, `${nameOf(i.featureId)} ${i.small ? "≈" : ""}${formatRate(lang, i.value)}`]));
+const valued = [...items, ...(columns === "centres" ? [] : towers)];
+const texts = Object.fromEntries(
+  valued.map((i) => [i.featureId, customTexts[i.featureId] ?? `${nameOf(i.featureId)} ${i.small ? "≈" : ""}${formatRate(lang, i.value)}`]),
+);
 const placed = layoutLabels(scene, view, texts, labels, selected);
 const planeAt = planeLabelAt(scene, view);
 const bar = scaleBar(view, map);
@@ -62,8 +73,19 @@ const sorted = [...valued].sort((a, b) => b.value - a.value);
     <div class="cc-scale" style={`--bar:${((bar.px / FRAME.width) * 100).toFixed(1)}cqw`} aria-hidden="true">
       <i></i><span>{new Intl.NumberFormat(lang).format(bar.km)} km</span>
     </div>
-    {mode === "solid" && <div class="cc-legend" aria-hidden="true">{t.low}<b></b>{t.high}</div>}
+    {mode === "solid" && columns === "areas" && <div class="cc-legend" aria-hidden="true">{t.low}<b></b>{t.high}</div>}
   </div>
+  <p class="cc-credit">
+    {t.credit}:{" "}
+    {
+      credits.map((c, i) => (
+        <>
+          {i > 0 && " · "}
+          <a href={c.url} rel="noopener">{lang === "en" || c.id === "osm" ? c.attribution : (creditLines[lang][c.id] ?? c.attribution)}</a>
+        </>
+      ))
+    }
+  </p>
   <details class="cc-areas-wrap">
     <summary>{t.areas}</summary>
     <ul class="cc-areas">
@@ -187,6 +209,15 @@ const sorted = [...valued].sort((a, b) => b.value - a.value);
   }
   cc-map3d[data-mode="outline"] .cc-label {
     border-style: dashed;
+  }
+  .cc-credit {
+    margin: 4px 0 0;
+    font-size: var(--fs-1);
+    line-height: 1.4;
+    color: var(--dim);
+  }
+  .cc-credit a {
+    color: inherit;
   }
   .cc-areas-wrap summary {
     cursor: pointer;

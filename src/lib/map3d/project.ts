@@ -251,13 +251,16 @@ export const css = (c: RGB, a = 1) =>
 
 /**
  * Brightness of a face from its normal in map space (light fixed to the map, from the south-west).
- * Tops are 1; walls 0.5 to 0.875 in steps of 1/16, so the SVG can merge neighbouring walls.
+ * Tops are 1; walls 0.5 to 0.875 in steps of 1/8, so the SVG can merge neighbouring walls.
  */
+/** Walls of the thin bases under towers take one shade, so their outline costs one SVG strip. */
+export const BASE_WALL = 0.625;
+
 export function shade(nx: number, ny: number, nz: number): number {
   if (nz > 0.5) return 1;
   const len = Math.hypot(nx, ny) || 1;
   const lit = Math.max(0, (nx * -0.6 + ny * -0.8) / len);
-  return Math.round((0.5 + 0.375 * lit) * 16) / 16;
+  return Math.round((0.5 + 0.375 * lit) * 8) / 8;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -270,6 +273,15 @@ export interface MapItem {
   value: number;
   /** Fewer than 20 events: hatched, "≈" on the label, never a "highest" label. */
   small?: boolean;
+  /** Who was arrested, bottom first, shares adding up to 1 (columns: "centres" only). */
+  bands?: Band[];
+  /** Residents, for the column footprint with columns: "centres". */
+  population?: number;
+}
+export interface Band {
+  /** A split group (nationals, foreign, africa, foreign-residents…), a country code, or "unknown". */
+  group: string;
+  share: number;
 }
 export interface TowerItem extends MapItem {
   /** Residents; the column's footprint area is proportional to it. */
@@ -291,6 +303,66 @@ export interface SceneInput {
   plane?: PlaneSpec | null;
   /** Drawn with a white edge and always labelled. */
   selected?: string | null;
+  /**
+   * "areas" (default) extrudes each area. "centres" draws the areas flat and puts one column per item at
+   * its area's centre, footprint by `population`, banded by `bands`; an item without bands is a dashed outline.
+   */
+  columns?: "areas" | "centres";
+}
+
+export interface PrismBand {
+  from: number;
+  to: number;
+  color: RGB;
+  /** A group with no resident population. */
+  hatched: boolean;
+}
+
+// Split colours from src/styles/tokens.css (--group-*), in the fixed order per basis that the Who page uses.
+const GROUP_RGB = {
+  nationals: hexRgb("#C9D4F0"),
+  foreign: hexRgb("#9B8CFF"),
+  g1: hexRgb("#56B4E9"),
+  g2: hexRgb("#2FBF8F"),
+  g3: hexRgb("#F0E442"),
+  g4: hexRgb("#D78BC0"),
+  other: hexRgb("#7C8AAE"),
+};
+const GROUP_SLOT: Record<string, keyof typeof GROUP_RGB> = {
+  nationals: "nationals",
+  "native-background": "nationals",
+  foreign: "foreign",
+  africa: "g1",
+  americas: "g2",
+  europe: "g3",
+  asia: "g4",
+  "foreign-residents": "g1",
+  asylum: "g2",
+  protected: "g2",
+  "illegal-stay": "g3",
+  "other-legal-stay": "g4",
+  "first-generation": "g1",
+  "second-generation": "g2",
+};
+/** Arrests with no nationality recorded. */
+export const UNKNOWN_RGB: RGB = [110, 116, 128];
+/** Groups with no resident population: hatched, not coloured. */
+export const NO_RESIDENTS = new Set(["non-residents"]);
+
+export function groupColor(group: string): RGB {
+  if (group === "unknown") return UNKNOWN_RGB;
+  return GROUP_RGB[GROUP_SLOT[group] ?? "other"];
+}
+
+/** Band shares → stacked fractions, normalised so rounding in the data never leaves a gap or overflow. */
+export function bandsOf(bands: Band[]): PrismBand[] {
+  const total = bands.reduce((a, b) => a + Math.max(0, b.share), 0) || 1;
+  let at = 0;
+  return bands.map((b) => {
+    const from = at;
+    at += Math.max(0, b.share) / total;
+    return { from, to: at, color: groupColor(b.group), hatched: NO_RESIDENTS.has(b.group) };
+  });
 }
 
 export interface Prism {
@@ -304,6 +376,10 @@ export interface Prism {
   value: number | null;
   /** Bases (under towers) draw first. */
   layer: 0 | 1;
+  /** Stacked segments as fractions of `h`, bottom first; absent for a single-colour prism. */
+  bands?: PrismBand[];
+  /** Drawn as a dashed outline without fill (a column without a split). */
+  dashed?: boolean;
   /** Label anchor on the ground, in grid units. */
   anchor: [number, number];
 }
@@ -337,8 +413,42 @@ export function hexRing(x: number, y: number, r: number): Ring {
 /** Tower radius: area grows with residents (Barcelona's 1.7 M gives about 5% of the map radius). */
 export const towerRadius = (map: PlanarMap, population: number) => map.radius * (0.007 + 0.000035 * Math.sqrt(population));
 
+/**
+ * Douglas-Peucker on a closed ring: drops vertices closer than `tol` to the simplified outline. buildScene
+ * uses about 0.75 px at the default frame, so both renderers draw the same lighter outline.
+ */
+export function simplifyRing(r: Ring, tol: number): Ring {
+  const n = r.length / 2;
+  if (n <= 8) return r;
+  // Split at vertex 0 and the vertex farthest from it, then simplify each half.
+  let far = 1, best = -1;
+  for (let i = 1; i < n; i++) {
+    const d = Math.hypot(r[2 * i] - r[0], r[2 * i + 1] - r[1]);
+    if (d > best) { best = d; far = i; }
+  }
+  const keep = new Uint8Array(n + 1);
+  keep[0] = keep[far] = keep[n] = 1;
+  const at = (i: number) => (i % n) * 2;
+  const stack = [[0, far], [far, n]];
+  while (stack.length) {
+    const [a, b] = stack.pop()!;
+    const ax = r[at(a)], ay = r[at(a) + 1], dx = r[at(b)] - ax, dy = r[at(b) + 1] - ay, len = Math.hypot(dx, dy) || 1;
+    let idx = -1, max = tol;
+    for (let i = a + 1; i < b; i++) {
+      const d = Math.abs((r[at(i)] - ax) * dy - (r[at(i) + 1] - ay) * dx) / len;
+      if (d > max) { max = d; idx = i; }
+    }
+    if (idx > 0) { keep[idx] = 1; stack.push([a, idx], [idx, b]); }
+  }
+  const out: Ring = [];
+  for (let i = 0; i < n; i++) if (keep[i]) out.push(r[2 * i], r[2 * i + 1]);
+  return out.length >= 6 ? out : r;
+}
+
 export function buildScene(map: PlanarMap, input: SceneInput): Scene {
-  const towers = input.towers ?? [];
+  const centres = input.columns === "centres";
+  // Town columns are hidden while the area columns carry the split.
+  const towers = centres ? [] : (input.towers ?? []);
   const values = [...input.items, ...towers].map((i) => i.value);
   const max = input.max ?? Math.max(0, ...values);
   const outline = input.mode === "outline";
@@ -349,18 +459,35 @@ export function buildScene(map: PlanarMap, input: SceneInput): Scene {
   for (const part of map.parts) {
     const item = byId.get(part.id);
     const largest = part.polygons.reduce((a, b) => (Math.abs(signedArea(b[0])) > Math.abs(signedArea(a[0])) ? b : a));
-    const kind = !item ? "empty" : towers.length ? "base" : "part";
+    const kind = !item ? "empty" : towers.length || centres ? "base" : "part";
     prisms.push({
       id: part.id,
       kind,
-      polygons: part.polygons,
+      polygons: part.polygons.map((poly) => poly.map((r) => simplifyRing(r, map.radius / 250))),
       h: kind === "part" ? heightOf(map, item!.value, max) : kind === "base" ? base : 0,
-      color: item && !outline ? rampColor(item.value / (max || 1)) : null,
-      small: !!item?.small,
+      color: item && !outline && !centres ? rampColor(item.value / (max || 1)) : null,
+      small: !!item?.small && !centres,
       value: item ? item.value : null,
       layer: 0,
       anchor: centroid(largest[0]),
     });
+    if (centres && item) {
+      const [x, y] = centroid(largest[0]);
+      const banded = !!item.bands?.length && !outline;
+      prisms.push({
+        id: part.id,
+        kind: "tower",
+        polygons: [[hexRing(x, y, towerRadius(map, item.population ?? 0))]],
+        h: heightOf(map, item.value, max),
+        color: banded ? groupColor(item.bands![item.bands!.length - 1].group) : null,
+        small: !!item.small,
+        value: item.value,
+        layer: 1,
+        anchor: [x, y],
+        bands: banded ? bandsOf(item.bands!) : undefined,
+        dashed: !banded,
+      });
+    }
   }
   const points = new Map(map.points.map((p) => [p.id, p]));
   for (const t of towers) {

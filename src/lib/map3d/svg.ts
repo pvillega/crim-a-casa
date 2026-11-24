@@ -16,6 +16,7 @@ import {
   type RGB,
   type Scene,
   type View,
+  BASE_WALL,
 } from "./project.ts";
 
 const r1 = (v: number) => Math.round(v * 10) / 10;
@@ -33,7 +34,7 @@ export function drawOrder(scene: Scene, v: View): Prism[] {
 
 export function edgeColor(scene: Scene, p: Prism): string {
   if (p.id === scene.selected) return "#ffffff";
-  if (scene.outline) return css(OUTLINE, 0.8);
+  if (isOutlined(scene, p)) return css(OUTLINE, 0.8);
   if (p.kind === "empty") return css(OUTLINE, 0.35);
   return css(TONE[scene.tone], p.kind === "base" ? 0.55 : 0.85);
 }
@@ -50,9 +51,13 @@ export function pathOf(points: number[][]): string {
   return d + "z";
 }
 
-/** Walls and top of a prism between heights z0 and z1, as SVG path elements. */
-function prismSvg(scene: Scene, v: View, p: Prism, z0: number, z1: number, uid: string): string {
-  const base = p.color ?? NO_DATA;
+/** Whether a prism is drawn as a dashed outline without fill: grade C, or a column without a split. */
+export const isOutlined = (scene: Scene, p: Prism) => scene.outline || !!p.dashed;
+
+/** One coloured segment of a prism between heights z0 and z1: its walls, then its top. */
+function segmentSvg(scene: Scene, v: View, p: Prism, z0: number, z1: number, uid: string, color: RGB | null, hatched: boolean, last: boolean): string {
+  const base = color ?? NO_DATA;
+  const outlined = isOutlined(scene, p);
   const strips: { d: number; s: number; path: string }[] = [];
   let top = "";
   for (const poly of p.polygons) {
@@ -64,7 +69,7 @@ function prismSvg(scene: Scene, v: View, p: Prism, z0: number, z1: number, uid: 
       // Each visible edge gets a shade; runs of neighbouring edges with the same shade become one strip.
       const shades = Array.from({ length: n }, (_, i) => {
         const j = (i + 1) % n, ax = r[2 * i], ay = r[2 * i + 1], bx = r[2 * j], by = r[2 * j + 1];
-        return facesViewer(v, ax, ay, bx, by) ? shade(by - ay, ax - bx, 0) : -1;
+        return facesViewer(v, ax, ay, bx, by) ? (p.kind === "base" ? BASE_WALL : shade(by - ay, ax - bx, 0)) : -1;
       });
       let first = shades.findIndex((sh, i) => sh >= 0 && shades[(i + n - 1) % n] !== sh);
       if (first < 0 && shades[0] >= 0) first = 0; // every edge visible with one shade
@@ -90,15 +95,31 @@ function prismSvg(scene: Scene, v: View, p: Prism, z0: number, z1: number, uid: 
     const s = strips[i].s;
     for (; i < strips.length && strips[i].s === s; i++) d += strips[i].path;
     const c = css(dim(base, s));
-    out += scene.outline ? `<path d="${d}" fill="${css(OUTLINE, 0.05)}"/>` : `<path d="${d}" fill="${c}" stroke="${c}"/>`;
+    out += outlined ? `<path d="${d}" fill="${css(OUTLINE, 0.05)}"/>` : `<path d="${d}" fill="${c}" stroke="${c}"/>`;
   }
+  if (hatched && !outlined && strips.length) out += `<path d="${strips.map((x) => x.path).join("")}" fill="url(#cc-hatch-${uid})" stroke="none"/>`;
   const edge = edgeColor(scene, p);
   const rule = p.polygons.some((poly) => poly.length > 1) ? ` fill-rule="evenodd"` : "";
-  if (scene.outline) {
-    out += `<path d="${top}" fill="${css(OUTLINE, 0.1)}"${rule} stroke="${edge}" stroke-width="1" stroke-dasharray="3 3"/>`;
+  if (outlined) {
+    if (last) out += `<path d="${top}" fill="${css(OUTLINE, 0.1)}"${rule} stroke="${edge}" stroke-width="1" stroke-dasharray="3 3"/>`;
   } else {
-    out += `<path d="${top}" fill="${css(base)}"${rule} stroke="${edge}" stroke-width="${p.id === scene.selected ? 1.8 : 0.8}"/>`;
-    if (p.small) out += `<path d="${top}" fill="url(#cc-hatch-${uid})"${rule} stroke="none"/>`;
+    const stroke = last ? ` stroke="${edge}" stroke-width="${p.id === scene.selected ? 1.8 : 0.8}"` : ` stroke="none"`;
+    out += `<path d="${top}" fill="${css(base)}"${rule}${stroke}/>`;
+    if (hatched) out += `<path d="${top}" fill="url(#cc-hatch-${uid})"${rule} stroke="none"/>`;
+  }
+  return out;
+}
+
+/** A prism from height zmin to its top: one segment, or one per band, bottom first. */
+function prismSvg(scene: Scene, v: View, p: Prism, zmin: number, uid: string): string {
+  let out = "";
+  if (p.bands) {
+    p.bands.forEach((b, i) => {
+      const z0 = Math.max(zmin, b.from * p.h), z1 = b.to * p.h;
+      if (z1 > z0 + 0.01) out += segmentSvg(scene, v, p, z0, z1, uid, b.color, b.hatched, i === p.bands!.length - 1);
+    });
+  } else {
+    out = segmentSvg(scene, v, p, zmin, p.h, uid, p.color, p.small, true);
   }
   return `<g data-id="${esc(p.id)}">${out}</g>`;
 }
@@ -127,13 +148,13 @@ export function renderSvg(map: PlanarMap, scene: Scene, v: View, uid: string): s
     `<ellipse cx="${r1(c[0])}" cy="${r1(c[1])}" rx="${rx}" ry="${ry}" fill="rgba(17,28,54,.55)" stroke="rgba(120,150,230,.35)"/>` +
     `<path d="${grid}" stroke="rgba(120,150,230,.13)" fill="none"/>`;
   const order = drawOrder(scene, v);
-  for (const p of order) body += prismSvg(scene, v, p, 0, p.h, uid);
+  for (const p of order) body += prismSvg(scene, v, p, 0, uid);
   if (scene.plane) {
     const { z, ring, tone } = scene.plane;
     const d = pathOf(Array.from({ length: ring.length / 2 }, (_, i) => project(v, ring[2 * i], ring[2 * i + 1], z)));
     body += `<path class="plane" d="${d}" fill="${css(TONE[tone], 0.1)}" stroke="${css(TONE[tone])}" stroke-width="1.2" stroke-dasharray="5 4"/>`;
     // The parts that rise through the plane are drawn again above it.
-    for (const p of order) if (p.h > z + 0.01 && p.kind !== "empty") body += prismSvg(scene, v, p, z, p.h, uid);
+    for (const p of order) if (p.h > z + 0.01 && p.kind !== "empty") body += prismSvg(scene, v, p, z, uid);
   }
   return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" stroke-width=".6" stroke-linejoin="round" aria-hidden="true" focusable="false">${body}</svg>`;
 }
