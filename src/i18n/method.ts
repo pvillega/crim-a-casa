@@ -6,6 +6,20 @@ type L<T> = Record<Locale, T>;
 /** Link to one source's or caveat's entry on the Sources and method page: the anchor is the record id. */
 export const methodHref = (lang: Locale, id?: string) => path("method", lang) + (id ? `#${id}` : "");
 
+/**
+ * Stable anchors on the Sources and method page for the rule sections that popups fall back to without
+ * JavaScript, such as the game's rules note: methodHref(lang, methodAnchors.game). Keep them unchanged.
+ */
+export const methodAnchors = {
+  rates: "rates",
+  grades: "grades",
+  rules: "rules",
+  game: "game-rounds",
+  facts: "landing-facts",
+  trends: "trend-changes",
+  seriesBreaks: "series-breaks",
+} as const;
+
 /** The static CSV with every recorded-crime figure for one region (the `csvHref` of its figures). */
 /** The four shared caveats the "Who is counted" section links to, each where it explains the text. */
 export const whoCaveats = {
@@ -70,6 +84,45 @@ export const method = {
       "El darrer any es marca com a provisional quan l'editor ho diu.",
       "El web mostra el que es va registrar. No fa previsions.",
     ],
+    picks: {
+      game: {
+        title: "Com es trien les rondes del joc",
+        items: (min: number, band: string) => [
+          "Cada ronda compara Catalunya o Barcelona amb una regió de fora de mida semblant, en un dels sis delictes principals.",
+          `Només hi entren comparacions directes (A) o properes (B) amb almenys ${min} casos a cada costat i una diferència d'almenys el ${band}.`,
+          "Les xifres són fets registrats per la policia per 100.000 habitants, del darrer any que tenen les dues regions. L'homicidi fa servir la mitjana de tres anys.",
+          "Les deu rondes canvien cada dia a mitjanit (UTC) i són les mateixes per a tothom.",
+        ],
+      },
+      facts: {
+        title: "Com es trien els fets de la pàgina d'inici",
+        items: (min: number, ratio: string, year: number) => [
+          "Només comparacions de Catalunya o Barcelona amb una regió de fora de mida semblant, mai entre dues regions catalanes.",
+          `El grau ha de ser A o B i cada costat ha de tenir almenys ${min} casos, de manera que la comparació té veredicte.`,
+          `Una regió ha de ser com a mínim ${ratio} l'altra.`,
+          `El darrer any comparat ha de ser ${year} o posterior.`,
+          "«Un altre fet» alterna: després d'un fet en què Catalunya o Barcelona és més alta en ve un en què és més baixa.",
+        ],
+      },
+      trends: {
+        title: "Com es calcula l'evolució",
+        items: (min: number, ratio: string) => [
+          "Cada gràfic va del primer any de la sèrie, 2016, al darrer, i comença a zero.",
+          `El canvi compara el darrer any amb el primer. Només es dona quan els dos anys tenen almenys ${min} casos; si no, hi ha un guió.`,
+          "En una regió catalana que no és Catalunya, Catalunya és la línia grisa discontínua. Les dues surten de la mateixa estadística.",
+          `Un resultat es capgira quan cada regió d'una parella és més alta almenys en un delicte, amb veredictes de grau A o B. La força és la més petita de les dues ràtios més grans de cada costat. Primer es mostren les més fortes, a partir de ${ratio}.`,
+        ],
+      },
+      breaks: {
+        title: "Talls de sèrie",
+        items: [
+          "Quan una font canvia la manera de comptar un delicte, el primer any després del canvi es marca com a tall de sèrie.",
+          "La línia es talla en aquell any i mai no s'uneix a través del tall. Els anys del tall s'indiquen al costat del gràfic.",
+          "No es calcula cap canvi que travessi un tall.",
+        ],
+        caveats: "Cada tall té un advertiment que diu què va canviar:",
+      },
+    },
     caveatsLead: "Cada advertiment té la seva entrada; la línia que acompanya una xifra enllaça aquí.",
     severity: { info: "Informació", warn: "Atenció", strong: "Important" },
     publisherNote: "Nota de l'editor",
@@ -156,6 +209,45 @@ export const method = {
       "El último año se marca como provisional cuando el editor lo dice.",
       "La web muestra lo que se registró. No hace previsiones.",
     ],
+    picks: {
+      game: {
+        title: "Cómo se eligen las rondas del juego",
+        items: (min: number, band: string) => [
+          "Cada ronda compara Cataluña o Barcelona con una región de fuera de tamaño parecido, en uno de los seis delitos principales.",
+          `Solo entran comparaciones directas (A) o cercanas (B) con al menos ${min} casos en cada lado y una diferencia de al menos el ${band}.`,
+          "Las cifras son hechos registrados por la policía por 100.000 habitantes, del último año que tienen las dos regiones. El homicidio usa la media de tres años.",
+          "Las diez rondas cambian cada día a medianoche (UTC) y son las mismas para todo el mundo.",
+        ],
+      },
+      facts: {
+        title: "Cómo se eligen los datos de la página de inicio",
+        items: (min: number, ratio: string, year: number) => [
+          "Solo comparaciones de Cataluña o Barcelona con una región de fuera de tamaño parecido, nunca entre dos regiones catalanas.",
+          `El grado debe ser A o B y cada lado debe tener al menos ${min} casos, de modo que la comparación tiene veredicto.`,
+          `Una región debe ser como mínimo ${ratio} la otra.`,
+          `El último año comparado debe ser ${year} o posterior.`,
+          "«Otro dato» alterna: tras un dato en el que Cataluña o Barcelona es más alta viene uno en el que es más baja.",
+        ],
+      },
+      trends: {
+        title: "Cómo se calcula la evolución",
+        items: (min: number, ratio: string) => [
+          "Cada gráfico va del primer año de la serie, 2016, al último, y empieza en cero.",
+          `El cambio compara el último año con el primero. Solo se da cuando los dos años tienen al menos ${min} casos; si no, hay un guion.`,
+          "En una región catalana que no es Cataluña, Cataluña es la línea gris discontinua. Las dos salen de la misma estadística.",
+          `Un resultado se invierte cuando cada región de una pareja es más alta al menos en un delito, con veredictos de grado A o B. La fuerza es la menor de las dos ratios más grandes de cada lado. Primero se muestran las más fuertes, a partir de ${ratio}.`,
+        ],
+      },
+      breaks: {
+        title: "Cortes de serie",
+        items: [
+          "Cuando una fuente cambia la manera de contar un delito, el primer año tras el cambio se marca como corte de serie.",
+          "La línea se corta en ese año y nunca se une a través del corte. Los años del corte se indican junto al gráfico.",
+          "No se calcula ningún cambio que atraviese un corte.",
+        ],
+        caveats: "Cada corte tiene una advertencia que dice qué cambió:",
+      },
+    },
     caveatsLead: "Cada advertencia tiene su entrada; la línea que acompaña a una cifra enlaza aquí.",
     severity: { info: "Información", warn: "Atención", strong: "Importante" },
     publisherNote: "Nota del editor",
@@ -241,6 +333,45 @@ export const method = {
       "The newest year is marked provisional when the publisher says it is.",
       "The site shows what was recorded. It makes no forecasts.",
     ],
+    picks: {
+      game: {
+        title: "How the game's rounds are chosen",
+        items: (min: number, band: string) => [
+          "Each round compares Catalonia or Barcelona with a region of similar size abroad, on one of the six main offences.",
+          `Only like-for-like (A) or close-match (B) comparisons with at least ${min} cases on each side and a difference of at least ${band} are used.`,
+          "Figures are police-recorded crime per 100,000 residents, for the latest year both regions have. Homicide uses the three-year average.",
+          "The ten rounds change every day at midnight (UTC) and are the same for everyone.",
+        ],
+      },
+      facts: {
+        title: "How the facts on the home page are chosen",
+        items: (min: number, ratio: string, year: number) => [
+          "Only comparisons of Catalonia or Barcelona with a region of similar size abroad, never between two Catalan regions.",
+          `The grade must be A or B and each side must have at least ${min} cases, so the comparison has a verdict.`,
+          `One region must be at least ${ratio} the other.`,
+          `The latest year compared must be ${year} or later.`,
+          "\u201cAnother fact\u201d alternates: after a fact where Catalonia or Barcelona is higher comes one where it is lower.",
+        ],
+      },
+      trends: {
+        title: "How trends are calculated",
+        items: (min: number, ratio: string) => [
+          "Each chart runs from the first year of the series, 2016, to the latest, and starts at zero.",
+          `The change compares the latest year with the first. It is given only when both years have at least ${min} cases; otherwise the cell shows a dash.`,
+          "For a Catalan region other than Catalonia, Catalonia is the dashed grey line. Both come from the same statistic.",
+          `A result flips when each region of a pair is higher on at least one offence, on verdicts graded A or B. Its strength is the smaller of the two sides' largest ratios. The strongest come first, from ${ratio} up.`,
+        ],
+      },
+      breaks: {
+        title: "Series breaks",
+        items: [
+          "When a source changes how it counts an offence, the first year after the change is flagged as a series break.",
+          "The line is cut at that year and never joined across the break. The years of the break are named beside the chart.",
+          "No change is calculated across a break.",
+        ],
+        caveats: "Each break has a caveat that says what changed:",
+      },
+    },
     caveatsLead: "Each caveat has its own entry; the line beside a figure links here.",
     severity: { info: "Note", warn: "Caution", strong: "Important" },
     publisherNote: "Publisher's note",

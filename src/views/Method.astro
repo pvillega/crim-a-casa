@@ -8,10 +8,10 @@ import mapCredits from "../data/geo/attribution.json";
 import GradeBadge from "../components/viz/GradeBadge.astro";
 import type { Locale } from "../i18n";
 import { bases, counted, grades, groups as groupNames, separation, stages } from "../i18n/common";
-import { csvHref, groupOf, kindGroups, method, sourceGroups, whoCaveats } from "../i18n/method";
+import { csvHref, groupOf, kindGroups, method, methodAnchors, sourceGroups, whoCaveats } from "../i18n/method";
 import { SPLIT_MIN_CASES, SPLIT_MIN_RESIDENT_SHARE } from "../components/viz/logic";
 import { MIN_EVENTS, SAME_BAND } from "../lib/compare";
-import { formatNumber, formatRate, formatShare } from "../lib/format";
+import { formatNumber, formatRate, formatRatio, formatShare } from "../lib/format";
 import type { Basis, Grade } from "../lib/types";
 
 interface Props {
@@ -32,7 +32,7 @@ const [sources, caveats, regions, observations, factors, measures, grading] = aw
 ]);
 
 // Anchors are record ids; the page's own section ids must not collide with them.
-const anchors = ["sources", "method", "who", "maps", "caveats", "downloads", ...sourceGroups.map((g) => `group-${g}`)];
+const anchors: string[] = ["sources", "method", "who", "maps", "caveats", "downloads", ...Object.values(methodAnchors), ...sourceGroups.map((g) => `group-${g}`)];
 // Map credits are anchored as map-<source>, so they cannot collide with data source ids.
 const mapSources = Object.entries(mapCredits.sources).map(([key, src]) => ({
   id: `map-${key}`,
@@ -166,6 +166,15 @@ const whoLink = (key: keyof typeof whoCaveats) => {
 };
 const wl = Object.fromEntries((Object.keys(whoCaveats) as (keyof typeof whoCaveats)[]).map((k) => [k, whoLink(k)]));
 const gradesList: Grade[] = ["A", "B", "C"];
+// The rules of the landing facts (R6) and the flips (R8), as the design sets them.
+const FACT_MIN_RATIO = 2;
+const FACT_MIN_YEAR = 2023;
+const FLIP_MIN_STRENGTH = 1.5;
+// The caveats of the figures flagged as a series break, so each break says what changed.
+const breakCaveats = [...new Set(allObs.filter((x) => x.flags.includes("series-break")).flatMap((x) => x.caveats))]
+  .map((id) => ({ id, ...caveatById.get(id)! }))
+  .filter((c) => c.short);
+const picks = t.picks;
 ---
 
 <Base lang={lang} page="method" title={t.title} description={t.description}>
@@ -219,7 +228,7 @@ const gradesList: Grade[] = ["A", "B", "C"];
 
     <section id="method" aria-labelledby="method-h">
       <h2 id="method-h">{t.toc.method}</h2>
-      <h3>{t.rateTitle}</h3>
+      <h3 id={methodAnchors.rates}>{t.rateTitle}</h3>
       <p class="calc num">{t.rateFormula(per(100000))}</p>
       {
         example && exampleMeasure && exampleSource && (
@@ -233,7 +242,7 @@ const gradesList: Grade[] = ["A", "B", "C"];
         )
       }
 
-      <h3>{t.gradesTitle}</h3>
+      <h3 id={methodAnchors.grades}>{t.gradesTitle}</h3>
       <div class="grades">
         {
           gradesList.map((g) => (
@@ -293,10 +302,44 @@ const gradesList: Grade[] = ["A", "B", "C"];
         <p class="dim">{t.tableMissing}</p>
       </details>
 
-      <h3>{t.rulesTitle}</h3>
+      <h3 id={methodAnchors.rules}>{t.rulesTitle}</h3>
       <ul class="rules">
         {t.rules(MIN_EVENTS, formatShare(lang, SAME_BAND, 0)).map((r) => <li>{r}</li>)}
       </ul>
+
+      <h3 id={methodAnchors.game}>{picks.game.title}</h3>
+      <ul class="rules">
+        {picks.game.items(MIN_EVENTS, formatShare(lang, SAME_BAND, 0)).map((r) => <li>{r}</li>)}
+      </ul>
+
+      <h3 id={methodAnchors.facts}>{picks.facts.title}</h3>
+      <ul class="rules">
+        {picks.facts.items(MIN_EVENTS, `${formatNumber(lang, FACT_MIN_RATIO)}×`, FACT_MIN_YEAR).map((r) => <li>{r}</li>)}
+      </ul>
+
+      <h3 id={methodAnchors.trends}>{picks.trends.title}</h3>
+      <ul class="rules">
+        {picks.trends.items(MIN_EVENTS, formatRatio(lang, FLIP_MIN_STRENGTH)).map((r) => <li>{r}</li>)}
+      </ul>
+
+      <h3 id={methodAnchors.seriesBreaks}>{picks.breaks.title}</h3>
+      <ul class="rules">
+        {picks.breaks.items.map((r) => <li>{r}</li>)}
+      </ul>
+      {
+        breakCaveats.length > 0 && (
+          <>
+            <p class="dim">{picks.breaks.caveats}</p>
+            <ul class="rules">
+              {breakCaveats.map((c) => (
+                <li>
+                  <a href={`#${c.id}`}>{c.short[lang]}</a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )
+      }
     </section>
 
     <section id="who" aria-labelledby="who-h">

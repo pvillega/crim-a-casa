@@ -29,7 +29,7 @@ const intl = { ca: "ca-ES", es: "es-ES", en: "en-GB" }[lang];
 const payload = JSON.stringify({ ...g, t: client[lang], intl, method }).replace(/</g, "\\u003c");
 ---
 
-<Base lang={lang} page="game" title={t.title} description={t.description} image={image}>
+<Base lang={lang} page="game" section="game" title={t.title} description={t.description} image={image}>
   <article class="gm">
     <header class="gm-head">
       <h1>{t.title}</h1>
