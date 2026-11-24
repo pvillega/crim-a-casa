@@ -3,7 +3,6 @@
 // which each side is higher on something. Chosen with the Region dropdown; Catalonia's page is the tab itself.
 import Base from "../layouts/Base.astro";
 import Figure from "../components/viz/Figure.astro";
-import ShareSheet from "../components/share/ShareSheet.astro";
 import FlipCard from "../components/trends/FlipCard.astro";
 import RegionPicker from "../components/trends/RegionPicker.astro";
 import TrendChart from "../components/trends/TrendChart.astro";
@@ -97,16 +96,12 @@ const caveats = [...new Set(used.flatMap((o) => o.caveats))];
   <h1 class="visually-hidden">{t.heading(name)}</h1>
   <div class="top">
     <RegionPicker label={t.region} current={id} options={options} />
-    <nav class="jump" aria-label={t.onPage}>
-      <a class="chip" href="#evolucio">{t.evo}</a>
-      <a class="chip" href="#capgiren">{t.flips}</a>
-    </nav>
   </div>
 
   <section id="evolucio" class="sec">
     {
       rows.length > 0 && (
-        <Figure title={t.evoTitle(name, years[0], years[1])} summary={t.evoSummary(name)} sources={sources} caveats={caveats} csvHref={csvHref(id)} lang={lang} stage="recorded">
+        <Figure title={t.evoTitle(name, years[0], years[1])} summary={t.evoSummary(name)} sources={sources} caveats={caveats} csvHref={csvHref(id)} share={share ? { url: pageUrl, text: share.text, image: share.image } : undefined} lang={lang}>
           {(fall || rise) && (
             <p class="movers">
               {fall && (
@@ -223,8 +218,6 @@ const caveats = [...new Set(used.flatMap((o) => o.caveats))];
       {t.other} <a href={path("who", lang, { region: R.slug })}>{t.otherLink(name)}</a>
     </p>
   </section>
-
-  {share && <ShareSheet url={pageUrl} text={share.text} image={share.image} lang={lang} />}
 </Base>
 
 <style>
@@ -235,11 +228,6 @@ const caveats = [...new Set(used.flatMap((o) => o.caveats))];
     align-items: flex-end;
     gap: 8px;
     margin: 12px 0 16px;
-  }
-  .jump {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
   }
   .chip {
     display: inline-flex;
@@ -289,8 +277,9 @@ const caveats = [...new Set(used.flatMap((o) => o.caveats))];
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 14px;
+    /* The same columns as the flips below: three on desktop, fewer on narrower screens. */
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 18px 20px;
   }
   .grid li {
     display: grid;

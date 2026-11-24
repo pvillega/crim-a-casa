@@ -230,7 +230,8 @@ const hasData = hasTable || !!csvHref;
   }
   .has-data > .ghost,
   .has-data > .data,
-  .has-data > :global(cc-popup) {
+  .has-data > :global(cc-popup),
+  .has-data > :global(cc-share) {
     grid-row: 1;
   }
   .has-data > .ghost,
@@ -303,8 +304,14 @@ const hasData = hasTable || !!csvHref;
   .table.narrow {
     display: none;
   }
-  /* Phones: no table scrolls sideways. Cells marked wide leave, and a narrow table replaces the full one. */
+  /* Phones: no table scrolls sideways. Cells marked wide leave, and a narrow table replaces the full one.
+     Share takes its own line: four links do not fit on one at 360 px. */
   @media (max-width: 479px) {
+    .row.has-data > :global(cc-share) {
+      grid-row: 2;
+      grid-column: 1 / -1;
+      margin-top: 6px;
+    }
     .table :global(.wide) {
       display: none;
     }

@@ -1,6 +1,8 @@
 ---
-// The chips under every figure: which justice stage the numbers come from and, on Who pages, which basis
-// defines the group. Two different values (one per side) are both shown, so a mismatch is visible.
+// The chips under a figure: which justice stage the numbers come from when it is not recorded crime (arrests,
+// convictions, prison, survey) and, on Who pages, which basis defines the group. Recorded crime is the default
+// for most of the site, so it gets no chip. Two different values (one per side) are both shown, so a mismatch
+// is visible.
 import type { Locale } from "../../i18n";
 import { bases, stages } from "../../i18n/common";
 import { viz } from "../../i18n/viz";
@@ -16,21 +18,23 @@ interface Props {
 
 const { stage, basis = [], lang } = Astro.props;
 const uniq = <T,>(v: T | T[]) => [...new Set(Array.isArray(v) ? v : [v])];
-const stageList = uniq(stage);
+const stageList = uniq(stage).filter((s) => s !== "recorded");
 const basisList = uniq(basis);
 ---
 
-<ul class="chips" role="list">
-  {stageList.map((s) => <li class="chip">{stages[lang][s]}</li>)}
-  {
-    basisList.map((b) => (
-      <li class="chip basis">
-        <span class="visually-hidden">{viz[lang].basis}:</span>
-        {bases[lang][b]}
-      </li>
-    ))
-  }
-</ul>
+{
+  stageList.length + basisList.length > 0 && (
+    <ul class="chips" role="list">
+      {stageList.map((s) => <li class="chip">{stages[lang][s]}</li>)}
+      {basisList.map((b) => (
+        <li class="chip basis">
+          <span class="visually-hidden">{viz[lang].basis}:</span>
+          {bases[lang][b]}
+        </li>
+      ))}
+    </ul>
+  )
+}
 
 <style>
   .chips {

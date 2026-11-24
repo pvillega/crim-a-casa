@@ -7,9 +7,6 @@ export interface TrendsStrings {
   heading: (place: string) => string;
   title: (place: string) => string;
   region: string;
-  onPage: string;
-  evo: string;
-  flips: string;
   evoTitle: (place: string, from: number, to: number) => string;
   evoSummary: (place: string) => string;
   since: (change: string, year: number) => string;
@@ -36,9 +33,6 @@ export const trends: Record<Locale, TrendsStrings> = {
     heading: (p) => `Evolució i sorpreses: ${p}`,
     title: (p) => `Evolució i sorpreses ${afterPreposition("ca", "de", p)}`,
     region: "Regió",
-    onPage: "En aquesta pàgina",
-    evo: "Evolució",
-    flips: "Resultats que es capgiren",
     evoTitle: (p, a, b) => `Evolució: ${p}, ${a}–${b}`,
     evoSummary: (p) => `Fets registrats per la policia ${afterPreposition("ca", "a", p)}, per a cada delicte. Cada gràfic comença a zero.`,
     since: (c, y) => `${c} des del ${y}`,
@@ -70,9 +64,6 @@ export const trends: Record<Locale, TrendsStrings> = {
     heading: (p) => `Evolución y sorpresas: ${p}`,
     title: (p) => `Evolución y sorpresas ${afterPreposition("es", "de", p)}`,
     region: "Región",
-    onPage: "En esta página",
-    evo: "Evolución",
-    flips: "Resultados que se invierten",
     evoTitle: (p, a, b) => `Evolución: ${p}, ${a}–${b}`,
     evoSummary: (p) => `Hechos registrados por la policía ${afterPreposition("es", "en", p)}, para cada delito. Cada gráfico empieza en cero.`,
     since: (c, y) => `${c} desde ${y}`,
@@ -104,9 +95,6 @@ export const trends: Record<Locale, TrendsStrings> = {
     heading: (p) => `Trends and surprises: ${p}`,
     title: (p) => `Trends and surprises: ${p}`,
     region: "Region",
-    onPage: "On this page",
-    evo: "Evolution",
-    flips: "Results that flip",
     evoTitle: (p, a, b) => `Evolution: ${p}, ${a}–${b}`,
     evoSummary: (p) => `Offences recorded by the police ${afterPreposition("en", "in", p)}, for each offence. Every chart starts at zero.`,
     since: (c, y) => `${c} since ${y}`,
