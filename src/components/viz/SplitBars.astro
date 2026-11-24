@@ -151,45 +151,45 @@ const ariaBar = (label: string, rows: SplitRow[], pick: (r: SplitRow) => number)
       </div>
 
       {variant === "chart" && (
-      <div class="rows" role="table" aria-label={`${model.stageName}, ${m.year}`}>
-        <div class="r hd" role="row">
-          <span role="columnheader">{t.group}</span>
-          <span class="n" role="columnheader">{model.stageName}</span>
-          <span class="n" role="columnheader">{t.residents}</span>
-          <span class="n" role="columnheader">{t.ratio}</span>
+      <div class="rows">
+        <div class="r hd" aria-hidden="true">
+          <span>{t.group}</span>
+          <span class="n">{model.stageName}</span>
+          <span class="n">{t.residents}</span>
+          <span class="n">{t.ratio}</span>
         </div>
         {m.rows.map((top) => (
           <>
-            <div class:list={["r", "d0"]} role="row">
-              <span class="nm" role="cell">{!top.children.length && <i class:list={["sw", { nores: !top.colour }]} style={swatch(top)} />}{nameOf(top)}</span>
-              <span class="n" role="cell">{pct(top.share)}</span>
-              <span class="n" role="cell">{top.resident === null ? t.none : pct(top.resident)}</span>
-              <span class="n" role="cell">{ratioText(top)}</span>
+            <div class:list={["r", "d0"]}>
+              <span class="nm">{!top.children.length && <i class:list={["sw", { nores: !top.colour }]} style={swatch(top)} />}{nameOf(top)}</span>
+              <span class="n"><span class="visually-hidden">, {model.stageName}</span> {pct(top.share)}</span>
+              <span class="n"><span class="visually-hidden">, {t.residents}</span> {top.resident === null ? t.none : pct(top.resident)}</span>
+              <span class="n"><span class="visually-hidden">, {t.ratio}</span> {ratioText(top)}</span>
             </div>
             {top.children.map((c) =>
               c.children.length ? (
                 <details class="kid" open={open === c.group}>
-                  <summary class="r d1" role="row">
-                    <span class="nm" role="cell"><i class="sw" style={swatch(c)} />{nameOf(c)}<i class="chev" aria-hidden="true" /></span>
-                    <span class="n" role="cell">{pct(c.share)}</span>
-                    <span class="n" role="cell">{c.resident === null ? t.none : pct(c.resident)}</span>
-                    <span class="n" role="cell">{ratioText(c)}</span>
+                  <summary class="r d1">
+                    <span class="nm"><i class="sw" style={swatch(c)} />{nameOf(c)}<i class="chev" aria-hidden="true" /></span>
+                    <span class="n"><span class="visually-hidden">, {model.stageName}</span> {pct(c.share)}</span>
+                    <span class="n"><span class="visually-hidden">, {t.residents}</span> {c.resident === null ? t.none : pct(c.resident)}</span>
+                    <span class="n"><span class="visually-hidden">, {t.ratio}</span> {ratioText(c)}</span>
                   </summary>
                   {c.children.map((k) => (
-                    <div class="r d2" role="row">
-                      <span class="nm" role="cell">{nameOf(k)}</span>
-                      <span class="n" role="cell">{pct(k.share)}</span>
-                      <span class="n" role="cell">{k.resident === null ? t.none : pct(k.resident)}</span>
-                      <span class="n" role="cell">{ratioText(k)}</span>
+                    <div class="r d2">
+                      <span class="nm">{nameOf(k)}</span>
+                      <span class="n"><span class="visually-hidden">, {model.stageName}</span> {pct(k.share)}</span>
+                      <span class="n"><span class="visually-hidden">, {t.residents}</span> {k.resident === null ? t.none : pct(k.resident)}</span>
+                      <span class="n"><span class="visually-hidden">, {t.ratio}</span> {ratioText(k)}</span>
                     </div>
                   ))}
                 </details>
               ) : (
-                <div class="r d1" role="row">
-                  <span class="nm" role="cell"><i class:list={["sw", { nores: !c.colour }]} style={swatch(c)} />{nameOf(c)}</span>
-                  <span class="n" role="cell">{pct(c.share)}</span>
-                  <span class="n" role="cell">{c.resident === null ? t.none : pct(c.resident)}</span>
-                  <span class="n" role="cell">{ratioText(c)}</span>
+                <div class="r d1">
+                  <span class="nm"><i class:list={["sw", { nores: !c.colour }]} style={swatch(c)} />{nameOf(c)}</span>
+                  <span class="n"><span class="visually-hidden">, {model.stageName}</span> {pct(c.share)}</span>
+                  <span class="n"><span class="visually-hidden">, {t.residents}</span> {c.resident === null ? t.none : pct(c.resident)}</span>
+                  <span class="n"><span class="visually-hidden">, {t.ratio}</span> {ratioText(c)}</span>
                 </div>
               ),
             )}

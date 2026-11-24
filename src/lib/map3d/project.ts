@@ -599,16 +599,18 @@ export function placeLabels(
   anchors: { id: string; x: number; y: number; width: number }[],
   frame: Frame,
   wanted: string[],
+  /** Frame units per screen px: above 1 when the map is drawn smaller than its frame, as on phones, where the 12 px labels cover more of it. */
+  k = 1,
 ): LabelPlacement[] {
   const used: number[][] = [];
   const out = new Map<string, LabelPlacement>();
   wanted.forEach((id, rank) => {
     const a = anchors.find((x) => x.id === id);
     if (!a) return;
-    const w = a.width, hh = LABEL_HEIGHT / 2;
+    const w = a.width * k, hh = (LABEL_HEIGHT / 2) * k;
     const x = Math.min(Math.max(a.x, w / 2 + 2), frame.width - w / 2 - 2);
-    let y = Math.max(a.y - 18, hh + 1), box: number[] = [], clash = true;
-    for (let n = 0; n < 4; n++, y -= LABEL_HEIGHT + 2) {
+    let y = Math.max(a.y - 18 * k, hh + 1), box: number[] = [], clash = true;
+    for (let n = 0; n < 4; n++, y -= (LABEL_HEIGHT + 2) * k) {
       if (y < hh + 1) break;
       box = [x - w / 2, y - hh, x + w / 2, y + hh];
       clash = used.some((u) => !(box[2] < u[0] - 2 || box[0] > u[2] + 2 || box[3] < u[1] - 2 || box[1] > u[3] + 2));
@@ -630,14 +632,14 @@ export const labelWidth = (text: string) => text.length * 6.4 + 14;
  * Label positions for one view: both renderers call this, so labels sit in the same place on the static
  * SVG and on the live scene. `texts` holds each labelled area's text; unlabelled areas get no label.
  */
-export function layoutLabels(scene: Scene, view: View, texts: Record<string, string>, count: number, selected: string | null) {
+export function layoutLabels(scene: Scene, view: View, texts: Record<string, string>, count: number, selected: string | null, k = 1) {
   const anchors = scene.prisms
     .filter((p) => texts[p.id] && (p.kind === "part" || p.kind === "tower"))
     .map((p) => {
       const [x, y] = project(view, p.anchor[0], p.anchor[1], p.h);
       return { id: p.id, x, y, width: labelWidth(texts[p.id]) };
     });
-  return placeLabels(anchors, view.frame, chooseLabels(scene, count, selected));
+  return placeLabels(anchors, view.frame, chooseLabels(scene, count, selected), k);
 }
 
 /** Where the plane's label goes: above the plane corner highest on screen, kept inside the frame. */

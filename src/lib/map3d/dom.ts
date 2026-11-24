@@ -22,8 +22,10 @@ export interface Payload {
  * another view needs (a new selection, another measure) is created here, and one it no longer shows is hidden.
  */
 export function applyLabels(host: HTMLElement, map: PlanarMap, scene: Scene, view: View, p: Payload): void {
-  const placed = layoutLabels(scene, view, p.texts, p.labelCount, p.selected);
   const stage = host.querySelector<HTMLElement>(".cc-stage")!;
+  // Labels keep their 12 px size, so on a stage narrower than the frame they need more room in frame units.
+  const k = Math.max(1, view.frame.width / (stage.clientWidth || view.frame.width));
+  const placed = layoutLabels(scene, view, p.texts, p.labelCount, p.selected, k);
   const spans = new Map([...stage.querySelectorAll<HTMLElement>(".cc-label")].map((el) => [el.dataset.id!, el]));
   for (const l of placed) {
     let el = spans.get(l.id);

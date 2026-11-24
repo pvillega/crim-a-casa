@@ -76,8 +76,8 @@ const payload = JSON.stringify({ ...g, t: client[lang], intl, method }).replace(
         </div>
       </section>
 
-      <section class="gm-card gm-end" data-end hidden tabindex="-1">
-        <p class="gm-final" data-final></p>
+      <section class="gm-card gm-end" data-end hidden tabindex="-1" aria-labelledby="gm-final">
+        <p class="gm-final" id="gm-final" data-final></p>
         <p class="gm-marks" data-marks aria-hidden="true"></p>
         <ol class="gm-recap" data-recap></ol>
         <div data-share></div>

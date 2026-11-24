@@ -49,6 +49,8 @@ let h = 0;
 for (const ch of title + summary) h = (Math.imul(h, 31) + ch.charCodeAt(0)) | 0;
 const id = `fig-${(h >>> 0).toString(36)}`;
 const Heading = `h${level}` as "h2" | "h3" | "h4";
+// Sections inside the Data disclosure sit one level below the figure title.
+const Sub = `h${level + 1}` as "h3" | "h4" | "h5";
 const hasTable = Astro.slots.has("table");
 ---
 
@@ -83,7 +85,7 @@ const hasTable = Astro.slots.has("table");
         {
           sourceList.length > 0 && (
             <section>
-              <h4>{t.sources}</h4>
+              <Sub class="sub">{t.sources}</Sub>
               <ul class="lines">
                 {sourceList.map((s) => (
                   <li>
@@ -100,7 +102,7 @@ const hasTable = Astro.slots.has("table");
         {
           caveatList.length > 0 && (
             <section>
-              <h4>{t.caveats}</h4>
+              <Sub class="sub">{t.caveats}</Sub>
               <ul class="lines">
                 {caveatList.map((c) => (
                   <li>
@@ -273,8 +275,9 @@ const hasTable = Astro.slots.has("table");
     display: grid;
     gap: 4px;
   }
-  h4 {
+  .sub {
     margin: 0;
+    font-family: var(--font-body);
     font-size: var(--fs-1);
     font-weight: 600;
     color: var(--dim);

@@ -73,7 +73,11 @@ class CcMap3d extends HTMLElement {
     });
     document.addEventListener("cc-map3d-yaw", this.onSync);
 
-    if (!canLive()) return;
+    if (!canLive()) {
+      // The build lays labels out for a full-size frame; a narrow stage (phones) redoes it so they do not overlap.
+      if (stage.clientWidth < 600) this.redrawStatic();
+      return;
+    }
     this.io = new IntersectionObserver(
       (entries) => {
         if (!entries.some((x) => x.isIntersecting)) return;
