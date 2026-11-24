@@ -1,15 +1,19 @@
 // The landing page's facts: verdicts the duel pages already publish, picked at build time by four rules.
 // Pure (no Astro imports), so `node --test` runs it. A fact is a duel between a Catalan region and its region
 // abroad on a core offence that is graded A or B, reads "higher" (so at least 20 cases on each side), differs
-// by at least 2×, and has a latest year no older than 2023. Pairs inside Catalonia never become facts.
+// by at least 2×, and has a latest year no older than 2023. The Catalan side is Catalonia, Barcelona province or
+// Barcelona city, so pairs added for other regions (inside Catalonia or abroad) never change the list.
 import { path, type Locale } from "../i18n.ts";
 import { afterPreposition, verdictLine } from "../i18n/common.ts";
 import { duel, type Duel } from "./compare.ts";
 import { formatRate } from "./format.ts";
 import type { OgData } from "./og/cards.ts";
+import { catalanRegions } from "./pairs.ts";
 
 export const MIN_RATIO = 2;
 export const MIN_YEAR = 2023;
+/** The Catalan regions a fact can be about. */
+export const FACT_REGIONS = ["es-catalonia", "es-barcelona-province", "es-barcelona"];
 
 export interface Fact {
   /** The duel's verdict line, worded as on its page: "29× higher in Philadelphia". */
@@ -46,6 +50,7 @@ export function facts(data: OgData, lang: Locale): Fact[] {
   const side = (id: string) => ({ id, observations: data.observations.get(id) ?? [] });
   const out: Fact[] = [];
   for (const pair of data.pairs) {
+    if (!FACT_REGIONS.includes(pair.home) || (catalanRegions as readonly string[]).includes(pair.twin)) continue;
     const A = data.regions.get(pair.home);
     const B = data.regions.get(pair.twin);
     if (!A || !B) continue;

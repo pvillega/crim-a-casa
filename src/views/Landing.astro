@@ -6,8 +6,9 @@
 // nothing below it moves when the fact changes. The link preview is the home card, whatever the fact.
 import Base from "../layouts/Base.astro";
 import GradeBadge from "../components/viz/GradeBadge.astro";
+import NoteLink from "../components/viz/NoteLink.astro";
+import SourcesLink from "../components/viz/SourcesLink.astro";
 import { path, ui, type Locale } from "../i18n";
-import { common } from "../i18n/common";
 import { home } from "../i18n/home";
 import { methodAnchors } from "../i18n/method";
 import { facts } from "../lib/facts";
@@ -29,10 +30,6 @@ const catalonia = data.regions.get("es-catalonia")!;
 // Facts that share their sources share one Sources link; the script shows the fact's own.
 const groups = [...new Set(list.map((f) => f.sources.join(" ")))].map((k) => k.split(" "));
 const groupOf = (ids: string[]) => groups.findIndex((g) => g.join(" ") === ids.join(" "));
-const sourceLabel = (id: string) => {
-  const s = data.sources.get(id);
-  return s ? `${s.publisher}, ${s.title}` : id;
-};
 
 // The page opens on the largest ratio, as the HTML a reader without JavaScript keeps.
 const first = list.reduce((b, f, i) => (Math.max(f.va, f.vb) / Math.min(f.va, f.vb) > Math.max(list[b].va, list[b].vb) / Math.min(list[b].va, list[b].vb) ? i : b), 0);
@@ -88,11 +85,13 @@ const payload = JSON.stringify({
       {
         groups.map((g, i) => (
           <span data-s={i} hidden={i !== groupOf(f.sources)}>
-            <a href={`${method}#${g[0]}`} title={g.map(sourceLabel).join("; ")}>{common[lang].sources}</a>
+            <SourcesLink sources={g} lang={lang} />
           </span>
         ))
       }
-      <a href={`${method}#${methodAnchors.facts}`} title={t.chosenText(list.length).join(" ")}>{t.chosen}</a>
+      <NoteLink label={t.chosen} fallbackHref={`${method}#${methodAnchors.facts}`} lang={lang}>
+        {t.chosenText(list.length).map((p) => <p>{p}</p>)}
+      </NoteLink>
     </div>
   </section>
   <script type="application/json" id="facts" set:html={payload} />
@@ -216,8 +215,9 @@ const payload = JSON.stringify({
     align-items: center;
     gap: 0 16px;
   }
-  .links a,
-  .links button {
+  .links > a,
+  .links > button,
+  .links :global(.pop-trigger) {
     display: inline-flex;
     align-items: center;
     min-height: var(--target);

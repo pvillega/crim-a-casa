@@ -59,6 +59,15 @@ test("each rule excludes a fact on its own: grade, ratio, year and pairs inside 
   assert.equal(run((o) => (o.period.year === 2025 ? { ...o, rate: catHom.rate * 2.1 } : o)).length, 1, "over 2×");
   // Only years before 2023 left in common: no fact.
   assert.equal(run((o) => (o.period.year >= 2023 ? null : o)).length, 0, "too old");
-  // The curated list holds pairs abroad only; pairs between Catalan regions are not facts.
-  assert.ok(facts(data, "en").every((f) => !["Barcelona province", "Catalonia", "Barcelona"].includes(f.b)));
+});
+
+test("only Catalonia, Barcelona province and Barcelona city against a region abroad become facts", () => {
+  const data = seed();
+  const before = facts(data, "en").map((f) => f.href);
+  // Girona against New York City and Catalonia against Barcelona city both have clear 2× verdicts on
+  // homicide or burglary; neither may enter, so new pairs leave the list as it is.
+  const pairs = [...data.pairs, { home: "es-girona-province", twin: "us-new-york-city" }, { home: "es-catalonia", twin: "es-barcelona" }];
+  assert.deepEqual(facts({ ...data, pairs }, "en").map((f) => f.href), before);
+  const control = facts({ ...data, pairs: [{ home: "es-catalonia", twin: "us-new-york-city" }] }, "en");
+  assert.ok(control.length > 0, "control: the same twin does give facts against Catalonia");
 });
