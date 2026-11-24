@@ -1,0 +1,46 @@
+{
+  "id": "gb-waltham-forest",
+  "tier": "none",
+  "role": "part",
+  "parent": "gb-greater-london",
+  "country": "GB",
+  "name": {
+    "ca": "Waltham Forest",
+    "es": "Waltham Forest",
+    "en": "Waltham Forest"
+  },
+  "slug": {
+    "ca": "waltham-forest",
+    "es": "waltham-forest",
+    "en": "waltham-forest"
+  },
+  "population": [
+    {
+      "year": 2021,
+      "value": 278147,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2022,
+      "value": 278274,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2023,
+      "value": 281983,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2024,
+      "value": 283782,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2025,
+      "value": 283713,
+      "sourceId": "gb-ons-mye"
+    }
+  ],
+  "map": null,
+  "featureId": "gb-waltham-forest"
+}

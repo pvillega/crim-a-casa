@@ -1,0 +1,10 @@
+{
+  "publisher": "Office for National Statistics",
+  "title": "Census 2021: Country of birth",
+  "url": "https://www.nomisweb.co.uk/sources/census_2021_bulk",
+  "licence": "Open Government Licence v3.0",
+  "attribution": "Office for National Statistics, Census 2021. Contains public sector information licensed under the Open Government Licence v3.0",
+  "family": "gb-census",
+  "stage": "population",
+  "fetched": "2026-11-23"
+}

@@ -1,0 +1,14 @@
+{
+  "severity": "info",
+  "short": {
+    "ca": "Població a les presons d'un sol dia (30 de setembre), no les entrades de tot un any.",
+    "es": "Población en las prisiones de un solo día (30 de septiembre), no las entradas de todo un año.",
+    "en": "Prison population on one day (30 September), not admissions over a year."
+  },
+  "long": {
+    "ca": "Les condemnes llargues pesen més en una foto d'un dia que en el recompte d'entrades. Inclou preventius i presos per motius no penals, com ara immigració.",
+    "es": "Las condenas largas pesan más en una foto de un día que en el recuento de entradas. Incluye preventivos y presos por motivos no penales, como inmigración.",
+    "en": "Long sentences weigh more in a one-day snapshot than in a count of admissions. It includes remand and non-criminal prisoners, such as immigration detainees."
+  },
+  "link": null
+}

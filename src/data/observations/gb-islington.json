@@ -1,0 +1,607 @@
+[
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 4,
+    "population": 217050,
+    "rate": 1.84,
+    "sourceId": "gb-ho-prc-csp",
+    "family": "gb-police",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "gb-met-unassigned"
+    ]
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 5,
+    "population": 221663,
+    "rate": 2.26,
+    "sourceId": "gb-ho-prc-csp",
+    "family": "gb-police",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "gb-met-unassigned"
+    ]
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 3,
+    "population": 225529,
+    "rate": 1.33,
+    "sourceId": "gb-ho-prc-csp",
+    "family": "gb-police",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "gb-met-unassigned"
+    ]
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 2,
+    "population": 226183,
+    "rate": 0.88,
+    "sourceId": "gb-ho-prc-csp",
+    "family": "gb-police",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "gb-met-unassigned"
+    ]
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 2,
+    "population": 224551,
+    "rate": 0.89,
+    "sourceId": "gb-ho-prc-csp",
+    "family": "gb-police",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "gb-met-unassigned"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 1000,
+    "population": 217050,
+    "rate": 460.72,
+    "sourceId": "gb-ho-prc-csp",
+    "family": "gb-police",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "gb-one-crime-per-victim",
+      "gb-met-unassigned"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 1111,
+    "population": 221663,
+    "rate": 501.21,
+    "sourceId": "gb-ho-prc-csp",
+    "family": "gb-police",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "gb-one-crime-per-victim",
+      "gb-met-unassigned"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 1313,
+    "population": 225529,
+    "rate": 582.19,
+    "sourceId": "gb-ho-prc-csp",
+    "family": "gb-police",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "gb-one-crime-per-victim",
+      "gb-met-unassigned"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 1221,
+    "population": 226183,
+    "rate": 539.83,
+    "sourceId": "gb-ho-prc-csp",
+    "family": "gb-police",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "gb-one-crime-per-victim",
+      "gb-met-unassigned"
+    ]
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 1262,
+    "population": 224551,
+    "rate": 562.01,
+    "sourceId": "gb-ho-prc-csp",
+    "family": "gb-police",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "gb-one-crime-per-victim",
+      "gb-met-unassigned"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 705,
+    "population": 226183,
+    "rate": 311.69,
+    "sourceId": "gb-ho-prc-csp",
+    "family": "gb-police",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "gb-one-crime-per-victim",
+      "gb-burglary-home-only",
+      "gb-met-unassigned"
+    ]
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 668,
+    "population": 224551,
+    "rate": 297.48,
+    "sourceId": "gb-ho-prc-csp",
+    "family": "gb-police",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "gb-one-crime-per-victim",
+      "gb-burglary-home-only",
+      "gb-met-unassigned"
+    ]
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 7281,
+    "population": 217050,
+    "rate": 3354.53,
+    "sourceId": "gb-ho-prc-csp",
+    "family": "gb-police",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "gb-one-crime-per-victim",
+      "gb-met-unassigned"
+    ]
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 9139,
+    "population": 221663,
+    "rate": 4122.93,
+    "sourceId": "gb-ho-prc-csp",
+    "family": "gb-police",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "gb-one-crime-per-victim",
+      "gb-met-unassigned"
+    ]
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 10061,
+    "population": 225529,
+    "rate": 4461.07,
+    "sourceId": "gb-ho-prc-csp",
+    "family": "gb-police",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "gb-one-crime-per-victim",
+      "gb-met-unassigned"
+    ]
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 11903,
+    "population": 226183,
+    "rate": 5262.55,
+    "sourceId": "gb-ho-prc-csp",
+    "family": "gb-police",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "gb-one-crime-per-victim",
+      "gb-met-unassigned"
+    ]
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 10768,
+    "population": 224551,
+    "rate": 4795.35,
+    "sourceId": "gb-ho-prc-csp",
+    "family": "gb-police",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "gb-one-crime-per-victim",
+      "gb-met-unassigned"
+    ]
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 470,
+    "population": 217050,
+    "rate": 216.54,
+    "sourceId": "gb-ho-prc-csp",
+    "family": "gb-police",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "gb-one-crime-per-victim",
+      "gb-met-unassigned"
+    ]
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 593,
+    "population": 221663,
+    "rate": 267.52,
+    "sourceId": "gb-ho-prc-csp",
+    "family": "gb-police",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "gb-one-crime-per-victim",
+      "gb-met-unassigned"
+    ]
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 559,
+    "population": 225529,
+    "rate": 247.86,
+    "sourceId": "gb-ho-prc-csp",
+    "family": "gb-police",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "gb-one-crime-per-victim",
+      "gb-met-unassigned"
+    ]
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 501,
+    "population": 226183,
+    "rate": 221.5,
+    "sourceId": "gb-ho-prc-csp",
+    "family": "gb-police",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "gb-one-crime-per-victim",
+      "gb-met-unassigned"
+    ]
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 491,
+    "population": 224551,
+    "rate": 218.66,
+    "sourceId": "gb-ho-prc-csp",
+    "family": "gb-police",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "gb-one-crime-per-victim",
+      "gb-met-unassigned"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 2070,
+    "population": 217050,
+    "rate": 953.7,
+    "sourceId": "gb-ho-prc-csp",
+    "family": "gb-police",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "gb-one-crime-per-victim",
+      "gb-met-unassigned"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 2388,
+    "population": 221663,
+    "rate": 1077.31,
+    "sourceId": "gb-ho-prc-csp",
+    "family": "gb-police",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "gb-one-crime-per-victim",
+      "gb-met-unassigned"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 2361,
+    "population": 225529,
+    "rate": 1046.87,
+    "sourceId": "gb-ho-prc-csp",
+    "family": "gb-police",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "gb-one-crime-per-victim",
+      "gb-met-unassigned"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 1916,
+    "population": 226183,
+    "rate": 847.1,
+    "sourceId": "gb-ho-prc-csp",
+    "family": "gb-police",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "gb-one-crime-per-victim",
+      "gb-met-unassigned"
+    ]
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 1874,
+    "population": 224551,
+    "rate": 834.55,
+    "sourceId": "gb-ho-prc-csp",
+    "family": "gb-police",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "gb-one-crime-per-victim",
+      "gb-met-unassigned"
+    ]
+  },
+  {
+    "measure": "tot",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 24921,
+    "population": 217050,
+    "rate": 114.82,
+    "sourceId": "gb-ho-prc-csp",
+    "family": "gb-police",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "gb-one-crime-per-victim",
+      "gb-met-unassigned"
+    ]
+  },
+  {
+    "measure": "tot",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 28057,
+    "population": 221663,
+    "rate": 126.58,
+    "sourceId": "gb-ho-prc-csp",
+    "family": "gb-police",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "gb-one-crime-per-victim",
+      "gb-met-unassigned"
+    ]
+  },
+  {
+    "measure": "tot",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 29188,
+    "population": 225529,
+    "rate": 129.42,
+    "sourceId": "gb-ho-prc-csp",
+    "family": "gb-police",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "gb-one-crime-per-victim",
+      "gb-met-unassigned"
+    ]
+  },
+  {
+    "measure": "tot",
+    "period": {
+      "year": 2024,
+      "kind": "calendar",
+      "end": "2024-12-31"
+    },
+    "count": 29664,
+    "population": 226183,
+    "rate": 131.15,
+    "sourceId": "gb-ho-prc-csp",
+    "family": "gb-police",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "gb-one-crime-per-victim",
+      "gb-met-unassigned"
+    ]
+  },
+  {
+    "measure": "tot",
+    "period": {
+      "year": 2025,
+      "kind": "calendar",
+      "end": "2025-12-31"
+    },
+    "count": 29733,
+    "population": 224551,
+    "rate": 132.41,
+    "sourceId": "gb-ho-prc-csp",
+    "family": "gb-police",
+    "provisional": false,
+    "flags": [],
+    "caveats": [
+      "gb-one-crime-per-victim",
+      "gb-met-unassigned"
+    ]
+  }
+]

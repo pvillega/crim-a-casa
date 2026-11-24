@@ -1,0 +1,46 @@
+{
+  "id": "gb-merton",
+  "tier": "none",
+  "role": "part",
+  "parent": "gb-greater-london",
+  "country": "GB",
+  "name": {
+    "ca": "Merton",
+    "es": "Merton",
+    "en": "Merton"
+  },
+  "slug": {
+    "ca": "merton",
+    "es": "merton",
+    "en": "merton"
+  },
+  "population": [
+    {
+      "year": 2021,
+      "value": 215426,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2022,
+      "value": 216028,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2023,
+      "value": 218697,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2024,
+      "value": 220020,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2025,
+      "value": 218891,
+      "sourceId": "gb-ons-mye"
+    }
+  ],
+  "map": null,
+  "featureId": "gb-merton"
+}

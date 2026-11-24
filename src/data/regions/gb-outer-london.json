@@ -1,0 +1,46 @@
+{
+  "id": "gb-outer-london",
+  "tier": "M",
+  "role": "twin",
+  "parent": "gb-greater-london",
+  "country": "GB",
+  "name": {
+    "ca": "Londres exterior",
+    "es": "Londres exterior",
+    "en": "Outer London"
+  },
+  "slug": {
+    "ca": "londres-exterior",
+    "es": "londres-exterior",
+    "en": "outer-london"
+  },
+  "population": [
+    {
+      "year": 2021,
+      "value": 5393462,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2022,
+      "value": 5437698,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2023,
+      "value": 5534492,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2024,
+      "value": 5602768,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2025,
+      "value": 5606951,
+      "sourceId": "gb-ons-mye"
+    }
+  ],
+  "map": "gb-outer-london",
+  "featureId": null
+}

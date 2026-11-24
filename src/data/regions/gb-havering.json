@@ -1,0 +1,46 @@
+{
+  "id": "gb-havering",
+  "tier": "none",
+  "role": "part",
+  "parent": "gb-greater-london",
+  "country": "GB",
+  "name": {
+    "ca": "Havering",
+    "es": "Havering",
+    "en": "Havering"
+  },
+  "slug": {
+    "ca": "havering",
+    "es": "havering",
+    "en": "havering"
+  },
+  "population": [
+    {
+      "year": 2021,
+      "value": 262086,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2022,
+      "value": 265111,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2023,
+      "value": 270756,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2024,
+      "value": 277042,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2025,
+      "value": 280787,
+      "sourceId": "gb-ons-mye"
+    }
+  ],
+  "map": null,
+  "featureId": "gb-havering"
+}

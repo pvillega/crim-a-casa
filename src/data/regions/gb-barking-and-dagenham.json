@@ -1,0 +1,46 @@
+{
+  "id": "gb-barking-and-dagenham",
+  "tier": "none",
+  "role": "part",
+  "parent": "gb-greater-london",
+  "country": "GB",
+  "name": {
+    "ca": "Barking and Dagenham",
+    "es": "Barking and Dagenham",
+    "en": "Barking and Dagenham"
+  },
+  "slug": {
+    "ca": "barking-and-dagenham",
+    "es": "barking-and-dagenham",
+    "en": "barking-and-dagenham"
+  },
+  "population": [
+    {
+      "year": 2021,
+      "value": 218714,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2022,
+      "value": 221769,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2023,
+      "value": 227908,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2024,
+      "value": 234866,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2025,
+      "value": 238295,
+      "sourceId": "gb-ons-mye"
+    }
+  ],
+  "map": null,
+  "featureId": "gb-barking-and-dagenham"
+}

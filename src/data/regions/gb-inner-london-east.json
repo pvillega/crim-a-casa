@@ -1,0 +1,46 @@
+{
+  "id": "gb-inner-london-east",
+  "tier": "none",
+  "role": "context",
+  "parent": "gb-greater-london",
+  "country": "GB",
+  "name": {
+    "ca": "Londres interior est",
+    "es": "Londres interior este",
+    "en": "Inner London East"
+  },
+  "slug": {
+    "ca": "londres-interior-est",
+    "es": "londres-interior-este",
+    "en": "inner-london-east"
+  },
+  "population": [
+    {
+      "year": 2021,
+      "value": 2329886,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2022,
+      "value": 2368363,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2023,
+      "value": 2406083,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2024,
+      "value": 2417344,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2025,
+      "value": 2395493,
+      "sourceId": "gb-ons-mye"
+    }
+  ],
+  "map": "gb-inner-london-east",
+  "featureId": null
+}

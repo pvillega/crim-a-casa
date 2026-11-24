@@ -1,0 +1,46 @@
+{
+  "id": "gb-inner-london-west",
+  "tier": "S",
+  "role": "twin",
+  "parent": "gb-greater-london",
+  "country": "GB",
+  "name": {
+    "ca": "Londres interior oest",
+    "es": "Londres interior oeste",
+    "en": "Inner London West"
+  },
+  "slug": {
+    "ca": "londres-interior-oest",
+    "es": "londres-interior-oeste",
+    "en": "inner-london-west"
+  },
+  "population": [
+    {
+      "year": 2021,
+      "value": 1081421,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2022,
+      "value": 1111299,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2023,
+      "value": 1126331,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2024,
+      "value": 1129534,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2025,
+      "value": 1120465,
+      "sourceId": "gb-ons-mye"
+    }
+  ],
+  "map": "gb-inner-london-west",
+  "featureId": null
+}

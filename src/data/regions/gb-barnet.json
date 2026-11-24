@@ -1,0 +1,46 @@
+{
+  "id": "gb-barnet",
+  "tier": "none",
+  "role": "part",
+  "parent": "gb-greater-london",
+  "country": "GB",
+  "name": {
+    "ca": "Barnet",
+    "es": "Barnet",
+    "en": "Barnet"
+  },
+  "slug": {
+    "ca": "barnet",
+    "es": "barnet",
+    "en": "barnet"
+  },
+  "population": [
+    {
+      "year": 2021,
+      "value": 388955,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2022,
+      "value": 391926,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2023,
+      "value": 399842,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2024,
+      "value": 406198,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2025,
+      "value": 408087,
+      "sourceId": "gb-ons-mye"
+    }
+  ],
+  "map": null,
+  "featureId": "gb-barnet"
+}

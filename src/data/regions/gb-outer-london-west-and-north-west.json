@@ -1,0 +1,46 @@
+{
+  "id": "gb-outer-london-west-and-north-west",
+  "tier": "none",
+  "role": "context",
+  "parent": "gb-greater-london",
+  "country": "GB",
+  "name": {
+    "ca": "Londres exterior oest i nord-oest",
+    "es": "Londres exterior oeste y noroeste",
+    "en": "Outer London West and North West"
+  },
+  "slug": {
+    "ca": "londres-exterior-oest-i-nord-oest",
+    "es": "londres-exterior-oeste-y-noroeste",
+    "en": "outer-london-west-and-north-west"
+  },
+  "population": [
+    {
+      "year": 2021,
+      "value": 2144710,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2022,
+      "value": 2169481,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2023,
+      "value": 2217867,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2024,
+      "value": 2245171,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2025,
+      "value": 2242842,
+      "sourceId": "gb-ons-mye"
+    }
+  ],
+  "map": "gb-outer-london-west-and-north-west",
+  "featureId": null
+}

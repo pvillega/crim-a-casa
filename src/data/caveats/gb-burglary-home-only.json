@@ -1,0 +1,14 @@
+{
+  "severity": "info",
+  "short": {
+    "ca": "Només robatoris en habitatges, amb temptatives; no inclou coberts ni garatges separats de la casa.",
+    "es": "Solo robos en viviendas, con tentativas; no incluye cobertizos ni garajes separados de la casa.",
+    "en": "Burglary of a home only, attempts included; sheds and garages separate from the house are left out."
+  },
+  "long": {
+    "ca": "Des d'abril de 2023 la policia separa el robatori en un habitatge del robatori en edificis annexos. Per això la sèrie comença el 2024, el primer any natural sencer amb aquesta separació.",
+    "es": "Desde abril de 2023 la policía separa el robo en una vivienda del robo en edificios anexos. Por eso la serie empieza en 2024, el primer año natural completo con esa separación.",
+    "en": "Since April 2023 police record burglary of a home separately from burglary of outbuildings. The series therefore starts in 2024, the first full calendar year with that split."
+  },
+  "link": null
+}

@@ -1,0 +1,10 @@
+{
+  "publisher": "Office for National Statistics",
+  "title": "Population estimates for the UK: mid-year estimates, mid-2021 to mid-2025",
+  "url": "https://www.nomisweb.co.uk/datasets/pestsyoala",
+  "licence": "Open Government Licence v3.0",
+  "attribution": "Office for National Statistics. Contains public sector information licensed under the Open Government Licence v3.0",
+  "family": "gb-ons-mye",
+  "stage": "population",
+  "fetched": "2026-11-23"
+}

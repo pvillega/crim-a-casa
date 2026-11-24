@@ -1,0 +1,46 @@
+{
+  "id": "gb-bromley",
+  "tier": "none",
+  "role": "part",
+  "parent": "gb-greater-london",
+  "country": "GB",
+  "name": {
+    "ca": "Bromley",
+    "es": "Bromley",
+    "en": "Bromley"
+  },
+  "slug": {
+    "ca": "bromley",
+    "es": "bromley",
+    "en": "bromley"
+  },
+  "population": [
+    {
+      "year": 2021,
+      "value": 329899,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2022,
+      "value": 330047,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2023,
+      "value": 332418,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2024,
+      "value": 334641,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2025,
+      "value": 336048,
+      "sourceId": "gb-ons-mye"
+    }
+  ],
+  "map": null,
+  "featureId": "gb-bromley"
+}

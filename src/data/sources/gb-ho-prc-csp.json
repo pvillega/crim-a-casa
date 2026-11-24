@@ -1,0 +1,10 @@
+{
+  "publisher": "Home Office",
+  "title": "Police recorded crime open data, Community Safety Partnership tables, year ending March 2021 to year ending June 2026",
+  "url": "https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables",
+  "licence": "Open Government Licence v3.0",
+  "attribution": "Home Office, police recorded crime. Contains public sector information licensed under the Open Government Licence v3.0",
+  "family": "gb-police",
+  "stage": "recorded",
+  "fetched": "2026-11-23"
+}

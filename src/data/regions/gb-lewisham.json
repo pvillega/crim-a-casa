@@ -1,0 +1,46 @@
+{
+  "id": "gb-lewisham",
+  "tier": "none",
+  "role": "part",
+  "parent": "gb-greater-london",
+  "country": "GB",
+  "name": {
+    "ca": "Lewisham",
+    "es": "Lewisham",
+    "en": "Lewisham"
+  },
+  "slug": {
+    "ca": "lewisham",
+    "es": "lewisham",
+    "en": "lewisham"
+  },
+  "population": [
+    {
+      "year": 2021,
+      "value": 300013,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2022,
+      "value": 300122,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2023,
+      "value": 301374,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2024,
+      "value": 302432,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2025,
+      "value": 301037,
+      "sourceId": "gb-ons-mye"
+    }
+  ],
+  "map": null,
+  "featureId": "gb-lewisham"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "gb-bexley",
+  "tier": "none",
+  "role": "part",
+  "parent": "gb-greater-london",
+  "country": "GB",
+  "name": {
+    "ca": "Bexley",
+    "es": "Bexley",
+    "en": "Bexley"
+  },
+  "slug": {
+    "ca": "bexley",
+    "es": "bexley",
+    "en": "bexley"
+  },
+  "population": [
+    {
+      "year": 2021,
+      "value": 246637,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2022,
+      "value": 247977,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2023,
+      "value": 252070,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2024,
+      "value": 256288,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2025,
+      "value": 257103,
+      "sourceId": "gb-ons-mye"
+    }
+  ],
+  "map": null,
+  "featureId": "gb-bexley"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "gb-richmond-upon-thames",
+  "tier": "none",
+  "role": "part",
+  "parent": "gb-greater-london",
+  "country": "GB",
+  "name": {
+    "ca": "Richmond upon Thames",
+    "es": "Richmond upon Thames",
+    "en": "Richmond upon Thames"
+  },
+  "slug": {
+    "ca": "richmond-upon-thames",
+    "es": "richmond-upon-thames",
+    "en": "richmond-upon-thames"
+  },
+  "population": [
+    {
+      "year": 2021,
+      "value": 195315,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2022,
+      "value": 195674,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2023,
+      "value": 196764,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2024,
+      "value": 196975,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2025,
+      "value": 196713,
+      "sourceId": "gb-ons-mye"
+    }
+  ],
+  "map": null,
+  "featureId": "gb-richmond-upon-thames"
+}

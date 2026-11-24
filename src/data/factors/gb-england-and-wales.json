@@ -1,0 +1,39 @@
+[
+  {
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+      "count": 10217,
+      "total": 87712,
+      "unit": "people",
+      "unknownShare": 0.0021,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.0988,
+        "count": 5889413,
+        "total": 59597538,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.1681,
+        "count": 10017972,
+        "total": 59597542,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ],
+    "sourceId": "gb-moj-omsq",
+    "caveats": [
+      "gb-prison-snapshot",
+      "gb-census-passports",
+      "who-not-adjusted"
+    ]
+  }
+]

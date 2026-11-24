@@ -1,0 +1,14 @@
+{
+  "severity": "info",
+  "short": {
+    "ca": "Un 5% dels delictes de la Met no té districte assignat; compten per a Londres però no per a les seves parts.",
+    "es": "Un 5% de los delitos de la Met no tiene distrito asignado; cuentan para Londres pero no para sus partes.",
+    "en": "About 5% of Met crimes have no borough; they count for London as a whole but not for its parts."
+  },
+  "long": {
+    "ca": "La Policia Metropolitana registra alguns delictes sense poder-los situar en un districte. Les xifres dels districtes, de Londres exterior i dels grups de districtes són una mica baixes per aquest motiu.",
+    "es": "La Policía Metropolitana registra algunos delitos sin poder situarlos en un distrito. Las cifras de los distritos, de Londres exterior y de los grupos de distritos son algo bajas por ese motivo.",
+    "en": "The Metropolitan Police record some crimes without being able to place them in a borough. Figures for boroughs, Outer London and the borough groups are slightly low for that reason."
+  },
+  "link": null
+}

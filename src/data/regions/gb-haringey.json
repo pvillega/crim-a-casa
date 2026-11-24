@@ -1,0 +1,46 @@
+{
+  "id": "gb-haringey",
+  "tier": "none",
+  "role": "part",
+  "parent": "gb-greater-london",
+  "country": "GB",
+  "name": {
+    "ca": "Haringey",
+    "es": "Haringey",
+    "en": "Haringey"
+  },
+  "slug": {
+    "ca": "haringey",
+    "es": "haringey",
+    "en": "haringey"
+  },
+  "population": [
+    {
+      "year": 2021,
+      "value": 264317,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2022,
+      "value": 264831,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2023,
+      "value": 267204,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2024,
+      "value": 268524,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2025,
+      "value": 266218,
+      "sourceId": "gb-ons-mye"
+    }
+  ],
+  "map": null,
+  "featureId": "gb-haringey"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "gb-croydon",
+  "tier": "none",
+  "role": "part",
+  "parent": "gb-greater-london",
+  "country": "GB",
+  "name": {
+    "ca": "Croydon",
+    "es": "Croydon",
+    "en": "Croydon"
+  },
+  "slug": {
+    "ca": "croydon",
+    "es": "croydon",
+    "en": "croydon"
+  },
+  "population": [
+    {
+      "year": 2021,
+      "value": 390691,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2022,
+      "value": 393903,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2023,
+      "value": 402011,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2024,
+      "value": 408636,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2025,
+      "value": 410085,
+      "sourceId": "gb-ons-mye"
+    }
+  ],
+  "map": null,
+  "featureId": "gb-croydon"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "gb-hounslow",
+  "tier": "none",
+  "role": "part",
+  "parent": "gb-greater-london",
+  "country": "GB",
+  "name": {
+    "ca": "Hounslow",
+    "es": "Hounslow",
+    "en": "Hounslow"
+  },
+  "slug": {
+    "ca": "hounslow",
+    "es": "hounslow",
+    "en": "hounslow"
+  },
+  "population": [
+    {
+      "year": 2021,
+      "value": 288164,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2022,
+      "value": 290151,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2023,
+      "value": 297085,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2024,
+      "value": 300047,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2025,
+      "value": 299486,
+      "sourceId": "gb-ons-mye"
+    }
+  ],
+  "map": null,
+  "featureId": "gb-hounslow"
+}

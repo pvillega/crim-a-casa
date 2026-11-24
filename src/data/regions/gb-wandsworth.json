@@ -1,0 +1,46 @@
+{
+  "id": "gb-wandsworth",
+  "tier": "none",
+  "role": "part",
+  "parent": "gb-greater-london",
+  "country": "GB",
+  "name": {
+    "ca": "Wandsworth",
+    "es": "Wandsworth",
+    "en": "Wandsworth"
+  },
+  "slug": {
+    "ca": "wandsworth",
+    "es": "wandsworth",
+    "en": "wandsworth"
+  },
+  "population": [
+    {
+      "year": 2021,
+      "value": 328429,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2022,
+      "value": 331675,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2023,
+      "value": 335863,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2024,
+      "value": 339727,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2025,
+      "value": 339859,
+      "sourceId": "gb-ons-mye"
+    }
+  ],
+  "map": null,
+  "featureId": "gb-wandsworth"
+}

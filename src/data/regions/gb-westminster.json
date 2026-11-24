@@ -1,0 +1,46 @@
+{
+  "id": "gb-westminster",
+  "tier": "none",
+  "role": "part",
+  "parent": "gb-greater-london",
+  "country": "GB",
+  "name": {
+    "ca": "Westminster",
+    "es": "Westminster",
+    "en": "Westminster"
+  },
+  "slug": {
+    "ca": "westminster",
+    "es": "westminster",
+    "en": "westminster"
+  },
+  "population": [
+    {
+      "year": 2021,
+      "value": 205759,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2022,
+      "value": 213009,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2023,
+      "value": 216343,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2024,
+      "value": 215694,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2025,
+      "value": 212367,
+      "sourceId": "gb-ons-mye"
+    }
+  ],
+  "map": null,
+  "featureId": "gb-westminster"
+}

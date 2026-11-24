@@ -1,0 +1,46 @@
+{
+  "id": "gb-birmingham",
+  "tier": "S",
+  "role": "twin",
+  "parent": null,
+  "country": "GB",
+  "name": {
+    "ca": "Birmingham",
+    "es": "Birmingham",
+    "en": "Birmingham"
+  },
+  "slug": {
+    "ca": "birmingham",
+    "es": "birmingham",
+    "en": "birmingham"
+  },
+  "population": [
+    {
+      "year": 2021,
+      "value": 1143285,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2022,
+      "value": 1153436,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2023,
+      "value": 1169606,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2024,
+      "value": 1182920,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2025,
+      "value": 1176960,
+      "sourceId": "gb-ons-mye"
+    }
+  ],
+  "map": "gb-birmingham",
+  "featureId": "gb-birmingham"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "gb-hackney",
+  "tier": "none",
+  "role": "part",
+  "parent": "gb-greater-london",
+  "country": "GB",
+  "name": {
+    "ca": "Hackney",
+    "es": "Hackney",
+    "en": "Hackney"
+  },
+  "slug": {
+    "ca": "hackney",
+    "es": "hackney",
+    "en": "hackney"
+  },
+  "population": [
+    {
+      "year": 2021,
+      "value": 260082,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2022,
+      "value": 263254,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2023,
+      "value": 267493,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2024,
+      "value": 268651,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2025,
+      "value": 266241,
+      "sourceId": "gb-ons-mye"
+    }
+  ],
+  "map": null,
+  "featureId": "gb-hackney"
+}

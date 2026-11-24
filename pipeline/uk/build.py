@@ -1,0 +1,514 @@
+"""Builds the UK files under src/data/ (regions, observations, factors, sources, caveats; all gb-*)
+from the raw files in data/uk/. Standard library only. Run from the repository root:
+
+    python3 -I pipeline/uk/build.py
+
+See pipeline/uk/README.md for what each figure is and why.
+"""
+
+import csv
+import gzip
+import json
+import os
+import re
+import sys
+from collections import defaultdict
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sheets import read_ods, read_xlsx  # noqa: E402
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+RAW = os.path.join(ROOT, "data", "uk")
+OUT = os.path.join(ROOT, "src", "data")
+
+# Calendar years built from Home Office financial quarters (Apr-Jun is quarter 1).
+YEARS = range(2021, 2026)
+# Burglary of a home exists as its own code only from April 2023, so the first full calendar year is 2024.
+BUR_YEARS = range(2024, 2026)
+
+# Home Office offence codes for each measure. Rates are per 100,000, except tot (per 1,000).
+MEASURES = {
+    # Murder, manslaughter, infanticide, corporate manslaughter.
+    "hom": {"codes": {"1", "4.1", "4.2", "4.10"}},
+    # Robbery of personal and of business property.
+    "rob": {"codes": {"34A", "34B"}},
+    # Residential burglary of a home, attempted, distraction and aggravated; not sheds or garages
+    # in its grounds (28M to 28P, 29C).
+    "bur": {"codes": {"28I", "28J", "28K", "28L", "29B"}},
+    # Theft from the person, shoplifting, bicycle theft and other theft; not burglary, not vehicle
+    # offences, not blackmail.
+    "the": {"codes": {"39", "46", "44", "40", "41", "42", "43", "47", "49", "49A"}},
+    # Theft or unauthorised taking of a motor vehicle, including aggravated taking; not theft from one.
+    "veh": {"codes": {"48", "37.2"}},
+    # The Home Office "violence with injury" subgroup.
+    "asl": {"subgroup": "Violence with injury"},
+    # All police recorded crime (fraud is recorded nationally and is not in these tables).
+    "tot": {"all": True},
+}
+PER = {m: (1000 if m == "tot" else 100000) for m in MEASURES}
+
+
+def matches(measure, code, subgroup):
+    spec = MEASURES[measure]
+    if spec.get("all"):
+        return True
+    if "subgroup" in spec:
+        return subgroup == spec["subgroup"]
+    return code in spec["codes"]
+
+
+def kebab(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def write(sub, rid, data):
+    path = os.path.join(OUT, sub, f"{rid}.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+
+def loc(ca, es=None, en=None):
+    return {"ca": ca, "es": es if es is not None else ca, "en": en if en is not None else ca}
+
+
+# ---------------------------------------------------------------- geography and population
+
+lookup = list(csv.DictReader(open(os.path.join(RAW, "population", "london_borough_itl2_lookup.csv"))))
+assert len(lookup) == 33
+
+mye = {}
+with open(os.path.join(RAW, "population", "ons_mye_local_authorities_2011_latest.csv")) as f:
+    for r in csv.DictReader(f):
+        mye[(r["GEOGRAPHY_CODE"], int(r["DATE_NAME"]))] = int(r["OBS_VALUE"])
+with open(os.path.join(RAW, "population", "ons_mye_regions_countries_2011_latest.csv")) as f:
+    for r in csv.DictReader(f):
+        mye[(r["GEOGRAPHY_CODE"], int(r["DATE_NAME"]))] = int(r["OBS_VALUE"])
+LONDON, BIRMINGHAM, ENGLAND, WALES = "E12000007", "E08000025", "E92000001", "W92000004"
+
+# ITL2 groups: id, names, tier and role. Twins in src/data/pairs.json are tier S; the rest are context.
+GROUPS = {
+    "TLI3": ("gb-inner-london-west", loc("Londres interior oest", "Londres interior oeste", "Inner London West"),
+             loc("londres-interior-oest", "londres-interior-oeste", "inner-london-west"), "S", "twin"),
+    "TLI4": ("gb-inner-london-east", loc("Londres interior est", "Londres interior este", "Inner London East"),
+             loc("londres-interior-est", "londres-interior-este", "inner-london-east"), "none", "context"),
+    "TLI5": ("gb-outer-london-east-and-north-east",
+             loc("Londres exterior est i nord-est", "Londres exterior este y noreste", "Outer London East and North East"),
+             loc("londres-exterior-est-i-nord-est", "londres-exterior-este-y-noreste", "outer-london-east-and-north-east"),
+             "none", "context"),
+    "TLI6": ("gb-outer-london-south", loc("Londres exterior sud", "Londres exterior sur", "Outer London South"),
+             loc("londres-exterior-sud", "londres-exterior-sur", "outer-london-south"), "S", "twin"),
+    "TLI7": ("gb-outer-london-west-and-north-west",
+             loc("Londres exterior oest i nord-oest", "Londres exterior oeste y noroeste", "Outer London West and North West"),
+             loc("londres-exterior-oest-i-nord-oest", "londres-exterior-oeste-y-noroeste", "outer-london-west-and-north-west"),
+             "none", "context"),
+}
+
+boroughs = []  # (region id, name, lad code, ITL2 code, Inner/Outer)
+for r in lookup:
+    boroughs.append((f"gb-{kebab(r['borough'])}", r["borough"], r["lad_code"], r["itl2_code"], r["inner_outer"]))
+borough_by_csp = {name: rid for rid, name, *_ in boroughs}
+borough_by_csp["London, City of"] = borough_by_csp.pop("City of London")
+
+# Each aggregate region lists the boroughs it sums, so groups never drift from the lookup.
+members = {
+    "gb-greater-london": [b[0] for b in boroughs],
+    "gb-outer-london": [b[0] for b in boroughs if b[4] == "Outer"],
+}
+for code, (gid, *_rest) in GROUPS.items():
+    members[gid] = [b[0] for b in boroughs if b[3] == code]
+
+pop = defaultdict(dict)  # region id -> year -> residents
+for rid, _name, lad, *_ in boroughs:
+    for y in range(2021, 2026):
+        pop[rid][y] = mye[(lad, y)]
+for gid, ids in members.items():
+    for y in range(2021, 2026):
+        pop[gid][y] = sum(pop[b][y] for b in ids)
+for y in range(2021, 2026):
+    assert pop["gb-greater-london"][y] == mye[(LONDON, y)], ("London boroughs do not sum to London", y)
+    pop["gb-birmingham"][y] = mye[(BIRMINGHAM, y)]
+    pop["gb-england-and-wales"][y] = mye[(ENGLAND, y)] + mye[(WALES, y)]
+
+# ---------------------------------------------------------------- recorded crime
+
+def calendar_year(fy, quarter):
+    """Financial year '2024/25' quarter 1-3 is in 2024; quarter 4 (Jan-Mar) is in 2025."""
+    start = int(fy[:4])
+    return start + 1 if quarter == 4 else start
+
+
+counts = defaultdict(int)  # (region id, measure, year) -> offences
+quarters = defaultdict(set)  # (region id, year) -> quarters seen
+unassigned_met = defaultdict(int)  # (measure, year) -> offences the Met could not place in a borough
+met_total = defaultdict(int)
+with gzip.open(os.path.join(RAW, "ons-home-office", "ho_prc_csp_quarterly_2020-21_to_2026-27Q1.csv.gz"), "rt") as f:
+    for r in csv.DictReader(f):
+        force, csp = r["Police Force"], r["CSP Name"]
+        if force not in ("Metropolitan Police", "London, City of") and csp != "Birmingham":
+            continue
+        y = calendar_year(r["Financial Year"], int(r["Financial Quarter"]))
+        if y not in YEARS:
+            continue
+        n = int(r["Offence Count"] or 0)
+        targets = []
+        if csp == "Birmingham":
+            targets = ["gb-birmingham"]
+        elif csp == "Unassigned Metropolitan Police":
+            # Counted in Greater London only: it cannot be placed in a borough or group.
+            targets = ["gb-greater-london"]
+        else:
+            b = borough_by_csp[csp]
+            targets = [b] + [g for g, ids in members.items() if b in ids]
+        for m in MEASURES:
+            if matches(m, r["Offence Code"], r["Offence Subgroup"]):
+                for t in targets:
+                    counts[(t, m, y)] += n
+                if force == "Metropolitan Police":
+                    met_total[(m, y)] += n
+                    if csp == "Unassigned Metropolitan Police":
+                        unassigned_met[(m, y)] += n
+        for t in targets:
+            quarters[(t, y)].add((r["Financial Year"], r["Financial Quarter"]))
+
+for (t, y), qs in quarters.items():
+    assert len(qs) == 4, (t, y, qs)
+
+# Cross-check: Greater London equals the Met plus City of London force totals in the force-level tables.
+pfa = defaultdict(int)
+with gzip.open(os.path.join(RAW, "ons-home-office", "ho_prc_pfa_quarterly_2012-13_to_2026-27Q1.csv.gz"), "rt") as f:
+    for r in csv.DictReader(f):
+        if r["Force Name"] not in ("Metropolitan Police", "London, City of"):
+            continue
+        y = calendar_year(r["Financial Year"], int(r["Financial Quarter"]))
+        if y not in YEARS:
+            continue
+        for m in MEASURES:
+            if matches(m, r["Offence Code"], r["Offence Subgroup"]):
+                pfa[(m, y)] += int(float(r["Number of Offences"] or 0))
+for m in MEASURES:
+    for y in YEARS:
+        a, b = counts[("gb-greater-london", m, y)], pfa[(m, y)]
+        if a != b:
+            print(f"note: Greater London {m} {y}: CSP tables {a}, force tables {b} ({(a - b) / b:+.2%})")
+            assert abs(a - b) <= max(5, 0.01 * b), "CSP and force tables disagree by more than 1%"
+
+LATEST = max(YEARS)
+unassigned_share = unassigned_met[("tot", LATEST)] / met_total[("tot", LATEST)]
+print(f"Unassigned Metropolitan Police, {LATEST}: {unassigned_share:.1%} of all Met recorded crime")
+for m in MEASURES:
+    print(f"  {m}: {unassigned_met[(m, LATEST)] / max(1, met_total[(m, LATEST)]):.1%}")
+
+# ---------------------------------------------------------------- sources
+
+FETCHED = "2026-11-23"
+OGL = "Open Government Licence v3.0"
+OGL_ATTR = "Contains public sector information licensed under the Open Government Licence v3.0"
+sources = {
+    "gb-ho-prc-csp": {
+        "publisher": "Home Office",
+        "title": "Police recorded crime open data, Community Safety Partnership tables, year ending March 2021 to year ending June 2026",
+        "url": "https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables",
+        "licence": OGL,
+        "attribution": f"Home Office, police recorded crime. {OGL_ATTR}",
+        "family": "gb-police",
+        "stage": "recorded",
+    },
+    "gb-ons-mye": {
+        "publisher": "Office for National Statistics",
+        "title": "Population estimates for the UK: mid-year estimates, mid-2021 to mid-2025",
+        "url": "https://www.nomisweb.co.uk/datasets/pestsyoala",
+        "licence": OGL,
+        "attribution": f"Office for National Statistics. {OGL_ATTR}",
+        "family": "gb-ons-mye",
+        "stage": "population",
+    },
+    "gb-census-2021-passports": {
+        "publisher": "Office for National Statistics",
+        "title": "Census 2021: Passports held",
+        "url": "https://www.nomisweb.co.uk/sources/census_2021_bulk",
+        "licence": OGL,
+        "attribution": f"Office for National Statistics, Census 2021. {OGL_ATTR}",
+        "family": "gb-census",
+        "stage": "population",
+    },
+    "gb-census-2021-birth": {
+        "publisher": "Office for National Statistics",
+        "title": "Census 2021: Country of birth",
+        "url": "https://www.nomisweb.co.uk/sources/census_2021_bulk",
+        "licence": OGL,
+        "attribution": f"Office for National Statistics, Census 2021. {OGL_ATTR}",
+        "family": "gb-census",
+        "stage": "population",
+    },
+    "gb-met-custody-nationality": {
+        "publisher": "Metropolitan Police Service",
+        "title": "Arrests by nationality: custody records by self-declared nationality, April 2008 to December 2024",
+        "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/questions-mayor/find-an-answer/arrests-nationality",
+        "licence": "Open Government Licence",
+        "attribution": f"Metropolitan Police Service, published by the Greater London Authority. {OGL_ATTR}",
+        "family": "gb-met-custody",
+        "stage": "arrests",
+    },
+    "gb-moj-omsq": {
+        "publisher": "Ministry of Justice",
+        "title": "Offender Management Statistics Quarterly: prison population by nationality, 30 September 2026",
+        "url": "https://www.gov.uk/government/statistics/offender-management-statistics-quarterly-april-to-june-2026",
+        "licence": OGL,
+        "attribution": f"Ministry of Justice. {OGL_ATTR}",
+        "family": "gb-moj-prison",
+        "stage": "prison",
+    },
+}
+for sid, s in sources.items():
+    write("sources", sid, {**s, "fetched": FETCHED})
+
+# ---------------------------------------------------------------- regions
+
+def region(rid, tier, role, parent, name, slug, map_id, feature_id):
+    write("regions", rid, {
+        "id": rid,
+        "tier": tier,
+        "role": role,
+        "parent": parent,
+        "country": "GB",
+        "name": name,
+        "slug": slug,
+        "population": [{"year": y, "value": pop[rid][y], "sourceId": "gb-ons-mye"} for y in sorted(pop[rid])],
+        "map": map_id,
+        "featureId": feature_id,
+    })
+
+
+region("gb-greater-london", "L", "twin", None, loc("Gran Londres", "Gran Londres", "Greater London"),
+       loc("gran-londres", "gran-londres", "greater-london"), "gb-greater-london", "gb-greater-london")
+region("gb-outer-london", "M", "twin", "gb-greater-london", loc("Londres exterior", "Londres exterior", "Outer London"),
+       loc("londres-exterior", "londres-exterior", "outer-london"), "gb-outer-london", None)
+for code, (gid, name, slug, tier, role) in GROUPS.items():
+    region(gid, tier, role, "gb-greater-london", name, slug, gid, None)
+for rid, name, *_ in boroughs:
+    if name == "City of London":
+        region(rid, "none", "part", "gb-greater-london", loc("City de Londres", "City de Londres", name),
+               loc("city-de-londres", "city-de-londres", "city-of-london"), None, rid)
+    else:
+        region(rid, "none", "part", "gb-greater-london", loc(name), loc(kebab(name)), None, rid)
+region("gb-birmingham", "S", "twin", None, loc("Birmingham"), loc("birmingham"), "gb-birmingham", "gb-birmingham")
+# Context for the England and Wales prison figures; it has no map and no recorded-crime observations.
+region("gb-england-and-wales", "none", "context", None, loc("Anglaterra i Gal·les", "Inglaterra y Gales", "England and Wales"),
+       loc("anglaterra-i-gales", "inglaterra-y-gales", "england-and-wales"), None, None)
+
+# ---------------------------------------------------------------- caveats
+
+pct = round(unassigned_share * 100)
+caveats = {
+    "gb-one-crime-per-victim": {
+        "severity": "info",
+        "short": loc(
+            "La policia d'Anglaterra i Gal·les compta un delicte per víctima: un fet amb tres víctimes són tres delictes.",
+            "La policía de Inglaterra y Gales cuenta un delito por víctima: un hecho con tres víctimas son tres delitos.",
+            "Police in England and Wales count one crime per victim: one incident with three victims is three crimes.",
+        ),
+        "long": loc(
+            "Les normes de recompte del Home Office registren en general un delicte per cada víctima. Les fonts espanyoles compten fets coneguts, de manera que els fets amb diverses víctimes pesen més a les xifres angleses.",
+            "Las normas de recuento del Home Office registran en general un delito por cada víctima. Las fuentes españolas cuentan hechos conocidos, por lo que los hechos con varias víctimas pesan más en las cifras inglesas.",
+            "The Home Office Counting Rules generally record one crime for each victim. Spanish sources count known incidents, so incidents with several victims weigh more in the English figures.",
+        ),
+        "link": "https://www.gov.uk/government/publications/counting-rules-for-recorded-crime",
+    },
+    "gb-burglary-home-only": {
+        "severity": "info",
+        "short": loc(
+            "Només robatoris en habitatges, amb temptatives; no inclou coberts ni garatges separats de la casa.",
+            "Solo robos en viviendas, con tentativas; no incluye cobertizos ni garajes separados de la casa.",
+            "Burglary of a home only, attempts included; sheds and garages separate from the house are left out.",
+        ),
+        "long": loc(
+            "Des d'abril de 2023 la policia separa el robatori en un habitatge del robatori en edificis annexos. Per això la sèrie comença el 2024, el primer any natural sencer amb aquesta separació.",
+            "Desde abril de 2023 la policía separa el robo en una vivienda del robo en edificios anexos. Por eso la serie empieza en 2024, el primer año natural completo con esa separación.",
+            "Since April 2023 police record burglary of a home separately from burglary of outbuildings. The series therefore starts in 2024, the first full calendar year with that split.",
+        ),
+        "link": None,
+    },
+    "gb-met-unassigned": {
+        "severity": "info",
+        "short": loc(
+            f"Un {pct}% dels delictes de la Met no té districte assignat; compten per a Londres però no per a les seves parts.",
+            f"Un {pct}% de los delitos de la Met no tiene distrito asignado; cuentan para Londres pero no para sus partes.",
+            f"About {pct}% of Met crimes have no borough; they count for London as a whole but not for its parts.",
+        ),
+        "long": loc(
+            "La Policia Metropolitana registra alguns delictes sense poder-los situar en un districte. Les xifres dels districtes, de Londres exterior i dels grups de districtes són una mica baixes per aquest motiu.",
+            "La Policía Metropolitana registra algunos delitos sin poder situarlos en un distrito. Las cifras de los distritos, de Londres exterior y de los grupos de distritos son algo bajas por ese motivo.",
+            "The Metropolitan Police record some crimes without being able to place them in a borough. Figures for boroughs, Outer London and the borough groups are slightly low for that reason.",
+        ),
+        "link": None,
+    },
+    "gb-custody-records": {
+        "severity": "warn",
+        "short": loc(
+            "Compta ingressos a calabossos de la Met, no persones; un 11% no té nacionalitat registrada.",
+            "Cuenta ingresos en calabozos de la Met, no personas; un 11% no tiene nacionalidad registrada.",
+            "Counts Met custody records, not people; 11% have no nationality recorded.",
+        ),
+        "long": loc(
+            "Una persona detinguda dues vegades compta dues vegades. La nacionalitat la declara la persona detinguda. No inclou la Policia de la City de Londres ni les detencions sense pas per calabós.",
+            "Una persona detenida dos veces cuenta dos veces. La nacionalidad la declara la persona detenida. No incluye la Policía de la City de Londres ni las detenciones sin paso por calabozo.",
+            "A person arrested twice counts twice. Nationality is self-declared. City of London Police and arrests that never reached custody are not included.",
+        ),
+        "link": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/questions-mayor/find-an-answer/arrests-nationality",
+    },
+    "gb-prison-snapshot": {
+        "severity": "info",
+        "short": loc(
+            "Població a les presons d'un sol dia (30 de setembre), no les entrades de tot un any.",
+            "Población en las prisiones de un solo día (30 de septiembre), no las entradas de todo un año.",
+            "Prison population on one day (30 September), not admissions over a year.",
+        ),
+        "long": loc(
+            "Les condemnes llargues pesen més en una foto d'un dia que en el recompte d'entrades. Inclou preventius i presos per motius no penals, com ara immigració.",
+            "Las condenas largas pesan más en una foto de un día que en el recuento de entradas. Incluye preventivos y presos por motivos no penales, como inmigración.",
+            "Long sentences weigh more in a one-day snapshot than in a count of admissions. It includes remand and non-criminal prisoners, such as immigration detainees.",
+        ),
+        "link": None,
+    },
+    "gb-census-passports": {
+        "severity": "warn",
+        "short": loc(
+            "La nacionalitat dels residents surt dels passaports del cens del 2021; qui no en té compta com a britànic.",
+            "La nacionalidad de los residentes sale de los pasaportes del censo de 2021; quien no tiene cuenta como británico.",
+            "Residents' nationality comes from passports held in the 2021 census; people without one count as British.",
+        ),
+        "long": loc(
+            "El Regne Unit no publica la població per nacionalitat després del 2021. Qui té passaport britànic i un altre compta com a britànic. El cens és d'uns anys abans que les detencions o les presons.",
+            "El Reino Unido no publica la población por nacionalidad después de 2021. Quien tiene pasaporte británico y otro cuenta como británico. El censo es de varios años antes que las detenciones o las prisiones.",
+            "The UK publishes no population by nationality after 2021. People holding a UK and another passport count as British. The census predates the arrest and prison figures by several years.",
+        ),
+        "link": None,
+    },
+}
+for cid, c in caveats.items():
+    for lang, s in c["short"].items():
+        assert len(s) <= 140, (cid, lang, len(s))
+    write("caveats", cid, c)
+
+# ---------------------------------------------------------------- observations
+
+for rid in ["gb-greater-london", "gb-outer-london", *(g[0] for g in GROUPS.values()), *(b[0] for b in boroughs), "gb-birmingham"]:
+    rows = []
+    for m in MEASURES:
+        for y in (BUR_YEARS if m == "bur" else YEARS):
+            n = counts[(rid, m, y)]
+            p = pop[rid][y]
+            cav = []
+            if m != "hom":
+                cav.append("gb-one-crime-per-victim")
+            if m == "bur":
+                cav.append("gb-burglary-home-only")
+            if rid in ("gb-outer-london", *(g[0] for g in GROUPS.values()), *(b[0] for b in boroughs)):
+                cav.append("gb-met-unassigned")
+            rows.append({
+                "measure": m,
+                "period": {"year": y, "kind": "calendar", "end": f"{y}-12-31"},
+                "count": n,
+                "population": p,
+                "rate": round(n / p * PER[m], 2),
+                "sourceId": "gb-ho-prc-csp",
+                "family": "gb-police",
+                "provisional": False,
+                "flags": [],
+                "caveats": cav,
+            })
+    write("observations", rid, rows)
+
+# ---------------------------------------------------------------- factors
+
+def census_share(filename, area, foreign):
+    """Share of usual residents in `area` that `foreign(category)` counts, with count and total."""
+    rows = {}
+    with open(os.path.join(RAW, "population", filename)) as f:
+        for r in csv.reader(f):
+            if r[0] == area:
+                rows[r[3]] = int(r[4])
+    total = rows["Total: All usual residents"]
+    count = foreign(rows, total)
+    return {"share": round(count / total, 4), "count": count, "total": total}
+
+
+def passports(area):
+    # Not foreign: a UK passport, or no passport (mostly UK nationals; their nationality is not asked).
+    d = census_share("census2021_ts005_passports_held_ew_regions_las.csv", area,
+                     lambda r, t: t - r["Europe: United Kingdom"] - r["No passport held"])
+    return {"basis": "nationality", **d, "year": 2021, "sourceId": "gb-census-2021-passports"}
+
+
+def birth(area):
+    d = census_share("census2021_ts004_country_of_birth_12_ew_regions_las.csv", area,
+                     lambda r, t: t - r["Europe: United Kingdom"])
+    return {"basis": "birth", **d, "year": 2021, "sourceId": "gb-census-2021-birth"}
+
+
+# London: Met custody records by self-declared nationality, 2024.
+sheet = read_xlsx(os.path.join(RAW, "offender-victim-characteristics", "met_mq1263_custody_arrests_by_nationality_2008_2024.xlsx"))["Arrests"]
+header = sheet[5]
+assert header[1] == "Nationality"
+col = header.index(2024.0)
+BRITISH = {"British", "England", "Scotland", "Wales", "Northern Ireland", "Channel Islands", "Britain", "United Kingdom",
+           "Isle of Man", "Citizen of the UK. and Colonies"}
+UNKNOWN = {"NULL", "Unknown", "Refused", "Not Stated as placed in cell.", "Other"}
+total = british = unknown = 0
+for r in sheet[6:]:
+    if not r or len(r) <= col or not r[1]:
+        continue
+    n = int(r[col] or 0)
+    total += n
+    if r[1] in BRITISH:
+        british += n
+    elif r[1] in UNKNOWN:
+        unknown += n
+foreign = total - british - unknown
+print(f"Met custody 2024: {total} records, {foreign} foreign ({foreign / total:.1%}), {unknown} unknown ({unknown / total:.1%})")
+write("factors", "gb-greater-london", [{
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+        "count": foreign,
+        "total": total,
+        "unit": "events",
+        "unknownShare": round(unknown / total, 4),
+        "includesNonResidents": True,
+    },
+    "denominators": [passports("London"), birth("London")],
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": ["gb-custody-records", "gb-census-passports", "who-not-adjusted"],
+}])
+
+# England and Wales: prison population by nationality group, 30 September 2026.
+table = read_ods(os.path.join(RAW, "offender-victim-characteristics", "moj_omsq_prison_population_30sep2026.ods"))["Table_1_Q_9"]
+head = next(r for r in table if r and r[0] == "Nationality group")
+col = head.index("30 Sept 2026")
+cell = {(r[0], r[1]): int(r[col]) for r in table if len(r) > col and r[1] == "All custody types"}
+p_total = cell[("All nationalities", "All custody types")]
+p_foreign = cell[("Foreign nationals", "All custody types")]
+p_unknown = cell[("Not recorded", "All custody types")]
+assert p_total == p_foreign + p_unknown + cell[("British nationals", "All custody types")]
+print(f"Prisons E&W 30 Sep 2026: {p_total}, foreign {p_foreign} ({p_foreign / p_total:.1%})")
+write("factors", "gb-england-and-wales", [{
+    "stage": "prison",
+    "year": 2026,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+        "count": p_foreign,
+        "total": p_total,
+        "unit": "people",
+        "unknownShare": round(p_unknown / p_total, 4),
+        "includesNonResidents": True,
+    },
+    "denominators": [passports("England and Wales"), birth("England and Wales")],
+    "sourceId": "gb-moj-omsq",
+    "caveats": ["gb-prison-snapshot", "gb-census-passports", "who-not-adjusted"],
+}])
+
+print("wrote", len(boroughs) + 9, "regions")

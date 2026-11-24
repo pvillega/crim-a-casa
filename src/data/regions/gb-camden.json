@@ -1,0 +1,46 @@
+{
+  "id": "gb-camden",
+  "tier": "none",
+  "role": "part",
+  "parent": "gb-greater-london",
+  "country": "GB",
+  "name": {
+    "ca": "Camden",
+    "es": "Camden",
+    "en": "Camden"
+  },
+  "slug": {
+    "ca": "camden",
+    "es": "camden",
+    "en": "camden"
+  },
+  "population": [
+    {
+      "year": 2021,
+      "value": 210968,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2022,
+      "value": 219521,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2023,
+      "value": 220879,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2024,
+      "value": 220558,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2025,
+      "value": 216658,
+      "sourceId": "gb-ons-mye"
+    }
+  ],
+  "map": null,
+  "featureId": "gb-camden"
+}

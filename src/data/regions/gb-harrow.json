@@ -1,0 +1,46 @@
+{
+  "id": "gb-harrow",
+  "tier": "none",
+  "role": "part",
+  "parent": "gb-greater-london",
+  "country": "GB",
+  "name": {
+    "ca": "Harrow",
+    "es": "Harrow",
+    "en": "Harrow"
+  },
+  "slug": {
+    "ca": "harrow",
+    "es": "harrow",
+    "en": "harrow"
+  },
+  "population": [
+    {
+      "year": 2021,
+      "value": 261159,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2022,
+      "value": 263123,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2023,
+      "value": 267893,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2024,
+      "value": 270987,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2025,
+      "value": 272612,
+      "sourceId": "gb-ons-mye"
+    }
+  ],
+  "map": null,
+  "featureId": "gb-harrow"
+}

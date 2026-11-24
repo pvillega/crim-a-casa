@@ -1,0 +1,46 @@
+{
+  "id": "gb-redbridge",
+  "tier": "none",
+  "role": "part",
+  "parent": "gb-greater-london",
+  "country": "GB",
+  "name": {
+    "ca": "Redbridge",
+    "es": "Redbridge",
+    "en": "Redbridge"
+  },
+  "slug": {
+    "ca": "redbridge",
+    "es": "redbridge",
+    "en": "redbridge"
+  },
+  "population": [
+    {
+      "year": 2021,
+      "value": 310130,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2022,
+      "value": 313152,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2023,
+      "value": 318749,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2024,
+      "value": 323006,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2025,
+      "value": 321829,
+      "sourceId": "gb-ons-mye"
+    }
+  ],
+  "map": null,
+  "featureId": "gb-redbridge"
+}

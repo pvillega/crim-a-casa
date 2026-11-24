@@ -1,0 +1,14 @@
+{
+  "severity": "warn",
+  "short": {
+    "ca": "Compta ingressos a calabossos de la Met, no persones; un 11% no té nacionalitat registrada.",
+    "es": "Cuenta ingresos en calabozos de la Met, no personas; un 11% no tiene nacionalidad registrada.",
+    "en": "Counts Met custody records, not people; 11% have no nationality recorded."
+  },
+  "long": {
+    "ca": "Una persona detinguda dues vegades compta dues vegades. La nacionalitat la declara la persona detinguda. No inclou la Policia de la City de Londres ni les detencions sense pas per calabós.",
+    "es": "Una persona detenida dos veces cuenta dos veces. La nacionalidad la declara la persona detenida. No incluye la Policía de la City de Londres ni las detenciones sin paso por calabozo.",
+    "en": "A person arrested twice counts twice. Nationality is self-declared. City of London Police and arrests that never reached custody are not included."
+  },
+  "link": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/questions-mayor/find-an-answer/arrests-nationality"
+}

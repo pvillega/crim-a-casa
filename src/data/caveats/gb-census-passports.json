@@ -1,0 +1,14 @@
+{
+  "severity": "warn",
+  "short": {
+    "ca": "La nacionalitat dels residents surt dels passaports del cens del 2021; qui no en té compta com a britànic.",
+    "es": "La nacionalidad de los residentes sale de los pasaportes del censo de 2021; quien no tiene cuenta como británico.",
+    "en": "Residents' nationality comes from passports held in the 2021 census; people without one count as British."
+  },
+  "long": {
+    "ca": "El Regne Unit no publica la població per nacionalitat després del 2021. Qui té passaport britànic i un altre compta com a britànic. El cens és d'uns anys abans que les detencions o les presons.",
+    "es": "El Reino Unido no publica la población por nacionalidad después de 2021. Quien tiene pasaporte británico y otro cuenta como británico. El censo es de varios años antes que las detenciones o las prisiones.",
+    "en": "The UK publishes no population by nationality after 2021. People holding a UK and another passport count as British. The census predates the arrest and prison figures by several years."
+  },
+  "link": null
+}

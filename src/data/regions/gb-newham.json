@@ -1,0 +1,46 @@
+{
+  "id": "gb-newham",
+  "tier": "none",
+  "role": "part",
+  "parent": "gb-greater-london",
+  "country": "GB",
+  "name": {
+    "ca": "Newham",
+    "es": "Newham",
+    "en": "Newham"
+  },
+  "slug": {
+    "ca": "newham",
+    "es": "newham",
+    "en": "newham"
+  },
+  "population": [
+    {
+      "year": 2021,
+      "value": 351256,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2022,
+      "value": 360868,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2023,
+      "value": 373886,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2024,
+      "value": 379479,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2025,
+      "value": 376542,
+      "sourceId": "gb-ons-mye"
+    }
+  ],
+  "map": null,
+  "featureId": "gb-newham"
+}

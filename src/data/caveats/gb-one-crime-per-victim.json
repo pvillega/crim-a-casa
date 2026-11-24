@@ -1,0 +1,14 @@
+{
+  "severity": "info",
+  "short": {
+    "ca": "La policia d'Anglaterra i Gal·les compta un delicte per víctima: un fet amb tres víctimes són tres delictes.",
+    "es": "La policía de Inglaterra y Gales cuenta un delito por víctima: un hecho con tres víctimas son tres delitos.",
+    "en": "Police in England and Wales count one crime per victim: one incident with three victims is three crimes."
+  },
+  "long": {
+    "ca": "Les normes de recompte del Home Office registren en general un delicte per cada víctima. Les fonts espanyoles compten fets coneguts, de manera que els fets amb diverses víctimes pesen més a les xifres angleses.",
+    "es": "Las normas de recuento del Home Office registran en general un delito por cada víctima. Las fuentes españolas cuentan hechos conocidos, por lo que los hechos con varias víctimas pesan más en las cifras inglesas.",
+    "en": "The Home Office Counting Rules generally record one crime for each victim. Spanish sources count known incidents, so incidents with several victims weigh more in the English figures."
+  },
+  "link": "https://www.gov.uk/government/publications/counting-rules-for-recorded-crime"
+}

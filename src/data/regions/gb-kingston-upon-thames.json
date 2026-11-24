@@ -1,0 +1,46 @@
+{
+  "id": "gb-kingston-upon-thames",
+  "tier": "none",
+  "role": "part",
+  "parent": "gb-greater-london",
+  "country": "GB",
+  "name": {
+    "ca": "Kingston upon Thames",
+    "es": "Kingston upon Thames",
+    "en": "Kingston upon Thames"
+  },
+  "slug": {
+    "ca": "kingston-upon-thames",
+    "es": "kingston-upon-thames",
+    "en": "kingston-upon-thames"
+  },
+  "population": [
+    {
+      "year": 2021,
+      "value": 167992,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2022,
+      "value": 169429,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2023,
+      "value": 171356,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2024,
+      "value": 172964,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2025,
+      "value": 172761,
+      "sourceId": "gb-ons-mye"
+    }
+  ],
+  "map": null,
+  "featureId": "gb-kingston-upon-thames"
+}

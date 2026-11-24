@@ -1,0 +1,39 @@
+[
+  {
+    "stage": "arrests",
+    "year": 2024,
+    "basis": "nationality",
+    "group": "foreign",
+    "numerator": {
+      "count": 35672,
+      "total": 125770,
+      "unit": "events",
+      "unknownShare": 0.1069,
+      "includesNonResidents": true
+    },
+    "denominators": [
+      {
+        "basis": "nationality",
+        "share": 0.2325,
+        "count": 2046190,
+        "total": 8799729,
+        "year": 2021,
+        "sourceId": "gb-census-2021-passports"
+      },
+      {
+        "basis": "birth",
+        "share": 0.4063,
+        "count": 3575740,
+        "total": 8799726,
+        "year": 2021,
+        "sourceId": "gb-census-2021-birth"
+      }
+    ],
+    "sourceId": "gb-met-custody-nationality",
+    "caveats": [
+      "gb-custody-records",
+      "gb-census-passports",
+      "who-not-adjusted"
+    ]
+  }
+]

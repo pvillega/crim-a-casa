@@ -1,0 +1,46 @@
+{
+  "id": "gb-kensington-and-chelsea",
+  "tier": "none",
+  "role": "part",
+  "parent": "gb-greater-london",
+  "country": "GB",
+  "name": {
+    "ca": "Kensington and Chelsea",
+    "es": "Kensington and Chelsea",
+    "en": "Kensington and Chelsea"
+  },
+  "slug": {
+    "ca": "kensington-and-chelsea",
+    "es": "kensington-and-chelsea",
+    "en": "kensington-and-chelsea"
+  },
+  "population": [
+    {
+      "year": 2021,
+      "value": 144266,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2022,
+      "value": 147887,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2023,
+      "value": 149049,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2024,
+      "value": 147255,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2025,
+      "value": 145734,
+      "sourceId": "gb-ons-mye"
+    }
+  ],
+  "map": null,
+  "featureId": "gb-kensington-and-chelsea"
+}

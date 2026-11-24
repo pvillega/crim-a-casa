@@ -1,0 +1,46 @@
+{
+  "id": "gb-greater-london",
+  "tier": "L",
+  "role": "twin",
+  "parent": null,
+  "country": "GB",
+  "name": {
+    "ca": "Gran Londres",
+    "es": "Gran Londres",
+    "en": "Greater London"
+  },
+  "slug": {
+    "ca": "gran-londres",
+    "es": "gran-londres",
+    "en": "greater-london"
+  },
+  "population": [
+    {
+      "year": 2021,
+      "value": 8804769,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2022,
+      "value": 8917360,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2023,
+      "value": 9066906,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2024,
+      "value": 9149646,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2025,
+      "value": 9122909,
+      "sourceId": "gb-ons-mye"
+    }
+  ],
+  "map": "gb-greater-london",
+  "featureId": "gb-greater-london"
+}

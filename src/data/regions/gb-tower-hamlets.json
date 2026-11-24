@@ -1,0 +1,46 @@
+{
+  "id": "gb-tower-hamlets",
+  "tier": "none",
+  "role": "part",
+  "parent": "gb-greater-london",
+  "country": "GB",
+  "name": {
+    "ca": "Tower Hamlets",
+    "es": "Tower Hamlets",
+    "en": "Tower Hamlets"
+  },
+  "slug": {
+    "ca": "tower-hamlets",
+    "es": "tower-hamlets",
+    "en": "tower-hamlets"
+  },
+  "population": [
+    {
+      "year": 2021,
+      "value": 312715,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2022,
+      "value": 327674,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2023,
+      "value": 333985,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2024,
+      "value": 336153,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2025,
+      "value": 334240,
+      "sourceId": "gb-ons-mye"
+    }
+  ],
+  "map": null,
+  "featureId": "gb-tower-hamlets"
+}

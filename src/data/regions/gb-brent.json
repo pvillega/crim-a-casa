@@ -1,0 +1,46 @@
+{
+  "id": "gb-brent",
+  "tier": "none",
+  "role": "part",
+  "parent": "gb-greater-london",
+  "country": "GB",
+  "name": {
+    "ca": "Brent",
+    "es": "Brent",
+    "en": "Brent"
+  },
+  "slug": {
+    "ca": "brent",
+    "es": "brent",
+    "en": "brent"
+  },
+  "population": [
+    {
+      "year": 2021,
+      "value": 339248,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2022,
+      "value": 344163,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2023,
+      "value": 352153,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2024,
+      "value": 355398,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2025,
+      "value": 352201,
+      "sourceId": "gb-ons-mye"
+    }
+  ],
+  "map": null,
+  "featureId": "gb-brent"
+}

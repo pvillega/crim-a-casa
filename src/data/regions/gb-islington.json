@@ -1,0 +1,46 @@
+{
+  "id": "gb-islington",
+  "tier": "none",
+  "role": "part",
+  "parent": "gb-greater-london",
+  "country": "GB",
+  "name": {
+    "ca": "Islington",
+    "es": "Islington",
+    "en": "Islington"
+  },
+  "slug": {
+    "ca": "islington",
+    "es": "islington",
+    "en": "islington"
+  },
+  "population": [
+    {
+      "year": 2021,
+      "value": 217050,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2022,
+      "value": 221663,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2023,
+      "value": 225529,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2024,
+      "value": 226183,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2025,
+      "value": 224551,
+      "sourceId": "gb-ons-mye"
+    }
+  ],
+  "map": null,
+  "featureId": "gb-islington"
+}

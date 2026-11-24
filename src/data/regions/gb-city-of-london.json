@@ -1,0 +1,46 @@
+{
+  "id": "gb-city-of-london",
+  "tier": "none",
+  "role": "part",
+  "parent": "gb-greater-london",
+  "country": "GB",
+  "name": {
+    "ca": "City de Londres",
+    "es": "City de Londres",
+    "en": "City of London"
+  },
+  "slug": {
+    "ca": "city-de-londres",
+    "es": "city-de-londres",
+    "en": "city-of-london"
+  },
+  "population": [
+    {
+      "year": 2021,
+      "value": 8689,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2022,
+      "value": 12020,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2023,
+      "value": 14514,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2024,
+      "value": 15497,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2025,
+      "value": 15631,
+      "sourceId": "gb-ons-mye"
+    }
+  ],
+  "map": null,
+  "featureId": "gb-city-of-london"
+}

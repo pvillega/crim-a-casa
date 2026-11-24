@@ -1,0 +1,46 @@
+{
+  "id": "gb-outer-london-south",
+  "tier": "S",
+  "role": "twin",
+  "parent": "gb-greater-london",
+  "country": "GB",
+  "name": {
+    "ca": "Londres exterior sud",
+    "es": "Londres exterior sur",
+    "en": "Outer London South"
+  },
+  "slug": {
+    "ca": "londres-exterior-sud",
+    "es": "londres-exterior-sur",
+    "en": "outer-london-south"
+  },
+  "population": [
+    {
+      "year": 2021,
+      "value": 1313625,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2022,
+      "value": 1319688,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2023,
+      "value": 1336541,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2024,
+      "value": 1349933,
+      "sourceId": "gb-ons-mye"
+    },
+    {
+      "year": 2025,
+      "value": 1351757,
+      "sourceId": "gb-ons-mye"
+    }
+  ],
+  "map": "gb-outer-london-south",
+  "featureId": null
+}
