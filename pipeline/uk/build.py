@@ -335,10 +335,9 @@ for rid, name, *_ in boroughs:
     else:
         region(rid, "none", "part", "gb-greater-london", loc(name), loc(kebab(name)), None, rid)
 region("gb-birmingham", "S", "twin", None, loc("Birmingham"), loc("birmingham"), "gb-birmingham", "gb-birmingham")
-# Twins of Girona, Lleida and Tarragona provinces, tier none like them. The map stays null until its geometry
-# (src/data/geo/<id>.topo.json) is on main: the build draws every twin that names a map.
+# Twins of Girona, Lleida and Tarragona provinces, tier none like them, each drawn as a single outline.
 for rid, (_force, name, slug, _lads) in FORCES.items():
-    region(rid, "none", "twin", None, name, slug, None, rid)
+    region(rid, "none", "twin", None, name, slug, rid, rid)
 # Context for the England and Wales prison figures; it has no map and no recorded-crime observations.
 region("gb-england-and-wales", "none", "context", None, loc("Anglaterra i Gal·les", "Inglaterra y Gales", "England and Wales"),
        loc("anglaterra-i-gales", "inglaterra-y-gales", "england-and-wales"), None, None)

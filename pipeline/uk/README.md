@@ -12,7 +12,7 @@
 | `gb-inner-london-east`, `gb-outer-london-east-and-north-east`, `gb-outer-london-west-and-north-west` | none | context | own | The other three ITL2 groups |
 | `gb-<borough>` (33) | none | part | null | Parent `gb-greater-london`, `featureId` equal to the id |
 | `gb-birmingham` | S | twin | own | Birmingham local authority, drawn as a single outline |
-| `gb-suffolk`, `gb-dorset`, `gb-cumbria` | none | twin | null until their outlines are on main, then own | Police force areas, twins of Girona, Lleida and Tarragona provinces; `featureId` equal to the id |
+| `gb-suffolk`, `gb-dorset`, `gb-cumbria` | none | twin | own | Police force areas, twins of Girona, Lleida and Tarragona provinces; `featureId` equal to the id |
 | `gb-england-and-wales` | none | context | null | Holds the prison figures only |
 
 Every borough has `gb-greater-london` as its parent, even though it also appears in the Outer London and ITL2 maps. Groups take their boroughs from `data/uk/population/london_borough_itl2_lookup.csv`, and WP5 cuts those maps with the same lookup. Populations are ONS mid-year estimates from 2021 to 2025. The boroughs sum exactly to the ONS London figure, and the script checks this.
