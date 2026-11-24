@@ -1,0 +1,31 @@
+{
+  "id": "fr-haute-savoie",
+  "tier": "none",
+  "role": "twin",
+  "parent": null,
+  "country": "FR",
+  "name": {
+    "ca": "Alta Savoia",
+    "es": "Alta Saboya",
+    "en": "Haute-Savoie"
+  },
+  "slug": {
+    "ca": "alta-savoia",
+    "es": "alta-saboya",
+    "en": "haute-savoie"
+  },
+  "population": [
+    {
+      "year": 2024,
+      "value": 868714,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    },
+    {
+      "year": 2025,
+      "value": 876224,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    }
+  ],
+  "map": null,
+  "featureId": "fr-haute-savoie"
+}

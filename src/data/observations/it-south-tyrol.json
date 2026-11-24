@@ -1,0 +1,866 @@
+[
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2015,
+      "kind": "calendar",
+      "end": "2015-12-31"
+    },
+    "count": 2,
+    "population": 517994,
+    "rate": 0.39,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2016,
+      "kind": "calendar",
+      "end": "2016-12-31"
+    },
+    "count": 3,
+    "population": 520252,
+    "rate": 0.58,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2017,
+      "kind": "calendar",
+      "end": "2017-12-31"
+    },
+    "count": 1,
+    "population": 523454,
+    "rate": 0.19,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2018,
+      "kind": "calendar",
+      "end": "2018-12-31"
+    },
+    "count": 4,
+    "population": 526772,
+    "rate": 0.76,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2019,
+      "kind": "calendar",
+      "end": "2019-12-31"
+    },
+    "count": 1,
+    "population": 530313,
+    "rate": 0.19,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 3,
+    "population": 532644,
+    "rate": 0.56,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 3,
+    "population": 534912,
+    "rate": 0.56,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 1,
+    "population": 532616,
+    "rate": 0.19,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "hom",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 2,
+    "population": 534147,
+    "rate": 0.37,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2015,
+      "kind": "calendar",
+      "end": "2015-12-31"
+    },
+    "count": 110,
+    "population": 517994,
+    "rate": 21.21,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2016,
+      "kind": "calendar",
+      "end": "2016-12-31"
+    },
+    "count": 147,
+    "population": 520252,
+    "rate": 28.22,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2017,
+      "kind": "calendar",
+      "end": "2017-12-31"
+    },
+    "count": 180,
+    "population": 523454,
+    "rate": 34.33,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2018,
+      "kind": "calendar",
+      "end": "2018-12-31"
+    },
+    "count": 172,
+    "population": 526772,
+    "rate": 32.59,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2019,
+      "kind": "calendar",
+      "end": "2019-12-31"
+    },
+    "count": 139,
+    "population": 530313,
+    "rate": 26.21,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 176,
+    "population": 532644,
+    "rate": 33.04,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 192,
+    "population": 534912,
+    "rate": 35.89,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 232,
+    "population": 532616,
+    "rate": 43.56,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "rob",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 236,
+    "population": 534147,
+    "rate": 44.18,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2015,
+      "kind": "calendar",
+      "end": "2015-12-31"
+    },
+    "count": 956,
+    "population": 517994,
+    "rate": 184.37,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2016,
+      "kind": "calendar",
+      "end": "2016-12-31"
+    },
+    "count": 929,
+    "population": 520252,
+    "rate": 178.35,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2017,
+      "kind": "calendar",
+      "end": "2017-12-31"
+    },
+    "count": 1058,
+    "population": 523454,
+    "rate": 201.81,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2018,
+      "kind": "calendar",
+      "end": "2018-12-31"
+    },
+    "count": 1041,
+    "population": 526772,
+    "rate": 197.25,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2019,
+      "kind": "calendar",
+      "end": "2019-12-31"
+    },
+    "count": 1252,
+    "population": 530313,
+    "rate": 236.09,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 632,
+    "population": 532644,
+    "rate": 118.65,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 647,
+    "population": 534912,
+    "rate": 120.95,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 1004,
+    "population": 532616,
+    "rate": 188.5,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "bur",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 1046,
+    "population": 534147,
+    "rate": 195.83,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2015,
+      "kind": "calendar",
+      "end": "2015-12-31"
+    },
+    "count": 7821,
+    "population": 517994,
+    "rate": 1508.34,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2016,
+      "kind": "calendar",
+      "end": "2016-12-31"
+    },
+    "count": 7601,
+    "population": 520252,
+    "rate": 1459.23,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2017,
+      "kind": "calendar",
+      "end": "2017-12-31"
+    },
+    "count": 6824,
+    "population": 523454,
+    "rate": 1301.65,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2018,
+      "kind": "calendar",
+      "end": "2018-12-31"
+    },
+    "count": 6709,
+    "population": 526772,
+    "rate": 1271.25,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2019,
+      "kind": "calendar",
+      "end": "2019-12-31"
+    },
+    "count": 6226,
+    "population": 530313,
+    "rate": 1174.02,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 4570,
+    "population": 532644,
+    "rate": 857.98,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 5050,
+    "population": 534912,
+    "rate": 944.08,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 6554,
+    "population": 532616,
+    "rate": 1230.53,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "the",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 5997,
+    "population": 534147,
+    "rate": 1122.72,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2015,
+      "kind": "calendar",
+      "end": "2015-12-31"
+    },
+    "count": 181,
+    "population": 517994,
+    "rate": 34.91,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2016,
+      "kind": "calendar",
+      "end": "2016-12-31"
+    },
+    "count": 234,
+    "population": 520252,
+    "rate": 44.92,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2017,
+      "kind": "calendar",
+      "end": "2017-12-31"
+    },
+    "count": 152,
+    "population": 523454,
+    "rate": 28.99,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2018,
+      "kind": "calendar",
+      "end": "2018-12-31"
+    },
+    "count": 173,
+    "population": 526772,
+    "rate": 32.78,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2019,
+      "kind": "calendar",
+      "end": "2019-12-31"
+    },
+    "count": 180,
+    "population": 530313,
+    "rate": 33.94,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 114,
+    "population": 532644,
+    "rate": 21.4,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 132,
+    "population": 534912,
+    "rate": 24.68,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 145,
+    "population": 532616,
+    "rate": 27.22,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "veh",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 164,
+    "population": 534147,
+    "rate": 30.7,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2015,
+      "kind": "calendar",
+      "end": "2015-12-31"
+    },
+    "count": 628,
+    "population": 517994,
+    "rate": 121.11,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2016,
+      "kind": "calendar",
+      "end": "2016-12-31"
+    },
+    "count": 643,
+    "population": 520252,
+    "rate": 123.44,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2017,
+      "kind": "calendar",
+      "end": "2017-12-31"
+    },
+    "count": 609,
+    "population": 523454,
+    "rate": 116.16,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2018,
+      "kind": "calendar",
+      "end": "2018-12-31"
+    },
+    "count": 548,
+    "population": 526772,
+    "rate": 103.84,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2019,
+      "kind": "calendar",
+      "end": "2019-12-31"
+    },
+    "count": 610,
+    "population": 530313,
+    "rate": 115.03,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2020,
+      "kind": "calendar",
+      "end": "2020-12-31"
+    },
+    "count": 465,
+    "population": 532644,
+    "rate": 87.3,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2021,
+      "kind": "calendar",
+      "end": "2021-12-31"
+    },
+    "count": 571,
+    "population": 534912,
+    "rate": 106.75,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2022,
+      "kind": "calendar",
+      "end": "2022-12-31"
+    },
+    "count": 556,
+    "population": 532616,
+    "rate": 104.39,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  },
+  {
+    "measure": "asl",
+    "period": {
+      "year": 2023,
+      "kind": "calendar",
+      "end": "2023-12-31"
+    },
+    "count": 686,
+    "population": 534147,
+    "rate": 128.43,
+    "sourceId": "eurostat-crim-gen-reg",
+    "family": "eurostat",
+    "provisional": false,
+    "flags": [],
+    "caveats": []
+  }
+]

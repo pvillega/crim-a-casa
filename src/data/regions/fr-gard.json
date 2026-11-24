@@ -1,0 +1,31 @@
+{
+  "id": "fr-gard",
+  "tier": "none",
+  "role": "twin",
+  "parent": null,
+  "country": "FR",
+  "name": {
+    "ca": "Gard",
+    "es": "Gard",
+    "en": "Gard"
+  },
+  "slug": {
+    "ca": "gard",
+    "es": "gard",
+    "en": "gard"
+  },
+  "population": [
+    {
+      "year": 2024,
+      "value": 776271,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    },
+    {
+      "year": 2025,
+      "value": 781438,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    }
+  ],
+  "map": null,
+  "featureId": "fr-gard"
+}

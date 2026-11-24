@@ -1,0 +1,31 @@
+{
+  "id": "it-south-tyrol",
+  "tier": "none",
+  "role": "twin",
+  "parent": null,
+  "country": "IT",
+  "name": {
+    "ca": "Tirol del Sud",
+    "es": "Tirol del Sur",
+    "en": "South Tyrol"
+  },
+  "slug": {
+    "ca": "tirol-del-sud",
+    "es": "tirol-del-sur",
+    "en": "south-tyrol"
+  },
+  "population": [
+    {
+      "year": 2024,
+      "value": 537533,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    },
+    {
+      "year": 2025,
+      "value": 539679,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    }
+  ],
+  "map": null,
+  "featureId": "it-south-tyrol"
+}

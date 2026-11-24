@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import national  # noqa: E402
 from common import (  # noqa: E402
     CAVEAT_ASSAULT_CZ, CAVEAT_ROBBERY_ES, CAVEAT_THEFT_ES, EUROSTAT_FAMILY, SRC_CTZ, SRC_GEN_REG, SRC_MIGR, SRC_OFF_CAT, SRC_POP,
-    caveat, ctz_factors, eurostat_observations, eurostat_populations, region, source, table, write,
+    caveat, ctz_factors, eurostat_observations, eurostat_populations, own_map, region, source, table, write,
 )
 
 # (id, NUTS code, tier, ISO country, (ca, es, en), slugs or None, caveat for every observation or None)
@@ -30,6 +30,20 @@ TWINS = [
     ("hu-budapest", "HU110", "S", "HU", ("Budapest", "Budapest", "Budapest"), None, None),
     ("se-stockholm", "SE110", "S", "SE", ("Estocolm (comtat)", "Estocolmo (provincia)", "Stockholm County"),
      ("estocolm", "estocolmo", "stockholm"), "se-stockholm-county"),
+    # Regions abroad for Girona, Lleida and Tarragona (tier none, as the three provinces): territories of their size.
+    ("fr-haute-savoie", "FRK28", "none", "FR", ("Alta Savoia", "Alta Saboya", "Haute-Savoie"), None, None),
+    ("fr-pyrenees-atlantiques", "FRI15", "none", "FR", ("Pirineus Atlàntics", "Pirineos Atlánticos", "Pyrénées-Atlantiques"), None, None),
+    ("fr-gard", "FRJ12", "none", "FR", ("Gard", "Gard", "Gard"), None, None),
+    ("fr-pyrenees-orientales", "FRJ15", "none", "FR", ("Pirineus Orientals", "Pirineos Orientales", "Pyrénées-Orientales"), None, None),
+    ("fr-savoie", "FRK27", "none", "FR", ("Savoia", "Saboya", "Savoie"), None, None),
+    ("at-tyrol", "AT33", "none", "AT", ("Tirol", "Tirol", "Tyrol"), None, None),
+    ("at-vorarlberg", "AT34", "none", "AT", ("Vorarlberg", "Vorarlberg", "Vorarlberg"), None, None),
+    ("at-salzburg", "AT32", "none", "AT", ("Salzburg (estat)", "Salzburgo (estado)", "Salzburg (state)"),
+     ("salzburg", "salzburgo", "salzburg"), None),
+    ("it-genoa", "ITC33", "none", "IT", ("Gènova (ciutat metropolitana)", "Génova (ciudad metropolitana)", "Genoa (metropolitan city)"),
+     ("genova", "genova", "genoa"), None),
+    ("it-south-tyrol", "ITH10", "none", "IT", ("Tirol del Sud", "Tirol del Sur", "South Tyrol"), None, None),
+    ("pt-algarve", "PT150", "none", "PT", ("Algarve", "Algarve", "Algarve"), None, None),
 ]
 # Countries whose crim_just_ctz rows split foreign and national citizens (Sweden, France and the Länder do not).
 CTZ = {"at-austria": "AT", "cz-czechia": "CZ", "hu-hungary": "HU", "pt-portugal": "PT"}
@@ -158,7 +172,7 @@ def main():
         write(f"caveats/{cid}.json", c)
 
     for rid, geo, tier, country, names, slugs, obs_caveat in TWINS:
-        write(f"regions/{rid}.json", region(rid, tier, "twin", None, country, names, eurostat_populations(geo), map=rid, slugs=slugs))
+        write(f"regions/{rid}.json", region(rid, tier, "twin", None, country, names, eurostat_populations(geo), map=own_map(rid), slugs=slugs))
         add = (lambda m, o, c=obs_caveat: o["caveats"].append(c)) if obs_caveat else None
         obs = eurostat_observations(geo, add)
         assert obs, rid
@@ -172,6 +186,9 @@ def main():
     spain = {
         "es-catalonia": eurostat_observations("ES51", spain_theft),
         "es-barcelona-province": eurostat_observations("ES511", spain_theft),
+        "es-girona-province": eurostat_observations("ES512", spain_theft),
+        "es-lleida-province": eurostat_observations("ES513", spain_theft),
+        "es-tarragona-province": eurostat_observations("ES514", spain_theft),
     }
     write("pipeline/eu/out/es-eurostat.json", spain)
 
@@ -191,6 +208,14 @@ def main():
     assert (es_asl, table("crim_off_cat")[("A", "ICCS020111", "NR", "ES")][2024][0]) == (123030, 28724)
     de = by_year(eurostat_observations("DE"), "asl")
     assert (de[2019]["count"], de[2023]["count"], de[2023]["flags"]) == (133084, 612865, ["series-break"])
+    # Previews in the design for the regions abroad of the small provinces (2024).
+    pick = lambda obs, m: (lambda o: (o["count"], round(o["rate"], 1), o["flags"]))(by_year(obs, m)[2024])
+    assert pick(spain["es-girona-province"], "bur") == (2520, 306.9, [])
+    assert pick(eurostat_observations("AT33"), "bur") == (242, 31.2, [])
+    assert pick(spain["es-lleida-province"], "veh") == (170, 37.6, [])
+    assert pick(eurostat_observations("FRJ15"), "veh") == (1170, 233.5, [])
+    for rid in ("es-girona-province", "es-lleida-province", "es-tarragona-province"):
+        assert pick(spain[rid], "rob")[2] == pick(spain[rid], "the")[2] == ["not-comparable"], rid
     print("eu: wrote", len(TWINS), "twins and", sum(map(len, spain.values())), "Spanish hand-off rows")
 
 

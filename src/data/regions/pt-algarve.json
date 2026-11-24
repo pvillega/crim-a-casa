@@ -1,0 +1,31 @@
+{
+  "id": "pt-algarve",
+  "tier": "none",
+  "role": "twin",
+  "parent": null,
+  "country": "PT",
+  "name": {
+    "ca": "Algarve",
+    "es": "Algarve",
+    "en": "Algarve"
+  },
+  "slug": {
+    "ca": "algarve",
+    "es": "algarve",
+    "en": "algarve"
+  },
+  "population": [
+    {
+      "year": 2024,
+      "value": 563923,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    },
+    {
+      "year": 2025,
+      "value": 577095,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    }
+  ],
+  "map": null,
+  "featureId": "pt-algarve"
+}

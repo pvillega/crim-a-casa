@@ -226,6 +226,11 @@ def region(id, tier, role, parent, country, names, populations, map=None, slugs=
     }
 
 
+def own_map(id):
+    """A twin draws its own map, named only once its geometry exists (src/data/geo/geo.test.ts requires the file)."""
+    return id if (DATA / "geo" / f"{id}.topo.json").exists() else None
+
+
 def eurostat_populations(geo, years=(2024, 2025)):
     return [{"year": y, "value": population(geo, y), "sourceId": SRC_POP} for y in years if population(geo, y)]
 

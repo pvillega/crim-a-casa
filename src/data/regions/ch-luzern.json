@@ -1,7 +1,7 @@
 {
   "id": "ch-luzern",
   "tier": "none",
-  "role": "part",
+  "role": "twin",
   "parent": "ch-switzerland",
   "country": "CH",
   "name": {

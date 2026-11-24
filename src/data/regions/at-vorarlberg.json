@@ -1,0 +1,31 @@
+{
+  "id": "at-vorarlberg",
+  "tier": "none",
+  "role": "twin",
+  "parent": null,
+  "country": "AT",
+  "name": {
+    "ca": "Vorarlberg",
+    "es": "Vorarlberg",
+    "en": "Vorarlberg"
+  },
+  "slug": {
+    "ca": "vorarlberg",
+    "es": "vorarlberg",
+    "en": "vorarlberg"
+  },
+  "population": [
+    {
+      "year": 2024,
+      "value": 409973,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    },
+    {
+      "year": 2025,
+      "value": 411784,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    }
+  ],
+  "map": null,
+  "featureId": "at-vorarlberg"
+}

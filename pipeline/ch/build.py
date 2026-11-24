@@ -20,7 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "eu"))
 from common import (  # noqa: E402
     FIRST_YEAR, ROOT, caveat, ctz_factors, denominator, eurostat_observations, eurostat_populations, factor, observation,
-    population, read_csv, region, slugify, sort_obs, source, write,
+    own_map, population, read_csv, region, slugify, sort_obs, source, write,
 )
 from xlsx import read_sheets  # noqa: E402
 
@@ -367,6 +367,9 @@ def main():
             r = region(rid, "S", "twin", "ch-switzerland", "CH",
                        ("Cantó de Zuric", "Cantón de Zúrich", "Canton of Zurich"), eurostat_populations(nuts),
                        map=rid, slugs=("canto-de-zuric", "canton-de-zurich", "zurich-canton"))
+        elif rid in ("ch-vaud", "ch-luzern"):
+            # Regions abroad for Girona and Tarragona (Vaud) and Lleida (Lucerne), still parts of the Swiss map.
+            r = region(rid, "none", "twin", "ch-switzerland", "CH", names, eurostat_populations(nuts), map=own_map(rid))
         else:
             r = region(rid, "none", "part", "ch-switzerland", "CH", names, eurostat_populations(nuts))
         write(f"factors/{rid}.json", residence_split(accused, pop, name))

@@ -25,7 +25,7 @@ Both scripts read only `data/eu/` and `data/switzerland/`, overwrite the files b
 
 Eurostat's theft figure (ICCS 0502) for Spain leaves out minor thefts (*delitos leves*): for Catalonia in 2024 Eurostat counts 78,980 thefts and the Ministry's Balance counts 168,501. Robbery, burglary, vehicle theft, assault and homicide match the Balance (Catalonia 2024 robbery: 24,734 in both).
 
-So every Eurostat theft row for a Spanish region carries the flag `not-comparable` and the caveat `eurostat-theft-spain`, which makes any duel that uses it grade C. WP4 does not write `es-*` files. `pipeline/eu/out/es-eurostat.json` holds the Eurostat rows for `es-catalonia` (ES51) and `es-barcelona-province` (ES511), keyed by region id, ready to append unchanged to `src/data/observations/es-*.json`. The flag is applied only here. Barcelona city has no NUTS 3 region, so it has no Eurostat rows.
+So every Eurostat theft row for a Spanish region carries the flag `not-comparable` and the caveat `eurostat-theft-spain`, which makes any duel that uses it grade C. WP4 does not write `es-*` files. `pipeline/eu/out/es-eurostat.json` holds the Eurostat rows for `es-catalonia` (ES51), `es-barcelona-province` (ES511), `es-girona-province` (ES512), `es-lleida-province` (ES513) and `es-tarragona-province` (ES514), keyed by region id, ready to append unchanged to `src/data/observations/es-*.json`. The flag is applied only here. Barcelona city has no NUTS 3 region, so it has no Eurostat rows.
 
 ## Assault
 
@@ -47,8 +47,13 @@ Residential burglary may also differ: Switzerland sends 27,576 for 2024, against
 | `hu-budapest` | HU110 | S | |
 | `se-stockholm` | SE110, county, 2.5M | S | No smaller Eurostat unit; caveat `se-stockholm-county`; no homicide row |
 | `ch-zurich` | CH040, canton, 1.6M | S | Also a part of `ch-switzerland` |
+| `fr-haute-savoie`, `fr-pyrenees-atlantiques`, `fr-gard`, `fr-pyrenees-orientales`, `fr-savoie` | FRK28, FRI15, FRJ12, FRJ15, FRK27 | none | Regions abroad for Girona, Lleida and Tarragona |
+| `at-tyrol`, `at-vorarlberg`, `at-salzburg` | AT33, AT34, AT32 | none | Same |
+| `it-genoa`, `it-south-tyrol` | ITC33 (metropolitan city), ITH10 | none | Same; South Tyrol's latest year is 2023 |
+| `pt-algarve` | PT150 | none | Same |
+| `ch-vaud`, `ch-luzern` | CH011, CH061, cantons | none | Twins for the small provinces, still parts of `ch-switzerland`; Swiss flags unchanged |
 
-Every twin's `map` is its own id (WP5 geometry). Populations are Eurostat's 1 January figures.
+Every twin's `map` is its own id, written once `src/data/geo/<id>.topo.json` exists (`own_map` in `common.py`; rerun both scripts after new geometry lands). Populations are Eurostat's 1 January figures.
 
 ## Observations
 

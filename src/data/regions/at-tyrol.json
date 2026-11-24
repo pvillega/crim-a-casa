@@ -1,0 +1,31 @@
+{
+  "id": "at-tyrol",
+  "tier": "none",
+  "role": "twin",
+  "parent": null,
+  "country": "AT",
+  "name": {
+    "ca": "Tirol",
+    "es": "Tirol",
+    "en": "Tyrol"
+  },
+  "slug": {
+    "ca": "tirol",
+    "es": "tirol",
+    "en": "tyrol"
+  },
+  "population": [
+    {
+      "year": 2024,
+      "value": 775970,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    },
+    {
+      "year": 2025,
+      "value": 777660,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    }
+  ],
+  "map": null,
+  "featureId": "at-tyrol"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "fr-savoie",
+  "tier": "none",
+  "role": "twin",
+  "parent": null,
+  "country": "FR",
+  "name": {
+    "ca": "Savoia",
+    "es": "Saboya",
+    "en": "Savoie"
+  },
+  "slug": {
+    "ca": "savoia",
+    "es": "saboya",
+    "en": "savoie"
+  },
+  "population": [
+    {
+      "year": 2024,
+      "value": 450419,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    },
+    {
+      "year": 2025,
+      "value": 452844,
+      "sourceId": "eurostat-demo-r-pjanaggr3"
+    }
+  ],
+  "map": null,
+  "featureId": "fr-savoie"
+}
