@@ -1,0 +1,21 @@
+name: CI
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # node --test runs the .ts tests directly; Node 24 strips the types.
+      - run: npm test
+      # Validates every file in src/data against the zod schemas.
+      - run: npm run build
