@@ -1,0 +1,192 @@
+---
+// A short link that opens a native <dialog> rendered at build time. The trigger is a real link: without
+// JavaScript it goes to `href` (the matching entry of the Sources and method page). With JavaScript a click opens
+// the dialog with showModal(); Escape, the close button and a tap outside close it, and focus returns to the
+// trigger. On phones the dialog is a bottom sheet. Without `href` the trigger points at the dialog itself, which
+// then shows in place through :target.
+import type { Locale } from "../../i18n";
+import { viz } from "../../i18n/viz";
+
+interface Props {
+  /** Text of the trigger link, such as "Sources". */
+  label: string;
+  /** Heading of the dialog; defaults to the label. */
+  title?: string;
+  /** Where the trigger goes without JavaScript. */
+  href?: string;
+  /** A closing link under the body, such as the Sources and method page. */
+  more?: { href: string; label: string };
+  lang: Locale;
+}
+
+const { label, title = label, href, more, lang } = Astro.props;
+const body = await Astro.slots.render("default");
+// Stable ids: the same popup gets the same id on every build. Identical popups on one page get a suffix, and the
+// path keeps them apart from those of fragments the page fetches (the atlas's split panels).
+let h = 0;
+for (const ch of Astro.url.pathname + label + title + body) h = (Math.imul(h, 31) + ch.charCodeAt(0)) | 0;
+const used = ((Astro.locals as { ccPopupIds?: Set<string> }).ccPopupIds ??= new Set());
+let id = `pop-${(h >>> 0).toString(36)}`;
+for (let n = 2; used.has(id); n++) id = `pop-${(h >>> 0).toString(36)}-${n}`;
+used.add(id);
+---
+
+<cc-popup>
+  <a class="pop-trigger" href={href ?? `#${id}`} aria-haspopup="dialog">{label}</a>
+  <dialog class="pop" id={id} aria-labelledby={`${id}-t`}>
+    <div class="pop-in">
+      <div class="pop-h">
+        <span class="pop-t" id={`${id}-t`}>{title}</span>
+        <button type="button" class="pop-x" aria-label={viz[lang].close} hidden>×</button>
+      </div>
+      <div class="pop-b" data-pop-body><Fragment set:html={body} /></div>
+      {more && <p class="pop-more" data-pop-more><a href={more.href}>{more.label}</a></p>}
+    </div>
+  </dialog>
+</cc-popup>
+
+<script>
+  class CcPopup extends HTMLElement {
+    connectedCallback() {
+      const trigger = this.querySelector<HTMLAnchorElement>(":scope > .pop-trigger");
+      const dialog = this.querySelector<HTMLDialogElement>(":scope > dialog");
+      const x = dialog?.querySelector<HTMLButtonElement>(".pop-x");
+      if (!trigger || !dialog || !x || typeof dialog.showModal !== "function" || this.dataset.enhanced !== undefined) return;
+      this.dataset.enhanced = "";
+      x.hidden = false;
+      trigger.addEventListener("click", (e) => {
+        // A modified click still opens the link's target in a new tab.
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        dialog.showModal();
+        x.focus();
+      });
+      x.addEventListener("click", () => dialog.close());
+      // The dialog box has no padding, so a click on the dialog itself is a click on the backdrop.
+      dialog.addEventListener("click", (e) => {
+        if (e.target === dialog) dialog.close();
+      });
+      dialog.addEventListener("close", () => trigger.focus());
+    }
+  }
+  if (!customElements.get("cc-popup")) customElements.define("cc-popup", CcPopup);
+</script>
+
+<style>
+  cc-popup {
+    display: inline-flex;
+  }
+  .pop-trigger {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    font-size: var(--fs-2);
+    text-underline-offset: 3px;
+  }
+  .pop {
+    padding: 0;
+    width: min(440px, calc(100vw - 32px));
+    max-height: min(80vh, 640px);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-lg);
+    background: var(--panel);
+    color: var(--text);
+    box-shadow: 0 14px 40px rgb(0 0 0 / 0.65);
+    overscroll-behavior: contain;
+  }
+  .pop::backdrop {
+    background: rgb(7 11 20 / 0.72);
+  }
+  /* Without JavaScript a popup with no page to link to shows in place when its link is followed. */
+  .pop:target:not([open]) {
+    display: block;
+    position: static;
+    margin: 8px 0 0;
+  }
+  .pop-in {
+    padding: 4px 14px 14px;
+    display: grid;
+    gap: 8px;
+    font-size: var(--fs-2);
+    line-height: 1.45;
+  }
+  .pop-h {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: var(--target);
+    padding-top: 6px;
+    background: var(--panel);
+  }
+  .pop-t {
+    font-family: var(--font-display);
+    font-size: var(--fs-3);
+    font-weight: 600;
+  }
+  .pop-x {
+    flex: none;
+    width: var(--target);
+    height: var(--target);
+    margin-inline-end: -8px;
+    padding: 0;
+    border-radius: var(--radius-pill);
+    font-size: 20px;
+    line-height: 1;
+  }
+  .pop-b {
+    display: grid;
+    gap: 10px;
+    color: var(--dim);
+  }
+  .pop-b :global(p) {
+    margin: 0;
+  }
+  .pop-b :global(ul) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+  .pop-b :global(li) {
+    display: grid;
+    gap: 1px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+  .pop-more {
+    margin: 2px 0 0;
+  }
+  .pop-b :global(li > b) {
+    color: var(--text);
+    font-weight: 600;
+  }
+  /* Phones: a bottom sheet, like the Data sheet. */
+  @media (max-width: 599px) {
+    .pop[open] {
+      width: 100%;
+      max-width: 100%;
+      max-height: 80vh;
+      margin: auto 0 0;
+      border: 0;
+      border-top: 1px solid var(--line-strong);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      animation: pop-rise var(--glide) ease-out;
+    }
+    .pop-in {
+      padding-bottom: calc(14px + env(safe-area-inset-bottom));
+    }
+  }
+  @keyframes pop-rise {
+    from {
+      transform: translateY(24px);
+      opacity: 0;
+    }
+  }
+  :global(html:has(dialog.pop[open])) {
+    overflow: hidden;
+  }
+</style>

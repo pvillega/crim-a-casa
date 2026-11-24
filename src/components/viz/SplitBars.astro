@@ -3,11 +3,13 @@
 // 100% bars with the same groups, order and colours, then one row per group with both shares and the ratio.
 // Countries sit one level below their continent in a native <details>, so the chart needs no JavaScript.
 // variant="table" renders the same rows as a table for the Figure's table slot.
-import { path, type Locale } from "../../i18n";
+import type { Locale } from "../../i18n";
 import { bases, counted, groupLabel, groups, separation, stages } from "../../i18n/common";
-import { split as s, viz } from "../../i18n/viz";
+import { split as s } from "../../i18n/viz";
 import { formatNumber, formatRatio, formatShare } from "../../lib/format";
 import { splitComparison, type SplitFactor, type SplitRow } from "./logic";
+import NoteLink from "./NoteLink.astro";
+import SourcesLink from "./SourcesLink.astro";
 
 interface Props {
   /** One split: the factor entries sharing stage, year, basis, measure and unit. */
@@ -17,7 +19,7 @@ interface Props {
   place?: string;
   /** A group whose children start expanded, such as "africa". */
   open?: string;
-  /** chart: tags, bars and rows; bars: tags and bars only (the map panel); table: the rows as a table. */
+  /** chart: tags, bars and rows; bars: tags and bars only (the map panel, which carries the notes); table: the rows as a table. */
   variant?: "chart" | "bars" | "table";
   /** An extra tag shown first, such as the map panel's "Share of arrests, not of crimes". */
   lead?: string;
@@ -26,7 +28,6 @@ interface Props {
 const { factors, lang, place, open, variant = "chart", lead } = Astro.props;
 const t = s[lang];
 const m = splitComparison(factors);
-const method = path("method", lang);
 
 const nameOf = (r: SplitRow) => (r.remainder ? (r.depth >= 2 ? t.otherCountries : groups[lang].other) : groupLabel(lang, r.group));
 // A share that rounds to 0.0% but is not zero reads "<0.1%", so a tiny group never looks empty.
@@ -68,9 +69,10 @@ const ariaBar = (label: string, rows: SplitRow[], pick: (r: SplitRow) => number)
   !m.recorded && (
     <div class="none">
       <b>{separation[lang]["not-recorded"]}</b>
-      <p>
-        {t.notRecordedText} <a href={`${method}#${m.sourceId}`}>{viz[lang].method}</a>
-      </p>
+      <p>{t.notRecordedText}</p>
+      <cc-lift data-sources={m.sourceId}>
+        <SourcesLink sources={[m.sourceId]} lang={lang} />
+      </cc-lift>
     </div>
   )
 }
@@ -81,7 +83,7 @@ const ariaBar = (label: string, rows: SplitRow[], pick: (r: SplitRow) => number)
       <thead>
         <tr>
           <th>{t.group}</th>
-          <th class="num">{t.count}</th>
+          <th class="num wide">{t.count}</th>
           <th class="num">{model.stageName}</th>
           <th class="num">{t.residents}</th>
           <th class="num">{t.ratio}</th>
@@ -91,7 +93,7 @@ const ariaBar = (label: string, rows: SplitRow[], pick: (r: SplitRow) => number)
         {model.all.map((r) => (
           <tr class:list={{ top: r.depth === 0 }}>
             <td style={`padding-inline-start:${0.6 + r.depth * 1.2}em`}>{nameOf(r)}</td>
-            <td class="num">{formatNumber(lang, r.count)}</td>
+            <td class="num wide">{formatNumber(lang, r.count)}</td>
             <td class="num">{pct(r.share)}</td>
             <td class="num">{r.resident === null ? t.none : pct(r.resident)}</td>
             <td class="num">{ratioText(r)}</td>
@@ -199,14 +201,15 @@ const ariaBar = (label: string, rows: SplitRow[], pick: (r: SplitRow) => number)
 
       )}
       {variant === "chart" && (
-        <p class="notes">
-          {t.ratioNote(model.word)}
-          {model.dash && ` ${t.dashNote}`}
-          {model.hatch && ` ${t.hatchNote}`}
-          {m.unknownShare > 0 && ` ${t.unknownNote(pct(m.unknownShare))}`}
-        </p>
+        <cc-lift data-note>
+          <NoteLink lang={lang}>
+            <p>{t.ratioNote(model.word)}</p>
+            {model.dash && <p>{t.dashNote}</p>}
+            {model.hatch && <p>{t.hatchNote}</p>}
+            {m.unknownShare > 0 && <p>{t.unknownNote(pct(m.unknownShare))}</p>}
+          </NoteLink>
+        </cc-lift>
       )}
-      {variant === "bars" && m.unknownShare > 0 && <p class="notes">{t.unknownNote(pct(m.unknownShare))}</p>}
     </div>
   )
 }
@@ -348,12 +351,6 @@ const ariaBar = (label: string, rows: SplitRow[], pick: (r: SplitRow) => number)
   }
   details[open] > summary .chev {
     transform: rotate(90deg);
-  }
-  .notes {
-    margin: 0;
-    color: var(--dim);
-    font-size: var(--fs-1);
-    line-height: 1.45;
   }
 
   .none {

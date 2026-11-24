@@ -1,24 +1,37 @@
 ---
 // Every chart on the site: the visual, a one-sentence caption generated from the data (also the accessible
-// description), and a closed "Data" disclosure with the table, sources, caveats and CSV. All rendered at build
-// time; without JavaScript the disclosure is native, with it the same disclosure opens as a bottom sheet on phones.
-import { getEntry } from "astro:content";
-import { path, type Locale } from "../../i18n";
+// description), and one row of short links under it: Data (a closed disclosure with the table and the CSV),
+// Sources and How to read this (popups), and Share when the view passes one. All rendered at build time; without
+// JavaScript the disclosure is native and the popup links go to the Sources and method page, with it the Data
+// disclosure opens as a bottom sheet on phones.
+// Components inside the visual that carry their own Sources or notes link (Map3D's boundary credits, SplitBars'
+// notes) hand them to this figure's popups instead (liftFromVisual), so a figure has one row of links.
+import { type Locale } from "../../i18n";
 import { common } from "../../i18n/common";
 import { viz } from "../../i18n/viz";
-import type { Basis, Caveat, Source, Stage } from "../../lib/types";
+import { mapCredits, type MapCredit } from "../../lib/map3d/maps";
+import type { Basis, Stage } from "../../lib/types";
+import ShareSheet from "../share/ShareSheet.astro";
 import BasisChips from "./BasisChips.astro";
+import NoteLink from "./NoteLink.astro";
+import Popup from "./Popup.astro";
+import SourcesLink from "./SourcesLink.astro";
+import { liftFromVisual } from "./logic";
 
 interface Props {
   title: string;
   /** One sentence written from the data, such as "Homicide is 5.1× higher in New York City than in Catalonia." */
   summary: string;
-  /** Source ids; each becomes a linked source line with its licence. Unknown ids fail the build. */
+  /** Source ids, listed in the Sources popup with their licences. Unknown ids fail the build. */
   sources: string[];
-  /** Caveat ids, listed in full inside the disclosure. */
+  /** Caveat ids, listed in full in the How to read this popup. */
   caveats?: string[];
+  /** Boundary credits beyond those of the maps in the visual, which are added on their own. */
+  credits?: MapCredit[];
   /** Link to the static CSV of the table, when there is one. */
   csvHref?: string;
+  /** The page's share card; adds Share to the row. */
+  share?: { url: string; text: string; image: string };
   lang: Locale;
   /** Heading level of the title. */
   level?: 2 | 3 | 4;
@@ -27,31 +40,23 @@ interface Props {
   basis?: Basis | Basis[];
 }
 
-const { title, summary, sources, caveats = [], csvHref, lang, level = 2, stage, basis } = Astro.props;
+// Slots: default (the visual), `table` (inside Data), `table-narrow` (an optional table that replaces `table`
+// under 480 px), `notes` (more paragraphs for How to read this). Table cells marked `wide` hide under 480 px.
+const { title, summary, sources, caveats = [], credits = [], csvHref, share, lang, level = 2, stage, basis } = Astro.props;
 const t = viz[lang];
-
-// Every source and caveat links to its entry on the Sources and method page (anchors are the record ids);
-// the text names the publisher and publication, never a folder, file or dataset code.
-const method = path("method", lang);
-const load = async <T,>(collection: "sources" | "caveats", ids: string[]) =>
-  Promise.all(
-    [...new Set(ids)].map(async (id) => {
-      const entry = await getEntry(collection, id);
-      if (!entry) throw new Error(`Figure "${title}": unknown ${collection.slice(0, -1)} "${id}"`);
-      return { id, ...(entry.data as T) };
-    }),
-  );
-const sourceList = await load<Source>("sources", sources);
-const caveatList = await load<Caveat>("caveats", caveats);
+const visual = liftFromVisual(await Astro.slots.render("default"));
+const allSources = [...new Set([...sources, ...visual.sources])];
+const allCredits = [...credits, ...visual.maps.flatMap((m) => mapCredits(m, lang))];
+const notes = [...visual.notes, Astro.slots.has("notes") ? await Astro.slots.render("notes") : ""].join("");
 
 // Stable ids for aria references: the same figure gets the same ids on every build.
 let h = 0;
 for (const ch of title + summary) h = (Math.imul(h, 31) + ch.charCodeAt(0)) | 0;
 const id = `fig-${(h >>> 0).toString(36)}`;
 const Heading = `h${level}` as "h2" | "h3" | "h4";
-// Sections inside the Data disclosure sit one level below the figure title.
-const Sub = `h${level + 1}` as "h3" | "h4" | "h5";
 const hasTable = Astro.slots.has("table");
+const hasNarrow = Astro.slots.has("table-narrow");
+const hasData = hasTable || !!csvHref;
 ---
 
 <cc-figure>
@@ -60,71 +65,53 @@ const hasTable = Astro.slots.has("table");
       <Heading class="title" id={`${id}-t`}>{title}</Heading>
       <p class="summary" id={`${id}-s`}>{summary}</p>
     </figcaption>
-    <div class="visual"><slot /></div>
+    <div class="visual"><Fragment set:html={visual.html} /></div>
     {stage && <BasisChips stage={stage} basis={basis} lang={lang} />}
-    <details class="data">
-      <summary class="chip">
-        <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"
-          ><path d="M1.5 2.5h11M1.5 7h11M1.5 11.5h11M5 1v12" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg
-        >
-        {common[lang].data}
-      </summary>
-      <div class="backdrop" aria-hidden="true"></div>
-      <div class="sheet" aria-label={`${common[lang].data}: ${title}`} tabindex="-1">
-        <div class="sheet-head">
-          <span class="sheet-title">{title}</span>
-          <button type="button" class="close" hidden>{t.close}</button>
-        </div>
-        {
-          hasTable && (
-            <div class="table">
-              <slot name="table" />
-            </div>
-          )
-        }
-        {
-          sourceList.length > 0 && (
-            <section>
-              <Sub class="sub">{t.sources}</Sub>
-              <ul class="lines">
-                {sourceList.map((s) => (
-                  <li>
-                    <a href={`${method}#${s.id}`}>
-                      {s.publisher}, {s.title}
+    <div class:list={["row", { "has-data": hasData }]}>
+      {
+        hasData && (
+          <>
+            <span class="ghost" aria-hidden="true">{common[lang].data}</span>
+            <details class="data">
+              <summary class="link">{common[lang].data}</summary>
+              <div class="backdrop" aria-hidden="true" />
+              <div class="sheet" aria-label={`${common[lang].data}: ${title}`} tabindex="-1">
+                <div class="sheet-head">
+                  <span class="sheet-title">{title}</span>
+                  <button type="button" class="close" hidden>{t.close}</button>
+                </div>
+                {hasTable && (
+                  <div class:list={["table", { full: hasNarrow }]}>
+                    <slot name="table" />
+                  </div>
+                )}
+                {hasNarrow && (
+                  <div class="table narrow">
+                    <slot name="table-narrow" />
+                  </div>
+                )}
+                {csvHref && (
+                  <p class="foot">
+                    <a class="csv chip" href={csvHref} download>
+                      {t.csv}
                     </a>
-                    . {t.licence}: {s.licence}.
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )
-        }
-        {
-          caveatList.length > 0 && (
-            <section>
-              <Sub class="sub">{t.caveats}</Sub>
-              <ul class="lines">
-                {caveatList.map((c) => (
-                  <li>
-                    <a href={`${method}#${c.id}`}>{c.short[lang]}</a> <span class="long">{c.long[lang]}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )
-        }
-        <p class="foot">
-          {
-            csvHref && (
-              <a class="csv chip" href={csvHref} download>
-                {t.csv}
-              </a>
-            )
-          }
-          <a href={method}>{t.method}</a>
-        </p>
-      </div>
-    </details>
+                  </p>
+                )}
+              </div>
+            </details>
+          </>
+        )
+      }
+      <SourcesLink sources={allSources} credits={allCredits} lang={lang} />
+      <NoteLink caveats={caveats} lang={lang}><Fragment set:html={notes} /></NoteLink>
+      {
+        share && (
+          <Popup label={common[lang].share} lang={lang}>
+            <ShareSheet url={share.url} text={share.text} image={share.image} lang={lang} />
+          </Popup>
+        )
+      }
+    </div>
   </figure>
 </cc-figure>
 
@@ -230,17 +217,62 @@ const hasTable = Astro.slots.has("table");
     text-decoration: none;
     cursor: pointer;
   }
-  summary.chip {
+  /* One row of links. With a Data disclosure the row is a grid: the disclosure spans the whole row, so its table
+     opens in place under all the links, while an invisible copy of its label holds the first column and the
+     popup links sit in the next ones, on the summary's line. */
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 16px;
+  }
+  .row.has-data {
+    display: grid;
+    grid-template-columns: repeat(4, max-content) 1fr;
+    align-items: start;
+  }
+  .has-data > .ghost,
+  .has-data > .data,
+  .has-data > :global(cc-popup) {
+    grid-row: 1;
+  }
+  .has-data > .ghost,
+  .has-data > .data > summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    font-size: var(--fs-2);
+  }
+  .has-data > .ghost {
+    grid-column: 1;
+    visibility: hidden;
+    font-weight: 600;
+  }
+  .has-data > .data {
+    grid-column: 1 / -1;
+  }
+  .has-data > :global(:nth-child(3)) {
+    grid-column: 2;
+  }
+  .has-data > :global(:nth-child(4)) {
+    grid-column: 3;
+  }
+  .has-data > :global(:nth-child(5)) {
+    grid-column: 4;
+  }
+  summary.link {
     list-style: none;
     width: fit-content;
+    color: var(--twin);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
   }
-  summary.chip::-webkit-details-marker {
+  summary.link::-webkit-details-marker {
     display: none;
   }
-  details[open] > summary.chip {
-    background: var(--text);
-    border-color: var(--text);
-    color: var(--ink);
+  details[open] > summary.link {
+    color: var(--text);
     font-weight: 600;
   }
 
@@ -271,28 +303,20 @@ const hasTable = Astro.slots.has("table");
     color: var(--dim);
     font-weight: 500;
   }
-  section {
-    display: grid;
-    gap: 4px;
+  .table.narrow {
+    display: none;
   }
-  .sub {
-    margin: 0;
-    font-family: var(--font-body);
-    font-size: var(--fs-1);
-    font-weight: 600;
-    color: var(--dim);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-  }
-  .lines {
-    margin: 0;
-    padding-inline-start: 1.1em;
-    display: grid;
-    gap: 4px;
-    color: var(--dim);
-  }
-  .long {
-    opacity: 0.85;
+  /* Phones: no table scrolls sideways. Cells marked wide leave, and a narrow table replaces the full one. */
+  @media (max-width: 479px) {
+    .table :global(.wide) {
+      display: none;
+    }
+    .table.full {
+      display: none;
+    }
+    .table.narrow {
+      display: block;
+    }
   }
   .foot {
     margin: 0;

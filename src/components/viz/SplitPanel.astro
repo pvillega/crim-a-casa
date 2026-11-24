@@ -1,13 +1,17 @@
 ---
 // The panel under a Home or Region map for the selected area: the Who page's two bars and tags for the split
 // mapSplit() chose, what that split is if it fell back, recorded offences set against arrests, the three largest
-// foreign nationalities (or the groups when the source has no countries), and the link to the Who page.
+// foreign nationalities (or the groups when the source has no countries), then one row of links: the Who page,
+// Sources and How to read this.
 import { getEntry } from "astro:content";
 import type { Locale } from "../../i18n";
 import { groupLabel } from "../../i18n/common";
-import { panel } from "../../i18n/viz";
+import { panel, split as splitText } from "../../i18n/viz";
 import { formatNumber, formatShare } from "../../lib/format";
 import type { MapSplit } from "./logic";
+import LinkRow from "./LinkRow.astro";
+import NoteLink from "./NoteLink.astro";
+import SourcesLink from "./SourcesLink.astro";
 import SplitBars from "./SplitBars.astro";
 
 interface Props {
@@ -88,7 +92,13 @@ const groupsList = s.recorded ? s.rows.filter((r) => !["nationals", "native-back
       </div>
     )
   }
-  {s.recorded && whoHref && <a class="who" href={whoHref}>{t.who(place)} →</a>}
+  <LinkRow>
+    {s.recorded && whoHref && <a class="who" href={whoHref}>{t.who(place)} →</a>}
+    <SourcesLink sources={s.recorded ? s.sourceIds : [s.sourceId]} lang={lang} />
+    <NoteLink caveats={s.caveats} lang={lang}>
+      {s.recorded && s.unknownShare > 0 && <p>{splitText[lang].unknownNote(formatShare(lang, s.unknownShare))}</p>}
+    </NoteLink>
+  </LinkRow>
 </section>
 
 <style>

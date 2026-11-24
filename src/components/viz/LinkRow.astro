@@ -1,0 +1,17 @@
+---
+// The one row of short links under a figure or panel: Data, Sources, How to read this, Share, or any of them.
+---
+
+<div class="link-row"><slot /></div>
+
+<style>
+  .link-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 16px;
+  }
+  .link-row:empty {
+    display: none;
+  }
+</style>

@@ -1,0 +1,45 @@
+---
+// "How to read this": one short link that opens the notes that used to be sentences under a figure: the
+// caveats of the view (each linked to its entry on the Sources and method page) and any notes in the slot.
+// Without JavaScript the link goes to `fallbackHref`, else to the first caveat's entry. Renders nothing when empty.
+import { getEntry } from "astro:content";
+import { path, type Locale } from "../../i18n";
+import { common } from "../../i18n/common";
+import { viz } from "../../i18n/viz";
+import type { Caveat } from "../../lib/types";
+import Popup from "./Popup.astro";
+
+interface Props {
+  /** Trigger text; defaults to "How to read this". */
+  label?: string;
+  /** Caveat ids. Unknown ids fail the build. */
+  caveats?: string[];
+  fallbackHref?: string;
+  lang: Locale;
+}
+
+const { lang, label = common[lang].howToRead, caveats = [], fallbackHref } = Astro.props;
+const method = path("method", lang);
+const list = await Promise.all(
+  [...new Set(caveats)].map(async (id) => {
+    const entry = await getEntry("caveats", id);
+    if (!entry) throw new Error(`NoteLink: unknown caveat "${id}"`);
+    return { id, ...(entry.data as Caveat) };
+  }),
+);
+const notes = Astro.slots.has("default") ? (await Astro.slots.render("default")).trim() : "";
+const href = fallbackHref ?? (list[0] ? `${method}#${list[0].id}` : method);
+---
+
+{
+  (notes || list.length > 0) && (
+    <Popup label={label} title={label} href={href} more={{ href: method, label: viz[lang].method }} lang={lang}>
+      <Fragment set:html={notes} />
+      {list.map((c) => (
+        <p>
+          <a href={`${method}#${c.id}`}>{c.short[lang]}</a> {c.long[lang]}
+        </p>
+      ))}
+    </Popup>
+  )
+}

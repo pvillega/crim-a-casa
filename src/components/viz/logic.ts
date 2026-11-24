@@ -63,11 +63,12 @@ export function rankItems<T extends RankInput>(items: readonly T[]): { ranked: (
 }
 
 /**
- * Sparkline geometry: x by year, y linear from zero (never truncated). A missing year breaks the line,
- * so a gap is never drawn as a straight trend. Returns one SVG path per unbroken run.
+ * Sparkline geometry: x by year, y linear from zero (never truncated). A missing year breaks the line, and so
+ * does a point flagged as the first year after a series break (`seriesBreak`), so neither a gap nor a change of
+ * definition is drawn as a trend. Returns one SVG path per unbroken run.
  */
 export function sparkSegments(
-  points: readonly { year: number; value: number }[],
+  points: readonly { year: number; value: number; seriesBreak?: boolean }[],
   width: number,
   height: number,
   pad = 4,
@@ -83,7 +84,7 @@ export function sparkSegments(
   const paths: string[] = [];
   let run: string[] = [];
   sorted.forEach((p, i) => {
-    if (i > 0 && p.year - sorted[i - 1].year > 1) {
+    if (i > 0 && (p.year - sorted[i - 1].year > 1 || p.seriesBreak)) {
       paths.push(run.join(" "));
       run = [];
     }
@@ -392,4 +393,29 @@ function topCountries(factors: readonly Factor[]): MapSplit["top"] {
     .slice(0, 3)
     .map((f) => ({ group: f.group, count: f.numerator!.count, share: f.numerator!.count / split.known }));
   return { year, items };
+}
+
+/**
+ * What a Figure takes from the markup of its visual into its own Sources and How to read this popups.
+ * Components that can sit inside a Figure (Map3D, SplitBars) wrap their own popup link in a <cc-lift> element:
+ * `data-sources` names source ids, `data-maps` map ids whose boundary credits join the Sources list, and
+ * `data-note` marks a popup whose body joins the notes. Inside a Figure the wrapper is removed, so the figure
+ * keeps one row of links; anywhere else it stays and its own link works.
+ */
+export function liftFromVisual(html: string): { html: string; sources: string[]; maps: string[]; notes: string[] } {
+  const sources: string[] = [];
+  const maps: string[] = [];
+  const notes: string[] = [];
+  const words = (attrs: string, name: string) => attrs.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1].split(/\s+/).filter(Boolean) ?? [];
+  const out = html.replace(/<cc-lift\b([^>]*)>([\s\S]*?)<\/cc-lift>/g, (_, attrs: string, inner: string) => {
+    sources.push(...words(attrs, "data-sources"));
+    maps.push(...words(attrs, "data-maps"));
+    if (/\bdata-note\b/.test(attrs)) {
+      const body = inner.match(/<div [^>]*\bdata-pop-body\b[^>]*>([\s\S]*)<\/div>\s*(?:<p [^>]*\bdata-pop-more\b[\s\S]*?<\/p>\s*)?<\/div>\s*<\/dialog>/)?.[1];
+      if (body) notes.push(body);
+      else if (inner.includes("<dialog")) throw new Error("liftFromVisual: a data-note popup has no body to lift");
+    }
+    return "";
+  });
+  return { html: out, sources: [...new Set(sources)], maps: [...new Set(maps)], notes };
 }

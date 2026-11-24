@@ -230,7 +230,7 @@ const trend = shown
     const points = annual(id, m.id)
       .filter((o) => o.family === p.f)
       .sort((a, b) => a.period.year - b.period.year)
-      .map((o) => ({ year: o.period.year, value: o.rate, provisional: o.provisional, small: o.count < MIN_EVENTS }));
+      .map((o) => ({ year: o.period.year, value: o.rate, provisional: o.provisional, small: o.count < MIN_EVENTS, seriesBreak: o.flags.includes("series-break") }));
     return { m, points };
   })
   .filter((x) => x.points.length > 1);

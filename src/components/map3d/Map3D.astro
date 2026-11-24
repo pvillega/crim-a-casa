@@ -1,16 +1,19 @@
 ---
 // One 3D map: build-time SVG first, upgraded to three.js by <cc-map3d> when possible.
 // Contract (design doc, "Component contracts for wave 2"): map, items, max, tone, mode, plane, labels.
-// Shows the boundary credits from src/data/geo/attribution.json under the map (required by the licences).
+// Boundary credits (src/data/geo/attribution.json, through mapCredits): those whose licence wants them beside the
+// map stay visible under it; the rest go to the Sources popup of the Figure around the map (see liftFromVisual),
+// or, outside a Figure, behind a "Map boundaries" link of their own.
 // Extra props: lang, towers (city columns on regional maps), yaw, selected, sync (maps that rotate together).
 import { getCollection } from "astro:content";
 import type { Locale } from "../../i18n";
 import { formatRate } from "../../lib/format";
-import { loadMap } from "../../lib/map3d/maps";
+import { loadMap, mapCredits } from "../../lib/map3d/maps";
 import { buildScene, fitView, FRAME, layoutLabels, planeLabelAt, scaleBar, type MapItem, type PlaneSpec, type Tone, type TowerItem } from "../../lib/map3d/project";
 import { labelStyle, renderSvg } from "../../lib/map3d/svg";
 import type { Payload } from "../../lib/map3d/dom";
-import { credits as creditLines, strings } from "./strings";
+import SourcesLink from "../viz/SourcesLink.astro";
+import { strings } from "./strings";
 
 interface Props {
   map: string;
@@ -34,7 +37,9 @@ interface Props {
 
 const { map: mapId, items: rawItems, max, tone = "home", mode = "solid", columns = "areas", texts: customTexts = {}, plane = null, labels = 3, lang, towers = [], yaw = -0.3, selected = null, sync } = Astro.props;
 const t = strings[lang];
-const { map, url, credits } = loadMap(mapId);
+const { map, url } = loadMap(mapId);
+const credits = mapCredits(mapId, lang);
+const shown = credits.filter((c) => c.visible);
 const regionFiles = await getCollection("regions");
 const regions = new Map(regionFiles.map((r) => [r.id, r.data.name[lang]]));
 // Column footprints follow residents: an item without `population` takes its region file's latest figure.
@@ -76,17 +81,24 @@ const payload: Payload = { map: mapId, url, input, texts, labelCount: labels, ya
     </div>
     {mode === "solid" && columns === "areas" && <div class="cc-legend" aria-hidden="true">{t.low}<b></b>{t.high}</div>}
   </div>
-  <p class="cc-credit">
-    {t.credit}:{" "}
-    {
-      credits.map((c, i) => (
-        <>
-          {i > 0 && " · "}
-          <a href={c.url} rel="noopener">{lang === "en" || c.id === "osm" ? c.attribution : (creditLines[lang][c.id] ?? c.attribution)}</a>
-        </>
-      ))
-    }
-  </p>
+  {
+    shown.length > 0 && (
+      <p class="cc-credit">
+        {t.credit}:{" "}
+        {shown.map((c, i) => (
+          <>
+            {i > 0 && " · "}
+            <a href={c.url} rel="noopener">
+              {c.line}
+            </a>
+          </>
+        ))}
+      </p>
+    )
+  }
+  <cc-lift data-maps={mapId}>
+    <SourcesLink sources={[]} credits={credits.filter((c) => !c.visible)} label={t.credit} lang={lang} />
+  </cc-lift>
   <details class="cc-areas-wrap" hidden>
     <summary>{t.areas}</summary>
     <ul class="cc-areas"></ul>

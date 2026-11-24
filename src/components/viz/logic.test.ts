@@ -9,6 +9,7 @@ import {
   mapSplit,
   sparkSegments,
   splitComparison,
+  liftFromVisual,
   type SplitFactor,
 } from "./logic.ts";
 
@@ -51,6 +52,24 @@ test("a sparkline starts its axis at zero and breaks the line at a missing year"
   assert.deepEqual(xy({ year: 2020, value: 20 }), [0, 0]);
   // Half the maximum sits halfway down, not at the bottom (no truncated axis).
   assert.deepEqual(xy({ year: 2023, value: 10 }), [100, 20]);
+});
+
+test("a sparkline never joins the points across a series break", () => {
+  // Barcelona city's assault count: 17 in 2016, then a new definition from 2017 and again from 2019.
+  const { paths } = sparkSegments(
+    [
+      { year: 2016, value: 1 },
+      { year: 2017, value: 211, seriesBreak: true },
+      { year: 2018, value: 200 },
+      { year: 2019, value: 42, seriesBreak: true },
+      { year: 2020, value: 28 },
+    ],
+    100,
+    40,
+    0,
+  );
+  assert.equal(paths.length, 3);
+  assert.deepEqual(paths.map((d) => d.split(" L").length), [1, 2, 2]);
 });
 
 const factor: Factor = {
@@ -267,4 +286,22 @@ test("a region whose source records no nationality returns a split that is not r
   const m = mapSplit("us-new-york-city", "rob", { "us-new-york-city": [us] }, []);
   assert.equal(m?.split.recorded, false);
   assert.deepEqual(m?.bands, []);
+});
+
+test("a figure lifts sources, map credits and notes out of its visual and leaves the rest in place", () => {
+  const note = (body: string) =>
+    `<cc-lift data-note data-astro-cid-x><cc-popup><a class="pop-trigger" href="/m/">How</a><dialog class="pop" id="p"><div class="pop-in"><div class="pop-h"><span>How</span></div><div class="pop-b astro-y" data-pop-body>${body}</div>\n<p class="pop-more astro-y" data-pop-more><a href="/m/">Sources and method</a></p></div></dialog></cc-popup></cc-lift>`;
+  const html = [
+    `<div class="map"><svg></svg></div><p class="cc-credit">© OpenStreetMap contributors</p>`,
+    `<cc-lift data-maps="es-catalonia"><cc-popup>credits</cc-popup></cc-lift>`,
+    `<div>bars</div>`,
+    note(`<p>Ratio: <b>share</b> ÷ share.</p><div><p>nested</p></div>`),
+    `<cc-lift data-sources="us-nypd es-mir">x</cc-lift><cc-lift data-maps="es-catalonia us-nyc"></cc-lift>`,
+  ].join("");
+  const lifted = liftFromVisual(html);
+  assert.equal(lifted.html, `<div class="map"><svg></svg></div><p class="cc-credit">© OpenStreetMap contributors</p><div>bars</div>`);
+  assert.deepEqual(lifted.maps, ["es-catalonia", "us-nyc"]);
+  assert.deepEqual(lifted.sources, ["us-nypd", "es-mir"]);
+  assert.deepEqual(lifted.notes, [`<p>Ratio: <b>share</b> ÷ share.</p><div><p>nested</p></div>`]);
+  assert.deepEqual(liftFromVisual("<p>plain</p>"), { html: "<p>plain</p>", sources: [], maps: [], notes: [] });
 });

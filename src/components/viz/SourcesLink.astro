@@ -1,0 +1,69 @@
+---
+// "Sources": one short link that opens the list of a figure's sources, each with its publisher, publication,
+// licence and a link to its entry on the Sources and method page, followed by the map boundary credits.
+// Without JavaScript the link goes to the first source's entry. Renders nothing when there is nothing to list.
+import { getEntry } from "astro:content";
+import { path, type Locale } from "../../i18n";
+import { common } from "../../i18n/common";
+import { viz } from "../../i18n/viz";
+import type { MapCredit } from "../../lib/map3d/maps";
+import type { Source } from "../../lib/types";
+import Popup from "./Popup.astro";
+
+interface Props {
+  /** Source ids. Unknown ids fail the build. */
+  sources: string[];
+  /** Boundary credits from mapCredits(). */
+  credits?: MapCredit[];
+  lang: Locale;
+  /** Trigger text; defaults to "Sources". */
+  label?: string;
+}
+
+const { sources, credits = [], lang, label = common[lang].sources } = Astro.props;
+const t = viz[lang];
+const method = path("method", lang);
+const list = await Promise.all(
+  [...new Set(sources)].map(async (id) => {
+    const entry = await getEntry("sources", id);
+    if (!entry) throw new Error(`SourcesLink: unknown source "${id}"`);
+    return { id, ...(entry.data as Source) };
+  }),
+);
+const boundaries = [...new Map(credits.map((c) => [c.id, c])).values()];
+const first = list[0]?.id ?? boundaries[0]?.id;
+---
+
+{
+  first && (
+    <Popup label={label} title={label} href={`${method}#${first}`} more={{ href: method, label: t.method }} lang={lang}>
+      <ul>
+        {list.map((s) => (
+          <li>
+            <b>{s.publisher}</b>
+            <a href={`${method}#${s.id}`}>{s.title}</a>
+            <span>
+              {t.licence}: {s.licence}
+            </span>
+          </li>
+        ))}
+        {boundaries.map((c) => (
+          <li>
+            <b>
+              {t.boundaries}: {c.publisher}
+            </b>
+            <a href={c.url} rel="noopener">
+              {c.line}
+            </a>
+            <span>
+              {t.licence}:{" "}
+              <a href={c.licenceUrl} rel="noopener">
+                {c.licence}
+              </a>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </Popup>
+  )
+}
