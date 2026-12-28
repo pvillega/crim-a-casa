@@ -22,5 +22,11 @@
     "@resvg/resvg-js": "^2.6.2",
     "three": "^0.187.0",
     "topojson-client": "^3.1.0"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
+    }
   }
 }
